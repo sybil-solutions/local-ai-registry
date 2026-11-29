@@ -1,0 +1,85 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1",
+  "engine": "llama.cpp-inkling-2-mini-iq4-xs-dspark-ub512-vision-192k-rx-7900-xtx@2fbc9f638f77",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-28",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "fc3e6b29ba7fa2cb8c3ee4b9c6e68981e5eb67caf38d2f2ed7f26d27868344ba",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 56.1,
+  "prefill": 667,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-dspark",
+   "--spec-draft-n-max",
+   "3",
+   "--spec-draft-n-ubatch",
+   "128"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 123,
+   "content": "391"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "b9XNcXpGfAqG14bKdx1qoWGjN5eapEKn"
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. The code is `cc703ebb`.",
+   "code": "cc703ebb",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 765
+  },
+  "context": {
+   "prompt_tokens": 138310,
+   "seconds": 207.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 18.1,
+   "tokens_in_window": 1016,
+   "tokens_total": 1016,
+   "seconds_total": 18.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 667,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
