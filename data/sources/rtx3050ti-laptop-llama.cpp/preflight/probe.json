@@ -1,0 +1,51 @@
+{
+ "host": {
+  "kernel": "7.2.15-1-omarchy",
+  "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz",
+  "cpus": 16,
+  "avx512": true
+ },
+ "ram": {
+  "total_gb": 33.35,
+  "available_gb": 21.98,
+  "swap_total_gb": 33.35,
+  "swap_used_gb": 0.0
+ },
+ "storage": {
+  "path": "<models-dir>",
+  "free_gb": 213.03,
+  "total_gb": 1023.12,
+  "device": "<root device>",
+  "fstype": "btrfs",
+  "physical_disks": [
+   {
+    "disk": "nvme0n1",
+    "nvme": true,
+    "rotational": false,
+    "model": "PC711 NVMe SK hynix 1TB"
+   }
+  ],
+  "all_nvme": true
+ },
+ "gpus": [
+  {
+   "vendor": "nvidia",
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+   "vram_gb": 4,
+   "vram_mib": 4096,
+   "vram_used_mib": 1,
+   "unified_memory": false,
+   "pci": "00000000:01:00.0",
+   "pcie_gen_max": "4",
+   "pcie_width_max": "16",
+   "driver": "615.78.08"
+  },
+  {
+   "vendor": "intel",
+   "card": "card2",
+   "name": "Intel Corporation TigerLake-H GT1 [UHD Graphics] (rev 01)",
+   "vram_gb": null
+  }
+ ]
+}
