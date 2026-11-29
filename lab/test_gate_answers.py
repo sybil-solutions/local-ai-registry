@@ -115,6 +115,16 @@ class GateAnswerTests(unittest.TestCase):
         self.assertEqual(lab.select_served([{"id": "only-one"}], {}), "only-one")
         self.assertEqual(lab.select_served(models, {}), "cached/other-model")
 
+    def test_select_served_prefers_served_path_over_cached_drafter_repo(self):
+        # mlx-vlm lists the HF cache; the served model only matches its weights' `at` by suffix,
+        # while the drafter (second weights entry) is in the cache under its exact repo id.
+        launch = {"weights": [
+            {"repo": "mlx-community/Qwen3.8-27B-4bit", "at": "models/Qwen3.8-27B-4bit-10c35caa"},
+            {"repo": "mlx-community/Qwen3.8-27B-MTP-bf16", "at": "models/Qwen3.8-27B-MTP-bf16-9b1e8ab2"}]}
+        models = [{"id": "LiquidAI/LFM3-1.7B-MLX-8bit"}, {"id": "mlx-community/Qwen3.8-27B-MTP-bf16"},
+                  {"id": "models/Qwen3.8-27B-4bit-10c35caa"}]
+        self.assertEqual(lab.select_served(models, launch), "models/Qwen3.8-27B-4bit-10c35caa")
+
     def test_context_gate_scales_timeout_for_large_windows(self):
         timeouts = []
         orig_chat = lab.chat

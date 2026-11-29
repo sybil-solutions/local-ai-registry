@@ -452,11 +452,10 @@ def select_served(models_data, launch):
             if w.get("repo"):
                 hints.append(w["repo"])
                 hints.append(w["repo"].rsplit("/", 1)[-1])
-    for h in hints:
+    for h in hints:  # per hint, exact then suffix: a later hint (a drafter's repo) must not beat the served model
         for mid in ids:
             if mid == h:
                 return mid
-    for h in hints:
         hl = h.lower()
         for mid in ids:
             ml = mid.lower()
