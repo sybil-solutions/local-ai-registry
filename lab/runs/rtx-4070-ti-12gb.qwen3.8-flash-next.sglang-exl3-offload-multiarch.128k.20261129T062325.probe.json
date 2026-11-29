@@ -1,0 +1,56 @@
+{
+ "host": {
+  "kernel": "7.2.15-1-omarchy",
+  "cpu": "AMD Ryzen 9 9950X 16-Core Processor",
+  "cpus": 32,
+  "avx512": true
+ },
+ "ram": {
+  "total_gb": 267.77,
+  "available_gb": 239.46,
+  "swap_total_gb": 400.37,
+  "swap_used_gb": 1.39
+ },
+ "storage": {
+  "path": "/models",
+  "free_gb": 121.73,
+  "total_gb": 3936.82,
+  "device": "/dev/nvme1n1p1",
+  "fstype": "ext4",
+  "physical_disks": [
+   {
+    "disk": "nvme1n1",
+    "nvme": true,
+    "rotational": false,
+    "model": "CT4000T500SSD3"
+   }
+  ],
+  "all_nvme": true
+ },
+ "gpus": [
+  {
+   "vendor": "nvidia",
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 4070 Ti",
+   "vram_gb": 12,
+   "vram_mib": 12282,
+   "vram_used_mib": 748,
+   "pci": "00000000:01:00.0",
+   "pcie_gen_max": "4",
+   "pcie_width_max": "16",
+   "driver": "615.78.08"
+  },
+  {
+   "vendor": "nvidia",
+   "index": 1,
+   "name": "NVIDIA GeForce RTX 2080",
+   "vram_gb": 8,
+   "vram_mib": 8192,
+   "vram_used_mib": 4,
+   "pci": "00000000:03:00.0",
+   "pcie_gen_max": "3",
+   "pcie_width_max": "16",
+   "driver": "615.78.08"
+  }
+ ]
+}
