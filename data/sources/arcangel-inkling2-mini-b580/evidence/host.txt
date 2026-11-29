@@ -1,0 +1,9 @@
+# The machine the lab runs were made on (collected with uname, lspci, lscpu, /proc/meminfo, sysfs and docker;
+# the recipe kit's probe.py was not run).
+kernel          Linux 7.2.15 (Arch-based), xe driver
+gpu             Intel Corporation Battlemage G21 [Arc B580] [8086:e20b], 12 GiB GDDR6
+gpu link        PCIe 4.0 x8 (16.0 GT/s x8 at the card's upstream port)
+cpu             AMD Ryzen 5 5600X 6-Core Processor
+ram             32 GB (MemTotal 32,793,604 kB)
+docker          29.9.2, render node passthrough (--device /dev/dri), no privileged container, no host IPC
+the same card also drives the desktop: 605 MiB of card memory in use before the container started
