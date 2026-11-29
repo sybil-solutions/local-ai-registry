@@ -1,0 +1,82 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1",
+  "engine": "arcangel-inkling-2-mini-ud-q2-k-xl-dflash2-128k-intel-arc-b580-12gb@4910c30d5083",
+  "set": {},
+  "card": "intel-arc-b580-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Intel Arc B580 12 GB (Ryzen 5 5600X, 32 GB RAM)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-29",
+  "on": "owner",
+  "gpu": "Intel Arc B580 12 GB (Ryzen 5 5600X, 32 GB RAM)",
+  "launch_sha256": "1bb9971953a3451759ac5e5cfe8059078bcb5b4cffc6be5c4e9dd9819a0a6b28",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 67.0,
+  "prefill": 563,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-copy",
+   "--spec-dflash2",
+   "/dflash2"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 384,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_19f73957675749e7bcfc8ea3",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris is currently 17°C and overcast. The code returned by the tool is: d61cc114",
+   "code": "d61cc114",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 388
+  },
+  "context": {
+   "prompt_tokens": 91890,
+   "seconds": 163.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 18.1,
+   "tokens_in_window": 1214,
+   "tokens_total": 1214,
+   "seconds_total": 18.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 563,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
