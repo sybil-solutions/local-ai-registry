@@ -1,0 +1,17 @@
+{
+  "id": "rtx-2080-8gb",
+  "name": "GeForce RTX 2080",
+  "vendor": "nvidia",
+  "backend": "nvidia",
+  "vram_gb": 8,
+  "bandwidth_gb_s": null,
+  "match": {
+    "backend": "nvidia",
+    "name": "GeForce RTX 2080",
+    "names": [
+      "rtx2080"
+    ],
+    "vramGb": 8
+  },
+  "notes": "Stock 8 GiB RTX 2080 (TU104, compute capability 7.5, PCI device 0x1E87), as nvidia-smi reports it: 'NVIDIA GeForce RTX 2080', 8192 MiB. Not the RTX 2080 SUPER or the RTX 2080 Ti. Memory bandwidth is not measured in this submission."
+}
