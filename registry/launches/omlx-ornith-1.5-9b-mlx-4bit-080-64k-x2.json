@@ -1,0 +1,56 @@
+{
+  "id": "omlx-ornith-1.5-9b-mlx-4bit-080-64k-x2",
+  "kind": "host",
+  "engine": "omlx",
+  "about": "Ornith 1.5 9B (Official MLX 4-bit affine, TurboQuant 4-bit KV, 2x64K, memory-guard off) on oMLX 0.8.0",
+  "command": [
+    "omlx",
+    "serve",
+    "--base-path",
+    "omlx/state/ornith-1.5-9b-omlx-official-64kx2",
+    "--model-dir",
+    "models/omlx-ornith-1.5-9b-mlx-4bit",
+    "--no-hf-cache",
+    "--no-cache",
+    "--headless",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18092",
+    "--max-concurrent-requests",
+    "2",
+    "--memory-guard",
+    "off"
+  ],
+  "install": "Use a Python 3.13 virtual environment on Apple silicon macOS (15 or later)",
+  "pip": [
+    "omlx @ https://github.com/jundot/omlx/releases/download/v0.8.0/omlx-0.8.0-cp313-cp313-macosx_15_0_universal2.whl#sha256=b6f579145b5b982bd877f321b9718d74e9ce57264138346ca6850c4e75250c8c"
+  ],
+  "env": {
+    "HF_HOME": "omlx/state/ornith-1.5-9b-omlx-official-64kx2/hf",
+    "HF_HUB_OFFLINE": "1",
+    "OMLX_MARKITDOWN_ENABLED": "false",
+    "OMLX_MARKITDOWN_EXPOSE_MODEL": "false",
+    "PYTHONNOUSERSITE": "1",
+    "XDG_CACHE_HOME": "omlx/state/ornith-1.5-9b-omlx-official-64kx2/cache"
+  },
+  "port": 18092,
+  "weights": [
+    {
+      "repo": "ornith-ai/Ornith-1.5-9B-MLX-4bit",
+      "revision": "a48173b246ac705be75c05bedf1a0666db522d53",
+      "at": "models/omlx-ornith-1.5-9b-mlx-4bit/Ornith-1.5-9B-MLX-4bit",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "omlx/state/ornith-1.5-9b-omlx-official-64kx2/model_settings.json",
+    "text": "{\n  \"version\": 2,\n  \"models\": {\n    \"Ornith-1.5-9B-MLX-4bit\": {\n      \"max_context_window\": 65536,\n      \"max_tokens\": 65536,\n      \"temperature\": 0.6,\n      \"top_p\": 0.95,\n      \"top_k\": 20,\n      \"force_sampling\": false,\n      \"enable_thinking\": true,\n      \"thinking_budget_enabled\": false,\n      \"turboquant_kv_enabled\": true,\n      \"turboquant_kv_scheme\": \"turboquant\",\n      \"turboquant_kv_bits\": 4,\n      \"turboquant_skip_last\": true,\n      \"a8_prefill_enabled\": false,\n      \"qwen35_ane_prefill_enabled\": false,\n      \"mtp_enabled\": false,\n      \"is_pinned\": true,\n      \"is_default\": true,\n      \"model_type_override\": \"llm\"\n    }\n  }\n}\n"
+  },
+  "ctx": 65536,
+  "seqs": 2,
+  "vision": false,
+  "backend": "metal",
+  "variant": "mlx-4bit-64k-x2"
+}
