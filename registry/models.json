@@ -942,6 +942,17 @@
       "aa": {
         "of": "qwen3.5-9b"
       }
+    },
+    "inkling-2-mini-uncensored": {
+      "family": "inkling",
+      "name": "Inkling-2-Mini Uncensored",
+      "released": "2026-11-20",
+      "reasoning": true,
+      "vision": true,
+      "about": "AtomicChat's uncensored Inkling-2-Mini (Thinking Machines' 26B looped MoE), baked into their AD-Q4_K GGUF.",
+      "good_for": "Uncensored long-context work with experts in system RAM",
+      "logo": "hf",
+      "hf": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
     }
   },
   "builds": {
@@ -1511,6 +1522,10 @@
     "ggml-org/Inkling-2-Mini-GGUF@e8a2cecf0e78914f07cc27b9be711a9b2c7561d9": {
       "format": "GGUF · IQ4_NL (experts in RAM)",
       "size_gb": 17.628
+    },
+    "AtomicChat/Inkling-2-Mini-Uncensored-GGUF@40886ab636cabb4decf4998224f790b462ab048e": {
+      "format": "GGUF · AD-Q4_K (experts in RAM)",
+      "size_gb": 16.526
     }
   }
 }
