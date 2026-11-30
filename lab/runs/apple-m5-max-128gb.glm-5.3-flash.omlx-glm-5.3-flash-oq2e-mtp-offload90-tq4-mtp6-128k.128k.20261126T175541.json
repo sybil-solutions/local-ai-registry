@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "glm-5.3-flash",
+  "weights": "Jundot/GLM-5.3-Flash-oQ2e-mtp@1ded42263305c0389534aa9a0f8905d373ef1e19",
+  "engine": "omlx-glm-5.3-flash-oq2e-mtp-offload90-tq4-mtp6-128k@e668be24147a",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-26",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "97e6db14b5bbf380940270408e52e4e72359ab47f171260c8c0bab98d3f3e7d4",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 32.3,
+  "prefill": 566,
+  "served": "GLM-5.3-Flash-oQ2e-mtp"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 13,
+   "content": "391"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_61e7060b",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `bd45a001`",
+   "code": "bd45a001",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 167
+  },
+  "context": {
+   "prompt_tokens": 93437,
+   "seconds": 165.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 974,
+   "tokens_total": 32769,
+   "seconds_total": 747.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 566,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "240f16eb96874101f822ddc2d5d65f17e8ede09f23dd727f8cb56968f9503100"
+}
