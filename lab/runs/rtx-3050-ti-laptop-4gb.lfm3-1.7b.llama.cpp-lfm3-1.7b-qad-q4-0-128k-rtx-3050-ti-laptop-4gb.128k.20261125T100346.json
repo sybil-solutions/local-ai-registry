@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm3-1.7b",
+  "weights": "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "engine": "llama.cpp-lfm3-1.7b-qad-q4-0-128k-rtx-3050-ti-laptop-4gb@821d0ae4e5d4",
+  "set": {},
+  "card": "rtx-3050-ti-laptop-4gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-25",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "launch_sha256": "ae3a99c3c4af2b2cafc6e6a35a258bdb3b78e311366e0215c03af88364bb2a13",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 100.7,
+  "prefill": 2252,
+  "served": "LFM3-1.7B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Green, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 242,
+   "content": "391"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "E1vDDDFtKpwi8NVGOZL49Cqt8RTh77el"
+    }
+   ],
+   "reply": "The current weather in **Paris** is:\n- Temperature: **17°C**\n- Sky condition: **overcast**\n- Code: **406b13cd**\n\n(Repeating the code as requested.)",
+   "code": "406b13cd",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 465
+  },
+  "context": {
+   "prompt_tokens": 91882,
+   "seconds": 40.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 3022,
+   "tokens_total": 7359,
+   "seconds_total": 88.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2252,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
