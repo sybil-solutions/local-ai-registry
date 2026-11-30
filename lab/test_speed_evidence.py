@@ -58,9 +58,9 @@ class Engine(BaseHTTPRequestHandler):
         if "three primary colors" in last:
             self._json(200, {"choices": [{"index": 0, "message": {"role": "assistant", "content": "Red, green, blue."},
                                           "finish_reason": "stop"}]})
-        elif "17 * 23" in last:
-            self._json(200, {"choices": [{"index": 0, "message": {"role": "assistant", "reasoning_content": "391",
-                                                                  "content": "391"}, "finish_reason": "stop"}]})
+        elif "second train" in last:
+            self._json(200, {"choices": [{"index": 0, "message": {"role": "assistant", "reasoning_content": "130",
+                                                                  "content": "130"}, "finish_reason": "stop"}]})
         elif "weather in Paris" in last:
             self._json(200, {"choices": [{"index": 0, "message": {"role": "assistant", "content": "", "tool_calls": [
                 {"id": "t1", "type": "function", "function": {"name": "get_weather", "arguments": "{\"city\": \"Paris\"}"}}]},
@@ -80,10 +80,13 @@ class SpeedEvidenceTest(unittest.TestCase):
     def setUp(self):
         self.server = ThreadingHTTPServer(("127.0.0.1", 0), Engine)
         self.endpoint = "http://127.0.0.1:%d" % self.server.server_address[1]
-        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.01}, daemon=True)
+        self.thread.start()
 
     def tearDown(self):
         self.server.shutdown()
+        self.server.server_close()
+        self.thread.join()
 
     def test_the_speed_evidence_says_what_was_measured(self):
         ok, proof, ev = lab.gates(self.endpoint, {"ctx": 4096, "port": 12434})

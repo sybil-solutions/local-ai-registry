@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm2.5-2.6b",
+  "weights": "LiquidAI/LFM2.5-2.6B-GGUF@84022ce711b28455e8c4fc364ce68c00cf995875",
+  "engine": "llama.cpp-lfm2.5-2.6b-qad-q4-0-64k-rtx-3050-ti-laptop-4gb@821d0ae4e5d4",
+  "set": {},
+  "card": "rtx-3050-ti-laptop-4gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-29",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU",
+  "launch_sha256": "0496e0ed533e7de914f58b15442ecdbffd7fe25cd5f274b722354679f6d8022b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 74.9,
+  "prefill": 1696,
+  "served": "LFM2.5-2.6B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 634,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "HkiRrnMoLYFhYF7Onp35Kl8jfyorys9l"
+    }
+   ],
+   "reply": "The weather in Paris right now is:\n- Temperature: 17°C\n- Sky: Overcast\n- Code: b7ccd938\n\n**Repeated code:** b7ccd938",
+   "code": "b7ccd938",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 302
+  },
+  "context": {
+   "prompt_tokens": 45462,
+   "seconds": 26.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 22.6,
+   "tokens_in_window": 1692,
+   "tokens_total": 1692,
+   "seconds_total": 22.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1696,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
