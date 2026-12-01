@@ -1,0 +1,37 @@
+{
+ "id": "llama.cpp-inkling-2-mini-ora-24bpw-128k-rtx-3060-12gb",
+ "engine": "llama.cpp",
+ "kind": "host",
+ "backend": "nvidia",
+ "about": "Inkling-2-Mini (26B looped MoE) at 131,072 tokens with q8_0 KV on one RTX 3060 12 GB, using Ora Computing's 2.4 bpw GGUF (7.76 GB, 97.9% of the original's benchmark average). The 20 sliding-window layers keep 1024-token windows, so KV at 128K is about 1.1 GiB; the limit is the relative-bias mask (n_kv x ubatch x 24 heads), which forces -ub 64. Layers 6-17 are the loop core and run three times per token, so their experts stay on the GPU; only the experts of layers 0-3 stay in system RAM. --no-op-offload is required: with a core layer's experts on the host and op offload on, 32+ token prompts return NaN on master.",
+ "install": "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-ubuntu-cuda-12.8-x64.tar.gz#sha256=1fcf3e855342092dbecc4146a7f018a8825a521abb74182694dba1b2b983a844",
+ "command": [
+  "bash",
+  "launch-inkling.sh"
+ ],
+ "config": {
+  "at": "launch-inkling.sh",
+  "text": "#!/usr/bin/env bash\nset -euo pipefail\n# Pinned CUDA runtime for the pinned llama.cpp build.\nif [[ ! -f cudart/libcudart.so.12 ]]; then\n  curl -fsSL -o cudart.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b12858/cudart-llama-b12858-bin-ubuntu-cuda-12.8-x64.tar.gz\n  printf '%s\\n' '8b5f8a33ff1987573b5aff6645aa4fab05e407322e9cc8cd8acf671c600e9a88  cudart.tar.gz' | sha256sum -c\n  mkdir -p cudart\n  tar xzf cudart.tar.gz -C cudart --strip-components=1\nfi\n# The pinned engine tarball extracts to llama-b12858/.\nSRV=\"$PWD/llama-b12858/llama-server\"\n[[ -x \"$SRV\" ]] || SRV=\"$PWD/llama-server\"\nexport LD_LIBRARY_PATH=\"$PWD/cudart:$(dirname \"$SRV\"):${LD_LIBRARY_PATH:-}\"\nexec \"$SRV\" \\\n  -m weights/Inkling-2-Mini-Ora-2.4bpw.gguf \\\n  -ngl 99 \\\n  -c 131072 \\\n  --parallel 1 \\\n  -t 6 \\\n  -b 2048 \\\n  -ub 64 \\\n  -fa on \\\n  -ctk q8_0 \\\n  -ctv q8_0 \\\n  --no-op-offload \\\n  --override-tensor 'blk\\.([0-3])\\.ffn_.*_exps=CPU' \\\n  --jinja \\\n  --alias inkling \\\n  --port 8080\n"
+ },
+ "port": 8080,
+ "ctx": 131072,
+ "seqs": 1,
+ "vision": false,
+ "cards": 1,
+ "variant": "ora24",
+ "weights": [
+  {
+   "repo": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+   "revision": "bb3f8842fbaa865e000796de404d737b604b2728",
+   "at": "weights",
+   "layout": "dir",
+   "files": "Inkling-2-Mini-Ora-2.4bpw.gguf"
+  }
+ ],
+ "needs": {
+  "host_ram_gb": 4,
+  "disk_gb": 9.0,
+  "fast_storage": "nvme",
+  "cpus": 6
+ }
+}
