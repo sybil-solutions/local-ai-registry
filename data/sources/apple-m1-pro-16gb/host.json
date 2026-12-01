@@ -1,0 +1,24 @@
+{
+  "hardware_model": "MacBookPro18,1",
+  "chip": "Apple M1 Pro",
+  "cpu_cores_total": 10,
+  "cpu_cores_performance": 8,
+  "cpu_cores_efficiency": 2,
+  "gpu_cores": 16,
+  "unified_memory_gb": 16,
+  "memory_bandwidth_gb_s_nominal": 200,
+  "metal_roofline_measured_mlx_0_32_5": {
+    "bandwidth_gb_s": 168.6,
+    "fp16_gemm_tflops": 4.78
+  },
+  "os": "macOS 27.2.1",
+  "os_build": "26B131",
+  "arch": "arm64",
+  "power": "AC (Low Power Mode off)",
+  "iogpu_wired_limit_mb": 0,
+  "storage": {
+    "kind": "internal Apple NVMe SSD",
+    "path": "<workdir>/models"
+  },
+  "notes": "Stand-in for local-ai-recipe-kit tools/probe.py (Linux-only: /proc/cpuinfo, /proc/meminfo). Serial number, hardware UUID, hostname, and local username omitted."
+}
