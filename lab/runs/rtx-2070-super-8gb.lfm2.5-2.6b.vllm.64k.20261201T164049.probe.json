@@ -1,0 +1,45 @@
+{
+ "host": {
+  "kernel": "7.3.6-1-cachyos",
+  "cpu": "AMD Ryzen 9 3900X 12-Core Processor",
+  "cpus": 24,
+  "avx512": false
+ },
+ "ram": {
+  "total_gb": 33.54,
+  "available_gb": 21.66,
+  "swap_total_gb": 33.54,
+  "swap_used_gb": 7.23
+ },
+ "storage": {
+  "path": "/tmp/opencode/weights",
+  "free_gb": 155.89,
+  "total_gb": 995.91,
+  "device": "/dev/nvme1n1p2",
+  "fstype": "btrfs",
+  "physical_disks": [
+   {
+    "disk": "nvme1n1",
+    "nvme": true,
+    "rotational": false,
+    "model": "WD_BLACK SN770 1TB"
+   }
+  ],
+  "all_nvme": true
+ },
+ "gpus": [
+  {
+   "vendor": "nvidia",
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 2070 SUPER",
+   "vram_gb": 8,
+   "vram_mib": 8192,
+   "vram_used_mib": 1071,
+   "unified_memory": false,
+   "pci": "00000000:0B:00.0",
+   "pcie_gen_max": "3",
+   "pcie_width_max": "16",
+   "driver": "620.73.04"
+  }
+ ]
+}
