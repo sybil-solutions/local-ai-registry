@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "thinkingmachines/Inkling-2-Mini@c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+  "engine": "vllm-inkling-2-mini-nvfp4-dspark-256k-rtx-pro-6000-blackwell-96gb@3f80650e4049",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX PRO 6000 Blackwell Max-Q"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-01",
+  "on": "owner",
+  "gpu": "RTX PRO 6000 Blackwell Max-Q",
+  "launch_sha256": "0f812bf8732da0446dd8e46d252c7fda0acdfd87a8b069e6bdd30ad882334288",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 226.3,
+  "prefill": 7762,
+  "served": "Inkling-2-Mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\"}"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 319,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-957b7c077b98acdd",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris is overcast with a temperature of 17°C. The code it gave is `622a1834`.",
+   "code": "622a1834",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 496
+  },
+  "context": {
+   "prompt_tokens": 184730,
+   "seconds": 23.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 9.5,
+   "tokens_in_window": 2140,
+   "tokens_total": 2140,
+   "seconds_total": 9.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 7762,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

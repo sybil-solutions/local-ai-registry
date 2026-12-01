@@ -1,0 +1,64 @@
+{
+  "id": "vllm-inkling-2-mini-nvfp4-dspark-256k-rtx-pro-6000-blackwell-96gb",
+  "engine": "vllm",
+  "about": "Inkling-2-Mini (thinkingmachines/Inkling-2-Mini) on vLLM nightly with DSpark=7 probabilistic speculative decoding, contiguous KV (--disable-extensible-kv-cache), max_num_seqs=16, and CUDA graph cap 128 at 262,144 context on RTX PRO 6000 Blackwell Max-Q.",
+  "image": "vllm/vllm-openai:nightly@sha256:3f80650e404965216b36042caca709598d4163342366d86c4247a06541eca81d",
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": [
+    "vllm",
+    "serve"
+  ],
+  "args": [
+    "/model",
+    "--served-model-name",
+    "Inkling-2-Mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--tensor-parallel-size",
+    "1",
+    "--max-model-len",
+    "262144",
+    "--reasoning-parser",
+    "inkling",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "inkling",
+    "--speculative-config",
+    "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\"}",
+    "--disable-extensible-kv-cache",
+    "--gpu-memory-utilization",
+    "0.90",
+    "--max-num-seqs",
+    "16",
+    "--max-cudagraph-capture-size",
+    "128"
+  ],
+  "env": {
+    "VLLM_CACHE_ROOT": "/root/.cache/vllm",
+    "TORCHINDUCTOR_CACHE_DIR": "/root/.cache/torch/inductor",
+    "TRITON_CACHE_DIR": "/root/.cache/triton",
+    "FLASHINFER_WORKSPACE_DIR": "/root/.cache/flashinfer"
+  },
+  "shm": null,
+  "weights": [
+    {
+      "repo": "thinkingmachines/Inkling-2-Mini",
+      "revision": "c9d028302cd0f035fdf8e7e91f089a4ce94d2195",
+      "at": "/model",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "cards": 1,
+  "flags": [
+    "--gpus all",
+    "--ipc host"
+  ],
+  "source": "https://huggingface.co/thinkingmachines/Inkling-2-Mini/tree/c9d028302cd0f035fdf8e7e91f089a4ce94d2195"
+}
