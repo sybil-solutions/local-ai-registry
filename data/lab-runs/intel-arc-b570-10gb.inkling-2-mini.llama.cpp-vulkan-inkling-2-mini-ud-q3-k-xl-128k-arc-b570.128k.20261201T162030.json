@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "unsloth/Inkling-2-Mini-GGUF@8078d149286eec7193795413b9e0643da6d11fa1",
+  "engine": "llama.cpp-vulkan-inkling-2-mini-ud-q3-k-xl-128k-arc-b570@7b74cb92d673",
+  "set": {},
+  "card": "intel-arc-b570-10gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Intel Arc B570 10 GB (owner)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-01",
+  "on": "owner",
+  "gpu": "Intel Arc B570 10 GB (owner)",
+  "launch_sha256": "ee86ff1b683164c7c68abb39a263ba07aabedaff7d752e06a3051c736b4b568c",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 17.9,
+  "prefill": 64,
+  "served": "inkling"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 417,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "bWHB4D98XwgfmXWsqlZKO2ZcbKa3Mvei"
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. The code it gives is `39502cae`.",
+   "code": "39502cae",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 697
+  },
+  "context": {
+   "prompt_tokens": 91890,
+   "seconds": 1438.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 538,
+   "tokens_total": 4845,
+   "seconds_total": 287.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 64,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

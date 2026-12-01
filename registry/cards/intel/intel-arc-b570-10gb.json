@@ -1,0 +1,16 @@
+{
+  "id": "intel-arc-b570-10gb",
+  "name": "Intel Arc B570",
+  "vendor": "intel",
+  "backend": "intel-xpu",
+  "vram_gb": 10,
+  "bandwidth_gb_s": 380,
+  "match": {
+    "backend": "intel-xpu",
+    "name": "Intel Arc B570",
+    "names": [
+      "arcb570"
+    ],
+    "vramGb": 10
+  }
+}
