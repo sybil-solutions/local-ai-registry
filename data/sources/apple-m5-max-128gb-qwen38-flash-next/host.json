@@ -1,0 +1,20 @@
+{
+  "hardware_model": "Mac17,6",
+  "chip": "Apple M5 Max",
+  "cpu_cores_total": 18,
+  "cpu_cores_performance": 6,
+  "cpu_cores_efficiency": 12,
+  "gpu_cores": 40,
+  "unified_memory_gb": 128,
+  "memory_bandwidth_gb_s_nominal": 614,
+  "os": "macOS 27.2.1",
+  "os_build": "26B131",
+  "arch": "arm64",
+  "power": "AC (Low Power Mode off)",
+  "iogpu_wired_limit_mb": 0,
+  "storage": {
+    "kind": "internal Apple NVMe SSD",
+    "path": "<workdir>/models"
+  },
+  "notes": "Stand-in for local-ai-recipe-kit tools/probe.py (Linux-only: /proc/cpuinfo, /proc/meminfo). Serial number, hardware UUID, hostname, and local username omitted."
+}
