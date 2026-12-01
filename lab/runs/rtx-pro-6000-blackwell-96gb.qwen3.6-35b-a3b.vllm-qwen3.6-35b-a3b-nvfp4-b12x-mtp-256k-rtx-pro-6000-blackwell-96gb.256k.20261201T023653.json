@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen3.6-35b-a3b",
+  "weights": "nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5",
+  "engine": "vllm-qwen3.6-35b-a3b-nvfp4-b12x-mtp-256k-rtx-pro-6000-blackwell-96gb@3f80650e4049",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX PRO 6000 Blackwell Max-Q"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-01",
+  "on": "owner",
+  "gpu": "RTX PRO 6000 Blackwell Max-Q",
+  "launch_sha256": "730ab088016d35cd051fb12b0b222a8a9fa988573c99b7f08550db645979a79b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 537.8,
+  "prefill": 7999,
+  "served": "Qwen3.6-35B-A3B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"moe_backend\":\"triton\"}"
+  ],
+  "chat": {
+   "content": "\n\nRed, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1278,
+   "content": "\n\n130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-b4b378ac445dc04e",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "\n\nThe current weather in Paris is 17°C with overcast skies. The code provided is c435e6aa.",
+   "code": "c435e6aa",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 286
+  },
+  "context": {
+   "prompt_tokens": 213570,
+   "seconds": 26.7,
+   "content": "\n\n58213"
+  },
+  "speed": {
+   "window_s": 7.7,
+   "tokens_in_window": 4132,
+   "tokens_total": 4132,
+   "seconds_total": 7.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 7999,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

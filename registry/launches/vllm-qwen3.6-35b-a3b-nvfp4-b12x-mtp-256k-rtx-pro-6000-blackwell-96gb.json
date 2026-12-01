@@ -1,0 +1,65 @@
+{
+  "id": "vllm-qwen3.6-35b-a3b-nvfp4-b12x-mtp-256k-rtx-pro-6000-blackwell-96gb",
+  "engine": "vllm",
+  "about": "Qwen3.6-35B-A3B NVFP4 (nvidia/Qwen3.6-35B-A3B-NVFP4) on vLLM nightly with b12x NVFP4 MoE kernels, FlashInfer attention, and Triton MTP=3 speculative decoding at 262,144 context on RTX PRO 6000 Blackwell Max-Q.",
+  "image": "vllm/vllm-openai:nightly@sha256:3f80650e404965216b36042caca709598d4163342366d86c4247a06541eca81d",
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": [
+    "vllm",
+    "serve"
+  ],
+  "args": [
+    "/model",
+    "--served-model-name",
+    "Qwen3.6-35B-A3B",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--tensor-parallel-size",
+    "1",
+    "--max-model-len",
+    "262144",
+    "--enable-prefix-caching",
+    "--async-scheduling",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"moe_backend\":\"triton\"}",
+    "--moe-backend",
+    "b12x",
+    "--attention-backend",
+    "FLASHINFER",
+    "--gpu-memory-utilization",
+    "0.88",
+    "--reasoning-parser",
+    "qwen3",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_coder"
+  ],
+  "env": {
+    "VLLM_CACHE_ROOT": "/root/.cache/vllm",
+    "TORCHINDUCTOR_CACHE_DIR": "/root/.cache/torch/inductor",
+    "TRITON_CACHE_DIR": "/root/.cache/triton",
+    "FLASHINFER_WORKSPACE_DIR": "/root/.cache/flashinfer"
+  },
+  "shm": null,
+  "weights": [
+    {
+      "repo": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+      "revision": "1355db6a052410cfd62085d94b58866fd0f2c3c5",
+      "at": "/model",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "cards": 1,
+  "flags": [
+    "--gpus all",
+    "--ipc host"
+  ],
+  "source": "https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4/tree/1355db6a052410cfd62085d94b58866fd0f2c3c5"
+}
