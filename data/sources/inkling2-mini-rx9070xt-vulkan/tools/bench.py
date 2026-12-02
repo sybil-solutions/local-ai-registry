@@ -6,6 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 tag = os.environ.get("TAG", "run")
 ctx = int(os.environ.get("CTX", "131072"))
 log = open(f"{HERE}/logs/server-{tag}.log", "w")
+base = int(open("/sys/class/drm/card1/device/mem_info_vram_used").read())
 p = subprocess.Popen([f"{HERE}/serve.sh"], stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
 VRAM = "/sys/class/drm/card1/device/mem_info_vram_used"
 peak = [0]; stop = [False]
@@ -40,11 +41,16 @@ try:
 except StopIteration:
     pass
 try:
-    for prompt in [os.environ.get("DPROMPT", "Write a detailed 600-word story about a lighthouse keeper.")]:
+    CODE = "Write a Python module implementing an LRU cache class with get/put, O(1) operations using a dict and a doubly linked list, type hints, docstrings, and a full pytest test suite covering eviction order, updates, and capacity 1."
+    for prompt in ([os.environ["DPROMPT"]] if os.environ.get("DPROMPT") else ["Write a detailed 600-word story about a lighthouse keeper.", CODE]):
         r = post("/v1/chat/completions", {"model": "inkling-2-mini", "messages": [{"role": "user", "content": prompt}], "max_tokens": 2000})
         tm = r["timings"]
-        print(f"[{tag}] decode {tm['predicted_per_second']:.1f} tok/s over {tm['predicted_n']} tok; draft {tm.get('draft_n',0)} acc {tm.get('draft_n_accepted',0)}")
-    print(f"[{tag}] VRAM idle-after-load {idle/2**30:.2f} GiB, peak {peak[0]/2**30:.2f} GiB")
+        print(f"[{tag}] decode[{prompt[:5]}] {tm['predicted_per_second']:.1f} tok/s over {tm['predicted_n']} tok; draft {tm.get('draft_n',0)} acc {tm.get('draft_n_accepted',0)}")
+    if os.environ.get("IMGCHECK"):
+        for img in ("test-card.png", "test-card-1080p.png"):
+            out = subprocess.run([sys.executable, f"{HERE}/vision/vision-check.py"], env={**os.environ, "IMG": img}, capture_output=True, text=True).stdout.strip()
+            print(f"[{tag}] image {img}: {out}")
+    print(f"[{tag}] VRAM idle-after-load {idle/2**30:.2f} GiB, peak {peak[0]/2**30:.2f} GiB; desktop before {base/2**20:.0f} MiB, server own peak {(peak[0]-base)/2**20:.0f} MiB")
 finally:
     stop[0] = True
     try: os.killpg(p.pid, signal.SIGTERM)
