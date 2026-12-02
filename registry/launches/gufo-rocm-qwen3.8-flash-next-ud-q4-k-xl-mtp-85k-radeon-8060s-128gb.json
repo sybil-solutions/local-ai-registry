@@ -1,0 +1,80 @@
+{
+  "id": "gufo-rocm-qwen3.8-flash-next-ud-q4-k-xl-mtp-85k-radeon-8060s-128gb",
+  "kind": "host",
+  "engine": "gufo",
+  "about": "Qwen3.8-Flash-Next (unsloth UD-Q4_K_XL, 111.3 GB + MTP shared Q8_0 sidecar, 2.8 GB) on AMD Strix Halo (Ryzen AI MAX+ 395 / Radeon 8060S, gfx1151, 128 GB unified LPDDR5X) running Gufo ROCm (poitee/gufo tag v0.24.0-strix-w15, commit 4c93564f; lossless wave32 MoE, packed-K16 Q8_0 WMMA, split_k=4, fast Q4_K draft head, and cached GPU grammar bitmasks merged upstream in gufo-org/gufo#1321). Serves 3 concurrent 85K (87,040-token) sessions with MTP speculative decoding, 12 GiB RAM prefix cache, and 32 GiB disk prefix cache. Recommended v15-ml-w15 profile creates opt-in Q4_K copies (1,687 MiB, ~3% of params) for small-batch dense projections while leaving all 512 routed MoE experts (Q5_1/Q8_0), lm_head, embeddings, and prefill weights untouched; omit GUFO_STRIX_Q4K_DENSE for 100% stock target weights (71.9 tok/s C1, 88.2 tok/s C3s).",
+  "command": [
+    "./result/bin/gufo",
+    "serve",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8411",
+    "llm",
+    "--model",
+    "./models/UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+    "--served-model-name",
+    "qwen38-gufo",
+    "--sessions",
+    "3",
+    "--context",
+    "87040",
+    "--reasoning-budget",
+    "2048",
+    "--cache-ram-bytes",
+    "12884901888",
+    "--cache-disk",
+    "./cache",
+    "--cache-disk-bytes",
+    "34359738368",
+    "--stall-timeout-ms",
+    "120000",
+    "--speculative",
+    "mtp",
+    "--mtp-model",
+    "./models/MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf"
+  ],
+  "install": "nix build github:poitee/gufo/v0.24.0-strix-w15#default && mkdir -p ./cache (Linux with ROCm gfx1151 and amdgpu.gttsize=126976 ttm.pages_limit=32505856; builds pinned commit 4c93564f913f50c8d218c5fe66821b24e81fe6df; lossless subset merged upstream in gufo-org/gufo#1321 commit 0ec80e5a7e38ca11408d0c5784ed1359bde9b0bf)",
+  "env": {
+    "GUFO_STRIX_WIDE_BATCH": "1",
+    "GUFO_STRIX_Q4K_DRAFT": "1",
+    "GUFO_STRIX_Q4K_MTP": "1",
+    "GUFO_STRIX_MTP_GATE": "1",
+    "GUFO_STRIX_MTP_SAMP_DROP": "0.55",
+    "GUFO_STRIX_MTP_MAX_C2": "0",
+    "GUFO_STRIX_MTP_MAX_C3": "5",
+    "GUFO_STRIX_SPLITK_Q8": "1",
+    "GUFO_STRIX_BATCH_GRAPH": "1",
+    "GUFO_STRIX_GPU_GRAMMAR_MASK": "1",
+    "GUFO_STRIX_FAST_MOE_GU": "1",
+    "GUFO_STRIX_FAST_Q8_WMMA": "1",
+    "GUFO_STRIX_Q4K_SELFTEST": "1",
+    "GUFO_STRIX_Q4K_DENSE": "ssm_in,ssm_out,attn_qkv,attn_out,hc_down,shexp"
+  },
+  "port": 8411,
+  "weights": [
+    {
+      "repo": "unsloth/Qwen3.8-Flash-Next-GGUF",
+      "revision": "f5d175de2cf7f720d45d6064019a81fcf056e986",
+      "at": "./models",
+      "layout": "dir",
+      "files": [
+        "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00001-of-00004.gguf",
+        "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00002-of-00004.gguf",
+        "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00003-of-00004.gguf",
+        "UD-Q4_K_XL/Qwen3.8-Flash-Next-UD-Q4_K_XL-00004-of-00004.gguf",
+        "MTP/mtp-Qwen3.8-Flash-Next-shared-Q8_0.gguf"
+      ]
+    }
+  ],
+  "ctx": 87040,
+  "seqs": 3,
+  "vision": false,
+  "backend": "amd-rocm",
+  "needs": {
+    "host_ram_gb": 106,
+    "disk_gb": 146.1
+  },
+  "setup": "NEEDS: AMD Ryzen AI MAX+ 395 / Radeon 8060S (gfx1151) with 128 GB unified LPDDR5X on Linux ROCm with kernel parameters amdgpu.gttsize=126976 ttm.pages_limit=32505856, and ~146 GB disk (111.32 GB UD-Q4_K_XL shards + 2.78 GB MTP sidecar + 32 GB prefix disk cache). Startup DRM residency is ~94-99 GiB plus ~3-12 GiB host RSS with the 12 GiB RAM prefix cache. Measured on Strix Halo (214.6 GB/s WGP copy BW; 236.0 GB/s deep CU-mode ASM read ceiling; 237.7 GB/s Q4_0 cold-MALL GEMV roofline = 92.9% of 256 GB/s pin BW): v15-ml-w15 hits 77.1 tok/s C1 greedy, 94.5 tok/s C3 greedy, 100.5 tok/s C3 sampled (T=0.7), 408/434 tool-call suite (0 hard fails), cold needles 3/3 at 45K (1,615 tok/s) and 78K (1,598 tok/s). Wave 2 follow-up on upstream gufo 0.38.1 (lossless MoE extension leverC3h_nomat, 0 MiB extra RAM, 3/3 bit-exact C1 and 9/9 bit-exact C3) confirmed +5.1% C1 median (37.41 -> 39.32 tok/s), -9% to -14% full-C3 ms/round (164.0 -> 140.8-149.5 ms/rd; 60.1-60.8 det / 51.8 samp tok/s), and 3/3 75K needles (1,451 prefill / 67.2 decode). Proof is marked reported until lab/lab.py try --on endpoint is run against a live endpoint.",
+  "source": "https://github.com/poitee/gufo/tree/4c93564f913f50c8d218c5fe66821b24e81fe6df/docs/strix-qwen38-opt"
+}
