@@ -2,7 +2,7 @@
  "recipe": {
   "model": "qwen3.8-flash-next",
   "weights": "Jundot/Qwen3.8-Flash-Next-oQ4e-mtp@b1fed839da5132038abb0e09ebf626064b7f8e21",
-  "engine": "omlx-qwen3.8-flash-next-oq4e-mtp-128k@edbbff3f504d",
+  "engine": "omlx-qwen3.8-flash-next-oq4e-mtp-a8-kv-uncompressed-128k@2cee2e8ebad2",
   "set": {},
   "card": "apple-m5-max-128gb"
  },
@@ -12,13 +12,13 @@
  },
  "passed": true,
  "proof": {
-  "at": "2026-11-26",
+  "at": "2026-12-02",
   "on": "owner",
   "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
-  "launch_sha256": "ce0fc44910cac01146d05513af1f06ffbc9d4a92b982cb35d4ac63808be28257",
+  "launch_sha256": "826b5d2445f6f81e79edc36bf90069f8319369a884e564495394b0353008f0f6",
   "gates": "load chat reasoning tools context speed",
-  "tps": 106.6,
-  "prefill": 2362,
+  "tps": 106.4,
+  "prefill": 2775,
   "served": "Qwen3.8-Flash-Next-oQ4e-mtp"
  },
  "evidence": {
@@ -32,17 +32,17 @@
   },
   "spec": null,
   "chat": {
-   "content": "Red, blue, yellow",
+   "content": "red, yellow, blue",
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 142,
-   "content": "391"
+   "thinking_chars": 406,
+   "content": "130"
   },
   "tools": {
    "call": [
     {
-     "id": "call_e43920a3",
+     "id": "call_2aa7bdab",
      "type": "function",
      "function": {
       "name": "get_weather",
@@ -50,29 +50,29 @@
      }
     }
    ],
-   "reply": "Paris right now: **17°C, overcast**.\n\nThe code returned by the tool is: `986fe9f3`",
-   "code": "986fe9f3",
+   "reply": "Paris right now: **17°C, overcast**.\n\nThe code returned by the tool is: `d5576bc1`",
+   "code": "d5576bc1",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 423
+   "thinking_chars": 447
   },
   "context": {
    "prompt_tokens": 106294,
-   "seconds": 45.0,
+   "seconds": 38.3,
    "content": "58213"
   },
   "speed": {
    "window_s": 30.0,
-   "tokens_in_window": 3199,
-   "tokens_total": 16837,
-   "seconds_total": 149.5,
+   "tokens_in_window": 3192,
+   "tokens_total": 4185,
+   "seconds_total": 36.6,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 2362,
+   "value": 2775,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },
- "launch_config_sha256": "4238c6017e9d2a219fe820bb125c777be50058d56fe7d425f88227030c73afb4"
+ "launch_config_sha256": "25bc93e9a96265fbe2bc9f296fee2099f7b2f29081318167b668d6690723bced"
 }

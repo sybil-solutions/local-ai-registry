@@ -12,13 +12,13 @@
  },
  "passed": true,
  "proof": {
-  "at": "2026-11-26",
+  "at": "2026-12-02",
   "on": "owner",
   "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
-  "launch_sha256": "ce0fc44910cac01146d05513af1f06ffbc9d4a92b982cb35d4ac63808be28257",
+  "launch_sha256": "a322b8aa1bf05e8b46f1309b464729fe11cc9ea2d5883d8a30af77726f08ad92",
   "gates": "load chat reasoning tools context speed",
-  "tps": 106.2,
-  "prefill": 2233,
+  "tps": 95.7,
+  "prefill": 2357,
   "served": "Qwen3.8-Flash-Next-oQ4e-mtp"
  },
  "evidence": {
@@ -36,13 +36,13 @@
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 139,
-   "content": "391"
+   "thinking_chars": 244,
+   "content": "130"
   },
   "tools": {
    "call": [
     {
-     "id": "call_28290bba",
+     "id": "call_f958b7c3",
      "type": "function",
      "function": {
       "name": "get_weather",
@@ -50,27 +50,27 @@
      }
     }
    ],
-   "reply": "The weather in Paris right now: 17°C with overcast skies.\n\nThe code the tool gave me is: **2158cdc6**",
-   "code": "2158cdc6",
+   "reply": "The weather in Paris right now: **17°C, overcast**.\n\nThe code returned by the tool is: `d453f708`",
+   "code": "d453f708",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 136
+   "thinking_chars": 326
   },
   "context": {
    "prompt_tokens": 106294,
-   "seconds": 47.6,
+   "seconds": 45.1,
    "content": "58213"
   },
   "speed": {
    "window_s": 30.1,
-   "tokens_in_window": 3199,
-   "tokens_total": 7874,
-   "seconds_total": 65.1,
+   "tokens_in_window": 2879,
+   "tokens_total": 17252,
+   "seconds_total": 154.5,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 2233,
+   "value": 2357,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },

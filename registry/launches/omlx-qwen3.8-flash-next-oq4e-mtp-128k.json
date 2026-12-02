@@ -49,5 +49,11 @@
   "ctx": 131072,
   "seqs": 1,
   "vision": false,
-  "backend": "metal"
+  "backend": "metal",
+  "needs": {
+    "host_ram_gb": 88,
+    "disk_gb": 107.7,
+    "fast_storage": "nvme"
+  },
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal NVMe SSD (qwen4_ple_ssd_offload=true uses mmap PLE). host_ram_gb reflects measured unified-memory wired peak (~86.9 GiB at 128K, ~91.3 GiB at 256K), not separate host RAM. To disable thinking per request, pass enable_thinking=false or reasoning_effort='none'."
 }
