@@ -1,0 +1,63 @@
+{
+ "host": {
+  "kernel": "7.3.6-300.fc45.x86_64",
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "cpus": 16,
+  "avx512": true
+ },
+ "ram": {
+  "total_gb": 32.44,
+  "available_gb": 25.94,
+  "swap_total_gb": 8.59,
+  "swap_used_gb": 3.11
+ },
+ "storage": {
+  "path": "~/models/inkling-gsq-rco",
+  "free_gb": 1108.2,
+  "total_gb": 1997.62,
+  "device": "/dev/nvme1n1p3",
+  "fstype": "btrfs",
+  "physical_disks": [
+   {
+    "disk": "nvme1n1",
+    "nvme": true,
+    "rotational": false,
+    "model": "WD_BLACK SN7100 2TB"
+   }
+  ],
+  "all_nvme": true
+ },
+ "gpus": [
+  {
+   "vendor": "amd",
+   "rocm_smi": {
+    "card0": {
+     "VRAM Total Memory (B)": "17095983104",
+     "VRAM Total Used Memory (B)": "1169293312",
+     "Card Series": "AMD Radeon RX 9070 XT",
+     "Card Model": "0x7550",
+     "Card Vendor": "Advanced Micro Devices, Inc. [AMD/ATI]",
+     "Card SKU": "APM107819",
+     "Subsystem ID": "0x5417",
+     "Device Rev": "0xc0",
+     "Node ID": "1",
+     "GUID": "18090",
+     "GFX Version": "gfx1201"
+    },
+    "card1": {
+     "VRAM Total Memory (B)": "536870912",
+     "VRAM Total Used Memory (B)": "16723968",
+     "Card Series": "AMD Ryzen 7 9700X 8-Core Processor",
+     "Card Model": "0x13c0",
+     "Card Vendor": "Advanced Micro Devices, Inc. [AMD/ATI]",
+     "Card SKU": "RAPHAEL",
+     "Subsystem ID": "-0x1180",
+     "Device Rev": "0xc5",
+     "Node ID": "2",
+     "GUID": "31543",
+     "GFX Version": "gfx1036"
+    }
+   }
+  }
+ ]
+}
