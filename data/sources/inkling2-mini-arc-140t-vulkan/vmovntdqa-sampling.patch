@@ -1,0 +1,111 @@
+diff --git a/common/sampling.cpp b/common/sampling.cpp
+index 28baefe2e..e805fd3e9 100644
+--- a/common/sampling.cpp
++++ b/common/sampling.cpp
+@@ -1,3 +1,23 @@
++#include <cstdint>
++#include <cstddef>
++#include <immintrin.h>
++__attribute__((target("avx2")))
++static void copy_wc_avx2(void * dst_p, const void * src_p, size_t nbytes) {
++    const char * src = reinterpret_cast<const char *>(src_p);
++    char * dst = reinterpret_cast<char *>(dst_p);
++    size_t i = 0;
++    while (i < nbytes && (reinterpret_cast<uintptr_t>(src + i) & 31)) {
++        dst[i] = src[i];
++        ++i;
++    }
++    for (; i + 32 <= nbytes; i += 32) {
++        __m256i v = _mm256_stream_load_si256(reinterpret_cast<const __m256i *>(src + i));
++        _mm256_storeu_si256(reinterpret_cast<__m256i *>(dst + i), v);
++    }
++    for (; i < nbytes; ++i) {
++        dst[i] = src[i];
++    }
++}
+ #include "sampling.h"
+ 
+ #include "common.h"
+@@ -153,9 +173,29 @@ struct common_sampler {
+         } else {
+             const auto * logits = out.logits;
+             GGML_ASSERT(logits != nullptr);
+-            cur.resize(n_vocab);
+-            for (llama_token token_id = 0; token_id < n_vocab; token_id++) {
+-                cur[token_id] = llama_token_data{token_id, logits[token_id], 0.0f};
++            static thread_local std::vector<float> logits_copy;
++            logits_copy.resize(n_vocab);
++            copy_wc_avx2(logits_copy.data(), logits, (size_t) n_vocab * sizeof(float));
++            const float * lc = logits_copy.data();
++            if (!grmr && params.reasoning_budget_tokens < 0 && !params.reasoning_control) {
++                float max_l = lc[0];
++                for (int i = 1; i < n_vocab; ++i) {
++                    if (lc[i] > max_l) max_l = lc[i];
++                }
++                const float thresh = max_l - 22.0f;
++                cur.clear();
++                cur.reserve(1024);
++                for (llama_token token_id = 0; token_id < n_vocab; ++token_id) {
++                    const float v = lc[token_id];
++                    if (v > thresh) {
++                        cur.push_back(llama_token_data{token_id, v, 0.0f});
++                    }
++                }
++            } else {
++                cur.resize(n_vocab);
++                for (llama_token token_id = 0; token_id < n_vocab; token_id++) {
++                    cur[token_id] = llama_token_data{token_id, lc[token_id], 0.0f};
++                }
+             }
+         }
+ 
+diff --git a/src/llama-sampler.cpp b/src/llama-sampler.cpp
+index d8cd441a5..0cb072482 100644
+--- a/src/llama-sampler.cpp
++++ b/src/llama-sampler.cpp
+@@ -1182,36 +1182,31 @@ static void llama_sampler_dist_apply(struct llama_sampler * smpl, llama_token_da
+         }
+     }
+ 
+-    // apply softmax to obtain the probabilities
+-    double sum_cum = 0.0f;
++    double sum_cum = 0.0;
+     for (size_t i = 0; i < cur_p->size; ++i) {
+-        float p = expf(cur_p->data[i].logit - max_l);
++        const float d = cur_p->data[i].logit - max_l;
++        const float p = (d > -22.0f) ? expf(d) : 0.0f;
+         cur_p->data[i].p = p;
+         sum_cum += p;
+     }
+ 
+ #if 1
+-    // sample from the obtained probabilities and normalize the probs in a single pass
+-    // this is ~3x faster on Mac with full gpt-oss vocab than the version below
+-    //
+     const double rnd = dist(ctx->rng);
+-
+-          double sum_run = 0.0f;
++          double sum_run = 0.0;
+     const double sum_tgt = sum_cum*rnd;
++    const float  inv_sum = (float)(1.0 / sum_cum);
+ 
+     bool found = false;
+     for (size_t i = 0; i < cur_p->size; ++i) {
+-        if (!found) {
+-            // accumulate probs until we reach the target sum
+-            sum_run += cur_p->data[i].p;
++        const float p = cur_p->data[i].p;
++        if (!found && p > 0.0f) {
++            sum_run += p;
+             if (sum_run >= sum_tgt) {
+                 cur_p->selected = i;
+                 found = true;
+             }
+         }
+-
+-        // normalize probs
+-        cur_p->data[i].p /= sum_cum;
++        cur_p->data[i].p = p * inv_sum;
+     }
+ 
+     // fallback to the last token (don't think this can happen)

@@ -1,0 +1,19 @@
+{
+  "id": "intel-arc-140t-64gb",
+  "name": "Intel Arc 140T",
+  "vendor": "intel",
+  "backend": "intel-xpu",
+  "vram_gb": 64,
+  "bandwidth_gb_s": null,
+  "match": {
+    "backend": "intel-xpu",
+    "name": "Intel Arc 140T",
+    "names": [
+      "arc140t",
+      "arc pro 130t/140t",
+      "arrow lake-p [arc pro 130t/140t]"
+    ],
+    "vramGb": 64,
+    "unifiedMemory": true
+  }
+}
