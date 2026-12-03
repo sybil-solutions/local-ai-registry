@@ -8,16 +8,16 @@
  },
  "where": {
   "on": "owner",
-  "gpu": "AMD Radeon RX 7900 XTX"
+  "gpu": "AMD Radeon RX 7900 XTX 24GB (owner: Omarchy 4.5.0, kernel 7.2.15-4-omarchy, Mesa RADV 26.2.5 in the image, gfx1100, Vulkan0 pinned)"
  },
  "passed": true,
  "proof": {
   "at": "2026-12-03",
   "on": "owner",
-  "gpu": "AMD Radeon RX 7900 XTX",
-  "launch_sha256": "357b4430bc4e7bfe1d8908b7cf89f0dc9ce44bd221174aa0dba1174f24cba7df",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB (owner: Omarchy 4.5.0, kernel 7.2.15-4-omarchy, Mesa RADV 26.2.5 in the image, gfx1100, Vulkan0 pinned)",
+  "launch_sha256": "ca197e27c4aa6345b2bbdb52ea5bef0ed18cd1f29cdee776cdfdf8282508b33d",
   "gates": "load chat reasoning tools context speed",
-  "tps": 87.1,
+  "tps": 72.7,
   "prefill": 240,
   "served": "/models/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf"
  },
@@ -43,11 +43,11 @@
    "q4_0"
   ],
   "chat": {
-   "content": "Red, yellow, blue",
+   "content": "Red, Yellow, Blue",
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 247,
+   "thinking_chars": 243,
    "content": "130"
   },
   "tools": {
@@ -58,25 +58,25 @@
       "name": "get_weather",
       "arguments": "{\"city\":\"Paris\"}"
      },
-     "id": "pATExbyRUDdDQsumewOJ9sm0E0HEFLkW"
+     "id": "85GFr671oVwQDU6KNB7rN9lzMc2Fo9qM"
     }
    ],
-   "reply": "Here's the current weather in **Paris**:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd the code the tool returned is: `018d62d4`",
-   "code": "018d62d4",
+   "reply": "Here's the current weather in **Paris**:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd the code the tool returned is: **9e33f075**",
+   "code": "9e33f075",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 667
+   "thinking_chars": 264
   },
   "context": {
    "prompt_tokens": 213612,
-   "seconds": 890.8,
+   "seconds": 891.6,
    "content": "58213"
   },
   "speed": {
    "window_s": 30.0,
-   "tokens_in_window": 2616,
-   "tokens_total": 12189,
-   "seconds_total": 135.5,
+   "tokens_in_window": 2182,
+   "tokens_total": 25459,
+   "seconds_total": 278.6,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },

@@ -1,3 +1,5 @@
-base q5_0/q4_1: server 15076 MiB, card 15638 MiB of 24560 MiB
-kv-q8 q8_0/q8_0: server 16730 MiB, card 17302 MiB of 24560 MiB
-256k q5_0/q4_1: server 18154 MiB, card 18726 MiB of 24560 MiB
+# Server VRAM after load, measured on a quiet card (below 2 GiB idle before the start,
+# read 8 s after /health), one container at a time. Card total 24,560 MiB.
+128k q5_0/q4_1: server 15056 MiB, card 15711 MiB
+128k q8_0/q8_0:  server 16730 MiB, card 17375 MiB   (the shipped 128K launch)
+256k q5_0/q4_1: server 18154 MiB, card 18799 MiB   (the shipped 256K launch)
