@@ -26,6 +26,9 @@
     "2048",
     "--cache-ram",
     "0",
+    "--mmproj",
+    "/models/mmproj-Inkling-2-Mini-BF16.gguf",
+    "--no-mmproj-offload",
     "-md",
     "/models/dspark-Inkling-2-Mini-Q8_0.gguf",
     "--spec-type",
@@ -59,8 +62,13 @@
   ],
   "port": 8080,
   "shm": "8g",
-  "setup": "Linux x86-64 with Mesa RADV and one RX 9070 XT 16 GB. The plugin exposes only the card's render node, enumerated as Vulkan0. Measured with the desktop on the same card (about 1 GiB): the device peaked at 15,214 MiB used of 16,304 MiB during the 92k-token context check, so close other GPU programs first.",
+  "setup": "Linux x86-64 with Mesa RADV and one RX 9070 XT 16 GB. For this card the app passes every AMD render node into the container, and llama.cpp lists discrete GPUs before integrated ones, so Vulkan0 is the RX 9070 XT next to an AMD iGPU (checked with a Ryzen 7 9700X iGPU passed in as well); in a machine with a second discrete AMD card, Vulkan0 can be the other card. In three runs of these arguments llama-server's own VRAM (amdgpu fdinfo) peaked at 14,325-14,346 MiB during the lab gates, 92k-token context check included, and at 14,365-14,407 MiB while encoding the 1920x1080 test image. That leaves about 1.9 GB of the card's 16,304 MiB for a desktop and anything else on the card, so close other GPU programs first. The projector's 0.6 GB sits in system RAM; MemAvailable fell by at most 5.4 GB during a run.",
   "source": "https://github.com/ggml-org/llama.cpp/tree/08dc1cea9e96f2f6fab5ba0dcb29d5f2b802090d",
+  "needs": {
+    "host_ram_gb": 6,
+    "disk_gb": 12.47
+  },
+  "variant": "vision",
   "env": {},
   "weights": [
     {
@@ -70,14 +78,15 @@
       "layout": "dir",
       "files": [
         "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
-        "dspark-Inkling-2-Mini-Q8_0.gguf"
+        "dspark-Inkling-2-Mini-Q8_0.gguf",
+        "mmproj-Inkling-2-Mini-BF16.gguf"
       ]
     }
   ],
   "config": null,
   "ctx": 131072,
   "seqs": 1,
-  "vision": false,
+  "vision": true,
   "backend": "amd-vulkan",
   "cards": 1
 }

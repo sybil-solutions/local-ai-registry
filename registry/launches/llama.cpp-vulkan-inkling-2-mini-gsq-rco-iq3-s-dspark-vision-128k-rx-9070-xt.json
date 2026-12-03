@@ -1,7 +1,7 @@
 {
  "id": "llama.cpp-vulkan-inkling-2-mini-gsq-rco-iq3-s-dspark-vision-128k-rx-9070-xt",
  "engine": "llama.cpp",
- "about": "Inkling 2 Mini GSQ-RCO IQ3_S (ISTA-DASLab) with the DSpark Q8_0 drafter and the BF16 vision projector, on one RX 9070 XT 16 GB. llama.cpp b12921 upstream Vulkan image (RADV), q8_0 KV for the model and the drafter, flash attention, ubatch 512, DSpark draft depth 3, one slot at 131,072 tokens. The projector runs on the CPU (--no-mmproj-offload), so the card holds exactly what the text-only launch holds and decode and prefill are unchanged; an image costs CPU encode time instead (about 2 s for 640x360, 8 s for 1920x1080 on a Ryzen 7 9700X, against 2-3 s with the projector on the GPU, which does not fit next to the drafter at 128k).",
+ "about": "Inkling 2 Mini GSQ-RCO IQ3_S (ISTA-DASLab) with the DSpark Q8_0 drafter and the BF16 vision projector, on one RX 9070 XT 16 GB. llama.cpp b12921 upstream Vulkan image (RADV), q8_0 KV for the model and the drafter, flash attention, ubatch 512, DSpark draft depth 3, one slot at 131,072 tokens. The projector runs on the CPU (--no-mmproj-offload), so its 0.6 GB stays off the card; an image costs CPU time instead: prompt processing took 0.7-1.1 s for a 640x360 image and 5.2-7.8 s for 1920x1080 on a Ryzen 7 9700X (six runs).",
  "image": "ghcr.io/ggml-org/llama.cpp@sha256:ed4391b3f595d86b137aab92bd88a6110a25ae7a529b1b5d8f42c7c470607a8d",
  "backend": "amd-vulkan",
  "port": 8080,
@@ -85,6 +85,10 @@
  "seqs": 1,
  "vision": true,
  "cards": 1,
+ "needs": {
+  "host_ram_gb": 6,
+  "disk_gb": 12.47
+ },
  "plugin": {
   "name": "Inkling-2-Mini",
   "family": "inkling",
@@ -118,7 +122,7 @@
  "ids": {
   "rx-9070-xt-16gb": "inkling-2-mini-gsq-rco-iq3s-dspark-vision-128k-9070xt-vulkan"
  },
- "setup": "Linux x86-64 with Mesa RADV and one RX 9070 XT 16 GB. The plugin exposes only the card's render node, enumerated as Vulkan0. llama-server itself peaked at 14,365 and 14,407 MiB of VRAM in two earlier runs of these arguments (amdgpu fdinfo, during the 92k-token context check), which leaves about 1.9 GB of the card's 16,304 MiB for the desktop and anything else on it, so close other GPU programs first. The projector's 0.6 GB sits in system RAM and its image encoding uses the CPU.",
+ "setup": "Linux x86-64 with Mesa RADV and one RX 9070 XT 16 GB. For this card the app passes every AMD render node into the container, and llama.cpp lists discrete GPUs before integrated ones, so Vulkan0 is the RX 9070 XT next to an AMD iGPU (checked with a Ryzen 7 9700X iGPU passed in as well); in a machine with a second discrete AMD card, Vulkan0 can be the other card. In three runs of these arguments llama-server's own VRAM (amdgpu fdinfo) peaked at 14,325-14,346 MiB during the lab gates, 92k-token context check included, and at 14,365-14,407 MiB while encoding the 1920x1080 test image. That leaves about 1.9 GB of the card's 16,304 MiB for a desktop and anything else on the card, so close other GPU programs first. The projector's 0.6 GB sits in system RAM; MemAvailable fell by at most 5.4 GB during a run.",
  "source": "https://github.com/ggml-org/llama.cpp/tree/08dc1cea9e96f2f6fab5ba0dcb29d5f2b802090d",
  "variant": "vision"
 }

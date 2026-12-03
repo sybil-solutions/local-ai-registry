@@ -1,0 +1,9 @@
+# llama-server --list-devices in the pinned image with both AMD render nodes passed (what app/core/local-ai does for an amd-rocm card), 2026-12-03T06:02:56Z
+## --device order: renderD128 renderD129 (renderD128 = 03:00.0 RX 9070 XT 1002:7550, renderD129 = 13:00.0 Ryzen 7 9700X iGPU 1002:13c0)
+Available devices:
+  Vulkan0: AMD Radeon RX 9070 XT (RADV GFX1201) (16304 MiB, 16246 MiB free)
+  Vulkan1: AMD Ryzen 7 9700X 8-Core Processor (RADV RAPHAEL_MENDOCINO) (15982 MiB, 15954 MiB free)
+## --device order: renderD129 renderD128 (renderD128 = 03:00.0 RX 9070 XT 1002:7550, renderD129 = 13:00.0 Ryzen 7 9700X iGPU 1002:13c0)
+Available devices:
+  Vulkan0: AMD Radeon RX 9070 XT (RADV GFX1201) (16304 MiB, 16246 MiB free)
+  Vulkan1: AMD Ryzen 7 9700X 8-Core Processor (RADV RAPHAEL_MENDOCINO) (15982 MiB, 15954 MiB free)
