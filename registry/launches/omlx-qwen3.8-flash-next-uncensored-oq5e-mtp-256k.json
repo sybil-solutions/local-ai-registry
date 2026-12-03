@@ -1,0 +1,57 @@
+{
+  "id": "omlx-qwen3.8-flash-next-uncensored-oq5e-mtp-256k",
+  "kind": "host",
+  "engine": "omlx",
+  "about": "Qwen3.8-Flash-Next-Uncensored (mlx-community/Qwen3.8-Flash-Next-Uncensored-oQ5e-mtp, oQ5e + native MTP + vision) on oMLX 0.8.3 at 256K context on Apple M5 Ultra 256 GB.",
+  "command": [
+    "omlx",
+    "serve",
+    "--base-path",
+    "omlx/state/default",
+    "--model-dir",
+    "models/omlx",
+    "--no-hf-cache",
+    "--headless",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "11235"
+  ],
+  "install": "Use a Python 3.13 virtual environment on Apple Silicon macOS (15 or later), or install the official signed oMLX 0.8.3 app",
+  "pip": [
+    "omlx @ https://github.com/jundot/omlx/releases/download/v0.8.3/omlx-0.8.3-cp313-cp313-macosx_15_0_universal2.whl#sha256=3c163313222944c22a6ce116e25c8b5eb28b651c77eed439274c3911239e9476"
+  ],
+  "env": {
+    "HF_HOME": "omlx/state/default/hf",
+    "HF_HUB_OFFLINE": "1",
+    "OMLX_MARKITDOWN_ENABLED": "false",
+    "OMLX_MARKITDOWN_EXPOSE_MODEL": "false",
+    "PYTHONNOUSERSITE": "1",
+    "XDG_CACHE_HOME": "omlx/state/default/cache"
+  },
+  "port": 11235,
+  "weights": [
+    {
+      "repo": "mlx-community/Qwen3.8-Flash-Next-Uncensored-oQ5e-mtp",
+      "revision": "c7d915c693e37fa11810d600b617adb4c36ff596",
+      "at": "models/omlx/Qwen3.8-Flash-Next-Uncensored-oQ5e-mtp",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "omlx/state/default/model_settings.json",
+    "text": "{\n  \"version\": 3,\n  \"models\": {\n    \"Qwen3.8-Flash-Next-Uncensored-oQ5e-mtp\": {\n      \"mtp_enabled\": true\n    }\n  }\n}\n"
+  },
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "source": "https://github.com/jundot/omlx/releases/tag/v0.8.3",
+  "needs": {
+    "host_ram_gb": 145,
+    "disk_gb": 121,
+    "fast_storage": "nvme"
+  },
+  "setup": "macOS 15+ on Apple Silicon (tested on Apple M5 Ultra, 80-core GPU, 256 GB unified memory, macOS 27.2) with weights on the internal NVMe SSD. Model weights take ~121 GB on disk and ~135 GB resident unified memory in oMLX 0.8.3 with native MTP enabled."
+}

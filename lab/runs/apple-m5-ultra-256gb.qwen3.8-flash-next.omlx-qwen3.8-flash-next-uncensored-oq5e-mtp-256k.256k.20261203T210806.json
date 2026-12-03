@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "mlx-community/Qwen3.8-Flash-Next-Uncensored-oQ5e-mtp@c7d915c693e37fa11810d600b617adb4c36ff596",
+  "engine": "omlx-qwen3.8-flash-next-uncensored-oq5e-mtp-256k@8b643aa3df18",
+  "set": {},
+  "card": "apple-m5-ultra-256gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Ultra (80-core GPU, 256 GB)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "Apple M5 Ultra (80-core GPU, 256 GB)",
+  "launch_sha256": "3107c6b36e3b916cb8c6cd31c835acc83dedaf6f38a1108c15736dad319b9e9e",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 163.7,
+  "prefill": 4351,
+  "served": "Qwen3.8-Flash-Next-Uncensored-MLX-Serve-4bit"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 232,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_64ba1378",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The current weather in Paris is **17°C** and **overcast**.\n\nThe code returned by the tool is: `15a8f2a3`",
+   "code": "15a8f2a3",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 60
+  },
+  "context": {
+   "prompt_tokens": 213612,
+   "seconds": 49.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 4924,
+   "tokens_total": 15804,
+   "seconds_total": 101.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4351,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "6b357a32dd33782713ec1d54231d0e387b04c45b6e5b015271004655161e298d"
+}
