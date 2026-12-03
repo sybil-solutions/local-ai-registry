@@ -2,11 +2,12 @@
 """Replay the lab's context prompt and a streamed decode against the pinned image, and report
 prefill, decode and the device's VRAM peak.
 
-    TAG=base CTX=131072 tools/bench.py
-    TAG=kv-q8 tools/bench.py --cache-type-k q8_0 --cache-type-v q8_0
+    RUNNER=docker TAG=base MODELS=~/models ROOTFS=... tools/bench.py
+    RUNNER=docker TAG=kv-q8 MODELS=~/models ROOTFS=... tools/bench.py --cache-type-k q8_0 --cache-type-v q8_0
 
-The server is started by tools/run-container.sh with the launch's own arguments; the extra
-arguments given on the command line are appended last, so they override the launch's flags.
+The server is started by tools/run-docker.sh (or tools/run-container.sh) with the launch's own
+arguments; the extra arguments given on the command line are appended last, so they override
+the launch's flags.
 """
 import json
 import os
@@ -22,11 +23,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TAG = os.environ.get("TAG", "run")
 CTX = int(os.environ.get("CTX", "131072"))
 PORT = int(os.environ.get("PORT", "8080"))
-LAUNCH = os.environ.get("LAUNCH", os.path.join(HERE, "..", "..", "..", "..", "registry", "launches",
-                                               "llama.cpp-vulkan-swift-1.5-qwen3.8-27b-iq3-s-mtp-128k-rx-7900-xtx.json"))
-LAUNCH = os.path.abspath(LAUNCH)
-MODELS = os.environ.get("MODELS", os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "..", "models")))
-ROOTFS = os.environ.get("ROOTFS", os.path.abspath(os.path.join(HERE, "..", "..", "..", "..", "..", "image", "rootfs")))
+RUNNER = os.environ.get("RUNNER", "docker")
+LAUNCH = os.path.abspath(os.environ["LAUNCH"])
+MODELS = os.path.abspath(os.environ["MODELS"])
+ROOTFS = os.path.abspath(os.environ.get("ROOTFS", ""))
 MODEL = os.environ.get("MODEL", "/models/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf")
 
 VRAM_DEV = os.environ.get("VRAM_DEV", "")
@@ -70,8 +70,10 @@ def watch():
 threading.Thread(target=watch, daemon=True).start()
 
 extra = sys.argv[1:]
-p = subprocess.Popen([f"{HERE}/run-container.sh", LAUNCH, MODELS, ROOTFS, f"{HERE}/logs/server-{TAG}.log",
-                      str(PORT)] + extra, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+runner = f"{HERE}/run-docker.sh" if RUNNER == "docker" else f"{HERE}/run-container.sh"
+cmd = ([runner, LAUNCH, MODELS, f"{HERE}/logs/server-{TAG}.log", str(PORT)] + extra) if RUNNER == "docker" \
+    else ([runner, LAUNCH, MODELS, ROOTFS, f"{HERE}/logs/server-{TAG}.log", str(PORT)] + extra)
+p = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
 
 
 def post(path, body, timeout=3600):
@@ -82,12 +84,13 @@ def post(path, body, timeout=3600):
 
 try:
     for _ in range(900):
-        if p.poll() is not None:
-            sys.exit(f"server exited {p.returncode}; see logs/server-{TAG}.log")
         try:
             urllib.request.urlopen(f"http://127.0.0.1:{PORT}/health", timeout=2)
             break
         except Exception:
+            # the runner starts the server and returns; only a failure of both is an error
+            if p.poll() is not None and not _ % 10:
+                print(f"[{TAG}] the runner exited ({p.returncode}); the server is still starting", flush=True)
             time.sleep(1)
     idle = vram_used()
     print(f"[{TAG}] loaded: device VRAM {idle/2**20:.0f} MiB of {vram_total()/2**20:.0f} MiB "
@@ -110,8 +113,10 @@ try:
     code = ("Write a Python module implementing an LRU cache class with get/put, O(1) operations using a dict "
             "and a doubly linked list, type hints, docstrings, and a full pytest test suite covering eviction order, "
             "updates, and capacity 1.")
-    for prompt in (["Write a detailed 600-word story about a lighthouse keeper.", code] if os.environ.get("DECODE") else
-                   [os.environ.get("DPROMPT", "Write a detailed 600-word story about a lighthouse keeper.")]):
+    prompts = ["Write a detailed 600-word story about a lighthouse keeper."]
+    if os.environ.get("DECODE"):
+        prompts.append(code)
+    for prompt in prompts:
         t = time.monotonic()
         r = post("/v1/chat/completions", {"model": MODEL, "messages": [{"role": "user", "content": prompt}]})
         tm = r["timings"]
@@ -121,9 +126,12 @@ try:
     print(f"[{TAG}] device VRAM peak {peak[0]/2**20:.0f} MiB; server own peak {(peak[0]-base)/2**20:.0f} MiB", flush=True)
 finally:
     stop[0] = True
+    if RUNNER == "docker":
+        subprocess.run(["newgrp", "docker", "-c", "docker rm -f local-ai-llamacpp-vulkan-swift-15-qwen38-27b-iq3-s-mtp-128k-rx-7900-xtx"],
+                       capture_output=True)
     try:
         os.killpg(p.pid, signal.SIGTERM)
-    except ProcessLookupError:
+    except (ProcessLookupError, PermissionError):
         pass
     try:
         p.wait(timeout=90)

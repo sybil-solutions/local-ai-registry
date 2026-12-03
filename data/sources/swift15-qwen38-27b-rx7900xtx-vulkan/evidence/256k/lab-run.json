@@ -1,0 +1,89 @@
+{
+ "recipe": {
+  "model": "swift-1.5-qwen3.8-27b",
+  "weights": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF@d74895bbe5db4bec1e0024e7cc87d59c02d7631a",
+  "engine": "llama.cpp-vulkan-swift-1.5-qwen3.8-27b-iq3-s-mtp-256k-rx-7900-xtx@1086b8815273",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "357b4430bc4e7bfe1d8908b7cf89f0dc9ce44bd221174aa0dba1174f24cba7df",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 87.1,
+  "prefill": 240,
+  "served": "/models/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3",
+   "--spec-draft-p-min",
+   "0.75",
+   "--spec-draft-type-k",
+   "q4_0",
+   "--spec-draft-type-v",
+   "q4_0"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 247,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "pATExbyRUDdDQsumewOJ9sm0E0HEFLkW"
+    }
+   ],
+   "reply": "Here's the current weather in **Paris**:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd the code the tool returned is: `018d62d4`",
+   "code": "018d62d4",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 667
+  },
+  "context": {
+   "prompt_tokens": 213612,
+   "seconds": 890.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2616,
+   "tokens_total": 12189,
+   "seconds_total": 135.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 240,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

@@ -6,8 +6,9 @@ set -euo pipefail
 
 WORK="$1"; MODELS="$2"; ROOTFS="$3"; LAUNCH="$4"; WEIGHTS="$5"; MODEL="$6"; CARD="$7"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-REG="${REG:-$HERE/../../../..}"       # the checkout this source tree lives in
-LAB="$REG/local-ai-registry/lab/lab.py"
+# the checkout this source tree lives in: the first parent that holds lab/lab.py
+REG="${REG:-$(cd "$HERE" && while [ ! -f lab/lab.py ] && [ "$PWD" != / ]; do cd ..; done; pwd)}"
+LAB="$REG/lab/lab.py"
 PORT="${PORT:-8080}"
 RUNNER="${RUNNER:-docker}"   # docker | container (bubblewrap, no container runtime)
 
@@ -42,7 +43,7 @@ kill $MW 2>/dev/null || true
 wait $MW 2>/dev/null || true
 
 # the run record the lab wrote
-cp "$(ls -t "$REG/local-ai-registry/lab/runs/"*.json | head -1)" "$WORK/lab-run.json"
+cp "$(ls -t "$REG/lab/runs/"*.json | head -1)" "$WORK/lab-run.json"
 
 echo "lab exit code: $RC"
 exit $RC
