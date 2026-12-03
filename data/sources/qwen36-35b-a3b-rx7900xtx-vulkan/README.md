@@ -63,7 +63,7 @@ every variant are in `evidence/tuning/args-*.txt`.
 | `evidence/lab-run-3/` | third `lab.py try` record (6/6, same `launch_sha256`) with its probe and memwatch |
 | `evidence/sweep.json` | full kit sweep of the recipe |
 | `evidence/tuning/sweep-*.json`, `args-*.txt` | one sweep and argv per tuning variant |
-| `evidence/memwatch.csv` | `t,mem_available_gb,swap_used_gb,gpu_used_mib` every 3 s across the sweep, tuning and third lab run |
+| `evidence/memwatch.csv` | `t,mem_available_gb,swap_used_gb,gpu_used_mib` every 5 s across the sweep, tuning and third lab run |
 | `evidence/server-lab3.log` | llama-server log of the third lab run |
 
 ## Not here
