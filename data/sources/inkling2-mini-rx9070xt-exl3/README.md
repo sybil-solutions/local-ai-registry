@@ -97,10 +97,10 @@ and was right in every run).
   | 20261203T090712 | 44.9 | 1,692 / 1,767 | 123,902 tok, 1,668 tok/s | 66.6 | 15,203 / 16,147 MiB | 4.99 GB |
   | 20261203T091129 | 50.0 | 1,632 / 1,764 | 123,902 tok, 1,670 tok/s | 67.8 | 15,178 / 16,187 MiB | 5.89 GB |
 
-- `evidence/earlier-runs-d3f839a/`: five runs from the recipe's previous commit (the same patch file as b6f0904), on
-  an install whose exllamav3 tree had been brought to the fixed patch by hand rather than rebuilt, with the old runner
-  (it checked only the recipe commit, `recipe-commit.txt`). All five passed the gates; four misread the 1080p card at
-  0.6.
+- Five runs before those, from the recipe's previous commit d3f839a (the same patch file as b6f0904) on an install
+  whose exllamav3 tree had been brought to the fixed patch by hand rather than rebuilt, also passed the gates; four
+  misread the 1080p card at 0.6. Their logs aren't kept here: no number in the launch or recipe comes from them, and
+  `evidence/image-sampling.txt` keeps the image sample from that install.
 
 ## Files
 
