@@ -14,10 +14,12 @@ RECIPE=$REG/registry/recipes/amd/rx-9070-xt-16gb/inkling-2-mini.llama.cpp.128k.v
 GPU_DESC=${GPU_DESC:-AMD Radeon RX 9070 XT 16GB (gfx1201)}
 [[ -r $DEV/mem_info_vram_used && -r $DEV/mem_info_vram_total ]] || { echo "can't read VRAM counters in DEV=$DEV" >&2; exit 1; }
 OUT=$(realpath -m "$1"); mkdir -p "$OUT" || exit 1
-free -m > "$OUT/free-before.txt" && rocm-smi --showmeminfo vram > "$OUT/rocm-smi-before.txt" 2>&1 || { echo "can't write to $OUT" >&2; exit 1; }
+free -m > "$OUT/free-before.txt" || { echo "can't write to $OUT" >&2; exit 1; }
+rocm-smi --showmeminfo vram > "$OUT/rocm-smi-before.txt" 2>&1 || echo "rocm-smi failed; see $OUT/rocm-smi-before.txt" >&2
 "$LAB/memwatch-amd.sh" "$OUT/memwatch.csv" & MW=$!
-SV= SAVED=$(mktemp)
-cp "$RECIPE" "$SAVED" 2>/dev/null || : > "$SAVED"
+SV= SAVED=$(mktemp) || { echo "mktemp failed" >&2; exit 1; }
+HAD=0
+if [[ -e $RECIPE ]]; then cp "$RECIPE" "$SAVED" || { echo "can't back up $RECIPE" >&2; exit 1; }; HAD=1; fi
 trap 'kill $MW $SV 2>/dev/null; podman rm -f inkling-9070-lab >/dev/null 2>&1; rm -f "$SAVED"' EXIT
 "$LAB/run-container.sh" "$ID" || { echo "container did not start" >&2; exit 1; }
 SPID=$(podman inspect -f '{{.State.Pid}}' inkling-9070-lab)
@@ -29,21 +31,20 @@ for _ in $(seq 300); do curl -sf http://127.0.0.1:18080/health >/dev/null && { u
 rc=0
 ( cd "$REG" && timeout -k 30s 30m python3 lab/lab.py try ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF@f0da1097633dd7c2f5733e4077cff861be122245 \
   --model inkling-2-mini --engine "$ID" --card rx-9070-xt-16gb --on endpoint --endpoint http://127.0.0.1:18080 \
-  --gpu "$GPU_DESC" ) 2>&1 | tee "$OUT/lab-try.log"
-(( PIPESTATUS[0] == 0 )) || rc=1
+  --gpu "$GPU_DESC" ) 2>&1 | tee "$OUT/lab-try.log" || rc=1
 img_rc=0
 : > "$OUT/vision-check.json" || rc=1
 for img in test-card.png test-card-1080p.png; do
-  IMG=$img python3 "$LAB/vision/vision-check.py" | tee -a "$OUT/vision-check.json"
-  (( PIPESTATUS[0] == 0 )) || img_rc=1
+  IMG=$img python3 "$LAB/vision/vision-check.py" | tee -a "$OUT/vision-check.json" || img_rc=1
 done
 if (( img_rc )); then
   rc=1
-  if [[ -s $SAVED ]]; then cp "$SAVED" "$RECIPE"; else rm -f "$RECIPE"; fi
-  echo "an image check failed: the recipe is back as it was before this run" >&2
+  if (( HAD )); then restored=$(cp "$SAVED" "$RECIPE" && echo yes); else restored=$(rm -f "$RECIPE" && echo yes); fi
+  [[ $restored == yes ]] && echo "an image check failed: the recipe is back as it was before this run" >&2 ||
+    echo "an image check failed, and putting the recipe back failed too: check $RECIPE" >&2
 fi
 podman logs inkling-9070-lab > "$OUT/server.log" 2>&1 || rc=1
-python3 - "$OUT" <<'EOF' | tee "$OUT/peak.txt"
+python3 - "$OUT" <<'EOF' | tee "$OUT/peak.txt" || rc=1
 import csv, sys
 out = sys.argv[1]
 r = list(csv.DictReader(open(f"{out}/memwatch.csv")))
@@ -53,5 +54,4 @@ print("server own peak MiB", max(int(x["server_vram_mib"]) for x in s))
 print("peak gpu MiB", max(int(x["gpu_used_mib"]) for x in r), "of", r[0]["gpu_total_mib"])
 print("MemAvailable GB (decimal) first %.2f min %.2f" % (gb(r[0]["mem_available_gb"]), min(gb(x["mem_available_gb"]) for x in r)))
 EOF
-(( PIPESTATUS[0] == 0 )) || rc=1
 exit $rc

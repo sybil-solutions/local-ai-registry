@@ -1,25 +1,28 @@
 #!/usr/bin/env python3
 """Send test-card.png to the OpenAI-compatible endpoint, print the answer and pass/fail. Passes when the answer has the
 number 4729 (as a whole number) and pairs red with the circle and blue with the square (or rectangle), each colour with
-the first shape after it, and nothing else ("blue circle and red square" fails, so does "red and blue circle")."""
+the shape right after it, and nothing else ("blue circle and red square" fails, so do "red and blue circle" and
+"4729 in red text, a green circle and a blue square")."""
 import base64, json, os, re, sys, time, urllib.request
 
-COLOURS = {"red", "blue"}
+COLOURS = {"red", "blue", "green", "yellow", "orange", "purple", "pink", "black", "white", "grey", "gray", "brown"}
 SHAPES = {"circle": "circle", "square": "square", "rectangle": "square"}
 
 
 def pairs(text):
-    """(colour, shape) for each colour word and the first shape word after it, unless another colour comes first."""
-    words = re.findall(r"[a-z]+", text.lower())
+    """(colour, shape) for each colour word followed by a shape word within two words, inside the same phrase: no
+    punctuation and no other colour or shape in between ("red filled circle" pairs; "red text, a green circle" pairs
+    green, not red, with the circle)."""
+    tokens = re.findall(r"[a-z]+|[^a-z\s]", text.lower())
     out = set()
-    for i, w in enumerate(words):
+    for i, w in enumerate(tokens):
         if w not in COLOURS:
             continue
-        for v in words[i + 1:]:
-            if v in COLOURS:
-                break
+        for v in tokens[i + 1:i + 4]:
             if v in SHAPES:
                 out.add((w, SHAPES[v]))
+                break
+            if v in COLOURS or not v.isalpha():
                 break
     return out
 

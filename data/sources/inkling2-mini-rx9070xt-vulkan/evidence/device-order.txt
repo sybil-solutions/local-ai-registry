@@ -21,6 +21,6 @@
   Vulkan0: AMD Ryzen 7 9700X 8-Core Processor (RADV RAPHAEL_MENDOCINO) (15982 MiB, 15954 MiB free)
   Vulkan1: AMD Radeon RX 9070 XT (RADV GFX1201) (16304 MiB, 16246 MiB free)
 
-## same, plus MESA_VK_DEVICE_SELECT=1002:7550! (the launch's env)
+## same, plus MESA_VK_DEVICE_SELECT=1002:7550! (the launch's env; NODEVICE_SELECT=1 turns off the Mesa layer that reads it, so it has no effect here)
   Vulkan0: AMD Ryzen 7 9700X 8-Core Processor (RADV RAPHAEL_MENDOCINO) (15982 MiB, 15954 MiB free)
   Vulkan1: AMD Radeon RX 9070 XT (RADV GFX1201) (16304 MiB, 16246 MiB free)
