@@ -1,7 +1,7 @@
 {
  "card": "rx-7900-xtx-24gb",
- "config": "ghcr.io/ggml-org/llama.cpp@sha256:1086b881 (b11176 f805c57a2), Vulkan/RADV, ctx 131072, KV q5_0/q4_1, MTP n=3, -b 2048 -ub 512 -t 8",
- "started": "2026-12-03T00:25:00+0100",
+ "config": "ghcr.io/ggml-org/llama.cpp@sha256:1086b881 (b11176 f805c57a2), Vulkan/RADV, Vulkan0 pinned, ctx 131072, KV q8_0/q8_0, MTP n=3, -b 2048 -ub 512 -t 8",
+ "started": "2026-12-03T09:32:11+0100",
  "ctx_len": 131072,
  "protocol": "bench/sweep.py v1",
  "tol": 0.05,
@@ -17,88 +17,88 @@
  },
  "prefill": {
   "8192": {
-   "median": 815.7,
-   "min": 815.5,
-   "max": 816.7,
+   "median": 829.4,
+   "min": 726.5,
+   "max": 832.5,
    "n": 3,
    "all": [
-    816.7,
-    815.7,
-    815.5
+    726.5,
+    832.5,
+    829.4
    ]
   },
   "16384": {
-   "median": 761.9,
-   "min": 761.8,
-   "max": 762.3,
+   "median": 798.9,
+   "min": 798.4,
+   "max": 799.0,
    "n": 3,
    "all": [
-    761.8,
-    762.3,
-    761.9
+    798.9,
+    799.0,
+    798.4
    ]
   },
   "32768": {
-   "median": 662.3,
-   "min": 662.3,
-   "max": 662.4,
+   "median": 716.9,
+   "min": 715.6,
+   "max": 718.9,
    "n": 3,
    "all": [
-    662.3,
-    662.3,
-    662.4
+    718.9,
+    715.6,
+    716.9
    ]
   },
   "65536": {
-   "median": 516.6,
-   "min": 516.6,
-   "max": 516.7,
+   "median": 587.8,
+   "min": 586.3,
+   "max": 588.8,
    "n": 3,
    "all": [
-    516.7,
-    516.6,
-    516.6
+    588.8,
+    587.8,
+    586.3
    ]
   }
  },
  "decode": {
   "C1": {
    "aggregate": {
-    "median": 71.95,
-    "min": 68.42,
-    "max": 75.48,
+    "median": 71.725,
+    "min": 65.59,
+    "max": 77.86,
     "n": 2,
     "all": [
-     68.42,
-     75.48
+     65.59,
+     77.86
     ]
    },
    "per_stream_mean": {
-    "median": 71.91499999999999,
-    "min": 68.39,
-    "max": 75.44,
+    "median": 71.695,
+    "min": 65.56,
+    "max": 77.83,
     "n": 2,
     "all": [
-     68.39,
-     75.44
+     65.56,
+     77.83
     ]
    },
    "rounds": [
     {
-     "aggregate": 68.42,
-     "per_stream_mean": 68.39,
-     "per_stream_min": 68.39,
-     "tokens": 2328,
+     "aggregate": 65.59,
+     "per_stream_mean": 65.56,
+     "per_stream_min": 65.56,
+     "tokens": 1953,
      "finish": [
       "stop"
      ],
-     "ttft_max": 0.65
+     "ttft_max": 1.23
     },
     {
-     "aggregate": 75.48,
-     "per_stream_mean": 75.44,
-     "per_stream_min": 75.44,
-     "tokens": 1971,
+     "aggregate": 77.86,
+     "per_stream_mean": 77.83,
+     "per_stream_min": 77.83,
+     "tokens": 2203,
      "finish": [
       "stop"
      ],
@@ -109,170 +109,170 @@
   },
   "C2": {
    "aggregate": {
-    "median": 74.89,
-    "min": 72.86,
-    "max": 76.92,
+    "median": 74.96000000000001,
+    "min": 73.51,
+    "max": 76.41,
     "n": 2,
     "all": [
-     72.86,
-     76.92
+     73.51,
+     76.41
     ]
    },
    "per_stream_mean": {
-    "median": 75.61500000000001,
-    "min": 73.65,
-    "max": 77.58,
+    "median": 75.555,
+    "min": 74.11,
+    "max": 77.0,
     "n": 2,
     "all": [
-     73.65,
-     77.58
+     74.11,
+     77.0
     ]
    },
    "rounds": [
     {
-     "aggregate": 72.86,
-     "per_stream_mean": 73.65,
-     "per_stream_min": 71.51,
-     "tokens": 3831,
+     "aggregate": 73.51,
+     "per_stream_mean": 74.11,
+     "per_stream_min": 70.36,
+     "tokens": 3297,
      "finish": [
       "stop"
      ],
-     "ttft_max": 22.3
+     "ttft_max": 21.56
     },
     {
-     "aggregate": 76.92,
-     "per_stream_mean": 77.58,
-     "per_stream_min": 76.66,
-     "tokens": 3759,
+     "aggregate": 76.41,
+     "per_stream_mean": 77.0,
+     "per_stream_min": 76.73,
+     "tokens": 3557,
      "finish": [
       "stop"
      ],
-     "ttft_max": 20.39
+     "ttft_max": 27.37
     }
    ],
    "gpu_power_w_mean": null
   },
   "C3": {
    "aggregate": {
-    "median": 74.325,
-    "min": 72.22,
-    "max": 76.43,
+    "median": 74.85,
+    "min": 72.82,
+    "max": 76.88,
     "n": 2,
     "all": [
-     72.22,
-     76.43
+     72.82,
+     76.88
     ]
    },
    "per_stream_mean": {
-    "median": 75.18,
-    "min": 73.18,
-    "max": 77.18,
+    "median": 75.695,
+    "min": 73.85,
+    "max": 77.54,
     "n": 2,
     "all": [
-     73.18,
-     77.18
+     73.85,
+     77.54
     ]
    },
    "rounds": [
     {
-     "aggregate": 72.22,
-     "per_stream_mean": 73.18,
-     "per_stream_min": 71.38,
-     "tokens": 5119,
+     "aggregate": 72.82,
+     "per_stream_mean": 73.85,
+     "per_stream_min": 70.47,
+     "tokens": 5451,
      "finish": [
       "stop"
      ],
-     "ttft_max": 43.67
+     "ttft_max": 52.22
     },
     {
-     "aggregate": 76.43,
-     "per_stream_mean": 77.18,
-     "per_stream_min": 75.34,
-     "tokens": 5184,
+     "aggregate": 76.88,
+     "per_stream_mean": 77.54,
+     "per_stream_min": 76.98,
+     "tokens": 5279,
      "finish": [
       "stop"
      ],
-     "ttft_max": 41.97
+     "ttft_max": 48.68
     }
    ],
    "gpu_power_w_mean": null
   },
   "C4": {
    "aggregate": {
-    "median": 74.215,
-    "min": 73.82,
-    "max": 74.61,
+    "median": 73.49000000000001,
+    "min": 73.22,
+    "max": 73.76,
     "n": 2,
     "all": [
-     74.61,
-     73.82
+     73.76,
+     73.22
     ]
    },
    "per_stream_mean": {
-    "median": 75.025,
-    "min": 74.56,
-    "max": 75.49,
+    "median": 74.385,
+    "min": 74.09,
+    "max": 74.68,
     "n": 2,
     "all": [
-     75.49,
-     74.56
+     74.68,
+     74.09
     ]
    },
    "rounds": [
     {
-     "aggregate": 74.61,
-     "per_stream_mean": 75.49,
-     "per_stream_min": 69.68,
-     "tokens": 7659,
+     "aggregate": 73.76,
+     "per_stream_mean": 74.68,
+     "per_stream_min": 70.94,
+     "tokens": 7393,
      "finish": [
       "stop"
      ],
-     "ttft_max": 76.74
+     "ttft_max": 78.14
     },
     {
-     "aggregate": 73.82,
-     "per_stream_mean": 74.56,
-     "per_stream_min": 68.58,
-     "tokens": 6648,
+     "aggregate": 73.22,
+     "per_stream_mean": 74.09,
+     "per_stream_min": 67.08,
+     "tokens": 6492,
      "finish": [
       "stop"
      ],
-     "ttft_max": 68.09
+     "ttft_max": 66.07
     }
    ],
    "gpu_power_w_mean": null
   },
   "C1@32k": {
    "aggregate": {
-    "median": 61.58,
-    "min": 57.82,
-    "max": 65.34,
+    "median": 63.92,
+    "min": 59.45,
+    "max": 68.39,
     "n": 2,
     "all": [
-     65.34,
-     57.82
+     68.39,
+     59.45
     ]
    },
    "rounds": [
     {
-     "aggregate": 65.34,
-     "per_stream_mean": 65.31,
-     "per_stream_min": 65.31,
-     "tokens": 2082,
+     "aggregate": 68.39,
+     "per_stream_mean": 68.37,
+     "per_stream_min": 68.37,
+     "tokens": 2872,
      "finish": [
       "stop"
      ],
-     "ttft_max": 49.77
+     "ttft_max": 45.7
     },
     {
-     "aggregate": 57.82,
-     "per_stream_mean": 57.77,
-     "per_stream_min": 57.77,
-     "tokens": 1266,
+     "aggregate": 59.45,
+     "per_stream_mean": 59.41,
+     "per_stream_min": 59.41,
+     "tokens": 1403,
      "finish": [
       "stop"
      ],
-     "ttft_max": 1.15
+     "ttft_max": 1.03
     }
    ]
   }
@@ -280,60 +280,60 @@
  "status": "DONE",
  "gates": {
   "prefill_8192": {
-   "value": 815.7,
+   "value": 829.4,
    "best_known": null,
    "pass": true
   },
   "prefill_16384": {
-   "value": 761.9,
+   "value": 798.9,
    "best_known": null,
    "pass": true
   },
   "prefill_32768": {
-   "value": 662.3,
+   "value": 716.9,
    "best_known": null,
    "pass": true
   },
   "prefill_65536": {
-   "value": 516.6,
+   "value": 587.8,
    "best_known": null,
    "pass": true
   },
   "decode_C1": {
-   "value": 71.95,
+   "value": 71.72,
    "best_known": null,
    "pass": true
   },
   "decode_C4": {
-   "value": 74.22,
+   "value": 73.49,
    "best_known": null,
    "pass": true
   }
  },
  "prompt_sha256": [
-  "0a494dbf6774d01c17b2c4b2717087ea0909a448c68806c0160e5bb238d9e129",
-  "d9bd7c8b069bf9d202012106edc6266971ea6d5f1b658bd225912a03d065f5e6",
-  "0a494dbf6774d01c17b2c4b2717087ea0909a448c68806c0160e5bb238d9e129",
-  "1217155f96e521620300d17fa47acc012668fe77389b69baa755894ccde3cbe1",
-  "d9bd7c8b069bf9d202012106edc6266971ea6d5f1b658bd225912a03d065f5e6",
-  "0cfa384324c1eb16379c96c2429f76666a932ec45594481e0fb25ae3cc990fcb",
-  "0a494dbf6774d01c17b2c4b2717087ea0909a448c68806c0160e5bb238d9e129",
-  "1217155f96e521620300d17fa47acc012668fe77389b69baa755894ccde3cbe1",
-  "2b0012fe1654c650ca52d456a6b18fb90e10ef1fb2652d1a99a0ec2aaaf09487",
-  "d9bd7c8b069bf9d202012106edc6266971ea6d5f1b658bd225912a03d065f5e6",
-  "0cfa384324c1eb16379c96c2429f76666a932ec45594481e0fb25ae3cc990fcb",
-  "edafd6cbf732a2dedfb7425ee8160b61d76c6c7bd696d5420c04da1ecc3690f5",
-  "0a494dbf6774d01c17b2c4b2717087ea0909a448c68806c0160e5bb238d9e129",
-  "1217155f96e521620300d17fa47acc012668fe77389b69baa755894ccde3cbe1",
-  "2b0012fe1654c650ca52d456a6b18fb90e10ef1fb2652d1a99a0ec2aaaf09487",
-  "99b5a9e659a893c910806e8449843d6d811508e591b504b169e9723c85146fef",
-  "d9bd7c8b069bf9d202012106edc6266971ea6d5f1b658bd225912a03d065f5e6",
-  "0cfa384324c1eb16379c96c2429f76666a932ec45594481e0fb25ae3cc990fcb",
-  "edafd6cbf732a2dedfb7425ee8160b61d76c6c7bd696d5420c04da1ecc3690f5",
-  "d7138274399d11bb5c37669c39eb6c4180efba9ca2719c1b09790cbb9fa0e732",
-  "c86e7e4a354b82f3cb23bc50b14cbe07ac5cec9676a79961fc648783e13563e7",
-  "9394d66561bb35515f7296ec552241a5181f19583acf38847900b68ed043943b"
+  "148f1773dbab456ee945b8e89cf3c2163328463f85ca58bdbfb4a9682b80059d",
+  "2ee0715a1fd1a527bba939be9e40fcea8cf1442cc7a0a1557a80a5cddd2b4534",
+  "148f1773dbab456ee945b8e89cf3c2163328463f85ca58bdbfb4a9682b80059d",
+  "3311e493cc468e75f761fcffa7f753dc17be0abd93d6dae69330a10bd1904dd4",
+  "2ee0715a1fd1a527bba939be9e40fcea8cf1442cc7a0a1557a80a5cddd2b4534",
+  "928d27ce2db30bfbc760815f232ab6d40eaf6dfb2b9543ffaffaeaf7d1601600",
+  "148f1773dbab456ee945b8e89cf3c2163328463f85ca58bdbfb4a9682b80059d",
+  "3311e493cc468e75f761fcffa7f753dc17be0abd93d6dae69330a10bd1904dd4",
+  "6653c82a02965f92d134441fa64a9535d9b0b9645a740457a4c240b969e716cd",
+  "2ee0715a1fd1a527bba939be9e40fcea8cf1442cc7a0a1557a80a5cddd2b4534",
+  "928d27ce2db30bfbc760815f232ab6d40eaf6dfb2b9543ffaffaeaf7d1601600",
+  "a8e930e1e044971959ad0dffea7e77e1c6902a8c47dd3704df0c88709eac509a",
+  "148f1773dbab456ee945b8e89cf3c2163328463f85ca58bdbfb4a9682b80059d",
+  "3311e493cc468e75f761fcffa7f753dc17be0abd93d6dae69330a10bd1904dd4",
+  "6653c82a02965f92d134441fa64a9535d9b0b9645a740457a4c240b969e716cd",
+  "128e04f7d703d2ecc27d7a367728b596e58cb597ea5e71fadaae0d68ff6ad946",
+  "2ee0715a1fd1a527bba939be9e40fcea8cf1442cc7a0a1557a80a5cddd2b4534",
+  "928d27ce2db30bfbc760815f232ab6d40eaf6dfb2b9543ffaffaeaf7d1601600",
+  "a8e930e1e044971959ad0dffea7e77e1c6902a8c47dd3704df0c88709eac509a",
+  "01478b8f27649a072aa7e728edec87c66e98526b1292e094163189ded12eab6d",
+  "9b4c43e7fbf0385489c372c8181d903e49640bd5fff0dae1f069f6e85774f03b",
+  "d519ab3e41940af9e92e35bc4daa095040b9e754d471ece5b5ac7747fc7cb3ba"
  ],
- "nonce_prefix": "fb4252f802d398b56918bf9dfad76190",
- "finished": "2026-12-03T00:45:25+0100"
+ "nonce_prefix": "28c6b1a7fbb76e43f3bebcafcb34bdf5",
+ "finished": "2026-12-03T09:51:36+0100"
 }

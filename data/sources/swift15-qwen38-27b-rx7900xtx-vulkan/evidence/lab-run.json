@@ -8,17 +8,17 @@
  },
  "where": {
   "on": "owner",
-  "gpu": "AMD Radeon RX 7900 XTX"
+  "gpu": "AMD Radeon RX 7900 XTX 24GB (owner: Omarchy 4.5.0, kernel 7.2.15-4-omarchy, Mesa RADV 26.2.5 in the image, gfx1100, Vulkan0 pinned)"
  },
  "passed": true,
  "proof": {
-  "at": "2026-12-02",
+  "at": "2026-12-03",
   "on": "owner",
-  "gpu": "AMD Radeon RX 7900 XTX",
-  "launch_sha256": "32d6b95ec7f66b81688a612ce17cb665feeab3b915e68895504162983410b5e5",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB (owner: Omarchy 4.5.0, kernel 7.2.15-4-omarchy, Mesa RADV 26.2.5 in the image, gfx1100, Vulkan0 pinned)",
+  "launch_sha256": "139cdd98e30fd66ef519f973eb0fafc705b019ea18e35acf696a72379640e78f",
   "gates": "load chat reasoning tools context speed",
-  "tps": 85.8,
-  "prefill": 395,
+  "tps": 88.6,
+  "prefill": 476,
   "served": "/models/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf"
  },
  "evidence": {
@@ -47,7 +47,7 @@
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 223,
+   "thinking_chars": 262,
    "content": "130"
   },
   "tools": {
@@ -58,30 +58,30 @@
       "name": "get_weather",
       "arguments": "{\"city\":\"Paris\"}"
      },
-     "id": "rQzUf9M2CI0OTiwAjevLbGmyCFevsAQG"
+     "id": "6pTo6MI1vJ3z9TAJK7p7GkqbGQMyoA04"
     }
    ],
-   "reply": "Here's the current weather in **Paris**:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd the code the tool returned is: **`333727c3`**",
-   "code": "333727c3",
+   "reply": "The weather in Paris right now is **17°C** and **overcast**.\n\nThe code the tool gave me is: **358ab46c**",
+   "code": "358ab46c",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 264
+   "thinking_chars": 306
   },
   "context": {
    "prompt_tokens": 106294,
-   "seconds": 268.9,
+   "seconds": 223.5,
    "content": "58213"
   },
   "speed": {
    "window_s": 30.0,
-   "tokens_in_window": 2574,
-   "tokens_total": 9713,
-   "seconds_total": 108.0,
+   "tokens_in_window": 2661,
+   "tokens_total": 9677,
+   "seconds_total": 105.1,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 395,
+   "value": 476,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },

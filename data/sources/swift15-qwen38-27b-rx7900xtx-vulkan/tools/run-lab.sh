@@ -34,7 +34,7 @@ set +e
 python3 "$LAB" try "$WEIGHTS" \
   --model "$MODEL" --engine "$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["id"])' "$LAUNCH")" \
   --card "$CARD" --on endpoint --endpoint "http://127.0.0.1:$PORT" \
-  --gpu "AMD Radeon RX 7900 XTX" 2>&1 | tee "$WORK/lab-try.log"
+  --gpu "AMD Radeon RX 7900 XTX 24GB (owner: Omarchy 4.5.0, kernel 7.2.15-4-omarchy, Mesa RADV 26.2.5 in the image, gfx1100, Vulkan0 pinned)" 2>&1 | tee "$WORK/lab-try.log"
 RC=${PIPESTATUS[0]}
 set -e
 

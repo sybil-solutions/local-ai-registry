@@ -1,12 +1,14 @@
 {
   "id": "llama.cpp-vulkan-swift-1.5-qwen3.8-27b-iq3-s-mtp-256k-rx-7900-xtx",
   "engine": "llama.cpp",
-  "about": "Swift-1.5-Qwen3.8-27B (GGUF, GSQ-RCO IQ3_S, MTP/NextN head in the same file) on Vulkan on one RX 7900 XTX 24 GB, at 262,144 tokens. The 128K launch of the same image and weights with a 262,144-token window; the card has the VRAM for it.",
+  "about": "Swift-1.5-Qwen3.8-27B (GGUF, GSQ-RCO IQ3_S, MTP/NextN head in the same file) on Vulkan on one RX 7900 XTX 24 GB at 262,144 tokens: the 128K launch's image and weights with --ctx-size raised and the 5/4-bit KV cache kept, because the 8-bit one that the 128K launch uses would not fit at this window. 18,911 MiB of the card's 24,560 are in use here, so leave the desktop a little room.",
   "image": "ghcr.io/ggml-org/llama.cpp@sha256:1086b8815273e566bc0f549bac1d6d2dc469e6409a952cca3f502e53d72877e7",
   "backend": "amd-vulkan",
   "port": 8080,
   "entrypoint": null,
   "args": [
+    "--device",
+    "Vulkan0",
     "-m",
     "/models/Swift-1.5-Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf",
     "--host",
