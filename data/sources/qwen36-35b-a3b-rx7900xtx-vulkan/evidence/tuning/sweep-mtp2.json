@@ -1,0 +1,132 @@
+{
+ "card": "rx-7900-xtx-24gb",
+ "config": "tune mtp2",
+ "started": "2026-12-02T20:57:33-0600",
+ "ctx_len": 262144,
+ "protocol": "bench/sweep.py v1",
+ "tol": 0.05,
+ "best_known_before": {},
+ "server_args": {
+  "max_running_requests": 1,
+  "max_total_num_tokens": null,
+  "chunked_prefill_size": null,
+  "kv_cache_dtype": null,
+  "context_length": 262144,
+  "mem_fraction_static": null,
+  "max_mamba_cache_size": null
+ },
+ "prefill": {
+  "32768": {
+   "median": 2602.85,
+   "min": 2504.5,
+   "max": 2701.2,
+   "n": 2,
+   "all": [
+    2504.5,
+    2701.2
+   ]
+  }
+ },
+ "decode": {
+  "C1": {
+   "aggregate": {
+    "median": 194.255,
+    "min": 189.85,
+    "max": 198.66,
+    "n": 2,
+    "all": [
+     189.85,
+     198.66
+    ]
+   },
+   "per_stream_mean": {
+    "median": 194.15,
+    "min": 189.75,
+    "max": 198.55,
+    "n": 2,
+    "all": [
+     189.75,
+     198.55
+    ]
+   },
+   "rounds": [
+    {
+     "aggregate": 189.85,
+     "per_stream_mean": 189.75,
+     "per_stream_min": 189.75,
+     "tokens": 1837,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 0.15
+    },
+    {
+     "aggregate": 198.66,
+     "per_stream_mean": 198.55,
+     "per_stream_min": 198.55,
+     "tokens": 1964,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 0.12
+    }
+   ],
+   "gpu_power_w_mean": null
+  },
+  "C1@32k": {
+   "aggregate": {
+    "median": 171.07999999999998,
+    "min": 161.93,
+    "max": 180.23,
+    "n": 2,
+    "all": [
+     180.23,
+     161.93
+    ]
+   },
+   "rounds": [
+    {
+     "aggregate": 180.23,
+     "per_stream_mean": 180.16,
+     "per_stream_min": 180.16,
+     "tokens": 2529,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 12.26
+    },
+    {
+     "aggregate": 161.93,
+     "per_stream_mean": 161.81,
+     "per_stream_min": 161.81,
+     "tokens": 1326,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 0.64
+    }
+   ]
+  }
+ },
+ "status": "DONE",
+ "gates": {
+  "prefill_32768": {
+   "value": 2602.85,
+   "best_known": null,
+   "pass": true
+  },
+  "decode_C1": {
+   "value": 194.25,
+   "best_known": null,
+   "pass": true
+  }
+ },
+ "prompt_sha256": [
+  "37c1e42149fb2e1d920991efde2fb76780df0e5417d15e2afffb84ed8bd257df",
+  "8cfac0fa88cdc216270eeb876b343d39b916d74ae0f536edea8e3158eeb1c5be",
+  "52eb611043ab70396641a4db300f2209dfcc793860d209cee2ffc3b81f8c86cf",
+  "dfc18c1c1f7d765010ff2e199366a4c8b5d16ab17af6cb8e2ed1293699bbf617"
+ ],
+ "nonce_prefix": "f93cdf3962118643b9cb922f64f4b16c",
+ "finished": "2026-12-02T20:58:53-0600"
+}

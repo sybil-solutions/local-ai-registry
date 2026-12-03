@@ -1,0 +1,1 @@
+-m models/unsloth-Qwen3.6-35B-A3B-MTP-GGUF-5bc3e238/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf --alias qwen3.6-35b-a3b --device Vulkan0 -ngl 999 -fa on -c 262144 -ctk q8_0 -ctv q8_0 -np 1 -b 2048 -ub 512 --jinja --cache-ram 0 --temp 0.6 --top-p 0.95 --top-k 20 --min-p 0.0 --spec-type draft-mtp --spec-draft-n-max 3 --host 127.0.0.1 --port 8098
