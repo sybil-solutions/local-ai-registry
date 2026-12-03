@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "lmstudio-community/Inkling-2-Mini-GGUF@23c938b028945d4b0fa9f71fb603b5cd1a683e71",
+  "engine": "llama.cpp-vulkan-inkling-2-mini-q4-k-m-256k-arc-b390@23990dc88b61",
+  "set": {},
+  "card": "intel-arc-b390-64gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Intel Arc B390 (Core Ultra X7 358H, 64 GB unified LPDDR5X)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "Intel Arc B390 (Core Ultra X7 358H, 64 GB unified LPDDR5X)",
+  "launch_sha256": "65072160ecdb8a553e631890de5fa7a2c0ba4582530a2bf06494946729b440b8",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 25.0,
+  "prefill": 325,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 442,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "C281hDt90vFsezkI2SSmYEcxP5rcpbD0"
+    }
+   ],
+   "reply": "Paris is overcast at 17°C. The code it returned is: c84350b7",
+   "code": "c84350b7",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 733
+  },
+  "context": {
+   "prompt_tokens": 184730,
+   "seconds": 567.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 751,
+   "tokens_total": 3707,
+   "seconds_total": 155.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 325,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
