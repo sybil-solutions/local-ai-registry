@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "turboderp/Inkling-2-Mini-exl3@91947fcbe5fc5a5486ca85f23979d39808a4d58f",
+  "engine": "exllamav3-rdna4-inkling-2-mini-exl3-sc3.6bpw-mtp-vision-128k-rx-9070-xt-16gb@3e297d9e4c76",
+  "set": {},
+  "card": "rx-9070-xt-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 9070 XT 16GB (owner: Fedora 45, kernel 7.3, ROCm 7.2 wheels, gfx1201)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 9070 XT 16GB (owner: Fedora 45, kernel 7.3, ROCm 7.2 wheels, gfx1201)",
+  "launch_sha256": "68bd4a19270fbaba4627e18abb3d6c0eaead567185fae8027b69994ee9f754e1",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 45.4,
+  "prefill": 1632,
+  "served": "Inkling-2-Mini-EXL3-3.6bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 645,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_756da6fbc77e4f1aab92da60",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: `ec12b300`",
+   "code": "ec12b300",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 498
+  },
+  "context": {
+   "prompt_tokens": 91890,
+   "seconds": 56.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1361,
+   "tokens_total": 2778,
+   "seconds_total": 53.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1632,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

@@ -1,0 +1,110 @@
+13:52:24.602 INFO:     Using config file
+                       /home/parththakre/Projects/exl3-rdna4/recipe-inkling/serv
+                       e/config.inkling.yml
+(null): No such file or directory
+(null): No such file or directory
+13:52:25.403 INFO:     exllamav3 version: 1.6.9
+13:52:25.620 WARNING:  No sampler overrides are configured
+                       (sampling.override_preset or inline overrides in the
+                       sampling section), so sampling parameters have no
+                       fallback values. Requests that omit them run untruncated:
+                       temperature 1.0, top_k 0, top_p 1.0, min_p 0. Set
+                       override_preset to safe_defaults unless this is
+                       intentional.
+13:52:26.293 INFO:     Keeping vision model weights in system RAM
+                       (vision_offload).
+13:52:26.294 INFO:     Using main model MTP component for drafting
+13:52:26.294 INFO:     Disabling GPU split because one GPU is in use.
+13:52:26.294 INFO:     Context: max_seq_len 130,816 tokens (configured),
+                       cache_size 131,072 tokens
+13:52:26.295 INFO:     Recurrent state storage: fp16
+13:52:26.312 INFO:     Using template "chat_template" for chat completions.
+13:52:26.312 INFO:     Using the Inkling 2 format for reasoning and tool call
+                       parsing.
+13:52:26.312 WARNING:  Inkling supersedes the reasoning and tool format settings
+                       in the model config; they will be ignored.
+13:52:26.312 INFO:     Response parsing: Inkling 2 message format
+13:52:27.652 INFO:     Loading model
+                       /home/parththakre/Projects/exl3-rdna4/recipe-inkling/mode
+                       ls/Inkling-2-Mini-EXL3-3.6bpw (single GPU)
+Loading vision modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 27/27 0:00:00
+Loading draft modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 6/6   0:00:00
+Loading model modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 30/30 0:00:00
+13:52:30.483 INFO:     Model loaded in 4.2 s
+
+13:52:30.484 INFO:     Loaded 1 API key and 1 admin key (api_tokens.yml). The
+                       keys are not logged (log_auth_keys is off).
+13:52:30.485 INFO:     Serving OAI API on http://127.0.0.1:8096 (docs at
+                       http://127.0.0.1:8096/redoc)
+13:52:30.486 INFO:     Chat client at http://127.0.0.1:8096/ui/
+13:52:30.486 INFO:     Server status and model loading at
+                       http://127.0.0.1:8096/ui/status
+13:52:31.488 INFO:     #3 chat/completions: 23 prompt tokens · temperature: 0.6
+                       (req), max_tokens: 130792 (auto)
+13:52:34.329 INFO:     #3 chat/completions: 153 tokens generated at 56.8 T/s ·
+                       prompt 23 tokens, none cached, 23 new in 0.14 s · first
+                       token 0.14 s, total 2.84 s · draft 78/150 accepted (52%)
+13:52:34.331 INFO:     #4 chat/completions: 60 prompt tokens · temperature: 0.6
+                       (req), max_tokens: 130755 (auto)
+13:52:38.063 INFO:     #4 chat/completions: 249 tokens generated at 69.5 T/s ·
+                       prompt 60 tokens, none cached, 60 new in 0.15 s · first
+                       token 0.15 s, total 3.73 s · draft 147/204 accepted (72%)
+13:52:38.065 INFO:     #5 chat/completions: 119 prompt tokens · temperature: 0.6
+                       (req), max_tokens: 130696 (auto)
+13:52:39.444 INFO:     #5 chat/completions: parsed 1 tool call (inkling)
+13:52:39.445 INFO:     #5 chat/completions: 86 tokens generated at 74.3 T/s ·
+                       prompt 119 tokens, none cached, 119 new in 0.22 s · first
+                       token 0.22 s, total 1.38 s · draft 54/64 accepted (84%)
+13:52:39.447 INFO:     #6 chat/completions: 195 prompt tokens · temperature: 0.6
+                       (req), max_tokens: 130620 (auto)
+13:52:42.107 INFO:     #6 chat/completions: 157 tokens generated at 63.8 T/s ·
+                       prompt 195 tokens, none cached, 195 new in 0.20 s · first
+                       token 0.20 s, total 2.66 s · draft 89/136 accepted (65%)
+13:52:42.173 INFO:     #7 chat/completions: 91,890 prompt tokens · temperature:
+                       0.6 (req), max_tokens: 38925 (auto)
+[W1203 13:53:02.556010091 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 81788928 bytes (free: 0, total: 17095983104).
+[W1203 13:53:04.338076056 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 88080384 bytes (free: 0, total: 17095983104).
+[W1203 13:53:05.031460391 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 94371840 bytes (free: 0, total: 17095983104).
+[W1203 13:53:07.743868447 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 100663296 bytes (free: 0, total: 17095983104).
+[W1203 13:53:09.459298961 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 106954752 bytes (free: 0, total: 17095983104).
+[W1203 13:53:11.194764743 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 113246208 bytes (free: 0, total: 17095983104).
+[W1203 13:53:12.365925251 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 117440512 bytes (free: 0, total: 17095983104).
+[W1203 13:53:13.537448391 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 121634816 bytes (free: 0, total: 17095983104).
+[W1203 13:53:14.724757614 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 125829120 bytes (free: 0, total: 17095983104).
+[W1203 13:53:15.919102368 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 130023424 bytes (free: 0, total: 17095983104).
+[W1203 13:53:17.108089650 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 134217728 bytes (free: 0, total: 17095983104).
+13:53:38.396 INFO:     #7 chat/completions: 205 tokens generated at 50.2 T/s ·
+                       prompt 91,890 tokens, none cached, 91,890 new in 52.1 s
+                       (1,764 T/s) · first token 52.1 s, total 56.2 s · draft
+                       112/186 accepted (60%)
+13:53:38.402 INFO:     #8 chat/completions (stream): 30 prompt tokens ·
+                       temperature: 0.8 (req), max_tokens: 130785 (auto)
+13:54:31.542 INFO:     #8 chat/completions (stream): 2,785 tokens generated at
+                       52.5 T/s · prompt 30 tokens, none cached, 30 new in 0.09
+                       s · first token 0.10 s, total 53.1 s · draft 1318/2934
+                       accepted (45%)
+13:54:31.613 INFO:     #11 chat/completions: 184 prompt tokens · temperature:
+                       0.6 (req), max_tokens: 2048 (req)
+13:54:32.877 INFO:     #11 chat/completions: 75 tokens generated at 74.6 T/s ·
+                       prompt 184 tokens, none cached, 184 new in 0.26 s · first
+                       token 0.26 s, total 1.27 s · draft 47/56 accepted (84%)
+13:54:33.031 INFO:     #12 chat/completions: 1,336 prompt tokens · temperature:
+                       0.6 (req), max_tokens: 2048 (req)
+13:54:34.925 INFO:     #12 chat/completions: 73 tokens generated at 72.6 T/s ·
+                       prompt 1,336 tokens, none cached, 1,336 new in 0.88 s
+                       (1,518 T/s) · first token 0.88 s, total 1.89 s · draft
+                       45/56 accepted (80%)
+13:54:34.954 INFO:     #13 chat/completions: 70 prompt tokens · temperature: 0.6
+                       (req), max_tokens: 2000 (req)
+13:55:05.065 INFO:     #13 chat/completions: 2,000 tokens generated at 66.9 T/s
+                       · prompt 70 tokens, none cached, 70 new in 0.17 s · first
+                       token 0.18 s, total 30.1 s · draft 1181/1638 accepted
+                       (72%) · max_tokens reached
+13:55:05.151 INFO:     #14 chat/completions: 125,930 prompt tokens · max_tokens:
+                       2000 (req)
+13:56:23.226 INFO:     #14 chat/completions: 88 tokens generated at 41.4 T/s ·
+                       prompt 125,930 tokens, none cached, 125,930 new in 75.8 s
+                       (1,660 T/s) · first token 75.8 s, total 78.0 s · draft
+                       44/88 accepted (50%)
+13:56:23.425 WARNING:  Shutdown signal called. Exiting gracefully.
+13:56:24.113 INFO:     Model unloaded.

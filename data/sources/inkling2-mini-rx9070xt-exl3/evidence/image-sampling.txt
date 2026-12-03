@@ -1,0 +1,17 @@
+# 1920x1080 test card (tools/vision/test-card-1080p.png), 12 requests in a row to one server, temperature 0.6, 2026-12-03.
+# 'pinned': the install at d3f839a3 as the runs used it. 'pre-fix': the same install with the attention file from before
+# review fixes (rdna4-up169 before af384c0), to check that those fixes didn't cause the misreads. Count, pass, answer start.
+## pinned
+      1 False 47229, a red circle 
+      3 False 47229, red circle an
+      1 True 4729 — red circle an
+      6 True 4729, red circle and
+      1 True 4729; red circle and
+## pre-fix
+      1 False 47229, a red circle 
+      1 False 47229; a red circle 
+      4 False 47229, red circle an
+      1 False 47229; red circle an
+      1 True 4729 — a red circle 
+      1 True 4729, a red circle a
+      3 True 4729, red circle and

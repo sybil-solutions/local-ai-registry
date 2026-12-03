@@ -1,0 +1,7 @@
+# tools/run-exl3.sh's build checks as committed (tightened after the ten runs), run on the same install with the
+# recipe checkout at b6f0904, 2026-12-03 15:23:22 +0530. The runs' own build.txt files come from the earlier checks.
+recipe b6f09045512b5f03724d613d08bf17ef8e15f1a4 (tracked files clean)
+exllamav3 b053208b4e1c3a9c14e39ccd7d184d5fd0f86d61 + patches/exllamav3-rdna4.patch (sha256 7e59cd078aa8edc3): files equal the commit with the patch applied
+extension the venv imports: exllamav3/exllamav3_ext.cpython-312-x86_64-linux-gnu.so sha256 9ad493114495ae3f, built 2026-12-03 14:24:07 +0530, after every patched file
+tabbyAPI 4d49d479b280ad54fab6121104a68e16bda04e12 (tracked files clean), config.yml == serve/config.example.yml
+exit 0
