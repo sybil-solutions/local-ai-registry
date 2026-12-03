@@ -1,0 +1,49 @@
+{
+ "name": "ora-b12888-bal-a",
+ "base_url": "http://127.0.0.1:8080",
+ "model": "inkling",
+ "launch": [
+  "docker",
+  "run",
+  "-d",
+  "--rm",
+  "--name",
+  "inkling",
+  "--device",
+  "/dev/dri",
+  "-p",
+  "127.0.0.1:8080:8080",
+  "-v",
+  "/home/vp/models/Inkling-2-Mini-Ora-GGUF-bb3f8842:/models:ro",
+  "ghcr.io/ggml-org/llama.cpp@sha256:7c03885f657cc7a4bdf0202f57fde8d5419ab3f1ce409a3a2d631cd689778660",
+  "-m",
+  "/models/Inkling-2-Mini-Ora-2.6bpw.gguf",
+  "--alias",
+  "inkling",
+  "--host",
+  "0.0.0.0",
+  "--port",
+  "8080",
+  "-c",
+  "32768",
+  "-ngl",
+  "999",
+  "--fit",
+  "off",
+  "--parallel",
+  "1",
+  "--jinja"
+ ],
+ "stop": [
+  "sh",
+  "-c",
+  "docker stop -t 60 inkling >/dev/null 2>&1; while docker inspect inkling >/dev/null 2>&1; do sleep 1; done"
+ ],
+ "health_timeout_s": 600,
+ "concurrency": 1,
+ "prefill_lengths": [
+  4096
+ ],
+ "temperature": 0.6,
+ "require_ac": true
+}

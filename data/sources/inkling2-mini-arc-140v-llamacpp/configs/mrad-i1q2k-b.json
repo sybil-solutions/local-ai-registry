@@ -1,0 +1,49 @@
+{
+ "name": "mrad-i1q2k-b",
+ "base_url": "http://127.0.0.1:8080",
+ "model": "inkling",
+ "launch": [
+  "docker",
+  "run",
+  "-d",
+  "--rm",
+  "--name",
+  "inkling",
+  "--device",
+  "/dev/dri",
+  "-p",
+  "127.0.0.1:8080:8080",
+  "-v",
+  "/home/vp/models/Inkling-2-Mini-i1-GGUF-9de9256b:/models:ro",
+  "ghcr.io/ggml-org/llama.cpp@sha256:ed4391b3f595d86b137aab92bd88a6110a25ae7a529b1b5d8f42c7c470607a8d",
+  "-m",
+  "/models/Inkling-2-Mini.i1-Q2_K.gguf",
+  "--alias",
+  "inkling",
+  "--host",
+  "0.0.0.0",
+  "--port",
+  "8080",
+  "-c",
+  "32768",
+  "-ngl",
+  "999",
+  "--fit",
+  "off",
+  "--parallel",
+  "1",
+  "--jinja"
+ ],
+ "stop": [
+  "sh",
+  "-c",
+  "docker stop -t 60 inkling >/dev/null 2>&1; while docker inspect inkling >/dev/null 2>&1; do sleep 1; done"
+ ],
+ "health_timeout_s": 600,
+ "concurrency": 1,
+ "prefill_lengths": [
+  4096
+ ],
+ "temperature": 0.6,
+ "require_ac": true
+}
