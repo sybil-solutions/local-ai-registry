@@ -942,6 +942,17 @@
       "aa": {
         "of": "qwen3.5-9b"
       }
+    },
+    "offrail-27b": {
+      "family": "qwen",
+      "name": "Offrail 27B",
+      "released": "2026-12-02",
+      "reasoning": true,
+      "vision": false,
+      "about": "OS-Software's uncensored Heretic build of Ternary Bonsai 2 27B, which runs on Qwen 3.8 27B, with Qwen's multi-token-prediction head grafted back on as block 64 and PrismML's PTQ1_0 ternary packing.",
+      "good_for": "Uncensored chat on 8 GB cards",
+      "logo": "qwen",
+      "hf": "sudoingx/Offrail-27B-Uncensored"
     }
   },
   "builds": {
@@ -1515,6 +1526,10 @@
     "oracomputing/Inkling-2-Mini-Ora-GGUF@bb3f8842fbaa865e000796de404d737b604b2728": {
       "format": "GGUF · 2.4 bpw (Ora)",
       "size_gb": 7.76
+    },
+    "sudoingx/Offrail-27B-Uncensored@3d9982fa0d342dffa8e95eb5b73e3275306c0579": {
+      "format": "GGUF · PTQ1_0 ternary + MTP",
+      "size_gb": 6.297658848
     }
   }
 }
