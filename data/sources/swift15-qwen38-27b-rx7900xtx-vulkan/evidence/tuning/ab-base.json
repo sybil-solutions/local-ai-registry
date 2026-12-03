@@ -1,0 +1,59 @@
+{
+ "tag": "base",
+ "launch": "base.json",
+ "starts": 3,
+ "samples_per_prompt": 9,
+ "n_predict": 512,
+ "temperature": 0,
+ "per_start": [
+  {
+   "story": 58.11,
+   "code": 74.62
+  },
+  {
+   "story": 58.57,
+   "code": 75.54
+  },
+  {
+   "story": 58.89,
+   "code": 75.35
+  }
+ ],
+ "rates": {
+  "story": {
+   "median": 58.57,
+   "min": 57.01,
+   "max": 59.06,
+   "n": 9,
+   "all": [
+    58.65,
+    57.35,
+    58.11,
+    58.84,
+    57.01,
+    58.57,
+    58.89,
+    57.61,
+    59.06
+   ]
+  },
+  "code": {
+   "median": 75.35,
+   "min": 64.43,
+   "max": 76.84,
+   "n": 9,
+   "all": [
+    64.43,
+    76.36,
+    74.62,
+    65.72,
+    75.54,
+    75.97,
+    65.5,
+    76.84,
+    75.35
+   ]
+  }
+ },
+ "server_vram_mib_after_load": 0
+}
