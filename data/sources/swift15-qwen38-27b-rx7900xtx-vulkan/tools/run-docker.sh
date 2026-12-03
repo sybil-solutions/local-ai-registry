@@ -8,6 +8,17 @@
 # and its /dev/kfd, on a bridge network, with the launch's shm.
 set -euo pipefail
 
+# The socket belongs to the docker group. A session that is not in it (a service, a tool
+# started before the group was added) joins the group for this one command instead of
+# needing a new login.
+dk() {
+  if docker info >/dev/null 2>&1; then
+    docker "$@"
+  else
+    newgrp docker -c "docker $*"
+  fi
+}
+
 LAUNCH="$1"; MODELS="$2"; LOG="$3"; PORT="${4:-8080}"
 shift $(( $# > 4 ? 4 : $# ))
 EXTRA=("$@")
@@ -22,8 +33,8 @@ RENDER=$(ls -d /dev/dri/renderD* | head -1)
 NAME="local-ai-$(basename "$LAUNCH" .json | tr -cd 'a-z0-9-')"
 
 mkdir -p "$(dirname "$LOG")"
-docker rm -f "$NAME" >/dev/null 2>&1 || true
-docker run -d --name "$NAME" --network bridge --shm-size "$SHM" \
+dk rm -f "$NAME" >/dev/null 2>&1 || true
+dk run -d --name "$NAME" --network bridge --shm-size "$SHM" \
   -p "127.0.0.1:$PORT:$CPORT" \
   --device "$RENDER" --device /dev/kfd \
   -v "$MODELS:/models:ro" \
@@ -42,13 +53,13 @@ for _ in $(seq 1 900); do
   if curl -sf "http://127.0.0.1:$PORT/health" >/dev/null 2>&1; then
     echo "ready after ${SECONDS}s"
     # follow the container's log into the file
-    docker logs -f "$NAME" >>"$LOG" 2>&1 &
+    dk logs -f "$NAME" >>"$LOG" 2>&1 &
     echo $! > "$LOG.follow"
     exit 0
   fi
-  if ! docker inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null | grep -q true; then
+  if ! dk inspect -f '{{.State.Running}}' "$NAME" 2>/dev/null | grep -q true; then
     echo "the container exited; its log:" >&2
-    docker logs "$NAME" | tail -30 >&2
+    dk logs "$NAME" | tail -30 >&2
     exit 1
   fi
   sleep 1
