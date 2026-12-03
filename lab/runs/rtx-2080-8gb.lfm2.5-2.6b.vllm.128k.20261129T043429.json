@@ -1,0 +1,82 @@
+{
+ "recipe": {
+  "model": "lfm2.5-2.6b",
+  "weights": "plavno/LFM2.5-2.6B-AutoRound-W4A16@2244dd328189f0b58d9b938b576937ad7d216b7f",
+  "engine": "vllm@8a69ffad015f",
+  "set": {
+   "ctx": 131072,
+   "tools": "lfm2",
+   "think": "deepseek_r1"
+  },
+  "card": "rtx-2080-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 2080 (225 W stock, headless, gpu-fan-curve on)"
+ },
+ "passed": false,
+ "proof": {
+  "at": "2026-11-29",
+  "on": "owner",
+  "gpu": "RTX 2080 (225 W stock, headless, gpu-fan-curve on)",
+  "launch_sha256": "fb3f2412418b9c87b9bc0ddaeae6798fa84a48a7c24764f2c84a673772efce59",
+  "gates": "load chat reasoning tools speed",
+  "tps": 160.4,
+  "prefill": 281,
+  "served": "LFM2.5-2.6B-AutoRound-W4A16-2244dd32"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": false,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, green, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 2257,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-ab92f5b223f97a66",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "**17°C** with **overcast** skies.\n\nHere is the detailed information from the tool:\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Weather Code:** ae8bded5\n\nIs there anything else I can help you with?",
+   "code": "ae8bded5",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 322
+  },
+  "context": {
+   "prompt_tokens": 91882,
+   "seconds": 326.5,
+   "content": "The archive notes that shipment 600 left dock 12 on schedule."
+  },
+  "speed": {
+   "window_s": 9.3,
+   "tokens_in_window": 1498,
+   "tokens_total": 1498,
+   "seconds_total": 9.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 281,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

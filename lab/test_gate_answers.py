@@ -35,8 +35,8 @@ class Engine(BaseHTTPRequestHandler):
             return
         if any(m.get("role") == "tool" for m in messages):  # the tool result is in the conversation
             return self.reply(self.answer(messages))
-        if "17 * 23" in said:
-            return self.reply({"content": self.config["reasoning"], "reasoning_content": "17 times 23"})
+        if "second train" in said:
+            return self.reply({"content": self.config["reasoning"], "reasoning_content": "155 minutes, less 25"})
         if "weather in Paris" in said:
             call = {"id": "call_1", "type": "function", "function": {"name": "get_weather", "arguments": '{"city": "Paris"}'}}
             return self.reply({"content": "", "tool_calls": [call]})
@@ -69,7 +69,7 @@ class Engine(BaseHTTPRequestHandler):
 
 class GateAnswerTests(unittest.TestCase):
     def setUp(self):
-        self.config = {"reasoning": "391", "tools": "use"}
+        self.config = {"reasoning": "130", "tools": "use"}
         owner = self
 
         class Handler(Engine):
@@ -86,13 +86,13 @@ class GateAnswerTests(unittest.TestCase):
         return lab.gates(f"http://127.0.0.1:{self.server.server_port}", {"ctx": 32768})[2]
 
     def test_reasoning_gate_needs_the_number_itself(self):
-        for answer in ("3910", "13915", "The 391st shipment"):
+        for answer in ("1300", "21305", "The 130th train"):
             with self.subTest(answer=answer):
                 self.config["reasoning"] = answer
                 self.assertFalse(self.gates()["ok"]["reasoning"])
 
     def test_reasoning_gate_accepts_the_number(self):
-        for answer in ("391", "391.", "17 * 23 = 391"):
+        for answer in ("130", "130.", "155 - 25 = 130"):
             with self.subTest(answer=answer):
                 self.config["reasoning"] = answer
                 self.assertTrue(self.gates()["ok"]["reasoning"])
@@ -106,6 +106,37 @@ class GateAnswerTests(unittest.TestCase):
     def test_tools_gate_accepts_a_reply_that_used_the_result(self):
         self.config["tools"] = "use"
         self.assertTrue(self.gates()["ok"]["tools"])
+
+    def test_select_served_picks_matching_model_from_multi_model_server(self):
+        models = [{"id": "cached/other-model"}, {"id": "Qwen3.8-27B-oQ4e-mtp"}, {"id": "another/model"}]
+        self.assertEqual(lab.select_served(models, {"args": ["--served-model-name", "Qwen3.8-27B-oQ4e-mtp"]}), "Qwen3.8-27B-oQ4e-mtp")
+        self.assertEqual(lab.select_served(models, {"command": ["omlx", "--alias=Qwen3.8-27B-oQ4e-mtp"]}), "Qwen3.8-27B-oQ4e-mtp")
+        self.assertEqual(lab.select_served(models, {"weights": [{"repo": "Jundot/Qwen3.8-27B-oQ4e-mtp", "at": "/models/x"}]}), "Qwen3.8-27B-oQ4e-mtp")
+        self.assertEqual(lab.select_served([{"id": "only-one"}], {}), "only-one")
+        self.assertEqual(lab.select_served(models, {}), "cached/other-model")
+
+    def test_select_served_prefers_served_path_over_cached_drafter_repo(self):
+        # mlx-vlm lists the HF cache; the served model only matches its weights' `at` by suffix,
+        # while the drafter (second weights entry) is in the cache under its exact repo id.
+        launch = {"weights": [
+            {"repo": "mlx-community/Qwen3.8-27B-4bit", "at": "models/Qwen3.8-27B-4bit-10c35caa"},
+            {"repo": "mlx-community/Qwen3.8-27B-MTP-bf16", "at": "models/Qwen3.8-27B-MTP-bf16-9b1e8ab2"}]}
+        models = [{"id": "LiquidAI/LFM3-1.7B-MLX-8bit"}, {"id": "mlx-community/Qwen3.8-27B-MTP-bf16"},
+                  {"id": "models/Qwen3.8-27B-4bit-10c35caa"}]
+        self.assertEqual(lab.select_served(models, launch), "models/Qwen3.8-27B-4bit-10c35caa")
+
+    def test_context_gate_scales_timeout_for_large_windows(self):
+        timeouts = []
+        orig_chat = lab.chat
+
+        def spy_chat(endpoint, model, messages, timeout=3600, **kw):
+            timeouts.append(timeout)
+            return orig_chat(endpoint, model, messages, timeout=timeout, **kw)
+
+        from unittest.mock import patch
+        with patch.object(lab, "chat", side_effect=spy_chat):
+            lab.gates(f"http://127.0.0.1:{self.server.server_port}", {"ctx": 200000})
+        self.assertTrue(any(t > 3600 for t in timeouts), f"expected scaled timeout > 3600, got {timeouts}")
 
 
 if __name__ == "__main__":
