@@ -975,6 +975,17 @@
       "good_for": "Uncensored long-context work with experts in system RAM",
       "logo": "hf",
       "hf": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
+    },
+    "qwen3.5-4b-3d-coder": {
+      "family": "qwen",
+      "name": "Qwen3.5-4B-3D-Coder",
+      "released": "2026-10-25",
+      "reasoning": true,
+      "vision": false,
+      "about": "ccore's Qwen3.5-4B fine-tune that writes complete three.js scenes as single HTML pages.",
+      "good_for": "Generating 3D web scenes fast on small cards",
+      "logo": "qwen",
+      "hf": "ccore/Qwen3.5-4B-3D-Coder"
     }
   },
   "builds": {
@@ -1556,6 +1567,10 @@
     "AtomicChat/Inkling-2-Mini-Uncensored-GGUF@40886ab636cabb4decf4998224f790b462ab048e": {
       "format": "GGUF · AD-Q4_K (experts in RAM)",
       "size_gb": 16.526
+    },
+    "ccore/Qwen3.5-4B-3D-Coder@4b9f05f3a0382725b679c5e32a338b88acaf0064": {
+      "format": "GGUF · Q8_0",
+      "size_gb": 4.482
     }
   }
 }
