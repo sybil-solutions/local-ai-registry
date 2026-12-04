@@ -1,0 +1,76 @@
+23:18:32.503 INFO:     Using config file ~/Projects/exl3-rdna4/qwen4/results/turboderp-3.65bpw-s128-pin0_20261204_230727/matrix_split128_ballast0_dflash2_ngramram.config.yml
+23:18:32.507 INFO:     The 'config.yml' file cannot be found
+23:18:34.111 INFO:     exllamav3 version: 1.6.9
+23:18:34.351 WARNING:  No sampler overrides are configured (sampling.override_preset or inline overrides in the sampling section), so sampling parameters have no fallback values. Requests that omit them run untruncated: temperature 1.0,
+                       top_k 0, top_p 1.0, min_p 0. Set override_preset to safe_defaults unless this is intentional.
+23:18:35.233 INFO:     Using a pinned expert arena for CPU MoE (cpu_moe_pinned_arena).
+23:18:35.234 INFO:     Loading n-gram embeddings into system RAM (ngram_ram).
+23:18:35.236 INFO:     Keeping vision model weights in system RAM (vision_offload).
+23:18:35.239 INFO:     Using draft model: ~/Projects/exl3-rdna4/models/Qwen4-35B-A3B-DFlash2-bf16
+23:18:35.239 INFO:     Draft windows are trimmed to keep speculative rounds within 16 decoding rows (draft_max_rows).
+23:18:35.239 INFO:     Disabling GPU split because one GPU is in use.
+23:18:35.239 INFO:     Context: max_seq_len 261,888 tokens (configured), cache_size 262,144 tokens
+23:18:35.240 INFO:     Recurrent state storage: fp16
+23:18:35.387 INFO:     Using template "qwen4-effort-aliases" for chat completions.
+23:18:35.388 INFO:     Response parsing: tool format qwen3_coder (config), reasoning tags <think> </think> (config)
+23:18:37.669 INFO:     Loading model ~/Projects/exl3-rdna4/models/Qwen4-35B-A3B-EXL3-3.65bpw (single GPU)
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.0.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+Loading vision modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 30/30 0:00:00
+Loading draft modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 8/8   0:00:00
+Loading model modules  ━━╸                                        7%  3/45 0:00:12
+23:18:38.537 INFO:     Model load failed, releasing the partially loaded model.
+23:18:40.325 INFO:     Model unloaded.
+
+Traceback (most recent call last):
+  File "~/Projects/exl3-rdna4/tabby-qwen4/main.py", line 264, in <module>
+    entrypoint()
+  File "~/Projects/exl3-rdna4/tabby-qwen4/main.py", line 260, in entrypoint
+    asyncio.run(entrypoint_async())
+  File "/usr/lib64/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "~/Projects/exl3-rdna4/tabby-qwen4/main.py", line 96, in entrypoint_async
+    await model.load_model(
+  File "~/Projects/exl3-rdna4/tabby-qwen4/common/model.py", line 374, in load_model
+    async for _ in load_model_gen(model_path, **kwargs):
+  File "~/Projects/exl3-rdna4/tabby-qwen4/common/model.py", line 306, in load_model_gen
+    async for module, modules in load_status:
+  File "~/Projects/exl3-rdna4/tabby-qwen4/backends/exllamav3/model.py", line 1213, in load_gen
+    async for value in iterate_in_threadpool(generator):
+  File "~/Projects/exl3-rdna4/tabby-qwen4/common/concurrency.py", line 30, in iterate_in_threadpool
+    yield await asyncio.to_thread(gen_next, generator)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Projects/exl3-rdna4/tabby-qwen4/common/concurrency.py", line 20, in gen_next
+    return next(generator)
+           ^^^^^^^^^^^^^^^
+  File "~/Projects/exl3-rdna4/exllamav3-rocm/.venv-rocm/lib64/python3.12/site-packages/torch/utils/_contextlib.py", line 61, in generator_context
+    response = gen.send(request)
+               ^^^^^^^^^^^^^^^^^
+  File "~/Projects/exl3-rdna4/tabby-qwen4/backends/exllamav3/model.py", line 1355, in load_model_sync
+    for value in self.model.load_gen(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/model/model.py", line 728, in load_gen
+    yield from self._load_autosplit(
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/model/model_ls.py", line 278, in _load_autosplit
+    module.load(load_device, max_chunk_size = max_chunk_size)
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/modules/ple.py", line 335, in load
+    super().load(device, **kwargs)
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/modules/module.py", line 73, in load
+    module.load(device, **kwargs)
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/modules/ngram_embedding.py", line 192, in load
+    table.open(stc, stream_from_disk and not lock, allow_bf16 = not quantized,
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/modules/row_table.py", line 151, in open
+    check_host_memory(rows * t[0].numel() * t.element_size(), what or f"{self.key} held in RAM")
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/util/memory.py", line 631, in check_host_memory
+    raise RuntimeError(
+RuntimeError: n-gram table model.language_model.layers.1.ple.ple_embedding.ngram_embedding held in RAM (--ngram_ram) needs 19836 MiB of host memory, but only 20454 MiB is available and EXL3_HOST_MEM_RESERVE_MB = 2048 MiB is kept free. Lower the amount of data held in host memory (fewer offloaded experts, no --ngram_ram, ...) or set EXL3_HOST_MEM_RESERVE_MB=0 to skip this check.
