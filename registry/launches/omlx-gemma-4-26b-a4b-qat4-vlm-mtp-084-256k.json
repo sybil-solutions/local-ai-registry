@@ -1,0 +1,62 @@
+{
+  "id": "omlx-gemma-4-26b-a4b-qat4-vlm-mtp-084-256k",
+  "kind": "host",
+  "engine": "omlx",
+  "about": "Gemma 4 26B A4B (QAT MLX 4-bit + Google assistant VLM MTP drafter, uncompressed KV, vision on, 256K) on oMLX 0.8.4 Metal",
+  "command": [
+    "omlx",
+    "serve",
+    "--base-path",
+    "runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4",
+    "--model-dir",
+    "runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/model-root",
+    "--no-hf-cache",
+    "--no-cache",
+    "--headless",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18091",
+    "--max-concurrent-requests",
+    "1"
+  ],
+  "install": "Use a Python 3.13 virtual environment on Apple silicon macOS (15 or later)",
+  "pip": [
+    "omlx @ https://github.com/jundot/omlx/releases/download/v0.8.4/omlx-0.8.4-cp313-cp313-macosx_15_0_universal2.whl#sha256=42d5f45c21368d2d1edd5aa843407d545a4188f98dd601284dfe0edca768c230"
+  ],
+  "env": {
+    "HF_HOME": "runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/hf",
+    "HF_HUB_OFFLINE": "1",
+    "OMLX_MARKITDOWN_ENABLED": "false",
+    "OMLX_MARKITDOWN_EXPOSE_MODEL": "false",
+    "PYTHONNOUSERSITE": "1",
+    "XDG_CACHE_HOME": "runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/cache"
+  },
+  "port": 18091,
+  "weights": [
+    {
+      "repo": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit",
+      "revision": "aa5e2e50376f54254d503276ca2222ea8569b95e",
+      "at": "models/round14/gemma-4-26B-A4B-it-QAT-MLX-4bit-aa5e2e50",
+      "layout": "dir",
+      "files": null
+    },
+    {
+      "repo": "google/gemma-4-26B-A4B-it-assistant",
+      "revision": "6e5aaaf4c42b98394530b8fda2e95cadd65c151c",
+      "at": "models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/model_settings.json",
+    "text": "{\n  \"version\": 3,\n  \"models\": {\n    \"gemma-4-26B-A4B-it-QAT-MLX-4bit\": {\n      \"max_context_window\": 262144,\n      \"max_tokens\": 262144,\n      \"enable_thinking\": true,\n      \"thinking_budget_enabled\": false,\n      \"turboquant_kv_enabled\": false,\n      \"a8_prefill_enabled\": false,\n      \"mtp_enabled\": false,\n      \"dflash_enabled\": false,\n      \"vlm_mtp_enabled\": true,\n      \"vlm_mtp_draft_model\": \"models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4\",\n      \"is_pinned\": true,\n      \"is_default\": true\n    }\n  }\n}\n"
+  },
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "variant": "qat4-vlm-mtp",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
+}

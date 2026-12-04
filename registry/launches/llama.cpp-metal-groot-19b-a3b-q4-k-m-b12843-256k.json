@@ -1,0 +1,63 @@
+{
+  "id": "llama.cpp-metal-groot-19b-a3b-q4-k-m-b12843-256k",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "Groot-19B-A3B (Q4_K_M, f16 KV, 256K, --poll 0) on llama.cpp b12843 Metal",
+  "command": [
+    "llama-b12843/llama-server",
+    "-m",
+    "models/round10/groot-19b-a3b/Groot-19B-A3B-261023-Q4_K_M.gguf",
+    "-c",
+    "262144",
+    "-np",
+    "1",
+    "-fit",
+    "off",
+    "-fa",
+    "on",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "-ngl",
+    "999",
+    "-b",
+    "4096",
+    "-ub",
+    "2048",
+    "--no-mmproj",
+    "--poll",
+    "0",
+    "--jinja",
+    "--reasoning-format",
+    "deepseek",
+    "--alias",
+    "Groot-19B-A3B",
+    "--metrics",
+    "--no-ui",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18094"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b12843/llama-b12843-bin-macos-arm64.tar.gz",
+  "env": {},
+  "port": 18094,
+  "weights": [
+    {
+      "repo": "GrootTeam/Groot-19B-A3B-261023-GGUF",
+      "revision": "2fa1ec958e3bbf7312cf0af97802ff26bfdc5260",
+      "at": "models/round10/groot-19b-a3b",
+      "layout": "dir",
+      "files": [
+        "Groot-19B-A3B-261023-Q4_K_M.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "variant": "q4-k-m-b12843",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
+}

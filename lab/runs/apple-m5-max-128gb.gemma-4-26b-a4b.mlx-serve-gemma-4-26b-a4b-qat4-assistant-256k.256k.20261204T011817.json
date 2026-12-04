@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "gemma-4-26b-a4b",
+  "weights": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit@aa5e2e50376f54254d503276ca2222ea8569b95e",
+  "engine": "mlx-serve-gemma-4-26b-a4b-qat4-assistant-256k@06e16355135e",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "986bab2df668d7a0c6ed6e6b2a8457bc058e5ec904d815ff17feeeffb95fe42b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 126.3,
+  "prefill": 982,
+  "served": "gemma-4-26B-A4B-it-QAT-MLX-4bit-aa5e2e50"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 775,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_8XR5Gqr-Z-D9nIFrAyrHYtD9",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris is currently 17°C and overcast. The code is 0aa6b3ba.",
+   "code": "0aa6b3ba",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 431
+  },
+  "context": {
+   "prompt_tokens": 213576,
+   "seconds": 217.5,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 15.9,
+   "tokens_in_window": 2008,
+   "tokens_total": 2008,
+   "seconds_total": 16.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 982,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "2308533cf133825b26d8103d94c0f150682dd903049cc4de840ce04366c807b7"
+}
