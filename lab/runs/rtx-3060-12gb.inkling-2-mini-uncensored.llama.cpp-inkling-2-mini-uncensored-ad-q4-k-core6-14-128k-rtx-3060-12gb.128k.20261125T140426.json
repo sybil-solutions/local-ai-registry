@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini-uncensored",
+  "weights": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF@40886ab636cabb4decf4998224f790b462ab048e",
+  "engine": "llama.cpp-inkling-2-mini-uncensored-ad-q4-k-core6-14-128k-rtx-3060-12gb@f46a7938f84a",
+  "set": {},
+  "card": "rtx-3060-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 3060"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-25",
+  "on": "owner",
+  "gpu": "RTX 3060",
+  "launch_sha256": "dd136eeaa99cd32dd3ef724d9eed81179df56d73da001ccc72d79fb1e41b5f67",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 25.1,
+  "prefill": 60,
+  "served": "/models/Inkling-2-Mini-Uncensored-AD-Q4_K.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 149,
+   "content": "391"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "49DJiDO3TtJCZbXvS492xEjprv8F8W4E"
+    }
+   ],
+   "reply": "Paris right now: overcast, 17°C. Code: 7bc5b849",
+   "code": "7bc5b849",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 486
+  },
+  "context": {
+   "prompt_tokens": 91890,
+   "seconds": 1521.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 753,
+   "tokens_total": 1229,
+   "seconds_total": 50.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 60,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

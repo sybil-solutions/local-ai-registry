@@ -964,6 +964,17 @@
       "aa": {
         "of": "qwen3.5-9b"
       }
+    },
+    "inkling-2-mini-uncensored": {
+      "family": "inkling",
+      "name": "Inkling-2-Mini Uncensored",
+      "released": "2026-11-20",
+      "reasoning": true,
+      "vision": true,
+      "about": "AtomicChat's uncensored Inkling-2-Mini (Thinking Machines' 26B looped MoE), baked into their AD-Q4_K GGUF.",
+      "good_for": "Uncensored long-context work with experts in system RAM",
+      "logo": "hf",
+      "hf": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
     }
   },
   "builds": {
@@ -1541,6 +1552,10 @@
     "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash@0949a2eb7152ec6fda1a91ff9302aecbcd464fbf": {
       "format": "GGUF · BF16 (DFlash drafter)",
       "size_gb": 0.737
+    },
+    "AtomicChat/Inkling-2-Mini-Uncensored-GGUF@40886ab636cabb4decf4998224f790b462ab048e": {
+      "format": "GGUF · AD-Q4_K (experts in RAM)",
+      "size_gb": 16.526
     }
   }
 }
