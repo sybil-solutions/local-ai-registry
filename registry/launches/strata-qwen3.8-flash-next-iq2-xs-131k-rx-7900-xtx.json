@@ -1,0 +1,41 @@
+{
+ "id": "strata-qwen3.8-flash-next-iq2-xs-131k-rx-7900-xtx",
+ "kind": "host",
+ "engine": "strata",
+ "about": "Qwen3.8-Flash-Next (ISTA-DASLab GSQ-RCO IQ2_XS, 68 GB) on one 24 GB RX 7900 XTX with 30 GB of RAM, through Strata 0.1.72 (github.com/Niko1221/Strata). The 28.8 GB n-gram/PLE table is read unbuffered from the NVMe (--ple-io direct, ~34k rows/s), a 12 GiB page-locked expert complement lives in RAM beside the GPU expert cache (auto-sized from the free VRAM, ~12.4k of 24.6k expert pairs in VRAM), the rest is read through the page cache; int8 KV (1.55 GiB at 128K) in VRAM; DFlash2 speculative decoding; adaptive expert swaps off (they cost 60-140 s of amdgpu KFD queue evictions on this host). 131,072-token context, one session.",
+ "command": [
+  "sh",
+  "serve-strata-qwen38-iq2xs.sh"
+ ],
+ "install": "Install Strata Terminal 0.2.24 (Control 0.1.72) from its signed release, then select the engine component with `strata components use 0.1.72 --family qwen` (the plain version resolves to 0.1.72-linux-x86_64-hip-rx7900 for the Qwen models; the bare folder name is ambiguous once the Inkling shape engine is installed, and the switch is refused while a model runs, so run it before starting). engine/strata sha256 9ecf6209dabf7e5487b3bb5917b4ad7c640588c73a36dc4926826df4ee945d57; built from source f-amd-vision de049c2208cb for gfx1100/gfx1101/gfx1102, ROCm 7.2.4 on the owner machine. The Terminal carries its own Python, so there are no pip packages to install. The model data comes from `strata install --family qwen --model IQ2_XS --context 131072 --vision no --data-dir ~/models/strata-data --yes --no-start`: it downloads the two pinned GGUF shards (39,225,954,592 and 28,800,138,432 bytes, verified against the revision's file sizes), builds the native IQ pack, and fetches the MTP draft layer and the DFlash2 drafter.",
+ "config": {
+  "at": "serve-strata-qwen38-iq2xs.sh",
+  "text": "#!/bin/sh\n# Starts Strata for Qwen3.8-Flash-Next (ISTA-DASLab GSQ-RCO IQ2_XS) on one RX 7900 XTX (gfx1100), 131,072-token context.\n#\n# Expects:\n#   - Strata Terminal 0.2.24 (Control 0.1.72) at $STRATA_HOME (default ~/.local/share/strata) with the engine\n#     component 0.1.72-linux-x86_64-hip-rx7900 selected (`strata components use 0.1.72-linux-x86_64-hip-rx7900`),\n#   - the model data in $DATA_DIR (default ~/models/strata-data), as\n#       strata install --family qwen --model IQ2_XS --context 131072 --vision no \\\n#           --data-dir ~/models/strata-data --yes --no-start\n#     lays it out:\n#       models/IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf\n#       models/IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00002-of-00002.gguf   (28.8 GB n-gram/PLE shard)\n#       packs/iq2_xs/                                                          (native IQ pack)\n#       mtp/rt/                                                                (MTP draft layer)\n#       dflash2/qwen3.8-flash-next-dflash2.q4_0-selq4.pack                     (DFlash2 drafter)\n#\n# Serving shape: 131,072-token context, one session; the 28.8 GB n-gram table read unbuffered from the NVMe\n# (--ple-io direct); a 12 GiB page-locked expert complement in RAM plus the GPU expert cache (auto-sized from the\n# free VRAM); int8 KV in VRAM; DFlash2 speculative decoding; adaptive expert swaps off; 1 GiB VRAM reserve; port 8082.\nset -eu\n\nSTRATA_HOME=\"${STRATA_HOME:-$HOME/.local/share/strata}\"\nSTRATA=\"$STRATA_HOME/terminal/current/bin/strata\"\nDATA_DIR=\"${DATA_DIR:-$HOME/models/strata-data}\"\nPORT=\"${PORT:-8082}\"\nCTX=\"${CTX:-131072}\"\nRAM_GIB=\"${RAM_GIB:-12}\"\nPROFILE=\"${PROFILE:-qwen38-fn-iq2xs}\"\n\n[ -x \"$STRATA\" ] || { echo \"Strata Terminal not found at $STRATA\" >&2; exit 1; }\n[ -d \"$DATA_DIR/packs/iq2_xs\" ] || { echo \"native pack not found in $DATA_DIR/packs/iq2_xs\" >&2; exit 1; }\n[ -d \"$DATA_DIR/mtp/rt\" ] || { echo \"MTP draft layer not found in $DATA_DIR/mtp/rt\" >&2; exit 1; }\n\n# setup writes models/IQ2_XS/*.gguf; a snapshot_download of the pinned revision keeps the repo's IQ2_XS/ folder\nSHARDS=\"$DATA_DIR/models/IQ2_XS\"\n[ -f \"$SHARDS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf\" ] || SHARDS=\"$DATA_DIR/models/IQ2_XS/IQ2_XS\"\n[ -f \"$SHARDS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf\" ] || {\n    echo \"IQ2_XS shards not found under $DATA_DIR/models/IQ2_XS\" >&2; exit 1; }\n\n# the expert profile the cache fill ranks by ships with the Control component\nPROFILE_BIN=\"$(ls -1 \"$STRATA_HOME\"/components/control/*/data/expert-profile.bin 2>/dev/null | tail -1 || true)\"\n[ -n \"$PROFILE_BIN\" ] || { echo \"expert-profile.bin not found under $STRATA_HOME/components/control\" >&2; exit 1; }\n\npython3 - \"$DATA_DIR\" \"$SHARDS\" \"$PROFILE_BIN\" \"$CTX\" \"$PORT\" \"$RAM_GIB\" <<'PY' > \"$PWD/run-config.json\"\nimport json\nimport os\nimport sys\n\ndata, shards, profile, ctx, port, ram = sys.argv[1:7]\nargs = [\n    \"--pack\", os.path.join(data, \"packs/iq2_xs\"),\n    \"--native\", os.path.join(shards, \"Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf\"),\n    \"--ple-gguf\", os.path.join(shards, \"Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00002-of-00002.gguf\"),\n    \"--ple-io\", \"direct\",\n    \"--expert-profile\", profile,\n    \"--resident-budget-gib\", ram,\n    \"--expert-cache\", \"auto\",\n    \"--prefill\", \"4096\",\n    \"--mtp\", os.path.join(data, \"mtp/rt\"),\n    \"--max-context\", ctx,\n    \"--kv\", \"int8\",\n    \"--adapt-every\", \"0\",\n    \"--conversation-cache-mib\", \"1024\",\n    \"--vram-reserve-mib\", \"1024\",\n    \"--spec\", \"4\",\n    \"--spec-min-p\", \"0.5\",\n]\nconfig = {\n    \"exe\": \"component:strata-engine\",\n    \"args\": args,\n    \"env\": {},\n    \"cwd\": data,\n    \"tokenizer\": os.path.join(data, \"packs/iq2_xs/tokenizer\"),\n    \"model_name\": \"qwen3.8-flash-next-iq2xs\",\n    \"arch\": \"qwen4exp\",\n    \"log\": os.path.join(data, \"qwen38-fn-iq2xs.log\"),\n    \"lib_dirs\": [],\n    \"port\": int(port),\n    \"drafting\": \"auto\",\n    \"parallel\": 1,\n    \"backend\": \"hip\",\n    \"gpu\": 0,\n    \"host\": \"127.0.0.1\",\n    \"gpus_asked\": True,\n}\nprint(json.dumps(config, indent=1))\nPY\n\n\"$STRATA\" profile create \"$PROFILE\" --from-config \"$PWD/run-config.json\" >/dev/null 2>&1 \\\n    || \"$STRATA\" profile use-config \"$PROFILE\" --from-config \"$PWD/run-config.json\" >/dev/null\nexec \"$STRATA\" runtime start --profile \"$PROFILE\" --wait 900\n",
+  "sha256": "2445ee705f66a8c13b705565790abf7ef7cd1589aa904846dac8fc33f1f02562"
+ },
+ "env": {},
+ "port": 8082,
+ "weights": [
+  {
+   "repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+   "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+   "at": "models/IQ2_XS",
+   "layout": "dir",
+   "files": [
+    "IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00001-of-00002.gguf",
+    "IQ2_XS/Qwen3.8-Flash-Next-GSQ-RCO-IQ2_XS-00002-of-00002.gguf"
+   ]
+  }
+ ],
+ "ctx": 131072,
+ "seqs": 1,
+ "vision": false,
+ "backend": "amd",
+ "source": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF/tree/ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+ "needs": {
+  "host_ram_gb": 16,
+  "disk_gb": 75,
+  "fast_storage": "nvme"
+ },
+ "setup": "Needs: one 24 GB AMD card (gfx1100 build), 16 GB of free RAM (measured: MemAvailable fell 15.31 GB from before the start to its lowest point during the gates - the page-locked 12 GiB expert complement, the engine's own buffers and the page cache for the experts it does not hold), ~75 GB on a local NVMe SSD (68 GB GGUF shards + native IQ pack + MTP layer + DFlash2 drafter), and the host settings below. Measured peak VRAM 23,555 MiB of the card's 24,576 MiB. Run `sh serve-strata-qwen38-iq2xs.sh`: it writes run-config.json, registers the profile qwen38-fn-iq2xs and starts the server on 127.0.0.1:8082. Host settings: without `memlock unlimited`, `vm.compaction_proactiveness=0`, `vm.compact_unevictable_allowed=0` and `transparent_hugepage=madvise` / `khugepaged/defrag=0` the same host measured 60-140 s of amdgpu KFD queue evictions per long prompt (the CPU-mapped expert pages get migrated); with them the same prompt finished with under 1 s. They are not part of the launch because they change the host, not the recipe."
+}
