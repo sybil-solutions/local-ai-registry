@@ -1,0 +1,164 @@
+TMPDIR=<workdir>/omlx/state/glm-offload94-mtp6-aggr-128k/tmp XDG_CACHE_HOME=<workdir>/omlx/state/glm-offload94-mtp6-aggr-128k/cache HF_HOME=<workdir>/omlx/state/glm-offload94-mtp6-aggr-128k/hf HF_HUB_OFFLINE=1 OMLX_MARKITDOWN_ENABLED=false OMLX_MARKITDOWN_EXPOSE_MODEL=false PYTHONNOUSERSITE=1 <workdir>/omlx/venv/bin/omlx serve --base-path <workdir>/omlx/state/glm-offload94-mtp6-aggr-128k --model-dir <workdir>/models/glm --no-hf-cache --no-cache --headless --host 127.0.0.1 --port 18080 --max-concurrent-requests 1 --memory-guard aggressive
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-03 17:31:12,783 - omlx.settings - INFO - Saved settings to <workdir>/omlx/state/glm-offload94-mtp6-aggr-128k/settings.json
+INFO:     Uvicorn running on http://127.0.0.1:18080 (Press CTRL+C to quit)
+2026-12-03 17:31:13,368 - omlx.scheduler - INFO - ChunkedKVCache patch: methods already present upstream, skipped: size
+2026-12-03 17:31:14,674 - omlx.server - INFO - Headless mode: serving the API without the web UI
+2026-12-03 17:31:14,680 - omlx.server - INFO - CORS origins: ['*']
+2026-12-03 17:31:14,680 - omlx.model_settings - INFO - Loaded settings for 1 models
+2026-12-03 17:31:14,692 - omlx.model_discovery - INFO - glm5_next detected as mlx-vlm native text model
+2026-12-03 17:31:14,696 - omlx.model_discovery - INFO - Discovered model: GLM-5.3-Flash-oQ2e-mtp (type: vlm, engine: vlm, size: 107.86GB, text-only: 106.76GB)
+2026-12-03 17:31:14,696 - omlx.engine_pool - INFO - Pinned model: GLM-5.3-Flash-oQ2e-mtp
+2026-12-03 17:31:14,696 - omlx.engine_pool - INFO - Discovered 1 models
+2026-12-03 17:31:14,696 - omlx.server_metrics - INFO - Loaded all-time stats from <workdir>/omlx/state/glm-offload94-mtp6-aggr-128k/stats.json
+2026-12-03 17:31:14,707 - omlx.server - INFO - Server initialized with 1 models
+2026-12-03 17:31:14,707 - omlx.server - INFO - Default model: GLM-5.3-Flash-oQ2e-mtp
+2026-12-03 17:31:14,707 - omlx.server - INFO - Memory guard tier: aggressive (guard on)
+2026-12-03 17:31:14,708 - omlx.server - INFO - Default max tokens: 32768
+2026-12-03 17:31:14,708 - omlx.server - INFO - HF Downloader initialized
+2026-12-03 17:31:14,708 - omlx.server - INFO - ModelScope SDK not installed, MS downloader disabled
+2026-12-03 17:31:14,724 - omlx.server - INFO - oQ Quantizer initialized
+2026-12-03 17:31:14,731 - omlx.server - INFO - HF Uploader initialized
+INFO:     Started server process [47401]
+INFO:     Waiting for application startup.
+2026-12-03 17:31:14,753 - omlx.cluster.worker_shim - INFO - Published ~/.omlx/bin/omlx-cluster-python -> <workdir>/omlx/venv/bin/python
+2026-12-03 17:31:14,771 - omlx.process_memory_enforcer - WARNING - Metal cap (107.5GB, Apple max_recommended_working_set_size) is below the oMLX static ceiling (125.4GB); leaving Apple's default Metal cap active because iogpu.wired_limit_mb is unset. Raise it with: sudo sysctl iogpu.wired_limit_mb=124518
+2026-12-03 17:31:14,771 - omlx.process_memory_enforcer - INFO - Process memory enforcer started (tier=aggressive, ceiling=107.7GB, interval=1.0s)
+2026-12-03 17:31:14,776 - omlx.engine_pool - INFO - Preloading pinned model: GLM-5.3-Flash-oQ2e-mtp
+2026-12-03 17:31:14,782 - omlx.engine_pool - INFO - Admitting 'GLM-5.3-Flash-oQ2e-mtp' above the admission soft target with no idle model left to evict (102.93GB > 102.32GB, ceiling 107.70GB)
+2026-12-03 17:31:14,782 - omlx.engine_pool - INFO - Loading model: GLM-5.3-Flash-oQ2e-mtp
+INFO:     Application startup complete.
+2026-12-03 17:31:14,801 - omlx.utils.model_loading - INFO - M5 sorted gather_qmm reroute installed (issue #2267)
+2026-12-03 17:31:14,807 - omlx.patches.deepseek_v4 - INFO - PoolingCache / BatchPoolingCache injected into mlx_lm.models.cache
+2026-12-03 17:31:14,807 - omlx.patches.deepseek_v4 - INFO - PoolingCacheHandler + BatchPoolingCacheHandler registered
+2026-12-03 17:31:14,845 - omlx.patches.mlx_vlm_glm5_next_compat - INFO - GLM-5.3 mlx-vlm compatibility patch applied
+2026-12-03 17:31:14,854 - omlx.utils.model_loading - INFO - GLM-5.3 mlx-vlm compatibility patch applied for <workdir>/models/glm/GLM-5.3-Flash-oQ2e-mtp
+2026-12-03 17:31:14,861 - omlx.patches.mlx_lm_mtp.qwen35_model - INFO - Qwen3.5/3.6 MTP model patch applied (PR 990)
+2026-12-03 17:31:14,863 - omlx.patches.mlx_lm_mtp.nemotron_h_chain - INFO - nemotron_h MTP chain patch applied (depth-k drafting, sequential fused verify, replay-free rollback)
+2026-12-03 17:31:14,863 - omlx.patches.qwen35_verify_qmm - INFO - MTP verify qmm patch applied (rows 2..6 split-K, 7..8 sg8, 9..24 mma)
+2026-12-03 17:31:14,864 - omlx.utils.model_loading - INFO - Speculative backend selected for <workdir>/models/glm/GLM-5.3-Flash-oQ2e-mtp: Lightning MTP (model_type=glm5_next, active)
+2026-12-03 17:31:14,868 - omlx.patches.mlx_vlm_mtp.qwen35_vlm_model - INFO - Patched mlx_vlm.models.qwen3_5.Model.sanitize for MTP
+2026-12-03 17:31:14,871 - omlx.patches.mlx_vlm_mtp.qwen35_moe_vlm_model - INFO - Patched mlx_vlm.models.qwen3_5_moe.Model.sanitize for MTP
+2026-12-03 17:31:14,875 - omlx.patches.mlx_vlm_inkling_compat - INFO - Inkling mlx-vlm compatibility patch applied
+2026-12-03 17:31:14,875 - omlx.utils.model_loading - INFO - mlx-vlm MTP sanitize patch applied for <workdir>/models/glm/GLM-5.3-Flash-oQ2e-mtp
+2026-12-03 17:31:14,876 - omlx.patches.mlx_vlm_mtp.glm5_next_vlm_runtime - INFO - mlx-vlm GLM-5.3 (glm5_next) runtime MTP patch applied
+2026-12-03 17:31:14,876 - omlx.utils.model_loading - INFO - mlx-vlm runtime MTP patch applied for <workdir>/models/glm/GLM-5.3-Flash-oQ2e-mtp
+2026-12-03 17:31:14,891 - omlx.engine.vlm - INFO - glm5_next pre-quantization sanitize active for GLM-5.3-Flash-oQ2e-mtp
+2026-12-03 17:31:14,922 - omlx.patches.mlx_vlm_mtp.glm5_next_vlm_runtime - INFO - glm5_next sanitize: preserved 59 pre-converted mtp.* tensors
+2026-12-03 17:31:14,923 - omlx.patches.mlx_vlm_mtp.glm5_next_vlm_runtime - INFO - glm5_next sanitize: no nextn MTP layer in checkpoint
+2026-12-03 17:31:14,949 - omlx.patches.mlx_vlm_mtp.glm5_next_vlm_runtime - INFO - glm5_next sanitize: preserved 59 pre-converted mtp.* tensors
+2026-12-03 17:31:14,949 - omlx.patches.mlx_vlm_mtp.glm5_next_vlm_runtime - INFO - glm5_next sanitize: no nextn MTP layer in checkpoint
+2026-12-03 17:31:15,634 - omlx.patches.deepseek_v4.moe_offload - INFO - deepseek_v4 moe expert offload: wrapped 42 layers at 94.0% residency (expert tables: 95.13 GB total, 89.51 GB resident), draft head resident
+2026-12-03 17:31:19,204 - omlx.engine.vlm - INFO - moe expert offload active (42 layers): skipping gate/up fusion on the VLM path
+2026-12-03 17:31:19,208 - omlx.engine.vlm - INFO - Vision feature cache enabled (SSD: disabled)
+2026-12-03 17:31:19,579 - omlx.scheduler - INFO - Loaded 2 additional EOS token(s) from generation_config.json: {154827, 154829}
+2026-12-03 17:31:19,585 - omlx.scheduler - INFO - Decode KV cache materialization interval set to 256 tokens
+2026-12-03 17:31:19,585 - omlx.memory_monitor - INFO - MemoryMonitor initialized (estimator-only, eviction disabled)
+2026-12-03 17:31:19,595 - omlx.scheduler - INFO - oMLX cache disabled (mlx-lm BatchGenerator manages KV internally)
+2026-12-03 17:31:19,597 - omlx.engine_core - INFO - Engine started
+2026-12-03 17:31:19,598 - omlx.patches.sdpa256_attention - INFO - sdpa256 attention patch applied (head_dim=256 prefill, kv_len>=8192, always force bounded for qualifying calls (#2025))
+2026-12-03 17:31:19,598 - omlx.patches.qwen35_fa256_attention - INFO - Qwen FA-256 steel patch skipped: NAX GPU, MLX native fused SDPA is faster
+2026-12-03 17:31:19,600 - omlx.patches.qwen35_gdn_prework - INFO - mlx-vlm Qwen3.5 GDN q/k normalization follows mlx-lm normalize_qk
+2026-12-03 17:31:19,600 - omlx.patches.qwen35_gdn_verify_fused - INFO - GDN verify replay commit patch applied
+2026-12-03 17:31:19,600 - omlx.patches.qwen35_gdn_prework - INFO - Qwen fused GDN prework patch applied
+2026-12-03 17:31:19,601 - omlx.patches.qwen35_verify_sdpa_split - INFO - Qwen3.5/3.6 verify-width causal vector attention patch applied
+2026-12-03 17:31:19,601 - omlx.patches.qwen35_gdn_chunked - INFO - Qwen3.5/3.6 GDN prefill kernel patch applied (Metal, impl=pipelined, min_t=64)
+2026-12-03 17:31:19,601 - omlx.patches.qwen35_q4_mlp - INFO - Qwen quantized MLP prefill patch applied (variant=8, min_tokens=2048, q8_min_tokens=16384)
+2026-12-03 17:31:19,603 - omlx.patches.qwen35_moe_router - INFO - Qwen MoE fused router top-k patch applied
+2026-12-03 17:31:19,603 - omlx.patches.qwen35_moe_routed_decode - INFO - Qwen MoE fused routed-expert decode patch applied
+2026-12-03 17:31:19,604 - omlx.patches.qwen35_moe_weighted_sum - INFO - Qwen3.5/3.6 MoE weighted-sum patch applied (min_tokens=1024)
+2026-12-03 17:31:19,605 - omlx.patches.qwen35_ragged_decode - INFO - qwen3_5 ragged decode threadgroup fallback patch applied
+2026-12-03 17:31:19,605 - omlx.patches.qwen35_padded_row_attention - INFO - qwen3_5 padded-row attention patch applied
+2026-12-03 17:31:19,605 - omlx.patches.qwen35_deferred_realign - INFO - qwen3_5 deferred ragged-rollback realignment patch applied
+2026-12-03 17:31:19,632 - omlx.engine.vlm - INFO - VLM tool calling enabled: parser=glm47
+2026-12-03 17:31:19,634 - omlx.engine.vlm - INFO - VLMBatchedEngine loaded: <workdir>/models/glm/GLM-5.3-Flash-oQ2e-mtp
+2026-12-03 17:31:19,635 - omlx.engine_pool - INFO - Loaded model: GLM-5.3-Flash-oQ2e-mtp (actual: 97.65GB, local estimate: 102.63GB, full model: 107.86GB, total: 102.63GB)
+2026-12-03 17:31:26,970 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP path activated for uid=0 (model has mtp_forward, batch=1, primed=20)
+2026-12-03 17:31:48,160 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP[0] finish=stop tokens=505 cycles=262 tok/cycle=1.93 accept=241/292 (82.5%) depth[d1=226/258,d2=10/21,d3=4/10,d4=1/2,d5=0/1,d6=0/0] d0=4 emits[init=2,draft=241,bonus=211,verify=51] timing[backbone=20529.3ms mtp=331.5ms sample=9.2ms cache=39.0ms]
+2026-12-03 17:31:48,162 - omlx.scheduler - INFO - MoE offload: request=f07dd8be-e119-46dc-8ece-5246e07e6260 hit_rate=94.3% hits=160838 misses=9653 fetched=75914.3 MB prompt=20 output=504
+2026-12-03 17:31:48,162 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/1
+2026-12-03 17:31:48,164 - omlx.server - INFO - Chat completion: model=GLM-5.3-Flash-oQ2e-mtp, 504 tokens in 28.51s (17.7 tok/s), prompt: 20, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-03 17:31:49,189 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP path activated for uid=1 (model has mtp_forward, batch=1, primed=57)
+2026-12-03 17:31:50,941 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP[1] finish=stop tokens=60 cycles=20 tok/cycle=3.00 accept=38/46 (82.6%) depth[d1=16/17,d2=11/15,d3=9/10,d4=2/2,d5=0/2,d6=0/0] d0=3 emits[init=2,draft=38,bonus=12,verify=8] timing[backbone=1631.5ms mtp=84.3ms sample=1.0ms cache=6.5ms]
+2026-12-03 17:31:50,942 - omlx.scheduler - INFO - MoE offload: request=d437d972-e8ac-4de7-a9de-110e249e2c22 hit_rate=96.2% hits=24875 misses=982 fetched=7722.8 MB prompt=57 output=59
+2026-12-03 17:31:50,942 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/2
+2026-12-03 17:31:50,943 - omlx.server - INFO - Chat completion: model=GLM-5.3-Flash-oQ2e-mtp, 59 tokens in 2.77s (21.3 tok/s), prompt: 57, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-03 17:31:50,953 - omlx.patches.glm53_kda_prework - INFO - GLM-5.3 fused KDA prefill prework and norm-gate engaged
+2026-12-03 17:31:52,261 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP path activated for uid=2 (model has mtp_forward, batch=1, primed=178)
+2026-12-03 17:31:54,106 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP[2] finish=stop tokens=65 cycles=25 tok/cycle=2.60 accept=38/47 (80.9%) depth[d1=21/22,d2=15/20,d3=2/4,d4=0/1,d5=0/0,d6=0/0] d0=3 emits[init=2,draft=38,bonus=16,verify=9] timing[backbone=1749.0ms mtp=63.4ms sample=0.9ms cache=7.7ms]
+2026-12-03 17:31:54,106 - omlx.scheduler - INFO - MoE offload: request=05354cb8-4159-4962-9b6e-c10a7d15b46a hit_rate=96.6% hits=30545 misses=1091 fetched=8580.0 MB prompt=178 output=64
+2026-12-03 17:31:54,107 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/3
+2026-12-03 17:31:54,107 - omlx.server - INFO - Chat completion: model=GLM-5.3-Flash-oQ2e-mtp, 64 tokens in 3.16s (20.3 tok/s), prompt: 178, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-03 17:31:54,888 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP path activated for uid=3 (model has mtp_forward, batch=1, primed=225)
+2026-12-03 17:31:57,294 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP[3] finish=stop tokens=94 cycles=32 tok/cycle=2.94 accept=60/79 (75.9%) depth[d1=28/29,d2=21/28,d3=10/21,d4=1/1,d5=0/0,d6=0/0] d0=3 emits[init=2,draft=60,bonus=13,verify=19] timing[backbone=2220.9ms mtp=141.8ms sample=1.4ms cache=13.4ms]
+2026-12-03 17:31:57,295 - omlx.scheduler - INFO - MoE offload: request=e344c9f7-58f1-412c-bfd6-ce26a8836273 hit_rate=99.2% hits=42845 misses=341 fetched=2681.7 MB prompt=225 output=93
+2026-12-03 17:31:57,295 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.2ms/4
+2026-12-03 17:31:57,295 - omlx.server - INFO - Chat completion: model=GLM-5.3-Flash-oQ2e-mtp, 93 tokens in 3.19s (29.2 tok/s), prompt: 225, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-03 17:31:57,432 - omlx.scheduler - INFO - Request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 needs prefill headroom before throttling (reason=adaptive_prefill_throttle, current=98.77GB, predicted=12.71GB, target=105.07GB)
+2026-12-03 17:31:57,432 - omlx.scheduler - INFO - Paused request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 for prefill LRU eviction (reason=adaptive_prefill_throttle)
+2026-12-03 17:31:57,433 - omlx.engine_core - INFO - Running prefill LRU eviction for request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80
+2026-12-03 17:31:57,474 - omlx.engine_pool - INFO - Reclaimed 384.00KB of pooled Metal buffers for prefill request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 (no idle model to evict)
+2026-12-03 17:31:57,478 - omlx.engine_pool - INFO - No ANE prefill slices to release on 'GLM-5.3-Flash-oQ2e-mtp' for request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80
+2026-12-03 17:31:57,478 - omlx.engine_pool - INFO - [prefill-eviction] request=027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 retry=1 reason=adaptive_prefill_throttle action=release_ane outcome=insufficient_headroom recurring=False mx_active=97.79GB phys_footprint=98.77GB hot_cache=0.00GB model_memory=102.63GB predicted=12.71GB target=105.07GB evicted=0
+2026-12-03 17:31:57,478 - omlx.engine_core - INFO - No idle model evicted for request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80; scheduler will fall back to throttling
+2026-12-03 17:31:57,480 - omlx.scheduler - INFO - Request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 needs prefill headroom before throttling (reason=adaptive_prefill_throttle, current=98.77GB, predicted=12.71GB, target=105.07GB)
+2026-12-03 17:31:57,480 - omlx.scheduler - INFO - Paused request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 for prefill LRU eviction (reason=adaptive_prefill_throttle)
+2026-12-03 17:31:57,480 - omlx.engine_core - INFO - Running prefill LRU eviction for request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80
+2026-12-03 17:31:57,484 - omlx.engine_pool - INFO - No ANE prefill slices to release on 'GLM-5.3-Flash-oQ2e-mtp' for request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80
+2026-12-03 17:31:57,522 - omlx.engine_pool - INFO - Reclaimed 368.00KB of pooled Metal buffers for prefill request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 (no idle model to evict)
+2026-12-03 17:31:57,522 - omlx.engine_pool - INFO - [prefill-eviction] request=027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 retry=2 reason=adaptive_prefill_throttle action=release_ane outcome=insufficient_headroom recurring=True mx_active=97.79GB phys_footprint=98.77GB hot_cache=0.00GB model_memory=102.63GB predicted=12.71GB target=105.07GB evicted=0
+2026-12-03 17:31:57,522 - omlx.engine_core - INFO - No idle model evicted for request 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80; scheduler will fall back to throttling
+2026-12-03 17:31:57,524 - omlx.scheduler - INFO - Prefill throttled for 027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80: chunk 4096 -> 4064 (usage 98.77GB vs sizing target 105.07GB, metal_cap ceiling 108.32GB, per_token=3252.7KB, floor=32). Prefill runs slower until usage drops. Raise kernel iogpu.wired_limit_mb in Terminal (currently caps Metal at 107.52 GB), or reduce context length.
+2026-12-03 17:31:57,524 - omlx.custom_kernels.quant_matmul.fast - INFO - Affine qmm NAX dispatch enabled (nax_variant=0)
+2026-12-03 17:32:04,133 - omlx.scheduler - INFO - Reserved prefill capacity for 93437 tokens across 22 caches (+1.00GB)
+2026-12-03 17:34:25,283 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP path activated for uid=4 (model has mtp_forward, batch=1, primed=93437)
+2026-12-03 17:34:28,353 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP[4] finish=stop tokens=90 cycles=39 tok/cycle=2.31 accept=47/66 (71.2%) depth[d1=29/35,d2=18/28,d3=0/3,d4=0/0,d5=0/0,d6=0/0] d0=3 copy=2/7 in 1 emits[init=2,draft=49,bonus=19,verify=20] timing[backbone=2897.5ms mtp=121.5ms sample=1.6ms cache=13.4ms]
+2026-12-03 17:34:28,354 - omlx.scheduler - INFO - MoE offload: request=027bcc3f-7b44-412a-b0ba-7bb4dd3a3e80 hit_rate=99.5% hits=824614 misses=3811 fetched=29970.9 MB prompt=93437 output=89
+2026-12-03 17:34:28,354 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.2ms/5
+2026-12-03 17:34:28,355 - omlx.server - INFO - Chat completion: model=GLM-5.3-Flash-oQ2e-mtp, 89 tokens in 151.00s (0.6 tok/s), prompt: 93437, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-03 17:34:28,787 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP path activated for uid=5 (model has mtp_forward, batch=1, primed=25)
+2026-12-03 17:43:20,143 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP[5] finish=stop tokens=23179 cycles=7019 tok/cycle=3.30 accept=11824/14863 (79.6%) depth[d1=5315/6234,d2=3819/4956,d3=2043/2662,d4=611/937,d5=33/62,d6=3/12] d0=77 copy=4334/4956 in 708 emits[init=2,draft=16158,bonus=3839,verify=3180] timing[backbone=501649.2ms mtp=22487.3ms sample=272.4ms cache=2255.5ms]
+2026-12-03 17:43:20,155 - omlx.scheduler - INFO - MoE offload: request=aba9ffbf-31cd-41ef-a43d-7d7120e515f2 hit_rate=99.4% hits=7287557 misses=41182 fetched=323868.4 MB prompt=25 output=23178
+2026-12-03 17:43:20,155 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.3ms/6
+2026-12-03 17:43:20,158 - omlx.server - INFO - Chat completion: model=GLM-5.3-Flash-oQ2e-mtp, 23178 tokens in 531.80s (43.6 tok/s), prompt: 25, finish_reason=stop, max_tokens=131072, request_max_tokens=None, stream_model_ttft=0.43s, stream_visible_ttft=0.43s
+2026-12-03 17:43:20,482 - omlx.scheduler - INFO - Request a085a1f1-eb66-4891-88a1-3f4002d65aa8 needs prefill headroom before throttling (reason=adaptive_prefill_throttle, current=98.88GB, predicted=12.71GB, target=105.15GB)
+2026-12-03 17:43:20,482 - omlx.scheduler - INFO - Paused request a085a1f1-eb66-4891-88a1-3f4002d65aa8 for prefill LRU eviction (reason=adaptive_prefill_throttle)
+2026-12-03 17:43:20,483 - omlx.engine_core - INFO - Running prefill LRU eviction for request a085a1f1-eb66-4891-88a1-3f4002d65aa8
+2026-12-03 17:43:20,554 - omlx.engine_pool - INFO - No ANE prefill slices to release on 'GLM-5.3-Flash-oQ2e-mtp' for request a085a1f1-eb66-4891-88a1-3f4002d65aa8
+2026-12-03 17:43:20,554 - omlx.engine_pool - INFO - [prefill-eviction] request=a085a1f1-eb66-4891-88a1-3f4002d65aa8 retry=1 reason=adaptive_prefill_throttle action=release_ane outcome=insufficient_headroom recurring=False mx_active=97.79GB phys_footprint=98.88GB hot_cache=0.00GB model_memory=102.63GB predicted=12.71GB target=105.15GB evicted=0
+2026-12-03 17:43:20,555 - omlx.engine_core - INFO - No idle model evicted for request a085a1f1-eb66-4891-88a1-3f4002d65aa8; scheduler will fall back to throttling
+2026-12-03 17:43:20,558 - omlx.scheduler - INFO - Request a085a1f1-eb66-4891-88a1-3f4002d65aa8 needs prefill headroom before throttling (reason=adaptive_prefill_throttle, current=98.88GB, predicted=12.71GB, target=105.15GB)
+2026-12-03 17:43:20,558 - omlx.scheduler - INFO - Paused request a085a1f1-eb66-4891-88a1-3f4002d65aa8 for prefill LRU eviction (reason=adaptive_prefill_throttle)
+2026-12-03 17:43:20,558 - omlx.engine_core - INFO - Running prefill LRU eviction for request a085a1f1-eb66-4891-88a1-3f4002d65aa8
+2026-12-03 17:43:20,562 - omlx.engine_pool - INFO - No ANE prefill slices to release on 'GLM-5.3-Flash-oQ2e-mtp' for request a085a1f1-eb66-4891-88a1-3f4002d65aa8
+2026-12-03 17:43:20,610 - omlx.engine_pool - INFO - Reclaimed 416.00KB of pooled Metal buffers for prefill request a085a1f1-eb66-4891-88a1-3f4002d65aa8 (no idle model to evict)
+2026-12-03 17:43:20,610 - omlx.engine_pool - INFO - [prefill-eviction] request=a085a1f1-eb66-4891-88a1-3f4002d65aa8 retry=2 reason=adaptive_prefill_throttle action=release_ane outcome=insufficient_headroom recurring=True mx_active=97.79GB phys_footprint=98.88GB hot_cache=0.00GB model_memory=102.63GB predicted=12.71GB target=105.15GB evicted=0
+2026-12-03 17:43:20,610 - omlx.engine_core - INFO - No idle model evicted for request a085a1f1-eb66-4891-88a1-3f4002d65aa8; scheduler will fall back to throttling
+2026-12-03 17:43:20,612 - omlx.scheduler - INFO - Prefill throttled for a085a1f1-eb66-4891-88a1-3f4002d65aa8: chunk 4096 -> 4064 (usage 98.88GB vs sizing target 105.15GB, metal_cap ceiling 108.40GB, per_token=3252.7KB, floor=32). Prefill runs slower until usage drops. Raise kernel iogpu.wired_limit_mb in Terminal (currently caps Metal at 107.52 GB), or reduce context length.
+2026-12-03 17:43:25,783 - omlx.scheduler - INFO - Reserved prefill capacity for 106217 tokens across 22 caches (+1.14GB)
+2026-12-03 17:46:04,463 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP path activated for uid=6 (model has mtp_forward, batch=1, primed=106217)
+2026-12-03 17:46:04,643 - omlx.process_memory_enforcer - INFO - Memory pressure level: ok -> soft (current=103.1GB, soft=103.0GB, hard=106.3GB, ceiling=108.5GB)
+2026-12-03 17:46:04,643 - omlx.process_memory_enforcer - INFO - Requested pressure cache reclaim on 1 scheduler(s) (freed_hot=0.0GB, pool=2.6GB)
+2026-12-03 17:46:04,643 - omlx.process_memory_enforcer - INFO - Soft memory pressure: deferring enforcement (poll 1/5) while pooled Metal buffers drain on 1 scheduler(s)
+2026-12-03 17:46:05,645 - omlx.process_memory_enforcer - INFO - Memory pressure level: soft -> ok (current=99.4GB, soft=103.0GB, hard=106.3GB, ceiling=108.5GB)
+2026-12-03 17:46:06,759 - omlx.patches.mlx_lm_mtp.batch_generator - INFO - MTP[6] finish=stop tokens=77 cycles=25 tok/cycle=3.08 accept=44/49 (89.8%) depth[d1=20/21,d2=17/19,d3=2/4,d4=2/2,d5=2/2,d6=1/1] d0=3 copy=6/7 in 1 emits[init=2,draft=50,bonus=19,verify=6] timing[backbone=2143.5ms mtp=102.1ms sample=1.2ms cache=4.7ms]
+2026-12-03 17:46:06,760 - omlx.scheduler - INFO - MoE offload: request=a085a1f1-eb66-4891-88a1-3f4002d65aa8 hit_rate=99.7% hits=876584 misses=2359 fetched=18551.9 MB prompt=106217 output=76
+2026-12-03 17:46:06,760 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.3ms/7
+2026-12-03 17:46:06,761 - omlx.server - INFO - Chat completion: model=GLM-5.3-Flash-oQ2e-mtp, 76 tokens in 166.38s (0.5 tok/s), prompt: 106217, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 17:46:06,885 - omlx.process_memory_enforcer - INFO - Process memory enforcer stopped
+2026-12-03 17:46:06,885 - omlx.server - INFO - Process memory enforcer stopped
+2026-12-03 17:46:06,885 - omlx.admin.hf_downloader - INFO - HF Downloader shut down
+2026-12-03 17:46:06,885 - omlx.server - INFO - HF Downloader stopped
+2026-12-03 17:46:06,885 - omlx.engine_pool - INFO - Unloading model: GLM-5.3-Flash-oQ2e-mtp (immediate abort)
+2026-12-03 17:46:06,886 - omlx.engine_core - INFO - Engine stopped
+2026-12-03 17:46:06,891 - omlx.scheduler - INFO - Scheduler shutdown initiated...
+2026-12-03 17:46:06,891 - omlx.scheduler - INFO - Scheduler shutdown completed
+2026-12-03 17:46:06,977 - omlx.scheduler - INFO - Deep reset completed - all caches cleared
+2026-12-03 17:46:07,101 - omlx.engine.vlm - INFO - VLMBatchedEngine stopped
+2026-12-03 17:46:08,457 - omlx.engine_pool - INFO - Unloaded model: GLM-5.3-Flash-oQ2e-mtp, freed=97.79GB (expected>=97.50GB), active_memory: 198.60KB (settled)
+2026-12-03 17:46:08,554 - omlx.engine_pool - INFO - Engine pool shutdown complete
+2026-12-03 17:46:08,554 - omlx.server - INFO - Engine pool shutdown
+INFO:     Application shutdown complete.
+INFO:     Finished server process [47401]
