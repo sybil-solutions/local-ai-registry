@@ -1,0 +1,10 @@
+[lab 13:51:52] gates: {'load': True, 'chat': True, 'reasoning': True, 'tools': True, 'context': True, 'speed': True}  decode 45.5 tok/s, prefill 1699 tok/s; evidence lab/runs/rx-9070-xt-16gb.inkling-2-mini.exllamav3-rdna4-inkling-2-mini-exl3-sc3.6bpw-dflash2-vision-128k-rx-9070-xt-16gb.128k.20261204T082152.json
+[lab 13:51:52] PASSED: wrote registry/recipes/amd/rx-9070-xt-16gb/inkling-2-mini.exllamav3.128k.json (613 bytes)
+{"answer": "4729, a red circle and a blue square.", "prompt_tokens": 184, "seconds": 1.4, "pass": true}
+{"answer": "4729, red circle and blue square", "prompt_tokens": 1336, "seconds": 1.8, "pass": true}
+{"check": "code", "completion_tokens": 2000, "decode_tps": 87.49, "draft_accepted": 1555, "draft_rejected": 1560, "seconds": 23.1}
+{"check": "image0", "temperature": 0.0, "answer": "4729, a red circle and a blue square.", "number_right": true, "seconds": 1.3}
+{"check": "long", "lines": 5211, "encoded_tokens": 124114, "prompt_tokens": 124114, "server_prefill_tps": 1676.08, "seconds": 78.2, "code": "73109", "answer": "73109", "pass": true}
+server own peak MiB 16197
+peak gpu MiB 16273 of 16304
+MemAvailable GB (decimal) first 27.88 min 21.54

@@ -1,6 +1,6 @@
 #!/bin/bash
 # One owner run of the EXL3 host launch: snapshot the machine, sample memory, start serve/run_tabby_inkling.sh from an
-# installed exl3-rdna4-recipe checkout, lab.py try, image checks, extra checks, stop the server.
+# installed exl3-rdna4-recipes checkout, lab.py try, image checks, extra checks, stop the server.
 #
 # Before anything starts, it checks that the build is the one the launch pins, and records it in build.txt:
 #   - the recipe checkout is at the launch's install commit, with no changes to tracked files
@@ -10,23 +10,26 @@
 #   - the exllamav3_ext the recipe's venv imports is the one in exllamav3/, built after those files were last written
 #   - tabbyAPI/ is at TABBY_COMMIT with no changes to tracked files, and tabbyAPI/config.yml is still the
 #     serve/config.example.yml that setup/install_tabby.sh wrote (the Inkling config is merged over it)
-#   - none of CTX, VENV, PYTHONPATH, PYTORCH_*_ALLOC_CONF, LONG_TOKENS, LONG_MIN, EXL3_*, EXLLAMAV3_* or TABBY_* (which
-#     includes TabbyAPI's own TABBY_<SECTION>_<FIELD> settings) in the caller's environment
+#   - none of CTX, BATCH, DRAFT, INKLING_CONFIG, VENV, PYTHONPATH, PYTORCH_*_ALLOC_CONF,
+#     PYTORCH_NO_*_MEMORY_CACHING, LONG_TOKENS, LONG_MIN, EXL3_*, EXLLAMAV3_* or TABBY_* (which includes TabbyAPI's
+#     own TABBY_<SECTION>_<FIELD> settings) in the caller's environment
 # The long-prompt check always runs (LONG=1).
 #
 # Exits non-zero if any check above fails, the VRAM counters can't be read, the server never comes up, a lab gate,
 # either image check or an extra check fails, or the evidence can't be written. lab.py try writes the recipe when the
 # gates pass; the runner sets that aside and installs it only once everything has passed, so a run that fails or
-# stops early (Ctrl-C, timeout, SIGKILL) leaves the recipe as it was.
-# Usage: RECIPE_DIR=<exl3-rdna4-recipe checkout, set up per its README> [DEV=/sys/class/drm/card1/device] \
+# stops early (Ctrl-C, or a timeout that sends SIGTERM) leaves the recipe as it was. A SIGKILL of the runner can't be
+# caught, and lab.py and the server keep running, so the recipe may still be written: check it and stop the server
+# after a killed run.
+# Usage: RECIPE_DIR=<exl3-rdna4-recipes checkout, set up per its README> [DEV=/sys/class/drm/card1/device] \
 #        [GPU_DESC="..."] run-exl3.sh <evidence dir>
 # DEV is the card's sysfs device directory, for the VRAM column (check /sys/class/drm/card*/device/vendor).
 set -uo pipefail
 LAB=$(cd "$(dirname "$0")" && pwd)
 export REG=${REG:-$(git -C "$LAB" rev-parse --show-toplevel)}
 export DEV=${DEV:-/sys/class/drm/card1/device}
-RECIPE_DIR=$(cd "${RECIPE_DIR:?set RECIPE_DIR to the exl3-rdna4-recipe checkout}" && pwd)
-ID=exllamav3-rdna4-inkling-2-mini-exl3-sc3.6bpw-mtp-vision-128k-rx-9070-xt-16gb
+RECIPE_DIR=$(cd "${RECIPE_DIR:?set RECIPE_DIR to the exl3-rdna4-recipes checkout}" && pwd)
+ID=exllamav3-rdna4-inkling-2-mini-exl3-sc3.6bpw-dflash2-vision-128k-rx-9070-xt-16gb
 RECIPE=$REG/registry/recipes/amd/rx-9070-xt-16gb/inkling-2-mini.exllamav3.128k.json
 GPU_DESC=${GPU_DESC:-AMD Radeon RX 9070 XT 16GB (gfx1201)}
 URL=http://127.0.0.1:8096
@@ -34,8 +37,11 @@ die() { echo "$*" >&2; exit 1; }
 [[ -r $DEV/mem_info_vram_used && -r $DEV/mem_info_vram_total ]] || die "can't read VRAM counters in DEV=$DEV"
 curl -s -o /dev/null "$URL/v1/models" && die "something already answers on $URL"
 # EXLLAMAV3_*/TABBY_COMMIT would move the pins versions.sh reports, TABBY_<SECTION>_<FIELD> is a TabbyAPI settings
-# source of its own, VENV and PYTHONPATH pick other Python code, LONG_* would shrink the long check.
-for v in CTX VENV PYTHONPATH PYTORCH_CUDA_ALLOC_CONF PYTORCH_HIP_ALLOC_CONF LONG_TOKENS LONG_MIN \
+# source of its own, VENV and PYTHONPATH pick other Python code, LONG_* would shrink the long check. CTX, BATCH,
+# DRAFT and INKLING_CONFIG make serve/run_tabby_inkling.sh serve another context, request count, drafter or config
+# file; the PYTORCH_* ones change how PyTorch holds VRAM.
+for v in CTX BATCH DRAFT INKLING_CONFIG VENV PYTHONPATH PYTORCH_CUDA_ALLOC_CONF PYTORCH_HIP_ALLOC_CONF \
+         PYTORCH_NO_CUDA_MEMORY_CACHING PYTORCH_NO_HIP_MEMORY_CACHING LONG_TOKENS LONG_MIN \
          $(compgen -e | grep -E '^(EXL3_|EXLLAMAV3_|TABBY_)'); do
   [[ -z ${!v:-} ]] || die "unset $v: the proof must be for the pinned build and its own settings"
 done
@@ -86,7 +92,8 @@ if [[ -e $RECIPE ]]; then cp "$RECIPE" "$SAVED" || die "can't back up $RECIPE"; 
 put_back() { if (( HAD )); then cp "$SAVED" "$RECIPE"; else rm -f "$RECIPE"; fi; }
 # lab.py try writes the recipe when its gates pass. The runner moves that aside at once and puts the previous recipe
 # back, and installs the new one only after every check has passed, so a run that fails or stops early (Ctrl-C,
-# timeout, even SIGKILL) leaves the recipe as it was. The trap covers the moment between the write and the swap.
+# a timeout that sends SIGTERM) leaves the recipe as it was. The EXIT trap covers the moment between the write and the
+# swap. A SIGKILL, which no trap sees, can leave the recipe written or half-copied (see the header).
 trap 'kill $MW $SV 2>/dev/null; [[ -n $SRV ]] && { kill $SRV 2>/dev/null; wait $SRV 2>/dev/null; }
       (( tried && !passed )) && put_back; rm -f "$SAVED" "$NEW"' EXIT
 trap 'exit 130' INT; trap 'exit 143' TERM
