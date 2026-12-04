@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "turboderp/Inkling-2-Mini-exl3@899a0bfd07ec431b414b5347d3f0b5a8148ce7fb",
+  "engine": "exllamav3-rocm-inkling-2-mini-exl3-2.1bpw-mtp4dyn-kv4-vision-1024k-rx-7900-xtx-24gb@e34cc78a3e6a",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-02",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "31b4ef15c6221676a1198526bfd878721adc84cda7b27552a496716c4b0d9aca",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 52.2,
+  "prefill": 1304,
+  "served": "Inkling-2-Mini-exl3-2.10bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 517,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_0ede278ed9ad4c4eaf4796fb",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: abec6c91",
+   "code": "abec6c91",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 514
+  },
+  "context": {
+   "prompt_tokens": 741790,
+   "seconds": 569.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 24.7,
+   "tokens_in_window": 1291,
+   "tokens_total": 1291,
+   "seconds_total": 24.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1304,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "a8041327e3791857bfaada888edaf10c27f7f3bc17dbb536cfcb12a64980d398"
+}

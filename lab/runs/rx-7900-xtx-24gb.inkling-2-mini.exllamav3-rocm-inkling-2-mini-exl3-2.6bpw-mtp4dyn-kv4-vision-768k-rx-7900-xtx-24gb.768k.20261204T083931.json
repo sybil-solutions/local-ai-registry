@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "turboderp/Inkling-2-Mini-exl3@7bf223d5b1b1b505bf4531a5d614801891e13d63",
+  "engine": "exllamav3-rocm-inkling-2-mini-exl3-2.6bpw-mtp4dyn-kv4-vision-768k-rx-7900-xtx-24gb@4e3d703ea9b8",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "51c24635f15f863d54632802d3e00c27039044561ffd457c95e0835daecfa8b6",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 50.9,
+  "prefill": 1559,
+  "served": "Inkling-2-Mini-exl3-2.60bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 341,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_dc889ba13c57434d8ed85ec8",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: c47a947c",
+   "code": "c47a947c",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 469
+  },
+  "context": {
+   "prompt_tokens": 556090,
+   "seconds": 356.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 25.4,
+   "tokens_in_window": 1294,
+   "tokens_total": 1294,
+   "seconds_total": 25.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1559,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "6ff8fa6f6d217003d4ee2575c606df768eac76449ad1190477c922c46056929f"
+}

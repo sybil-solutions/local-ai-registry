@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "turboderp/Inkling-2-Mini-exl3@695fb8e18d3fead8bf87a5db15038fd6da236435",
+  "engine": "exllamav3-rocm-inkling-2-mini-exl3-4.1bpw-mtp4dyn-vision-128k-rx-7900-xtx-24gb@90ce77e96773",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "b4afa7d1ff799adf98569c42e36f5f51e6b7b509dce9afd689839c6869bee315",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 48.3,
+  "prefill": 2656,
+  "served": "Inkling-2-Mini-exl3-4.10bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 442,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_e1e3aee1fe5e477cbc8542e0",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "Paris is overcast at 17°C. The code returned is `5e822f8f`.",
+   "code": "5e822f8f",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 779
+  },
+  "context": {
+   "prompt_tokens": 91890,
+   "seconds": 34.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 28.6,
+   "tokens_in_window": 1378,
+   "tokens_total": 1378,
+   "seconds_total": 28.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2656,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "f18169cceb4eff9a725a63c87b3bf14a171c3a869673ef4ef1ec8f09dd1c220f"
+}
