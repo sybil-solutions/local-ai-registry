@@ -1,0 +1,121 @@
+{
+  "id": "llama.cpp-vulkan-inkling-2-mini-ud-q2-k-xl-q8kv-dspark2-ub1024-vision-128k-rx-9070-xt",
+  "engine": "llama.cpp",
+  "about": "Inkling 2 Mini UD-Q2_K_XL (mainline layout) with GPU-offloaded F16 vision projector and DSpark draft depth 2 at 131,072 tokens on one RX 9070 XT 16 GB via official attested llama.cpp server-vulkan container (b12949). Uses q8_0 KV, flash attention, GPU backend sampling, and microbatch 1024.",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:4ad0fff4a6e74ab240338a91b5b66f21043c82298845a4f3b79b55d614e9df80",
+  "backend": "amd-vulkan",
+  "port": 8080,
+  "entrypoint": null,
+  "args": [
+    "-m",
+    "/models/Inkling-2-Mini-UD-Q2_K_XL.gguf",
+    "--device",
+    "Vulkan0",
+    "-ngl",
+    "all",
+    "-fa",
+    "on",
+    "--fit",
+    "off",
+    "-c",
+    "131072",
+    "-np",
+    "1",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-ub",
+    "1024",
+    "-b",
+    "2048",
+    "--cache-ram",
+    "0",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--backend-sampling",
+    "--alias",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--mmproj",
+    "/models/mmproj-F16.gguf",
+    "-md",
+    "/models/dspark-Inkling-2-Mini-Q8_0.gguf",
+    "--spec-type",
+    "draft-dspark",
+    "--spec-draft-n-max",
+    "2",
+    "-ngld",
+    "all",
+    "-ctkd",
+    "q8_0",
+    "-ctvd",
+    "q8_0",
+    "--spec-draft-n-ubatch",
+    "128"
+  ],
+  "env": {},
+  "shm": "8g",
+  "weights": [
+    {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+      "at": "/models",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-UD-Q2_K_XL.gguf",
+        "mmproj-F16.gguf",
+        "dspark-Inkling-2-Mini-Q8_0.gguf"
+      ]
+    }
+  ],
+  "config": null,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": true,
+  "cards": 1,
+  "plugin": {
+    "name": "Inkling-2-Mini",
+    "family": "inkling",
+    "format": "GGUF \u00b7 UD-Q2_K_XL + DSpark",
+    "engine": "llama.cpp",
+    "servedName": "inkling-2-mini",
+    "sizeGb": 10.28,
+    "minDriver": "",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "video": false,
+      "vision": true
+    },
+    "serving": {
+      "ctxTokens": 131072,
+      "kvTokens": 0
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "Inkling-2-Mini-UD-Q2_K_XL.gguf,mmproj-F16.gguf,dspark-Inkling-2-Mini-Q8_0.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 10.28
+      }
+    ],
+    "asset": null
+  },
+  "ids": {
+    "rx-9070-xt-16gb": "inkling2-mini-q2kxl-dspark-rx9070xt-llamacpp-vulkan"
+  }
+}
