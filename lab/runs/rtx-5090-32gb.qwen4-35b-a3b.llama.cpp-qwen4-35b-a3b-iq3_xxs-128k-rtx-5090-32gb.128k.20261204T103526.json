@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "llama.cpp-qwen4-35b-a3b-iq3_xxs-128k-rtx-5090-32gb@53e16ee75707",
+  "set": {},
+  "card": "rtx-5090-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "launch_sha256": "f92d22e851585cbe84ce6711b4c9d73d4079ae0ed6f1a45884d61f93c5594299",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 234.7,
+  "prefill": 6178,
+  "served": "/root/models/UD-IQ3_XXS-00001-of-00002.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. Note that other systems exist: red, green, blue for additive light, and cyan, magenta, yellow for printing.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 111,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "I6NXEJ5ClBbI656nDNoSByX3uXIaFW1a"
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd as requested, here's the code the tool returned: **60445c49**",
+   "code": "60445c49",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 188
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 17.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 4.6,
+   "tokens_in_window": 1086,
+   "tokens_total": 1086,
+   "seconds_total": 10.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 6178,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
