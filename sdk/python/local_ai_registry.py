@@ -17,7 +17,8 @@ _cache = {}
 def catalog(url=URL):
     """The whole catalog: cards (with their picks), recipes (with rendered launches), models."""
     if url not in _cache:
-        with urllib.request.urlopen(url, timeout=30) as r:
+        req = urllib.request.Request(url, headers={"User-Agent": "local-ai-registry-sdk/1"})
+        with urllib.request.urlopen(req, timeout=30) as r:
             _cache[url] = json.load(r)
     return _cache[url]
 
@@ -57,7 +58,7 @@ def pick(gpu, vram=None, all=False, cat=None):
     if not i:
         return [] if all else None
     rs = [{"key": k, **cat["recipes"][k]} for k in cat["cards"][i]["picks"]]
-    return rs if all else rs[0]
+    return rs if all else (rs[0] if rs else None)
 
 
 GPU = {"cpu": "", "nvidia": "--gpus all", "amd-rocm": "--device /dev/kfd --device /dev/dri", "amd-vulkan": "--device /dev/dri", "intel-xpu": "--device /dev/dri"}

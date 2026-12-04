@@ -37,7 +37,7 @@ export async function pick({ gpu, vram, all = false }, cat) {
   const id = detect(cat, gpu, vram);
   if (!id) return all ? [] : null;
   const rs = cat.cards[id].picks.map((k) => ({ key: k, ...cat.recipes[k] }));
-  return all ? rs : rs[0];
+  return all ? rs : (rs[0] ?? null);
 }
 
 const GPU = { cpu: "", nvidia: "--gpus all", "amd-rocm": "--device /dev/kfd --device /dev/dri", "amd-vulkan": "--device /dev/dri", "intel-xpu": "--device /dev/dri" };
