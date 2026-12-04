@@ -1,0 +1,17 @@
+{
+  "id": "rtx-2070-super-8gb",
+  "name": "GeForce RTX 2070 SUPER",
+  "vendor": "nvidia",
+  "backend": "nvidia",
+  "vram_gb": 8,
+  "bandwidth_gb_s": null,
+  "match": {
+    "backend": "nvidia",
+    "name": "GeForce RTX 2070 SUPER",
+    "names": [
+      "rtx2070super"
+    ],
+    "vramGb": 8
+  },
+  "notes": "Stock 8 GiB RTX 2070 SUPER (TU104, compute capability 7.5, PCI device 0x1E84), as nvidia-smi reports it: 'NVIDIA GeForce RTX 2070 SUPER', 8192 MiB. Not the RTX 2070 or the RTX 2080. Memory bandwidth is not measured in this submission."
+}
