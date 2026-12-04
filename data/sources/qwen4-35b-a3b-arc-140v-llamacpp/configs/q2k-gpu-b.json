@@ -1,0 +1,74 @@
+{
+ "name": "q2k-gpu-b",
+ "base_url": "http://127.0.0.1:8080",
+ "model": "qwen4",
+ "launch": [
+  "docker",
+  "run",
+  "-d",
+  "--rm",
+  "--name",
+  "qwen4",
+  "--device",
+  "/dev/dri",
+  "-p",
+  "127.0.0.1:8080:8080",
+  "-v",
+  "/home/vp/models/qwen4-requant:/models:ro",
+  "ghcr.io/ggml-org/llama.cpp@sha256:625192eab33973e92002f7c3ac45b6b0887d250f18cba1541664802330087ad9",
+  "-m",
+  "/models/q2k-00001-of-00002.gguf",
+  "--alias",
+  "qwen4",
+  "--host",
+  "0.0.0.0",
+  "--port",
+  "8080",
+  "-c",
+  "32768",
+  "-ngl",
+  "999",
+  "--fit",
+  "off",
+  "--parallel",
+  "1",
+  "--cache-ram",
+  "0",
+  "--jinja",
+  "--no-mmproj",
+  "-fa",
+  "on",
+  "-ot",
+  "per_layer_token_embd=CPU",
+  "--load-mode",
+  "mmap",
+  "--lazy-mode",
+  "on"
+ ],
+ "stop": [
+  "sh",
+  "-c",
+  "docker stop -t 60 qwen4 >/dev/null 2>&1; while docker inspect qwen4 >/dev/null 2>&1; do sleep 1; done"
+ ],
+ "health_timeout_s": 600,
+ "concurrency": 1,
+ "prefill_lengths": [
+  4096
+ ],
+ "extra_body": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  }
+ },
+ "temperature": 0.7,
+ "memory": {
+  "cap_gib": 16,
+  "probe": [
+   "bash",
+   "mem.sh",
+   "qwen4"
+  ],
+  "interval_s": 2
+ },
+ "require_ac": true
+}

@@ -23,6 +23,17 @@
   ],
   "max_age_days": 240,
   "models": {
+    "qwen4-35b-a3b": {
+      "family": "qwen",
+      "name": "Qwen4-35B-A3B",
+      "released": "2026-12-04",
+      "reasoning": true,
+      "vision": true,
+      "about": "The first open Qwen4 model: a 35B mixture-of-experts with ~3.8B active parameters, Gated DeltaNet and sparse attention in a 3:1 mix, image input and a 1M-token window. A 20.5B per-layer n-gram table rides along; llama.cpp can leave it on disk and read the few rows each token needs.",
+      "good_for": "Fast general work and long documents on small and unified-memory GPUs",
+      "logo": "qwen",
+      "hf": "Qwen/Qwen4-35B-A3B"
+    },
     "l0xre-v2-27b-low": {
       "family": "qwen",
       "name": "L0xRE V2 27B Low",
@@ -1511,6 +1522,10 @@
     "ggml-org/Inkling-2-Mini-GGUF@e8a2cecf0e78914f07cc27b9be711a9b2c7561d9": {
       "format": "GGUF · IQ4_NL (experts in RAM)",
       "size_gb": 17.628
+    },
+    "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c": {
+      "format": "GGUF · UD-IQ1_S",
+      "size_gb": 21.272
     }
   }
 }
