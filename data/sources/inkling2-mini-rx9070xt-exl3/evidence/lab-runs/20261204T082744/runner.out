@@ -1,0 +1,11 @@
+[lab 13:59:31] gates: {'load': True, 'chat': True, 'reasoning': True, 'tools': True, 'context': True, 'speed': True}  decode 43.4 tok/s, prefill 1702 tok/s; evidence lab/runs/rx-9070-xt-16gb.inkling-2-mini.exllamav3-rdna4-inkling-2-mini-exl3-sc3.6bpw-dflash2-vision-128k-rx-9070-xt-16gb.128k.20261204T082931.json
+[lab 13:59:31] PASSED: wrote registry/recipes/amd/rx-9070-xt-16gb/inkling-2-mini.exllamav3.128k.json (1321 bytes)
+{"answer": "4729; red circle and blue square", "prompt_tokens": 184, "seconds": 1.2, "pass": true}
+{"answer": "47229, red circle and blue square", "prompt_tokens": 1336, "seconds": 2.2, "pass": false}
+{"check": "code", "completion_tokens": 2000, "decode_tps": 83.46, "draft_accepted": 1533, "draft_rejected": 1736, "seconds": 24.2}
+{"check": "image0", "temperature": 0.0, "answer": "4729, a red circle and a blue square.", "number_right": true, "seconds": 1.3}
+{"check": "long", "lines": 5211, "encoded_tokens": 124114, "prompt_tokens": 124114, "server_prefill_tps": 1675.4, "seconds": 80.2, "code": "54882", "answer": "54882", "pass": true}
+server own peak MiB 16197
+peak gpu MiB 16273 of 16304
+MemAvailable GB (decimal) first 27.85 min 22.12
+the run didn't pass everything: the recipe is as it was before it
