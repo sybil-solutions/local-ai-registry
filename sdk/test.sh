@@ -126,6 +126,36 @@ js_steps = json.loads(subprocess.run(["node", "--input-type=module", "-e",
     input=json.dumps(fixture), capture_output=True, text=True, check=True).stdout)
 assert py_steps == js_steps
 assert py_steps[-1]["code"].count("/root/.cache/huggingface") == 1, py_steps[-1]["code"]
+# Cards whose 1-card picks are empty (e.g. multi-card-only cards) return None/null, not IndexError/undefined.
+empty_cat = {"cards": {"multi-only-141gb": {"name": "H200 NVL", "vram_gb": 141, "picks": []}}, "recipes": {}}
+assert L.pick("H200 NVL", 141, cat=empty_cat) is None
+assert L.pick("H200 NVL", 141, all=True, cat=empty_cat) == []
+for card_id, c in cat["cards"].items():
+    if not c.get("picks"):
+        assert L.pick(c["name"], c["vram_gb"], cat=cat) is None, card_id
+subprocess.run(["node", "--input-type=module", "-e", """
+import { readFileSync } from "node:fs"; import { pick } from "./sdk/js/index.js";
+const emptyCat = { cards: { "multi-only-141gb": { name: "H200 NVL", vram_gb: 141, picks: [] } }, recipes: {} };
+if ((await pick({ gpu: "H200 NVL", vram: 141 }, emptyCat)) !== null) throw new Error("JS pick should return null for empty picks");
+if ((await pick({ gpu: "H200 NVL", vram: 141, all: true }, emptyCat)).length !== 0) throw new Error("JS pick(all:true) should return []");
+const cat = JSON.parse(readFileSync("dist/catalog.json", "utf8"));
+for (const [id, c] of Object.entries(cat.cards)) {
+  if (!c.picks?.length && (await pick({ gpu: c.name, vram: c.vram_gb }, cat)) !== null) throw new Error(`JS pick returned non-null for ${id}`);
+}
+"""], check=True)
+# Python catalog() sends a User-Agent header so proxies/CDNs that reject Python-urllib do not return 403.
+import io, unittest.mock
+seen_req = []
+class _FakeResp(io.BytesIO):
+    def __enter__(self): return self
+    def __exit__(self, *a): pass
+def _fake_urlopen(req, timeout=None):
+    seen_req.append(req)
+    return _FakeResp(b'{"cards":{},"recipes":{}}')
+with unittest.mock.patch("urllib.request.urlopen", side_effect=_fake_urlopen):
+    L.catalog("https://example.invalid/ua-test.json")
+assert len(seen_req) == 1 and isinstance(seen_req[0], L.urllib.request.Request)
+assert seen_req[0].get_header("User-agent"), "catalog() must send a User-Agent header"
 PY
 # The JS catalog is cached per URL, one shared fetch while it is in flight: a failed fetch is retried, each URL keeps its own.
 node --input-type=module -e '
