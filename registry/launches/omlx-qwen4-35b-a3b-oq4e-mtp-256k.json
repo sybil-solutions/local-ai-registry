@@ -1,0 +1,43 @@
+{
+  "id": "omlx-qwen4-35b-a3b-oq4e-mtp-256k",
+  "kind": "host",
+  "engine": "omlx",
+  "about": "Qwen4-35B-A3B (oQ4e 4-bit, native MTP head and vision tower) on oMLX 0.8.5 with Lightning MTP; the repo's tokenizer code (byte-identical to Qwen/Qwen4-35B-A3B's) runs under trust_remote_code",
+  "command": [
+    "omlx",
+    "serve",
+    "--model-dir",
+    "models",
+    "--base-path",
+    "omlx-home",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000"
+  ],
+  "install": "python3 -m pip install 'omlx[grammar] @ https://github.com/jundot/omlx/releases/download/v0.8.5/omlx-0.8.5-cp313-cp313-macosx_15_0_universal2.whl' (oMLX 0.8.5, macOS on Apple silicon, Python 3.13; the grammar extra brings xgrammar 0.2.9, which Qwen4's tokenizer code imports, and PyTorch with it)",
+  "pip": [
+    "omlx[grammar] @ https://github.com/jundot/omlx/releases/download/v0.8.5/omlx-0.8.5-cp313-cp313-macosx_15_0_universal2.whl"
+  ],
+  "env": {
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 8000,
+  "weights": [
+    {
+      "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "revision": "1818a053e7a73515b84be7661dd628c4db7e375f",
+      "at": "models/mlx-community_Qwen4-35B-A3B-oQ4e-mtp",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "omlx-home/model_settings.json",
+    "text": "{\n  \"version\": 1,\n  \"models\": {\n    \"mlx-community_Qwen4-35B-A3B-oQ4e-mtp\": {\n      \"mtp_enabled\": true,\n      \"trust_remote_code\": true\n    }\n  }\n}\n"
+  },
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal"
+}

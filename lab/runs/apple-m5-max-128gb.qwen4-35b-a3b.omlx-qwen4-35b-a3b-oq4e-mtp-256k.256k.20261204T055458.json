@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp@1818a053e7a73515b84be7661dd628c4db7e375f",
+  "engine": "omlx-qwen4-35b-a3b-oq4e-mtp-256k@692f0b4e65f8",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)",
+  "launch_sha256": "d20f3a5cceabf2d628cd5b1822b81294c6d2a636ba66cf43925ea7a7e6c5e978",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 126.9,
+  "prefill": 3639,
+  "served": "mlx-community_Qwen4-35B-A3B-oQ4e-mtp"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional/art primaries; for light it's red, green, blue, and for printing it's cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_c9e38c6a",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nThe code the tool returned is: `0949b93b`",
+   "code": "0949b93b",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 251
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 58.7,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 10.9,
+   "tokens_in_window": 1378,
+   "tokens_total": 1378,
+   "seconds_total": 11.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3639,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "d30ff1ee88af7d3907d088fdd6ee84ddae67fe055837cd033afa6afcfd5b3efc"
+}
