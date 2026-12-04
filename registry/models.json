@@ -942,6 +942,17 @@
       "aa": {
         "of": "qwen3.5-9b"
       }
+    },
+    "qwen4-35b-a3b": {
+      "family": "qwen",
+      "name": "Qwen4-35B-A3B",
+      "released": "2026-12-03",
+      "reasoning": true,
+      "vision": true,
+      "about": "Alibaba’s Qwen4-35B-A3B (35B MoE, 3B active, plus 20B per-layer n-gram embeddings at layer 2, 1M native context). Alternates 3 Gated DeltaNet linear-attention layers with 1 Qwen Sparse Attention layer (256 routed experts, 8 active + 1 shared). Under llama.cpp’s --lazy-mode auto, the n-gram table streams on demand from NVMe SSD so Q4_K_M fits in 32 GB.",
+      "good_for": "Fast long-context agentic and coding work on 32 GB machines",
+      "logo": "qwen",
+      "hf": "Qwen/Qwen4-35B-A3B"
     }
   },
   "builds": {
@@ -1511,6 +1522,10 @@
     "ggml-org/Inkling-2-Mini-GGUF@e8a2cecf0e78914f07cc27b9be711a9b2c7561d9": {
       "format": "GGUF · IQ4_NL (experts in RAM)",
       "size_gb": 17.628
+    },
+    "ggml-org/Qwen4-35B-A3B-GGUF@139730111990ae9f6dee8c4660d15a3b7a127c95": {
+      "format": "GGUF · Q4_K_M (n-gram table on NVMe)",
+      "size_gb": 36.01
     }
   }
 }

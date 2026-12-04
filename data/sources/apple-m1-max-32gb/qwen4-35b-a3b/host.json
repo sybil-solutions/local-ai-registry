@@ -1,0 +1,21 @@
+{
+  "captured_at_utc": "2026-12-04T13:14:00Z",
+  "machine": {
+    "model_name": "MacBook Pro (14-inch, 2021)",
+    "model_identifier": "MacBookPro18,4",
+    "chip": "Apple M1 Max",
+    "cpu_cores_total": 10,
+    "cpu_cores_performance": 8,
+    "cpu_cores_efficiency": 2,
+    "gpu": "Apple M1 Max (built-in), 24-core GPU",
+    "unified_memory_bytes": 34359738368,
+    "memory_bandwidth_gb_s": 400
+  },
+  "os": {"product": "macOS", "version": "27.2.1", "build": "26B131", "arch": "arm64"},
+  "gpu_wired_limit_mb": 0,
+  "gpu_wired_limit_note": "sysctl iogpu.wired_limit_mb = 0 (system default, not raised); llama.cpp Metal recommendedMaxWorkingSetSize = 26800.60 MB",
+  "power_during_run": "AC, low power mode off",
+  "engine": "llama-b12977-bin-macos-arm64.tar.gz (ggml-org release b12977, commit 1579b0254), sha256 3eca6041c3a4e1a42c56136c34b88c55f5dc52028b8947f3e688548de1d7b1c9",
+  "weights_sha256": {"Qwen4-35B-A3B-Q4_K_M.gguf": "064e8f1ca0dd253ca8e6ee0120824aec43c005163654e69f7f770bf640197dea"},
+  "privacy": "Serial number, hardware UUID, and provisioning UDID intentionally omitted."
+}
