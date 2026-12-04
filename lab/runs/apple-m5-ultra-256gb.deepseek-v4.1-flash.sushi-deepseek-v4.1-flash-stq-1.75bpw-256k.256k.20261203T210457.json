@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "deepseek-v4.1-flash",
+  "weights": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-1.75bpw@89630812557263bb7a7582fb1f30455573511155",
+  "engine": "sushi-deepseek-v4.1-flash-stq-1.75bpw-256k@175022d5e7ec",
+  "set": {},
+  "card": "apple-m5-ultra-256gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Ultra (80-core GPU, 256 GB)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "Apple M5 Ultra (80-core GPU, 256 GB)",
+  "launch_sha256": "d96ed821e953bdc031a0dc3c70ee5b63638a4f1f5b2d134e43d1b1ff0067d011",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 39.3,
+  "prefill": 1534,
+  "served": "DeepSeek-V4.1-Flash-1017-Sushi-STQ-1.75bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 227,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_1796331626140_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Temperature:** 17 °C\n- **Sky:** Overcast\n- **Code:** `9a7ff35d`\n\nAnd the raw tool output, repeated exactly as given:\n\n```json\n{\"city\": \"Paris\", \"temp_c\": 17, \"sky\": \"overcast\", \"code\": \"9a7ff35d\"}\n```",
+   "code": "9a7ff35d",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 209
+  },
+  "context": {
+   "prompt_tokens": 175457,
+   "seconds": 114.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1180,
+   "tokens_total": 6961,
+   "seconds_total": 150.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1534,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
