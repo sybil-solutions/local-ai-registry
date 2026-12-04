@@ -49,5 +49,6 @@
   "ctx": 262144,
   "seqs": 1,
   "vision": true,
-  "backend": "metal"
+  "backend": "metal",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
 }

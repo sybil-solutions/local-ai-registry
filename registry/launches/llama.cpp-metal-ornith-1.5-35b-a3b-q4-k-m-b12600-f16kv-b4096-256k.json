@@ -56,5 +56,6 @@
   "seqs": 1,
   "vision": false,
   "backend": "metal",
-  "variant": "f16kv-b4096"
+  "variant": "f16kv-b4096",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
 }

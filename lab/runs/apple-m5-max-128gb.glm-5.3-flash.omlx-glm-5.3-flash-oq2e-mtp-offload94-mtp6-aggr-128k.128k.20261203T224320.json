@@ -2,7 +2,7 @@
  "recipe": {
   "model": "glm-5.3-flash",
   "weights": "Jundot/GLM-5.3-Flash-oQ2e-mtp@1ded42263305c0389534aa9a0f8905d373ef1e19",
-  "engine": "omlx-glm-5.3-flash-oq2e-mtp-offload90-tq4-mtp6-128k@e668be24147a",
+  "engine": "omlx-glm-5.3-flash-oq2e-mtp-offload94-mtp6-aggr-128k@4db9f3be552d",
   "set": {},
   "card": "apple-m5-max-128gb"
  },
@@ -12,13 +12,13 @@
  },
  "passed": true,
  "proof": {
-  "at": "2026-11-26",
+  "at": "2026-12-03",
   "on": "owner",
   "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
-  "launch_sha256": "97e6db14b5bbf380940270408e52e4e72359ab47f171260c8c0bab98d3f3e7d4",
+  "launch_sha256": "054e24e086fb1e2e9be2d3689ac77622db2271fb24450786b4ecac13984d9aae",
   "gates": "load chat reasoning tools context speed",
-  "tps": 32.3,
-  "prefill": 566,
+  "tps": 31.7,
+  "prefill": 618,
   "served": "GLM-5.3-Flash-oQ2e-mtp"
  },
  "evidence": {
@@ -32,17 +32,17 @@
   },
   "spec": null,
   "chat": {
-   "content": "Red, Yellow, Blue",
+   "content": "Red, Yellow, Blue\n\n(Note: for light-based color models like RGB, the primaries are red, green, and blue instead.)",
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 13,
-   "content": "391"
+   "thinking_chars": 162,
+   "content": "130"
   },
   "tools": {
    "call": [
     {
-     "id": "call_61e7060b",
+     "id": "call_f144ffb2",
      "type": "function",
      "function": {
       "name": "get_weather",
@@ -50,29 +50,29 @@
      }
     }
    ],
-   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `bd45a001`",
-   "code": "bd45a001",
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd the code returned by the tool is: `0868b0ff`",
+   "code": "0868b0ff",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 167
+   "thinking_chars": 202
   },
   "context": {
    "prompt_tokens": 93437,
-   "seconds": 165.1,
+   "seconds": 151.1,
    "content": "58213"
   },
   "speed": {
    "window_s": 30.1,
-   "tokens_in_window": 974,
-   "tokens_total": 32769,
-   "seconds_total": 747.7,
+   "tokens_in_window": 956,
+   "tokens_total": 23178,
+   "seconds_total": 531.8,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 566,
+   "value": 618,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },
- "launch_config_sha256": "240f16eb96874101f822ddc2d5d65f17e8ede09f23dd727f8cb56968f9503100"
+ "launch_config_sha256": "c304f5f97afaa8811d34a19c520288f51ee1c4c0a215c8089097da9ea0a439e5"
 }
