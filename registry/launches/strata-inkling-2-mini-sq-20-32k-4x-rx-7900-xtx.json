@@ -1,0 +1,32 @@
+{
+ "id": "strata-inkling-2-mini-sq-20-32k-4x-rx-7900-xtx",
+ "kind": "host",
+ "engine": "strata-inkling",
+ "about": "Inkling 2 Mini in Strata's native SQ-20 pack (19.35 GB, 24-layer looped MoE, 128 experts with top-8 routing) served by Strata's Inkling engine 0.1.73 on one RX 7900 XTX 24 GB (gfx1100). All 14.60 GiB of experts stay in VRAM, fp16 KV, 32,768-token context in four slots, and the engine's turbo-max tail-skip preset. Harness runs on the owner machine (kernel 7.2.15-4-omarchy, ROCm 7.2.4, LACT 320 W / -160 mV / 1300 MHz): single-request decode 94.0 tok/s median over three runs on this launch (best 94.4; 93.4-93.6 on the one-slot variants), prefill 2,694 tok/s at 4K prompts (median; best 2,711), 136 tok/s aggregate at two concurrent streams and 191-195 tok/s at four (best 194.7). At stock voltage the one-slot variant measured 86-88 tok/s decode and 2,508-2,539 tok/s prefill at 4K.",
+ "command": [
+  "sh",
+  "serve-strata-inkling.sh"
+ ],
+ "install": "Install Strata Terminal 0.2.24 (Control 0.1.72) from its signed release, then select the engine component 0.1.73-linux-x86_64-hip-rx7900 with `strata components use 0.1.73`. The Terminal carries its own Python, so there are no pip packages to install; the engine ships with its own ROCm runtime (ROCm 7.2.4 was used on the owner machine).",
+ "setup": "Put the pinned SQ-20 pack and the vision shard in ./models/Inkling-2-Mini-Strata/ (sha256 hashes are in serve-strata-inkling.sh), then run `sh serve-strata-inkling.sh`: it exports the tokenizer from the pack, writes run-config.json, registers the profile and starts the server on 127.0.0.1:8080. The published numbers use LACT host tuning (320 W power limit, -160 mV voltage offset, 1300 MHz VRAM); measure without it if you need the stock numbers.",
+ "config": {
+  "at": "serve-strata-inkling.sh",
+  "file": "serve-strata-inkling.sh"
+ },
+ "port": 8080,
+ "weights": [
+  {
+   "repo": "strata-engine/Inkling-2-Mini-Strata",
+   "revision": "5623ceb47d7a01db827460ce1c23e7818a75661b",
+   "at": "models/Inkling-2-Mini-Strata",
+   "layout": "dir",
+   "files": null
+  }
+ ],
+ "ctx": 32768,
+ "seqs": 4,
+ "vision": true,
+ "backend": "amd",
+ "cards": 1,
+ "source": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata/tree/5623ceb47d7a01db827460ce1c23e7818a75661b"
+}
