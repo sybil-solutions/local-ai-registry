@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm2.5-8b-a1b",
+  "weights": "LiquidAI/LFM2.5-8B-A1B-GGUF@49c14831707011e64d70b2ebd8462ba08d608434",
+  "engine": "llama.cpp-metal-lfm2.5-8b-a1b-q4-0-b12843-32k-m2air@aa48c00c2a1a",
+  "set": {},
+  "card": "apple-m2-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory",
+  "launch_sha256": "de7a4c46c412e66de8f195a824297ca3dcaa29055b44b71b01f83f0c56b50499",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 73.3,
+  "prefill": 439,
+  "served": "LFM2.5-8B-A1B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "\nRed, Blue, Yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 923,
+   "content": "\n\\boxed{130}"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "AOF2keF9eHnTwAGQIMCVjiJLiuPmBpsD"
+    }
+   ],
+   "reply": "The current weather in Paris is overcast with a temperature of 17°C. The weather code for Paris is 4148192f.",
+   "code": "4148192f",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 0
+  },
+  "context": {
+   "prompt_tokens": 22241,
+   "seconds": 50.7,
+   "content": "\n\\boxed{58213}"
+  },
+  "speed": {
+   "window_s": 21.6,
+   "tokens_in_window": 1586,
+   "tokens_total": 1586,
+   "seconds_total": 21.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 439,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

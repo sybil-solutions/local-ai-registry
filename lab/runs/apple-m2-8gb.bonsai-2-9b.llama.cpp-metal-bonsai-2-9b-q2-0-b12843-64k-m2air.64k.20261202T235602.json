@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "bonsai-2-9b",
+  "weights": "prism-ml/Ternary-Bonsai-2-9B-gguf@5b2abb02362efbed46bbe204014b02837778b2c2",
+  "engine": "llama.cpp-metal-bonsai-2-9b-q2-0-b12843-64k-m2air@05d079ae2b67",
+  "set": {},
+  "card": "apple-m2-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-02",
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory",
+  "launch_sha256": "66fba594aa7b52ff927006bfd2f3766ac1ff36d3622633b0cd1534c348d3f378",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 17.2,
+  "prefill": 102,
+  "served": "Bonsai-2-9B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Blue, Yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 3667,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "02haajWCRUPK55w9PpFGmFUXmuq6Dova"
+    }
+   ],
+   "reply": "The weather in Paris right now is:\n\n- **Temperature**: 17°C\n- **Sky condition**: Overcast\n- **Weather code**: 9d09389e",
+   "code": "9d09389e",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 262
+  },
+  "context": {
+   "prompt_tokens": 52583,
+   "seconds": 514.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 517,
+   "tokens_total": 1966,
+   "seconds_total": 115.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 102,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

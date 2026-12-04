@@ -1,0 +1,56 @@
+{
+  "id": "omlx-nemotron-3.5-bolt-e4b-mlx-4bit-084-32k-tq4-m2air",
+  "kind": "host",
+  "engine": "omlx",
+  "about": "Nemotron-3.5-Bolt-E4B (MLX 4-bit, llm override, TQ4 KV, 32K) on oMLX 0.8.4 Metal for 8 GB Apple Silicon",
+  "command": [
+    "omlx",
+    "serve",
+    "--base-path",
+    "runtimes/omlx-0.8.4/state/nemotron-bolt-e4b-mlx4-omlx084-32k-m2air",
+    "--model-dir",
+    "models/omlx-nemotron-bolt-e4b-mlx-4bit",
+    "--no-hf-cache",
+    "--no-cache",
+    "--headless",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18092",
+    "--max-concurrent-requests",
+    "1",
+    "--memory-guard",
+    "off"
+  ],
+  "install": "Use a Python 3.13 virtual environment on Apple silicon macOS (15 or later)",
+  "pip": [
+    "omlx @ https://github.com/jundot/omlx/releases/download/v0.8.4/omlx-0.8.4-cp313-cp313-macosx_15_0_universal2.whl#sha256=42d5f45c21368d2d1edd5aa843407d545a4188f98dd601284dfe0edca768c230"
+  ],
+  "env": {
+    "HF_HOME": "runtimes/omlx-0.8.4/state/nemotron-bolt-e4b-mlx4-omlx084-32k-m2air/hf",
+    "HF_HUB_OFFLINE": "1",
+    "OMLX_MARKITDOWN_ENABLED": "false",
+    "OMLX_MARKITDOWN_EXPOSE_MODEL": "false",
+    "PYTHONNOUSERSITE": "1",
+    "XDG_CACHE_HOME": "runtimes/omlx-0.8.4/state/nemotron-bolt-e4b-mlx4-omlx084-32k-m2air/cache"
+  },
+  "port": 18092,
+  "weights": [
+    {
+      "repo": "lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit",
+      "revision": "4274caa99dbacb12cbbca9bd9595a5063a33880f",
+      "at": "models/omlx-nemotron-bolt-e4b-mlx-4bit/NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "runtimes/omlx-0.8.4/state/nemotron-bolt-e4b-mlx4-omlx084-32k-m2air/model_settings.json",
+    "text": "{\n  \"version\": 3,\n  \"models\": {\n    \"NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit\": {\n      \"max_context_window\": 32768,\n      \"max_tokens\": 32768,\n      \"temperature\": 1.0,\n      \"top_p\": 0.95,\n      \"top_k\": 64,\n      \"force_sampling\": false,\n      \"enable_thinking\": true,\n      \"thinking_budget_enabled\": false,\n      \"model_type_override\": \"llm\",\n      \"turboquant_kv_enabled\": true,\n      \"turboquant_kv_scheme\": \"turboquant\",\n      \"turboquant_kv_bits\": 4,\n      \"turboquant_skip_last\": true,\n      \"a8_prefill_enabled\": false,\n      \"qwen35_ane_prefill_enabled\": false,\n      \"mtp_enabled\": false,\n      \"is_pinned\": true,\n      \"is_default\": true\n    }\n  }\n}\n"
+  },
+  "ctx": 32768,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "variant": "mlx4-tq4-32k-m2air"
+}
