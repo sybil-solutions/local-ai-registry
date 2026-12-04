@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "arete-27b",
+  "weights": "JoeGuglielmucci/Arete-27B-MTP-GGUF@93d8dc24ec9ec7a95c63d7c72ccc509a43611b05",
+  "engine": "llama.cpp-unsloth-arete-27b-q4-k-m-mtp-vision-128k-rtx-3090-24gb@72951e4b1826",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-21",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "launch_sha256": "a5375a5ad510360599277f1a353387ff5302ca22ef48c452b0f10ce034944298",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 83.7,
+  "prefill": 896,
+  "served": "arete-27b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 101,
+   "content": "391"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "ZBm1YeywviNRy4HV36jcyflnIFUGUsx9"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\n**Code:** `2ab747b6`",
+   "code": "2ab747b6",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 189
+  },
+  "context": {
+   "prompt_tokens": 106294,
+   "seconds": 118.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2514,
+   "tokens_total": 10046,
+   "seconds_total": 108.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 896,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
