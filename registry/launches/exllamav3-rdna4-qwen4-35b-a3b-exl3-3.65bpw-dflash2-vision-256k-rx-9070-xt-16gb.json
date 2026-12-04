@@ -1,0 +1,37 @@
+{
+  "id": "exllamav3-rdna4-qwen4-35b-a3b-exl3-3.65bpw-dflash2-vision-256k-rx-9070-xt-16gb",
+  "kind": "host",
+  "engine": "exllamav3",
+  "about": "Qwen4-35B-A3B EXL3 3.65 bpw (turboderp's self-calibrated 3.65bpw_h5_ng8 quant) with RadixArk's DFlash2 drafter (BF16, 7 tokens) and vision on TabbyAPI, 4-bit KV, a 262,144-token cache shared by up to 4 requests, 128 of each layer's 256 routed experts on the CPU and the 20.8 GB 8-bit n-gram table read from disk, with RDNA4 kernels for gfx1201; from parth-thakre/exl3-rdna4-recipes (serve/run_tabby_qwen4.sh)",
+  "command": [
+    "serve/run_tabby_qwen4.sh"
+  ],
+  "install": "https://github.com/parth-thakre/exl3-rdna4-recipes/tree/ef49df1b7a1689591246c0f65b53e563c99334ba",
+  "env": {},
+  "port": 8096,
+  "weights": [
+    {
+      "repo": "turboderp/Qwen4-35B-A3B-exl3",
+      "revision": "4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493",
+      "at": "models/Qwen4-35B-A3B-EXL3-3.65bpw",
+      "layout": "dir"
+    },
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "at": "models/Qwen4-35B-A3B-DFlash2-bf16",
+      "layout": "dir"
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 4,
+  "vision": true,
+  "backend": "amd-rocm",
+  "needs": {
+    "host_ram_gb": 14,
+    "disk_gb": 39.59,
+    "fast_storage": "nvme"
+  },
+  "setup": "Not Docker; Linux on an RX 9070 XT (gfx1201) with 32 GB of RAM and the weights on an NVMe SSD. Building needs system ROCm 7.x and a host gcc (tested on Fedora 45 with ROCm 7.2 packages). From a clone of the pinned recipe commit, run the host setup sequence once: setup/fetch_deps.sh, setup/make_venv.sh (PyTorch 2.13 ROCm 7.2 wheels), setup/build_exllamav3.sh (clones upstream exllamav3 at ba40190 — v1.6.9 plus 12 commits on dev adding Qwen4/Qwen4-MoE and the ROCm MAX_BSZN load fix — and applies patches/exllamav3-rdna4.patch including 0017 for Qwen4 GatedResidual DFlash2 taps), setup/install_tabby.sh (upstream TabbyAPI at 4d49d47 unpatched, plus serve/templates/qwen4-effort-aliases.jinja and LICENSE.qwen4-apache2 into tabbyAPI/templates/), and setup/download_models.sh qwen4 (fetches both pinned weight repos), then start with serve/run_tabby_qwen4.sh. Settings live in serve/config.qwen4.yml (TabbyAPI ignores command-line settings with --config): a 262,144-token 4-bit cache shared by up to 4 requests (one request can use up to 261,888 tokens), DFlash2 at 7 tokens per step and at most 16 rows per step over all requests. 128 of each layer's 256 routed experts stay in system RAM in an unpinned (MADV_HUGEPAGE) arena and run on the CPU (every physical core but one), the vision tower stays in RAM, and the 20.8 GB 8-bit n-gram table is read from disk per token, so the weights need an SSD; MemAvailable fell 12.95 in memwatch.sh KiB/1e6 units (13.26 decimal GB, or 12.35 GiB) across the 261K sweep with 0 swap growth, so needs.host_ram_gb is rounded up to 14. The server holds 13,738 MiB fdinfo (13,942 MiB card) after loading and peaked at 14,790 MiB over the 261K sweep (1.48 GiB free of 16,304 MiB). At SPLIT=128 it fits a free card or a light ~1 GB desktop (1,000 MiB ballast passed with PINNED=1 on a 33K needle; fails 1,900 MiB); for a heavier desktop sharing the card, SPLIT=144 (12,910 MiB fdinfo) passed 1,900 MiB ballast with PINNED=0 on a 33K needle (303 MiB spare) and SPLIT=160 (11,996 MiB fdinfo) left >1.1 GiB spare next to 1,900 MiB. SPLIT, DRAFT, CTX, BATCH, NGRAM_RAM and PINNED override the config (serve/run_tabby_qwen4.sh says how).",
+  "source": "https://github.com/parth-thakre/exl3-rdna4-recipes/tree/ef49df1b7a1689591246c0f65b53e563c99334ba"
+}

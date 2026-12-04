@@ -1,0 +1,319 @@
+23:29:00.599 INFO:     Using config file
+                       ~/Projects/exl3-rdna4/qwen4/results/sybil
+                       -turboderp-3.65bpw-s128-pin0-dflash2/config.yml
+23:29:00.603 INFO:     The 'config.yml' file cannot be found
+23:29:02.266 INFO:     exllamav3 version: 1.6.9
+23:29:02.506 WARNING:  No sampler overrides are configured
+                       (sampling.override_preset or inline overrides in the
+                       sampling section), so sampling parameters have no
+                       fallback values. Requests that omit them run untruncated:
+                       temperature 1.0, top_k 0, top_p 1.0, min_p 0. Set
+                       override_preset to safe_defaults unless this is
+                       intentional.
+23:29:03.398 INFO:     Keeping vision model weights in system RAM
+                       (vision_offload).
+23:29:03.400 INFO:     Using draft model:
+                       ~/Projects/exl3-rdna4/models/Qwen4-35B-A3
+                       B-DFlash2-bf16
+23:29:03.400 INFO:     Draft windows are trimmed to keep speculative rounds
+                       within 16 decoding rows (draft_max_rows).
+23:29:03.400 INFO:     Disabling GPU split because one GPU is in use.
+23:29:03.401 INFO:     Context: max_seq_len 261,888 tokens (configured),
+                       cache_size 262,144 tokens
+23:29:03.401 INFO:     Recurrent state storage: fp16
+23:29:03.550 INFO:     Using template "qwen4-effort-aliases" for chat
+                       completions.
+23:29:03.550 INFO:     Response parsing: tool format qwen3_coder (config),
+                       reasoning tags <think> </think> (config)
+23:29:05.827 INFO:     Loading model
+                       ~/Projects/exl3-rdna4/models/Qwen4-35B-A3
+                       B-EXL3-3.65bpw (single GPU)
+ -- CPU split experts (worker, dynamic): model.language_model.layers.0.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.1.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.2.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.3.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.4.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.5.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.6.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.7.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.8.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.9.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.10.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.11.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.12.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.13.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.14.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.15.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.16.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.17.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.18.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.19.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.20.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.21.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.22.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.23.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.24.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.25.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.26.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.27.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.28.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.29.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.30.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.31.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.32.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.33.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.34.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.35.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.36.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.37.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.38.mlp [128..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.39.mlp [128..256) of 256, placement from saved profile
+Loading vision modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 30/30 0:00:00
+Loading draft modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 8/8   0:00:00
+Loading model modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 45/45 0:00:00
+23:29:10.652 INFO:     Model loaded in 7.1 s
+
+23:29:10.652 WARNING:  Disabling authentication makes your instance vulnerable.
+                       Set the `disable_auth` flag to False in config.yml if you
+                       want to share this instance with others.
+23:29:10.653 WARNING:  With authentication disabled and `allowed_origins` left
+                       at ["*"], any website open in a browser on this machine
+                       can send requests to this instance and read the
+                       responses, including admin endpoints. Set
+                       `network.allowed_origins` to your own frontends (or [])
+                       unless you use a browser-based frontend that needs it.
+23:29:10.655 INFO:     Serving OAI API on http://127.0.0.1:18083 (docs at
+                       http://127.0.0.1:18083/redoc)
+23:29:10.655 INFO:     Chat client at http://127.0.0.1:18083/ui/
+23:29:10.655 INFO:     Server status and model loading at
+                       http://127.0.0.1:18083/ui/status
+23:29:11.529 INFO:     #3 chat/completions (stream): 890 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 8 (req)
+ -- CPU MoE worker started: 40 layers, avx512-vbmi, 7 threads
+ -- CPU MoE host affinity: host on LPs [7, 15]
+23:29:12.954 INFO:     #3 chat/completions (stream): 2 tokens generated at 30.4
+                       T/s · prompt 890 tokens, none cached, 890 new in 1.35 s
+                       (659 T/s) · first token 1.35 s, total 1.42 s · draft 1/7
+                       accepted (14%)
+23:29:12.965 INFO:     #4 chat/completions (stream): 13,633 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:29:20.193 INFO:     #4 chat/completions (stream): 2 tokens generated at 55.0
+                       T/s · prompt 13,633 tokens, none cached, 13,633 new in
+                       7.18 s (1,899 T/s) · first token 7.18 s, total 7.22 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:29:20.204 INFO:     #5 chat/completions (stream): 13,603 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:29:27.268 INFO:     #5 chat/completions (stream): 2 tokens generated at 56.1
+                       T/s · prompt 13,603 tokens, none cached, 13,603 new in
+                       7.02 s (1,938 T/s) · first token 7.02 s, total 7.06 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:29:27.279 INFO:     #6 chat/completions (stream): 13,690 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:29:34.458 INFO:     #6 chat/completions (stream): 2 tokens generated at 62.8
+                       T/s · prompt 13,690 tokens, none cached, 13,690 new in
+                       7.14 s (1,917 T/s) · first token 7.14 s, total 7.17 s ·
+                       draft 1/7 accepted (14%)
+23:29:34.479 INFO:     #7 chat/completions (stream): 27,368 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:29:48.431 INFO:     #7 chat/completions (stream): 2 tokens generated at 56.4
+                       T/s · prompt 27,368 tokens, none cached, 27,368 new in
+                       13.9 s (1,969 T/s) · first token 13.9 s, total 13.9 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:29:48.451 INFO:     #8 chat/completions (stream): 27,296 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:30:02.427 INFO:     #8 chat/completions (stream): 2 tokens generated at 62.8
+                       T/s · prompt 27,296 tokens, none cached, 27,296 new in
+                       13.9 s (1,961 T/s) · first token 13.9 s, total 13.9 s ·
+                       draft 1/7 accepted (14%)
+23:30:02.447 INFO:     #9 chat/completions (stream): 27,402 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:30:19.520 INFO:     #9 chat/completions (stream): 2 tokens generated at 62.0
+                       T/s · prompt 27,402 tokens, none cached, 27,402 new in
+                       16.9 s (1,620 T/s) · first token 16.9 s, total 16.9 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:30:19.560 INFO:     #10 chat/completions (stream): 55,482 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:30:48.120 INFO:     #10 chat/completions (stream): 2 tokens generated at 58.7
+                       T/s · prompt 55,482 tokens, none cached, 55,482 new in
+                       28.4 s (1,954 T/s) · first token 28.4 s, total 28.4 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:30:48.161 INFO:     #11 chat/completions (stream): 55,447 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:31:17.008 INFO:     #11 chat/completions (stream): 2 tokens generated at 57.0
+                       T/s · prompt 55,447 tokens, none cached, 55,447 new in
+                       28.7 s (1,933 T/s) · first token 28.7 s, total 28.7 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:31:17.047 INFO:     #12 chat/completions (stream): 55,472 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:31:45.755 INFO:     #12 chat/completions (stream): 2 tokens generated at 58.5
+                       T/s · prompt 55,472 tokens, none cached, 55,472 new in
+                       28.5 s (1,946 T/s) · first token 28.5 s, total 28.6 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:31:45.844 INFO:     #13 chat/completions (stream): 112,125 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:32:44.817 INFO:     #13 chat/completions (stream): 2 tokens generated at 57.6
+                       T/s · prompt 112,125 tokens, none cached, 112,125 new in
+                       58.7 s (1,909 T/s) · first token 58.7 s, total 58.8 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:32:44.907 INFO:     #14 chat/completions (stream): 111,702 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:33:43.759 INFO:     #14 chat/completions (stream): 2 tokens generated at 59.9
+                       T/s · prompt 111,702 tokens, none cached, 111,702 new in
+                       58.6 s (1,906 T/s) · first token 58.6 s, total 58.6 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:33:43.849 INFO:     #15 chat/completions (stream): 112,018 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 2 (req)
+23:34:42.616 INFO:     #15 chat/completions (stream): 2 tokens generated at 55.5
+                       T/s · prompt 112,018 tokens, none cached, 112,018 new in
+                       58.5 s (1,913 T/s) · first token 58.5 s, total 58.6 s ·
+                       draft 1/7 accepted (14%) · max_tokens reached
+23:34:42.618 INFO:     #16 chat/completions (stream): 81 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:35:11.879 INFO:     #16 chat/completions (stream): 1,785 tokens generated at
+                       61.5 T/s · prompt 81 tokens, none cached, 81 new in 0.22
+                       s · first token 0.22 s, total 29.2 s · draft 980/5635
+                       accepted (17%)
+23:35:11.881 INFO:     #17 chat/completions (stream): 84 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:35:43.794 INFO:     #17 chat/completions (stream): 2,517 tokens generated at
+                       79.5 T/s · prompt 84 tokens, none cached, 84 new in 0.22
+                       s · first token 0.23 s, total 31.9 s · draft 1647/6090
+                       accepted (27%)
+23:35:43.876 INFO:     #18 chat/completions (stream): 81 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:35:43.878 INFO:     #19 chat/completions (stream): 80 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:36:20.953 INFO:     #19 chat/completions (stream): 1,488 tokens generated at
+                       40.8 T/s · prompt 80 tokens, none cached, 80 new in 0.21
+                       s · queued 0.22 s, first token 0.43 s, total 36.9 s ·
+                       draft 857/4417 accepted (19%)
+23:36:21.821 INFO:     #18 chat/completions (stream): 1,426 tokens generated at
+                       38.0 T/s · prompt 81 tokens, none cached, 81 new in 0.43
+                       s · first token 0.44 s, total 37.9 s · draft 768/4606
+                       accepted (17%)
+23:36:21.824 INFO:     #20 chat/completions (stream): 84 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:36:21.826 INFO:     #21 chat/completions (stream): 84 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:37:12.161 INFO:     #20 chat/completions (stream): 2,377 tokens generated at
+                       47.8 T/s · prompt 84 tokens, none cached, 84 new in 0.45
+                       s · first token 0.46 s, total 50.2 s · draft 1535/5894
+                       accepted (26%)
+23:37:24.355 INFO:     #21 chat/completions (stream): 2,902 tokens generated at
+                       46.8 T/s · prompt 84 tokens, none cached, 84 new in 0.23
+                       s · queued 0.23 s, first token 0.46 s, total 62.5 s ·
+                       draft 1713/8323 accepted (21%)
+23:37:24.502 INFO:     #22 chat/completions (stream): 80 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:37:24.505 INFO:     #23 chat/completions (stream): 81 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:37:24.999 INFO:     #24 chat/completions (stream): 81 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:37:57.920 INFO:     #22 chat/completions (stream): 1,239 tokens generated at
+                       37.8 T/s · prompt 80 tokens, none cached, 80 new in 0.43
+                       s · first token 0.44 s, total 33.2 s · draft 685/2219
+                       accepted (31%)
+23:38:09.823 INFO:     #23 chat/completions (stream): 1,775 tokens generated at
+                       39.7 T/s · prompt 81 tokens, none cached, 81 new in 0.21
+                       s · queued 0.23 s, first token 0.44 s, total 45.2 s ·
+                       draft 1015/3661 accepted (28%)
+23:38:47.801 INFO:     #24 chat/completions (stream): 4,096 tokens generated at
+                       49.6 T/s · prompt 81 tokens, none cached, 81 new in 0.22
+                       s · first token 0.24 s, total 82.7 s · draft 2270/11123
+                       accepted (20%) · max_tokens reached
+23:38:47.804 INFO:     #25 chat/completions (stream): 84 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:38:47.807 INFO:     #26 chat/completions (stream): 84 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:38:48.320 INFO:     #27 chat/completions (stream): 85 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:39:29.763 INFO:     #27 chat/completions (stream): 1,666 tokens generated at
+                       40.7 T/s · prompt 85 tokens, none cached, 85 new in 0.23
+                       s · first token 0.23 s, total 41.2 s · draft 961/2820
+                       accepted (34%)
+23:39:34.397 INFO:     #25 chat/completions (stream): 2,141 tokens generated at
+                       46.6 T/s · prompt 84 tokens, none cached, 84 new in 0.45
+                       s · first token 0.46 s, total 46.4 s · draft 1355/3387
+                       accepted (40%)
+23:39:50.243 INFO:     #26 chat/completions (stream): 3,534 tokens generated at
+                       57.1 T/s · prompt 84 tokens, none cached, 84 new in 0.22
+                       s · queued 0.24 s, first token 0.46 s, total 62.4 s ·
+                       draft 2291/6586 accepted (35%)
+23:39:50.305 INFO:     #28 chat/completions (stream): 80 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:39:50.306 INFO:     #29 chat/completions (stream): 81 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:39:50.307 INFO:     #30 chat/completions (stream): 81 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:39:50.308 INFO:     #31 chat/completions (stream): 81 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:40:19.852 INFO:     #28 chat/completions (stream): 1,062 tokens generated at
+                       37.3 T/s · prompt 80 tokens, none cached, 80 new in 0.85
+                       s · first token 0.86 s, total 29.3 s · draft 579/1449
+                       accepted (40%)
+23:40:42.274 INFO:     #29 chat/completions (stream): 1,818 tokens generated at
+                       35.7 T/s · prompt 81 tokens, none cached, 81 new in 0.63
+                       s · queued 0.23 s, first token 0.86 s, total 51.7 s ·
+                       draft 945/3009 accepted (31%)
+23:41:09.392 INFO:     #31 chat/completions (stream): 4,058 tokens generated at
+                       52.0 T/s · prompt 81 tokens, none cached, 81 new in 0.21
+                       s · queued 0.66 s, first token 0.87 s, total 78.9 s ·
+                       draft 2709/6341 accepted (43%)
+23:41:09.628 INFO:     #30 chat/completions (stream): 2,951 tokens generated at
+                       37.6 T/s · prompt 81 tokens, none cached, 81 new in 0.42
+                       s · queued 0.45 s, first token 0.87 s, total 79.3 s ·
+                       draft 1593/6404 accepted (25%)
+23:41:09.631 INFO:     #32 chat/completions (stream): 84 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:41:09.634 INFO:     #33 chat/completions (stream): 84 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:41:10.140 INFO:     #34 chat/completions (stream): 85 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:41:10.419 INFO:     #35 chat/completions (stream): 84 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:41:54.536 INFO:     #34 chat/completions (stream): 1,752 tokens generated at
+                       39.9 T/s · prompt 85 tokens, none cached, 85 new in 0.22
+                       s · first token 0.22 s, total 44.2 s · draft 1030/2171
+                       accepted (47%)
+23:41:57.936 INFO:     #32 chat/completions (stream): 1,938 tokens generated at
+                       40.7 T/s · prompt 84 tokens, none cached, 84 new in 0.44
+                       s · first token 0.45 s, total 48.1 s · draft 1156/2414
+                       accepted (48%)
+23:42:04.092 INFO:     #33 chat/completions (stream): 2,163 tokens generated at
+                       40.2 T/s · prompt 84 tokens, none cached, 84 new in 0.22
+                       s · queued 0.23 s, first token 0.45 s, total 54.3 s ·
+                       draft 1273/3170 accepted (40%)
+23:42:23.256 INFO:     #35 chat/completions (stream): 3,530 tokens generated at
+                       48.8 T/s · prompt 84 tokens, none cached, 84 new in 0.22
+                       s · queued 0.23 s, first token 0.45 s, total 72.7 s ·
+                       draft 2099/6972 accepted (30%)
+23:42:23.423 INFO:     #36 chat/completions (stream): 55,252 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:43:08.609 INFO:     #36 chat/completions (stream): 1,320 tokens generated at
+                       80.0 T/s · prompt 55,252 tokens, none cached, 55,252 new
+                       in 28.5 s (1,938 T/s) · first token 28.5 s, total 45.0 s
+                       · draft 878/3094 accepted (28%)
+23:43:08.647 INFO:     #37 chat/completions (stream): 55,252 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 4096 (req)
+23:43:24.495 INFO:     #37 chat/completions (stream): 1,055 tokens generated at
+                       68.4 T/s · prompt 55,252 tokens, 100% cached, 212 new in
+                       0.26 s · first token 0.27 s, total 15.7 s · draft
+                       631/2968 accepted (21%)
+23:43:24.692 WARNING:  Unable to switch model to flashnext because
+                       "inline_model_loading" is not True in config.yml.
+23:43:24.809 INFO:     #38 chat/completions: 139,080 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 122807 (auto)
+23:44:36.006 INFO:     #38 chat/completions: 10 tokens generated at 70.7 T/s ·
+                       prompt 139,080 tokens, none cached, 139,080 new in 70.8 s
+                       (1,965 T/s) · first token 70.8 s, total 70.9 s · draft
+                       6/28 accepted (21%)
+23:44:36.066 WARNING:  Unable to switch model to flashnext because
+                       "inline_model_loading" is not True in config.yml.
+23:44:36.322 INFO:     #39 chat/completions: 260,951 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 936 (auto)
+23:46:21.943 INFO:     #39 chat/completions: 10 tokens generated at 91.2 T/s ·
+                       prompt 260,951 tokens, 25% cached, 195,415 new in 105.1 s
+                       (1,859 T/s) · first token 105.1 s, total 105.2 s · draft
+                       7/21 accepted (33%)
+23:46:22.143 WARNING:  Shutdown signal called. Exiting gracefully.
+23:46:22.696 INFO:     Model unloaded.

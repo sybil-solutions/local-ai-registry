@@ -1,0 +1,83 @@
+23:23:37.280 INFO:     Using config file ~/Projects/exl3-rdna4/qwen4/results/turboderp-3.65bpw-pin0-split-check_20261204_232005/matrix_split144_ballast0_dflash2_ssd.config.yml
+23:23:37.284 INFO:     The 'config.yml' file cannot be found
+23:23:38.824 INFO:     exllamav3 version: 1.6.9
+23:23:39.060 WARNING:  No sampler overrides are configured (sampling.override_preset or inline overrides in the sampling section), so sampling parameters have no fallback values. Requests that omit them run untruncated: temperature 1.0,
+                       top_k 0, top_p 1.0, min_p 0. Set override_preset to safe_defaults unless this is intentional.
+23:23:39.940 INFO:     Keeping vision model weights in system RAM (vision_offload).
+23:23:39.941 INFO:     Using draft model: ~/Projects/exl3-rdna4/models/Qwen4-35B-A3B-DFlash2-bf16
+23:23:39.941 INFO:     Draft windows are trimmed to keep speculative rounds within 16 decoding rows (draft_max_rows).
+23:23:39.941 INFO:     Disabling GPU split because one GPU is in use.
+23:23:39.941 INFO:     Context: max_seq_len 261,888 tokens (configured), cache_size 262,144 tokens
+23:23:39.942 INFO:     Recurrent state storage: fp16
+23:23:40.089 INFO:     Using template "qwen4-effort-aliases" for chat completions.
+23:23:40.089 INFO:     Response parsing: tool format qwen3_coder (config), reasoning tags <think> </think> (config)
+23:23:42.362 INFO:     Loading model ~/Projects/exl3-rdna4/models/Qwen4-35B-A3B-EXL3-3.65bpw (single GPU)
+ -- CPU split experts (worker, dynamic): model.language_model.layers.0.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.1.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.2.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.3.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.4.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.5.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.6.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.7.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.8.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.9.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.10.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.11.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.12.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.13.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.14.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.15.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.16.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.17.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.18.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.19.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.20.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.21.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.22.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.23.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.24.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.25.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.26.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.27.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.28.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.29.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.30.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.31.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.32.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.33.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.34.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.35.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.36.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.37.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.38.mlp [112..256) of 256, placement from saved profile
+ -- CPU split experts (worker, dynamic): model.language_model.layers.39.mlp [112..256) of 256, placement from saved profile
+Loading vision modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 30/30 0:00:00
+Loading draft modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 8/8   0:00:00
+Loading model modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 45/45 0:00:00
+23:23:47.225 INFO:     Model loaded in 7.1 s
+
+23:23:47.226 WARNING:  Disabling authentication makes your instance vulnerable. Set the `disable_auth` flag to False in config.yml if you want to share this instance with others.
+23:23:47.226 WARNING:  With authentication disabled and `allowed_origins` left at ["*"], any website open in a browser on this machine can send requests to this instance and read the responses, including admin endpoints. Set
+                       `network.allowed_origins` to your own frontends (or []) unless you use a browser-based frontend that needs it.
+23:23:47.228 INFO:     Serving OAI API on http://127.0.0.1:18082 (docs at http://127.0.0.1:18082/redoc)
+23:23:47.229 INFO:     Chat client at http://127.0.0.1:18082/ui/
+23:23:47.229 INFO:     Server status and model loading at http://127.0.0.1:18082/ui/status
+23:23:48.107 INFO:     #2 chat/completions: 26 prompt tokens · temperature: 0, greedy (req), max_tokens: 16 (req)
+ -- CPU MoE worker started: 40 layers, avx512-vbmi, 7 threads
+ -- CPU MoE host affinity: host on LPs [7, 15]
+23:23:48.384 INFO:     #2 chat/completions: 10 tokens generated at 71.8 T/s · prompt 26 tokens, none cached, 26 new in 0.13 s · first token 0.13 s, total 0.27 s · draft 7/21 accepted (33%)
+23:23:48.386 INFO:     #3 chat/completions: 47 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:23:53.960 INFO:     #3 chat/completions: 600 tokens generated at 131.3 T/s · prompt 47 tokens, none cached, 47 new in 0.88 s · first token 0.88 s, total 5.45 s · draft 477/861 accepted (55%) · max_tokens reached
+23:23:53.963 INFO:     #4 chat/completions: 47 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:23:53.966 INFO:     #5 chat/completions: 47 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:23:54.328 INFO:     #6 chat/completions: 48 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:23:54.544 INFO:     #7 chat/completions: 48 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:24:05.927 INFO:     #5 chat/completions: 600 tokens generated at 52.5 T/s · prompt 47 tokens, none cached, 47 new in 0.15 s · queued 0.15 s, first token 0.30 s, total 11.7 s · draft 422/543 accepted (78%) · max_tokens reached
+23:24:06.060 INFO:     #4 chat/completions: 600 tokens generated at 51.7 T/s · prompt 47 tokens, none cached, 47 new in 0.30 s · first token 0.31 s, total 11.9 s · draft 419/555 accepted (75%) · max_tokens reached
+23:24:06.137 INFO:     #7 chat/completions: 600 tokens generated at 54.2 T/s · prompt 48 tokens, none cached, 48 new in 0.15 s · queued 0.22 s, first token 0.37 s, total 11.4 s · draft 423/542 accepted (78%) · max_tokens reached
+23:24:06.277 INFO:     #6 chat/completions: 600 tokens generated at 51.1 T/s · prompt 48 tokens, none cached, 48 new in 0.15 s · first token 0.15 s, total 11.9 s · draft 412/604 accepted (68%) · max_tokens reached
+23:24:06.327 INFO:     #11 chat/completions (stream): 33,125 prompt tokens · temperature: 0, greedy (req), max_tokens: 200 (req)
+23:24:28.078 INFO:     #11 chat/completions (stream): 12 tokens generated at 81.8 T/s · prompt 33,125 tokens, none cached, 33,125 new in 21.5 s (1,541 T/s) · first token 21.5 s, total 21.6 s · draft 8/28 accepted (29%)
+23:24:28.279 WARNING:  Shutdown signal called. Exiting gracefully.
+23:24:28.823 INFO:     Model unloaded.

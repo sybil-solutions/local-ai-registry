@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "turboderp/Qwen4-35B-A3B-exl3@4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493",
+  "engine": "exllamav3-rdna4-qwen4-35b-a3b-exl3-3.65bpw-dflash2-vision-256k-rx-9070-xt-16gb@23c7278aabe7",
+  "set": {},
+  "card": "rx-9070-xt-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 9070 XT 16GB (owner: Fedora 45, kernel 7.3, ROCm 7.2 wheels, gfx1201)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 9070 XT 16GB (owner: Fedora 45, kernel 7.3, ROCm 7.2 wheels, gfx1201)",
+  "launch_sha256": "ef7b4f69739d3eaf8d3d582d593ed30e2c2dc716bf9170f97043bdc052004d3d",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 61.7,
+  "prefill": 1624,
+  "served": "Qwen4-35B-A3B-EXL3-3.65bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. Note that for light it's red, green, blue, and for printing ink it's cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_68422a1ccb7c4f0bb6a8c3e1",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `f7536d3c`\n\nThe code returned by the tool is **`f7536d3c`**, as requested.",
+   "code": "f7536d3c",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 251
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 131.5,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 17.8,
+   "tokens_in_window": 1097,
+   "tokens_total": 1097,
+   "seconds_total": 18.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1624,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

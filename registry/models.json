@@ -43,6 +43,17 @@
       "logo": "qwen",
       "hf": "ConwayResearch/Underdog-Saluki-27B-1.0"
     },
+    "qwen4-35b-a3b": {
+      "family": "qwen",
+      "name": "Qwen4-35B-A3B",
+      "released": "2026-12-03",
+      "reasoning": true,
+      "vision": true,
+      "about": "Alibaba's first Qwen4 open model: a 35B mixture-of-experts with 3B active (256 routed experts, 8 routed + 1 shared per token), a 20B-parameter n-gram embedding table and an MTP head, on a Gated DeltaNet + sparse attention hybrid with a native 1M-token context. It reads images, calls tools and thinks at four effort levels.",
+      "good_for": "256K context, coding agents and parallel tool calls on one 16 GB card with 32 GB of RAM",
+      "logo": "qwen",
+      "hf": "Qwen/Qwen4-35B-A3B"
+    },
     "qwen3.8-27b": {
       "family": "qwen",
       "name": "Qwen3.8-27B",
@@ -964,6 +975,10 @@
     "turboderp/Qwen3.8-27B-exl3@60d005a257b39ecb25e4ba23c1dd29df877d5c69": {
       "format": "EXL3 · SC 6.00bpw H6 V6",
       "size_gb": 22.62
+    },
+    "turboderp/Qwen4-35B-A3B-exl3@4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493": {
+      "format": "EXL3 · 3.65bpw H5 V6, 8-bit n-gram table and 3-bit MTP",
+      "size_gb": 38.8
     },
     "turboderp/gemma-4-12B-it-exl3@e8d17ffbe696accdba72a47dac858d7e880d709e": {
       "format": "EXL3 · 4 bpw",
