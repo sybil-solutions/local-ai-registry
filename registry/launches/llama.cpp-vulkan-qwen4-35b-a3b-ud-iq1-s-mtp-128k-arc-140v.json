@@ -1,0 +1,109 @@
+{
+  "id": "llama.cpp-vulkan-qwen4-35b-a3b-ud-iq1-s-mtp-128k-arc-140v",
+  "engine": "llama.cpp",
+  "about": "Qwen4-35B-A3B (35B MoE, ~3.8B active, thinking, plus a 20.5B per-layer n-gram table) on the Intel Arc 140V iGPU (Lunar Lake, 32 GB LPDDR5X shared) with llama.cpp Vulkan (official server-vulkan image, b12973), Unsloth's UD-IQ1_S as published. The 11.5 GB n-gram table stays on disk: -ot per_layer_token_embd=CPU with --load-mode mmap --lazy-mode on reads the 16 rows a token needs, so it costs only reclaimable page cache; without --load-mode mmap the image's default copies it into RAM. Everything else on the GPU. Built-in MTP, one draft token: +12-18% decode (longer drafts touch more experts and lose). q8_0 KV saves 1.9 GB at 128k for -7% decode. Chosen for memory beside a desktop session: UD-IQ2_XXS has lower perplexity (6.24 vs 6.50 on a mixed prose/code/JSON text) but pins 2 GB more; a q2_K-expert requant was faster and worse; --cpu-moe with a GPU expert cache pinned less but ran 13-16 tok/s. --fit off: auto-fit sees only the free part of shared memory. 131,072-token window, one slot, no vision projector, Qwen's thinking-mode sampling.",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:625192eab33973e92002f7c3ac45b6b0887d250f18cba1541664802330087ad9",
+  "backend": "intel-xpu",
+  "port": 8080,
+  "entrypoint": "/usr/bin/env",
+  "args": [
+    "/app/llama-server",
+    "-m",
+    "/models/UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+    "--alias",
+    "qwen4-35b-a3b",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "-c",
+    "131072",
+    "-ngl",
+    "999",
+    "--fit",
+    "off",
+    "--parallel",
+    "1",
+    "--cache-ram",
+    "0",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "--load-mode",
+    "mmap",
+    "--lazy-mode",
+    "on",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "1",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--no-mmproj"
+  ],
+  "env": {},
+  "shm": "8g",
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "/models",
+      "layout": "dir",
+      "files": [
+        "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+        "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "config": null,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "plugin": {
+    "name": "Qwen4-35B-A3B",
+    "family": "qwen",
+    "format": "GGUF · UD-IQ1_S, MTP",
+    "engine": "llama.cpp",
+    "servedName": "qwen4-35b-a3b",
+    "sizeGb": 21.3,
+    "minDriver": "",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "video": false,
+      "vision": false
+    },
+    "serving": {
+      "ctxTokens": 131072,
+      "kvTokens": 0
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf,UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 21.3
+      }
+    ],
+    "asset": null
+  },
+  "ids": {
+    "intel-arc-140v-32gb": "qwen4-35b-a3b-ud-iq1s-mtp-arc140v-llamacpp-vulkan"
+  }
+}
