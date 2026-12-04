@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "llama.cpp-qwen4-35b-a3b-iq3_xxs-48k-rtx-2070-super-8gb@fc7c45f54ef3",
+  "set": {},
+  "card": "rtx-2070-super-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "launch_sha256": "4aa4cf2be296d804df2b65449c8465596122433b29a2e247dd96eabea569d63b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 18.9,
+  "prefill": 222,
+  "served": "/home/bhavesh/models/qwen4-35b-a3b/UD-IQ3_XXS-00001-of-00002.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "red, yellow, blue\n\n(That's the traditional RYB set used in art/painting. Note that other models use different primaries — light uses red, green, blue, and printing uses cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 96,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "OYM3Lh8jJAfg0AKz04WmKl8Eahz2lP5b"
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd as requested, here's the code the tool returned: `b3960fb9`",
+   "code": "b3960fb9",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 203
+  },
+  "context": {
+   "prompt_tokens": 39162,
+   "seconds": 176.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 566,
+   "tokens_total": 897,
+   "seconds_total": 46.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 222,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
