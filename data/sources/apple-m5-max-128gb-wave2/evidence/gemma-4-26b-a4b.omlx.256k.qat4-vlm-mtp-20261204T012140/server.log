@@ -1,0 +1,104 @@
+TMPDIR=<workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/tmp XDG_CACHE_HOME=<workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/cache HF_HOME=<workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/hf HF_HUB_OFFLINE=1 OMLX_MARKITDOWN_ENABLED=false OMLX_MARKITDOWN_EXPOSE_MODEL=false PYTHONNOUSERSITE=1 <workdir>/runtimes/omlx-0.8.4/venv/bin/omlx serve --base-path <workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4 --model-dir <workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/model-root --no-hf-cache --no-cache --headless --host 127.0.0.1 --port 18091 --max-concurrent-requests 1
+Using lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit at aa5e2e50376f54254d503276ca2222ea8569b95e with settings <workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/model_settings.json
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-03 20:18:30,263 - omlx.settings - INFO - Saved settings to <workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/settings.json
+INFO:     Uvicorn running on http://127.0.0.1:18091 (Press CTRL+C to quit)
+2026-12-03 20:18:30,860 - omlx.scheduler - INFO - ChunkedKVCache patch: methods already present upstream, skipped: size
+2026-12-03 20:18:32,116 - omlx.server - INFO - Headless mode: serving the API without the web UI
+2026-12-03 20:18:32,123 - omlx.server - INFO - CORS origins: ['*']
+2026-12-03 20:18:32,123 - omlx.model_settings - INFO - Loaded settings for 1 models
+2026-12-03 20:18:32,151 - omlx.model_discovery - INFO - Discovered model: gemma-4-26B-A4B-it-QAT-MLX-4bit (type: vlm, engine: vlm, size: 15.26GB, text-only: 14.15GB)
+2026-12-03 20:18:32,151 - omlx.engine_pool - INFO - Pinned model: gemma-4-26B-A4B-it-QAT-MLX-4bit
+2026-12-03 20:18:32,151 - omlx.engine_pool - INFO - Discovered 1 models
+2026-12-03 20:18:32,151 - omlx.server_metrics - INFO - Loaded all-time stats from <workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/stats.json
+2026-12-03 20:18:32,162 - omlx.server - INFO - Server initialized with 1 models
+2026-12-03 20:18:32,162 - omlx.server - INFO - Default model: gemma-4-26B-A4B-it-QAT-MLX-4bit
+2026-12-03 20:18:32,162 - omlx.server - INFO - Memory guard tier: balanced (guard on)
+2026-12-03 20:18:32,162 - omlx.server - INFO - Default max tokens: 32768
+2026-12-03 20:18:32,162 - omlx.server - INFO - HF Downloader initialized
+2026-12-03 20:18:32,162 - omlx.server - INFO - ModelScope SDK not installed, MS downloader disabled
+2026-12-03 20:18:32,164 - omlx.server - INFO - oQ Quantizer initialized
+2026-12-03 20:18:32,169 - omlx.server - INFO - HF Uploader initialized
+INFO:     Started server process [64705]
+INFO:     Waiting for application startup.
+2026-12-03 20:18:32,203 - omlx.process_memory_enforcer - WARNING - Metal cap (107.5GB, Apple max_recommended_working_set_size) is below the oMLX static ceiling (120.0GB); leaving Apple's default Metal cap active because iogpu.wired_limit_mb is unset. Raise it with: sudo sysctl iogpu.wired_limit_mb=122880
+2026-12-03 20:18:32,203 - omlx.process_memory_enforcer - INFO - Process memory enforcer started (tier=balanced, ceiling=104.3GB, interval=1.0s)
+2026-12-03 20:18:32,207 - omlx.engine_pool - INFO - Preloading pinned model: gemma-4-26B-A4B-it-QAT-MLX-4bit
+2026-12-03 20:18:32,208 - omlx.engine_pool - INFO - Loading model: gemma-4-26B-A4B-it-QAT-MLX-4bit
+INFO:     Application startup complete.
+2026-12-03 20:18:32,210 - omlx.utils.model_loading - INFO - M5 sorted gather_qmm reroute installed (issue #2267)
+<workdir>/runtimes/omlx-0.8.4/venv/lib/python3.13/site-packages/transformers/audio_utils.py:829: UserWarning: At least one mel filter has all zero values. The value for `num_mel_filters` (128) may be set too high. Or, the value for `num_frequency_bins` (257) may be set too low.
+  warnings.warn(
+2026-12-03 20:18:33,754 - omlx.engine.vlm - INFO - Vision feature cache enabled (SSD: disabled)
+2026-12-03 20:18:35,481 - omlx.scheduler - INFO - Loaded 2 additional EOS token(s) from generation_config.json: {106, 50}
+2026-12-03 20:18:35,486 - omlx.memory_monitor - INFO - MemoryMonitor initialized (estimator-only, eviction disabled)
+2026-12-03 20:18:35,496 - omlx.memory_monitor - INFO - Model info set: 30 layers (5 KVCache, rotating 25x@1024), 8 KV heads, 16 Q heads, 256 head_dim. Estimated memory per 64-token block: 2.50 MB
+2026-12-03 20:18:35,496 - omlx.scheduler - INFO - oMLX cache disabled (mlx-lm BatchGenerator manages KV internally)
+2026-12-03 20:18:35,497 - omlx.scheduler - INFO - Output parser detected: gemma4 for gemma-4-26B-A4B-it-QAT-MLX-4bit, stop_tokens=[]
+2026-12-03 20:18:35,500 - omlx.engine_core - INFO - Engine started
+2026-12-03 20:18:35,503 - omlx.patches.sdpa256_attention - INFO - sdpa256 attention patch applied (head_dim=256 prefill, kv_len>=8192, always force bounded for qualifying calls (#2025))
+2026-12-03 20:18:35,504 - omlx.patches.qwen35_fa256_attention - INFO - Qwen FA-256 steel patch skipped: NAX GPU, MLX native fused SDPA is faster
+2026-12-03 20:18:35,505 - omlx.patches.qwen35_gdn_prework - INFO - mlx-vlm Qwen3.5 GDN q/k normalization follows mlx-lm normalize_qk
+2026-12-03 20:18:35,505 - omlx.patches.qwen35_gdn_verify_fused - INFO - GDN verify replay commit patch applied
+2026-12-03 20:18:35,505 - omlx.patches.qwen35_gdn_prework - INFO - Qwen fused GDN prework patch applied
+2026-12-03 20:18:35,753 - omlx.patches.qwen35_verify_sdpa_split - INFO - Qwen3.5/3.6 verify-width causal vector attention patch applied
+2026-12-03 20:18:35,754 - omlx.patches.qwen35_gdn_chunked - INFO - Qwen3.5/3.6 GDN prefill kernel patch applied (Metal, impl=pipelined, min_t=64)
+2026-12-03 20:18:35,758 - omlx.patches.qwen35_q4_mlp - INFO - Qwen quantized MLP prefill patch applied (variant=8, min_tokens=2048, q8_min_tokens=16384)
+2026-12-03 20:18:35,761 - omlx.patches.gemma4_moe_decode - INFO - Gemma 4 fused MoE decode patch applied
+2026-12-03 20:18:35,765 - omlx.patches.qwen35_moe_router - INFO - Qwen MoE fused router top-k patch applied
+2026-12-03 20:18:35,765 - omlx.patches.qwen35_moe_routed_decode - INFO - Qwen MoE fused routed-expert decode patch applied
+2026-12-03 20:18:35,767 - omlx.patches.qwen35_moe_weighted_sum - INFO - Qwen3.5/3.6 MoE weighted-sum patch applied (min_tokens=1024)
+2026-12-03 20:18:35,767 - omlx.patches.qwen35_ragged_decode - INFO - qwen3_5 ragged decode threadgroup fallback patch applied
+2026-12-03 20:18:35,768 - omlx.patches.qwen35_padded_row_attention - INFO - qwen3_5 padded-row attention patch applied
+2026-12-03 20:18:35,768 - omlx.patches.qwen35_deferred_realign - INFO - qwen3_5 deferred ragged-rollback realignment patch applied
+2026-12-03 20:18:35,812 - omlx.engine.vlm - INFO - VLM tool calling enabled: parser=gemma4
+2026-12-03 20:18:35,815 - omlx.engine.vlm - INFO - VLMBatchedEngine loaded: <workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/model-root/gemma-4-26B-A4B-it-QAT-MLX-4bit
+2026-12-03 20:18:35,864 - mlx_vlm.speculative.drafters - INFO - Auto-detected --draft-kind='mtp' for drafter '<workdir>/models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4' (model_type='gemma4_assistant').
+2026-12-03 20:18:35,864 - omlx.speculative.vlm_mtp - INFO - VLM MTP drafter loaded: path=<workdir>/models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4 kind=mtp model_type=gemma4_assistant
+2026-12-03 20:18:35,865 - omlx.scheduler - INFO - VLM MTP drafter attached to scheduler (block_size=None)
+2026-12-03 20:18:35,865 - omlx.engine.vlm - INFO - VLM MTP drafter attached to engine: <workdir>/runtimes/omlx-0.8.4/state/gemma4-26b-omlx084-qat4/model-root/gemma-4-26B-A4B-it-QAT-MLX-4bit (block_size=None)
+2026-12-03 20:18:35,865 - omlx.engine_pool - INFO - VLM MTP enabled for gemma-4-26B-A4B-it-QAT-MLX-4bit, drafter=<workdir>/models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4
+2026-12-03 20:18:35,868 - omlx.engine_pool - INFO - Loaded model: gemma-4-26B-A4B-it-QAT-MLX-4bit (actual: 15.95GB, local estimate: 15.26GB, full model: 15.26GB, total: 15.26GB)
+2026-12-03 20:18:35,992 - omlx.scheduler - INFO - Enabled boundary cache snapshots for stateful non-sliceable cache layers
+2026-12-03 20:18:36,076 - omlx.scheduler - INFO - vlm_mtp decode started: request=c89617ec-80de-4c3e-8faa-8ffef5e129f1 uid=-1 block_size=None
+2026-12-03 20:18:37,601 - omlx.scheduler - INFO - vlm_mtp stats: request=c89617ec-80de-4c3e-8faa-8ffef5e129f1 finish=stop rounds=48 accepted=89/144 (61.8%) tokens_per_round=2.85 emitted=138 block_size=4
+2026-12-03 20:18:37,601 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.0ms/1
+2026-12-03 20:18:37,602 - omlx.server - INFO - Chat completion: model=gemma-4-26B-A4B-it-QAT-MLX-4bit, 137 tokens in 1.73s (79.1 tok/s), prompt: 24, finish_reason=stop, max_tokens=262144, request_max_tokens=None
+2026-12-03 20:18:37,670 - omlx.scheduler - INFO - vlm_mtp decode started: request=393e0001-55d0-4317-9c2b-14a7b5ad43cf uid=-2 block_size=None
+2026-12-03 20:18:40,504 - omlx.scheduler - INFO - vlm_mtp stats: request=393e0001-55d0-4317-9c2b-14a7b5ad43cf finish=stop rounds=108 accepted=241/324 (74.4%) tokens_per_round=3.23 emitted=349 block_size=4
+2026-12-03 20:18:40,505 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.0ms/2
+2026-12-03 20:18:40,505 - omlx.server - INFO - Chat completion: model=gemma-4-26B-A4B-it-QAT-MLX-4bit, 348 tokens in 2.90s (120.1 tok/s), prompt: 65, finish_reason=stop, max_tokens=262144, request_max_tokens=None
+2026-12-03 20:18:40,572 - omlx.scheduler - INFO - vlm_mtp decode started: request=eaacecf1-1187-40f1-83a4-a393422b3e5c uid=-3 block_size=None
+2026-12-03 20:18:42,443 - omlx.scheduler - INFO - vlm_mtp stats: request=eaacecf1-1187-40f1-83a4-a393422b3e5c finish=stop rounds=75 accepted=113/225 (50.2%) tokens_per_round=2.51 emitted=187 block_size=4
+2026-12-03 20:18:42,443 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/3
+2026-12-03 20:18:42,443 - omlx.server - INFO - Chat completion: model=gemma-4-26B-A4B-it-QAT-MLX-4bit, 186 tokens in 1.94s (96.1 tok/s), prompt: 96, finish_reason=stop, max_tokens=262144, request_max_tokens=None
+2026-12-03 20:18:42,523 - omlx.scheduler - INFO - vlm_mtp decode started: request=0b790cc0-2c70-486c-bce6-4090a1c825bc uid=-4 block_size=None
+2026-12-03 20:18:43,976 - omlx.scheduler - INFO - vlm_mtp stats: request=0b790cc0-2c70-486c-bce6-4090a1c825bc finish=stop rounds=57 accepted=101/171 (59.1%) tokens_per_round=2.77 emitted=157 block_size=4
+2026-12-03 20:18:43,976 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/4
+2026-12-03 20:18:43,976 - omlx.server - INFO - Chat completion: model=gemma-4-26B-A4B-it-QAT-MLX-4bit, 156 tokens in 1.53s (102.0 tok/s), prompt: 151, finish_reason=stop, max_tokens=262144, request_max_tokens=None
+2026-12-03 20:18:44,743 - omlx.scheduler - INFO - Reserved prefill capacity for 213576 tokens across 5 caches (+4.04GB)
+2026-12-03 20:21:13,082 - omlx.scheduler - INFO - vlm_mtp decode started: request=f94db30e-a75d-4051-8a0c-0cf7871cde66 uid=-5 block_size=None
+2026-12-03 20:21:18,412 - omlx.scheduler - INFO - vlm_mtp stats: request=f94db30e-a75d-4051-8a0c-0cf7871cde66 finish=stop rounds=47 accepted=77/141 (54.6%) tokens_per_round=2.64 emitted=125 block_size=4
+2026-12-03 20:21:18,413 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/5
+2026-12-03 20:21:18,414 - omlx.server - INFO - Chat completion: model=gemma-4-26B-A4B-it-QAT-MLX-4bit, 124 tokens in 154.29s (0.8 tok/s), prompt: 213576, finish_reason=stop, max_tokens=262144, request_max_tokens=None
+2026-12-03 20:21:18,484 - omlx.scheduler - INFO - vlm_mtp decode started: request=75e1c9cd-2a29-4d84-9fac-48184afc90f7 uid=-6 block_size=None
+2026-12-03 20:21:40,256 - omlx.scheduler - INFO - vlm_mtp stats: request=75e1c9cd-2a29-4d84-9fac-48184afc90f7 finish=stop rounds=858 accepted=872/2574 (33.9%) tokens_per_round=2.02 emitted=1731 block_size=4
+2026-12-03 20:21:40,256 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=0.1ms/6
+2026-12-03 20:21:40,257 - omlx.server - INFO - Chat completion: model=gemma-4-26B-A4B-it-QAT-MLX-4bit, 1730 tokens in 21.84s (79.5 tok/s), prompt: 31, finish_reason=stop, max_tokens=262144, request_max_tokens=None, stream_model_ttft=0.07s, stream_visible_ttft=0.11s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 20:21:40,397 - omlx.process_memory_enforcer - INFO - Process memory enforcer stopped
+2026-12-03 20:21:40,397 - omlx.server - INFO - Process memory enforcer stopped
+2026-12-03 20:21:40,397 - omlx.admin.hf_downloader - INFO - HF Downloader shut down
+2026-12-03 20:21:40,397 - omlx.server - INFO - HF Downloader stopped
+2026-12-03 20:21:40,397 - omlx.engine_pool - INFO - Unloading model: gemma-4-26B-A4B-it-QAT-MLX-4bit (immediate abort)
+2026-12-03 20:21:40,397 - omlx.engine_core - INFO - Engine stopped
+2026-12-03 20:21:40,406 - omlx.scheduler - INFO - Scheduler shutdown initiated...
+2026-12-03 20:21:40,406 - omlx.scheduler - INFO - Scheduler shutdown completed
+2026-12-03 20:21:40,476 - omlx.scheduler - INFO - Deep reset completed - all caches cleared
+2026-12-03 20:21:40,594 - omlx.engine.vlm - INFO - VLMBatchedEngine stopped
+2026-12-03 20:21:41,243 - omlx.engine_pool - INFO - Unloaded model: gemma-4-26B-A4B-it-QAT-MLX-4bit, freed=15.32GB (expected>=13.26GB), active_memory: 198.60KB (settled)
+2026-12-03 20:21:41,322 - omlx.engine_pool - INFO - Engine pool shutdown complete
+2026-12-03 20:21:41,322 - omlx.server - INFO - Engine pool shutdown
+INFO:     Application shutdown complete.
+INFO:     Finished server process [64705]

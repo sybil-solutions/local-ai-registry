@@ -1,0 +1,46 @@
+{
+  "id": "tensorfold-nemotron-3.5-lightning-30b-a3b-4bit-mtp-256k",
+  "kind": "host",
+  "engine": "tensorfold",
+  "about": "Nemotron 3.5 Lightning 30B-A3B (TensorFold MLX 4-bit + native 4-bit MTP, 256K) on TensorFold native Metal, one request at a time",
+  "command": [
+    "runtimes/tensorfold-main/zig-out/native/bin/tensorfold-native",
+    "serve",
+    "models/round14/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit-d9d758fb",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18094",
+    "--name",
+    "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit",
+    "--context",
+    "262144",
+    "--parallel",
+    "1",
+    "--thinking",
+    "--prompt-cache-gib",
+    "0",
+    "--no-update-check"
+  ],
+  "install": "git clone -b main https://github.com/ashhart/TensorFold.git TensorFold && cd TensorFold && git checkout f38491ee6bc12b856d409917e5fc4a8b2ca1f3a0 && zig build native -Doptimize=ReleaseFast",
+  "pip": [],
+  "env": {
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 18094,
+  "weights": [
+    {
+      "repo": "TensorFold/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit",
+      "revision": "d9d758fb83953437f7263256b0d96157e2a348b8",
+      "at": "models/round14/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit-d9d758fb",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "variant": "4bit-mtp",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
+}

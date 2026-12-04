@@ -1,0 +1,55 @@
+{
+  "id": "omlx-swift-1.5-qwen3.8-27b-oq4e-mtp-084-a8-128k",
+  "kind": "host",
+  "engine": "omlx",
+  "about": "Swift-1.5-Qwen3.8-27B (oQ4e MTP, INT8 A8 prefill, uncompressed KV, 128K) on oMLX 0.8.4 Metal",
+  "command": [
+    "omlx",
+    "serve",
+    "--base-path",
+    "runtimes/omlx-0.8.4/state/swift15-omlx084-a8",
+    "--model-dir",
+    "runtimes/omlx-0.8.4/state/swift15-omlx084-a8/model-root",
+    "--no-hf-cache",
+    "--no-cache",
+    "--headless",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18091",
+    "--max-concurrent-requests",
+    "1"
+  ],
+  "install": "Use a Python 3.13 virtual environment on Apple silicon macOS (15 or later)",
+  "pip": [
+    "omlx @ https://github.com/jundot/omlx/releases/download/v0.8.4/omlx-0.8.4-cp313-cp313-macosx_15_0_universal2.whl#sha256=42d5f45c21368d2d1edd5aa843407d545a4188f98dd601284dfe0edca768c230"
+  ],
+  "env": {
+    "HF_HOME": "runtimes/omlx-0.8.4/state/swift15-omlx084-a8/hf",
+    "HF_HUB_OFFLINE": "1",
+    "OMLX_MARKITDOWN_ENABLED": "false",
+    "OMLX_MARKITDOWN_EXPOSE_MODEL": "false",
+    "PYTHONNOUSERSITE": "1",
+    "XDG_CACHE_HOME": "runtimes/omlx-0.8.4/state/swift15-omlx084-a8/cache"
+  },
+  "port": 18091,
+  "weights": [
+    {
+      "repo": "scottlowry/Swift-1.5-Qwen3.8-27b-oQ4e-mtp",
+      "revision": "46ddb0d8108b66c0777385dde86f3383dfacf2e1",
+      "at": "models/round9/omlx/Swift-1.5-Qwen3.8-27b-oQ4e-mtp",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "runtimes/omlx-0.8.4/state/swift15-omlx084-a8/model_settings.json",
+    "text": "{\n  \"version\": 3,\n  \"models\": {\n    \"Swift-1.5-Qwen3.8-27b-oQ4e-mtp\": {\n      \"max_context_window\": 131072,\n      \"max_tokens\": 131072,\n      \"temperature\": 0.7,\n      \"top_p\": 0.8,\n      \"top_k\": 20,\n      \"force_sampling\": false,\n      \"enable_thinking\": true,\n      \"thinking_budget_enabled\": false,\n      \"turboquant_kv_enabled\": false,\n      \"a8_prefill_enabled\": true,\n      \"qwen35_ane_prefill_enabled\": false,\n      \"mtp_enabled\": true,\n      \"mtp_adaptive_max_depth\": 6,\n      \"is_pinned\": true,\n      \"is_default\": true\n    }\n  }\n}\n"
+  },
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "variant": "a8-mtp",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
+}

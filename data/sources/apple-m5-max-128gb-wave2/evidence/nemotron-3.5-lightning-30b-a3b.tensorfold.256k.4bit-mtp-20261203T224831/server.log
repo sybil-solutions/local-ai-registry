@@ -1,0 +1,36 @@
+HF_HUB_OFFLINE=1 <workdir>/runtimes/tensorfold-main/zig-out/native/bin/tensorfold-native serve <workdir>/models/round14/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit-d9d758fb --host 127.0.0.1 --port 18094 --name NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit --context 262144 --parallel 1 --thinking --prompt-cache-gib 0 --no-update-check
+Using TensorFold/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit at d9d758fb83953437f7263256b0d96157e2a348b8 (<workdir>/models/round14/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit-d9d758fb)
+info: nemotron: attention partials compiled as written, tensor ops (applegpu generation 17)
+info: prompt cache: 0.0 GiB from 65.5 GiB free under the 70% cap (20.4 GiB in use once loaded and 1.8 GiB reserved outside that reading, 128 GiB of RAM, 2 GiB kept for prompt buffers)
+info: nemotron: 22.0 GiB kept wired between requests, inside 70% of 128 GiB of RAM
+[tensorfold] chat template: the checkpoint's
+[tensorfold] prompt chunks of up to 8,192 tokens, cut at replies 256+ tokens apart
+warning: libtfgrammar.dylib is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[tensorfold] profile: stable; registered overrides: none
+[tensorfold] serving NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit at http://127.0.0.1:18094/v1 (sampling: temperature 1.0, top_p 0.95; drafts: MTP + copies; context: 262144; loaded in 2.0s)
+[tensorfold] thinking on (the chat template's default): replies reason in reasoning_content before the answer in content, and max_tokens counts both. --no-thinking turns it off; a request can send chat_template_kwargs {"enable_thinking": false}
+[tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-49099020e6188f9659d10a4130d44a32 prompt=24 cached=0 thinking=True effort=none tokens=548 sha=613e29eb9403 finish=stop rounds=202 accepted=347/625 ttft=0.044 decode=2.074 elapsed=2.119 queued=0.000 tok/s=263.7 seed=8301567686096115085
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-5734a05bfb79a0c70cdb52ed4441285c prompt=66 cached=0 thinking=True effort=none tokens=431 sha=8b7673cd95bb finish=stop rounds=120 accepted=312/453 ttft=0.069 decode=1.329 elapsed=1.397 queued=0.000 tok/s=323.7 seed=2097107664229524017
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-872a2293981f9db5145db72bde21e9b6 prompt=287 cached=0 thinking=True effort=none tokens=82 sha=5acce23a9ce1 finish=stop rounds=30 accepted=51/68 ttft=0.122 decode=0.284 elapsed=0.406 queued=0.000 tok/s=285.2 seed=4914199560643886701
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-747fbe37c75da9613748c5967b50de8b prompt=361 cached=0 thinking=True effort=none tokens=232 sha=319014df8052 finish=stop rounds=84 accepted=149/262 ttft=0.147 decode=0.854 elapsed=1.001 queued=0.000 tok/s=270.4 seed=2663522958794472580
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] warning: a reply ended inside an unclosed think block on its own end-of-sequence, so its text is returned as the answer too
+[tensorfold] chatcmpl-d5367f909ebbe103a0887ade763caef3: the reply ended at its end token inside its think block, so its reasoning is also its content
+[tensorfold] done chatcmpl-d5367f909ebbe103a0887ade763caef3 prompt=213575 cached=0 thinking=True effort=none tokens=6 sha=a78599db9a99 finish=stop rounds=2 accepted=4/4 ttft=100.862 decode=0.033 elapsed=100.894 queued=0.000 tok/s=153.2 seed=7240071156071925757
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-e706c6ede0f8cb31e240d235be2998c2 prompt=31 cached=0 thinking=True effort=none tokens=2973 sha=2459cbfa814f finish=stop rounds=1163 accepted=1809/2811 ttft=0.045 decode=10.616 elapsed=10.662 queued=0.000 tok/s=279.9 seed=4657602941407829285
+[tensorfold] 127.0.0.1 "POST /v1/token/encode HTTP/1.1" 404 -
+[tensorfold] 127.0.0.1 "POST /tokenize HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "POST /v1/token/encode HTTP/1.1" 404 -
+[tensorfold] 127.0.0.1 "POST /tokenize HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-0a5be1ad5280af2438c10a64e9143ef1 prompt=121200 cached=0 thinking=False effort=none tokens=10 sha=ea1f289eb0db finish=stop rounds=3 accepted=8/9 ttft=41.566 decode=0.059 elapsed=41.625 queued=0.000 tok/s=152.5
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] shutting down (SIGTERM): draining: new requests get 503; 0 request(s) in progress may finish within 20.0 s
+[tensorfold] shutting down: drained
+[tensorfold] shutting down: stopped
