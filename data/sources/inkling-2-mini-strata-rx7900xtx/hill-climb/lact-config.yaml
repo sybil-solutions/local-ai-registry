@@ -1,0 +1,17 @@
+  1002:744C-1EAE:7901-0000:03:00.0:
+    fan_control_enabled: false
+    power_cap: 320.0
+    max_memory_clock: 1300
+    voltage_offset: -20
+profiles:
+  LLM:
+    gpus:
+      1002:744C-1EAE:7901-0000:03:00.0:
+        fan_control_enabled: false
+        power_cap: 320.0
+        max_memory_clock: 1300
+        voltage_offset: -160
+    rule:
+      type: process
+      filter:
+        name: strata-inkling

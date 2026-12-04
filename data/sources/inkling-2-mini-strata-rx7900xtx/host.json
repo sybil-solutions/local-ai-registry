@@ -1,0 +1,27 @@
+{
+ "captured_at_utc": "2026-12-04T08:20:00Z",
+ "machine": {
+  "cpu": "AMD Ryzen 9 7900X (12 cores, 24 threads)",
+  "gpu": "AMD Radeon RX 7900 XTX, 24 GB GDDR6, gfx1100, 96 CUs",
+  "system_ram_gb": 30,
+  "measured_copy_bandwidth_gb_s": 784,
+  "measured_fp16_gemm_tflops": 95,
+  "power_limit_w": 320,
+  "gpu_voltage_offset_mv": -160,
+  "vram_clock_mhz": 1300,
+  "power_during_benchmarks": "265-317 W, hotspot 79-84 C (skill-harness runs; the lab gate run used the same tuned profile)"
+ },
+ "os": {
+  "name": "Omarchy 4.5.0",
+  "kernel": "7.2.15-4-omarchy",
+  "arch": "x86_64"
+ },
+ "roc": "ROCm 7.2.4 (hipcc 7.2.4; the Strata engine package bundles its own runtime)",
+ "gpu_tuning": "LACT: the 320 W power cap and the 1300 MHz max VRAM clock are the machine's persistent settings; the -160 mV voltage offset is a LACT profile applied while the Strata Inkling engine runs (process rule on strata-inkling) and reverted on exit. The gate run used this tuned profile; earlier harness runs at stock voltage on the one-slot variant measured 86-88 tok/s decode and 2,508-2,539 tok/s prefill at 4K.",
+ "engine": {
+  "terminal": "Strata Terminal 0.2.24 (Control 0.1.72, Terminal 0.1.59.1)",
+  "component": "strata-inkling 0.1.73-linux-x86_64-hip-rx7900",
+  "build": "source f-amd-vision de049c2208cb, variant rx7900, ROCm 7.2.4 bundled, hipBLASLt 100200",
+  "drafting": "off (no Inkling DFlash2 drafter in the feed; Strata documents mixed_gain 0.997 for speculative decoding here)"
+ }
+}

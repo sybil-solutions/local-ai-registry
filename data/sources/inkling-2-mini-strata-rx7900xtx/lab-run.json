@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "strata-engine/Inkling-2-Mini-Strata@5623ceb47d7a01db827460ce1c23e7818a75661b",
+  "engine": "strata-inkling-2-mini-sq-20-32k-4x-rx-7900-xtx@c93cd81c4cfe",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB (owner: Omarchy 4.5.0, kernel 7.2.15-4-omarchy, ROCm 7.2.4, gfx1100)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB (owner: Omarchy 4.5.0, kernel 7.2.15-4-omarchy, ROCm 7.2.4, gfx1100)",
+  "launch_sha256": "6d9c879a1ece13c6f85c3e2805f303080bffe40106ecbc8781b32f895afad4b6",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 88.1,
+  "prefill": 1854,
+  "served": "inkling-2-mini-sq-20"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 277,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_2b3816c8f5c446ef9dd2ca7e",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: f1466f0e",
+   "code": "f1466f0e",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 308
+  },
+  "context": {
+   "prompt_tokens": 22250,
+   "seconds": 12.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 15.0,
+   "tokens_in_window": 1325,
+   "tokens_total": 1325,
+   "seconds_total": 15.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1854,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "ede85a5f34f48e0e98476c1581d92ce7f124bbc9d114740c460a677a29236c38"
+}
