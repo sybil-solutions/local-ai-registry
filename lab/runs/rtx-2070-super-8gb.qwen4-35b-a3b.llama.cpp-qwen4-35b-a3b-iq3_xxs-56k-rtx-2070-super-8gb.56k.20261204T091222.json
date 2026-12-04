@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "llama.cpp-qwen4-35b-a3b-iq3_xxs-56k-rtx-2070-super-8gb@a03d65dcdf09",
+  "set": {},
+  "card": "rtx-2070-super-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER",
+  "launch_sha256": "a7955a6a2d7546044e008eb58e827ee713ffb5296ad30e85906fcc807fbdb809",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 17.2,
+  "prefill": 218,
+  "served": "/home/bhavesh/models/qwen4-35b-a3b/UD-IQ3_XXS-00001-of-00002.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. In light/additive color the primaries are red, green, blue; in printing they're cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "Y7DUgChAGAc3MSAL6LB64SGfoge2Bwe9"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd as requested, here's the code the tool returned: `26aed723`",
+   "code": "26aed723",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 224
+  },
+  "context": {
+   "prompt_tokens": 45868,
+   "seconds": 210.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 518,
+   "tokens_total": 1225,
+   "seconds_total": 69.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 218,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
