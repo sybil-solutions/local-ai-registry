@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "turboderp/Inkling-2-Mini-exl3@695fb8e18d3fead8bf87a5db15038fd6da236435",
+  "engine": "exllamav3-rocm-inkling-2-mini-exl3-4.1bpw-mtp4dyn-kv4-vision-256k-rx-7900-xtx-24gb@78b74f4a82f4",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "a8a78b34f6f4809ef073ca10a7646e58c80703527dd1de4d732e64ce85c4daf8",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 50.4,
+  "prefill": 2440,
+  "served": "Inkling-2-Mini-exl3-4.10bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 364,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_cea0d16c60e040ffb45e3cb2",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: 483a11e7",
+   "code": "483a11e7",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 450
+  },
+  "context": {
+   "prompt_tokens": 184730,
+   "seconds": 75.7,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1512,
+   "tokens_total": 8161,
+   "seconds_total": 100.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2440,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "5e642e68025cca3b151f463a684a05c369309d36de124dc19340b1efc491dc24"
+}

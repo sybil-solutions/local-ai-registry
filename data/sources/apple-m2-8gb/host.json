@@ -1,0 +1,24 @@
+{
+  "hardware_model": "Mac14,15",
+  "chip": "Apple M2",
+  "cpu_cores_total": 8,
+  "cpu_cores_performance": 4,
+  "cpu_cores_efficiency": 4,
+  "gpu_cores": 10,
+  "unified_memory_gb": 8,
+  "memory_bandwidth_gb_s_nominal": 100,
+  "metal_roofline_measured_mlx_0_32_5": {
+    "bandwidth_gb_s": 91.0,
+    "fp16_gemm_tflops": 3.36
+  },
+  "os": "macOS 15.8.3",
+  "arch": "arm64",
+  "cooling": "fanless",
+  "power": "AC (Low Power Mode off)",
+  "iogpu_wired_limit_mb": 0,
+  "storage": {
+    "kind": "internal Apple NVMe SSD",
+    "path": "<workdir>/models"
+  },
+  "notes": "Stand-in for local-ai-recipe-kit tools/probe.py (Linux-only: /proc/cpuinfo, /proc/meminfo). Serial number, hardware UUID, hostname, and local username omitted."
+}

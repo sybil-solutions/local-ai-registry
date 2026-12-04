@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "oracomputing/Inkling-2-Mini-Ora-GGUF@bb3f8842fbaa865e000796de404d737b604b2728",
+  "engine": "llama.cpp-metal-inkling-2-mini-ora-24bpw-64k-x2-apple-m6-16gb@93afd35dba5c",
+  "set": {},
+  "card": "apple-m6-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M6"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "Apple M6",
+  "launch_sha256": "7f9a2eec2baa90a949664e711fa4198bf2bf200e39facfeebb687604408d4afd",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 31.7,
+  "prefill": 131,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "ngram-mod"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 353,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "HpkxFPenB20aNt1iFrj8qhDNMCydqFeF"
+    }
+   ],
+   "reply": "Paris is currently 17°C, overcast. Code: 99579821",
+   "code": "99579821",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 471
+  },
+  "context": {
+   "prompt_tokens": 45470,
+   "seconds": 346.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 950,
+   "tokens_total": 1184,
+   "seconds_total": 38.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 131,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

@@ -1,0 +1,98 @@
+HF_HUB_OFFLINE=1 <workdir>/runtimes/mlx-serve-26.11.4/mlx-serve-macos-arm64/mlx-serve --model <workdir>/models/round14/gemma-4-26B-A4B-it-QAT-MLX-4bit-aa5e2e50 --drafter <workdir>/models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4 --serve --host 127.0.0.1 --port 18090 --ctx-size 262144 --no-pld --no-plugins --warmup-full --prefix-cache-entries 0 --log-file off
+Using lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit at aa5e2e50376f54254d503276ca2222ea8569b95e (<workdir>/models/round14/gemma-4-26B-A4B-it-QAT-MLX-4bit-aa5e2e50)
+[mem] MLX buffer-pool cap 8192 MB (was 124518 MB)
+mlx-serve 26.11.4 (MLX 0.32.5)
+[args] model: <workdir>/models/round14/gemma-4-26B-A4B-it-QAT-MLX-4bit-aa5e2e50
+[args] drafter: <workdir>/models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4 (block_size=4, auto)
+[args] serve: 127.0.0.1:18090, ctx-size=262144, pld=off, no-vision=false, prevent-sleep=true
+[args] kv-quant: off
+[args] kv-attn-mode: auto
+Metal GPU: true
+Model: gemma4 (30 layers, 2816-dim, head_dim=256, 16h/8kv, 4-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (30 MB) in 82ms
+  loaded 262144 vocab entries in 5ms
+  loaded 514906 merges in 22ms
+Tokenizer loaded: 262144 vocab, 514906 merges, 24 special tokens (SentencePiece BPE)
+[model-settings] <workdir>/models/round14/gemma-4-26B-A4B-it-QAT-MLX-4bit-aa5e2e50: ctx=0 kv=default mtp=default accept=default greedy_tail=default int8=default lm_head_mxfp8=default ane=default stream_experts=off engine=auto drafter=auto kwargs={"enable_thinking":true}
+[registry] max_resident_models=3, max_resident_mem=107.5 GB
+[preflight] weights ~14.54 GB, available 107.52 GB
+[preflight] drafter ~0.78 GB at <workdir>/models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4
+Loading model-00002-of-00003.safetensors...
+Loading model-00003-of-00003.safetensors...
+Loading model-00001-of-00003.safetensors...
+Loaded 1697 weights from 3 file(s)
+[gemma] GELU + GeGLU + softcap compiled
+[plugin] gemma4 serves gemma4 (30 layers)
+[suppress] 8 of 24 flagged specials masked from sampling (template + eos exempt); 0 padding rows past id 262144 of 262144
+[suppress] suppress_cjk ready: 29410 CJK tokens of 262144
+[wired] mode=max limit=110100 MB
+Vision encoder: 27 layers, hidden=1152, heads=16, pool→280 tokens, std
+Loading model.safetensors...
+Loaded 48 weights from 1 file(s)
+[drafter] loaded 4 layers, vocab=262144, hidden=1024 → backbone 2816
+Drafter ready (block_size=4, auto-detected for gemma4/30-layer,moe).
+Drafter loaded but target is MoE (gemma4); per-request enable_drafter defaults to OFF — drafter+MoE regresses at single-stream batch=1 (verify forward expert-routing penalty). Pass enable_drafter:true per request to opt-in.
+[attn] fused QK-norm+RoPE (hd-256) engaged: hq=16 hk=8 hv=8 S=1 rd=256
+[layer] fused residual+RMSNorm kernel engaged: axis=2816 tg=704
+[mlp] fused gelu_tanh kernel engaged: n=2112 tg=256
+[moe] fused router kernel engaged: mode=softmax E=128 K=8 tg=128
+[vqmm] NAX verify lane engaged at 4-bit (nax tile, 16 rows): M=8 K=2816 N=4096 gs=64
+[nax-sdpa] engaged: stock fused sdpa (force_fused) serves hd-256 causal prefill and verify blocks > 8 rows; msv_attn_p256 causal arm declined
+[nax-sdpa] force_fused dispatch engaged: qL=32 kL=32 Hq=16 Hkv=8 hd=256
+Warmup complete (1107 ms).
+Model ready (loaded on inference thread).
+Concurrency: --max-concurrent=1, batched decode off (arch: gemma4); concurrent requests interleave serially
+Context size: 262144 tokens (manual)
+Request timeout: 300s
+Model context length: 262144 tokens
+Reasoning budget: unlimited
+Drafter speculative decoding: ENABLED (block_size=4; default for new requests)
+
+Server listening on http://127.0.0.1:18090
+  GET  /
+  GET  /health
+  GET  /props
+  GET  /v1/models
+  POST /v1/chat/completions
+  POST /v1/completions
+  POST /v1/embeddings
+  POST /v1/decisions, /v1/systemone (Laya, Kev, D1, Clef)
+  POST /v1/messages (Anthropic)
+  POST /v1/responses (OpenAI Responses)
+  POST /v1/responses/compact
+  GET  /v1/responses/{id}
+  DEL  /v1/responses/{id}
+  POST /tokenize
+  POST /detokenize
+
+RSS: 15.0G  Mem: 58%  CPU: 10%  GPU: 86%
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=64, stream=false, thinking=true, sys=0b, user=43b, tools=0b, tool_msgs=0) 
+  > "Name three primary colors, comma separated."
+[admission] needed=1677 MB available=94411 MB reclaimable=0 MB width=8192 verdict=admit
+  prompt=24 tokens, max_gen=262120, ctx=262144
+  <- 24+141 tokens (1097ms) [prefill: 491.2 tok/s, decode: 134.8 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=64, stream=false, thinking=true, sys=0b, user=174b, tools=0b, tool_msgs=0) 
+  > "A train departs at 14:35 and arrives at 17:10. A second train on the same route ..."
+  prompt=65 tokens, max_gen=262079, ctx=262144
+[gather-nax] row map engaged: M=512 E=128 N=704 K=2816
+[gather-nax] engaged: db bm=64 bk=64 M=512 E=128 N=2816 K=704
+  <- 65+358 tokens (2695ms) [prefill: 1210.8 tok/s, decode: 135.7 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=64, stream=false, thinking=true, sys=0b, user=85b, tools=204b, tool_msgs=0) 
+  > "What's the weather in Paris right now? Use the tool and repeat the code it gives..."
+  prompt=79 tokens, max_gen=262065, ctx=262144
+  <- 79+131 tokens (1032ms) [prefill: 1561.2 tok/s, decode: 133.7 tok/s] [tool_calls: 1]
+POST /v1/chat/completions (3 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=64, stream=false, thinking=true, sys=0b, user=85b, tools=204b, tool_msgs=1) 
+  > "{"city": "Paris", "temp_c": 17, "sky": "overcast", "code": "0aa6b3ba"}"
+  prompt=142 tokens, max_gen=262002, ctx=262144
+  <- 142+149 tokens (1182ms) [prefill: 2289.9 tok/s, decode: 133.2 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=64, stream=false, thinking=true, sys=0b, user=668572b, tools=0b, tool_msgs=0) 
+  > "Line 0: the archive notes that shipment 0 left dock 0 on schedule. Line 1: the a..."
+  prompt=213576 tokens, max_gen=48568, ctx=262144
+  <- 213576+186 tokens (217319ms) [prefill: 1030.2 tok/s, decode: 18.6 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.80, top_p=0.95, top_k=64, stream=true, thinking=true, sys=0b, user=58b, tools=0b, tool_msgs=0) 
+  > "Write a detailed 600-word story about a lighthouse keeper."
+  prompt=31 tokens, max_gen=262113, ctx=262144
+  <- 31+2012 tokens streamed [prefill: 553.0 tok/s, decode: 126.4 tok/s] [stop]
+
+Shutting down gracefully...

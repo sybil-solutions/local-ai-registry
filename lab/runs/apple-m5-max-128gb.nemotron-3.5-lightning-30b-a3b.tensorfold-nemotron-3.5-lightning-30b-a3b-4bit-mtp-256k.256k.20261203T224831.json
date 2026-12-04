@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "nemotron-3.5-lightning-30b-a3b",
+  "weights": "TensorFold/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit@d9d758fb83953437f7263256b0d96157e2a348b8",
+  "engine": "tensorfold-nemotron-3.5-lightning-30b-a3b-4bit-mtp-256k@1763824800a2",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "5447c9a80c4a4f485d230f0d94367bb1e92539bec9feb53f05871aba3b76ad4b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 279.7,
+  "prefill": 2117,
+  "served": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1042,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_55501a1263ceea050294ef02",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather tool returned the code **`ee77e556`** for Paris.",
+   "code": "ee77e556",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 869
+  },
+  "context": {
+   "prompt_tokens": 213575,
+   "seconds": 100.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 10.6,
+   "tokens_in_window": 2969,
+   "tokens_total": 2969,
+   "seconds_total": 10.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2117,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

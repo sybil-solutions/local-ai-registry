@@ -1,0 +1,51 @@
+{
+  "id": "sushi-deepseek-v4.1-flash-stq-1.75bpw-256k",
+  "kind": "host",
+  "engine": "sushi",
+  "about": "DeepSeek-V4.1-Flash (beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-1.75bpw, pack 2.0) on sushi 1.5.0 (MLX 0.32.3 + M5 NAX) with 70 GB SSD streaming budget at 256K context on Apple M5 Ultra 256 GB.",
+  "command": [
+    "./sushi-macos-arm64/sushi",
+    "--model",
+    "models/DeepSeek-V4.1-Flash-1017-Sushi-STQ-1.75bpw",
+    "--serve",
+    "--no-update-check",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8012",
+    "--ssd-budget-gb",
+    "70",
+    "--reasoning-budget",
+    "32768",
+    "--max-tokens",
+    "40960",
+    "--temp",
+    "0.6",
+    "--top-p",
+    "0.95"
+  ],
+  "install": "curl -fL -o sushi-bin-macos-arm64.tar.gz https://github.com/beamivalice/sushi/releases/download/v1.5.0/sushi-bin-macos-arm64.tar.gz && echo '8f232828c902d30921dc71fd778f2826aa376aaf7a684b8e7c24c9d11967f3ac  sushi-bin-macos-arm64.tar.gz' | shasum -a 256 -c - && tar -xzf sushi-bin-macos-arm64.tar.gz (sushi 1.5.0, macOS arm64 on Apple Silicon)",
+  "env": {},
+  "port": 8012,
+  "weights": [
+    {
+      "repo": "beamster/DeepSeek-V4.1-Flash-1017-Sushi-STQ-1.75bpw",
+      "revision": "89630812557263bb7a7582fb1f30455573511155",
+      "at": "models/DeepSeek-V4.1-Flash-1017-Sushi-STQ-1.75bpw",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": null,
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "source": "https://github.com/beamivalice/sushi/releases/tag/v1.5.0",
+  "needs": {
+    "host_ram_gb": 80,
+    "disk_gb": 309,
+    "fast_storage": "nvme"
+  },
+  "setup": "macOS 15+ on Apple Silicon (tested on Apple M5 Ultra, 80-core GPU, 256 GB unified memory, macOS 27.2) with weights on the internal NVMe SSD. Sushi 1.5.0 streams cold experts from NVMe within --ssd-budget-gb 70 (~75 GB resident unified memory)."
+}

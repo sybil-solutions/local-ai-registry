@@ -1,0 +1,59 @@
+{
+  "method": "Median of 3-4 samples with the inference-optimisation skill harness (harness/bench.py) against the running server; engine-internal numbers cross-checked with `strata-inkling --bench`. Temperature 0, no output cap. GPU state per run: 320 W power limit, -160 mV offset, 1300 MHz VRAM.",
+  "launch": "opt-32k-p4-tm: 32,768-token context, 4 slots, all 14.60 GiB of experts in VRAM (no RAM/SSD spill), fp16 KV, turbo-max, draft off",
+  "runs": {
+    "note": "Which engine session each harness run measured. Times are local (the engine log's start line gives the session); the recipe's launch is the 32K/4-slot session started at 08:44:50. Each number is the run's own median of the single-request samples (c1_decode in the ledger).",
+    "08:40:49 load-c2": {"server": "32K context, 2 slots", "c1_decode": 93.63, "prefill_4k": 2690.1, "aggregate": {"c2": 133.74}},
+    "08:41:20 load-c4": {"server": "32K context, 2 slots", "c1_decode": 93.73, "prefill_4k": 2724.2, "aggregate": {"c4": 134.27}},
+    "08:43:29 load-c4": {"server": "16K context, 4 slots", "c1_decode": 94.21, "prefill_4k": 2702.4, "aggregate": {"c4": 190.07}},
+    "08:43:58 load-c8": {"server": "16K context, 4 slots", "c1_decode": 93.34, "prefill_4k": 2682.9, "aggregate": {"c8": 180.16}},
+    "08:44:57 load-c4": {"server": "32K context, 4 slots (the recipe's launch)", "c1_decode": 94.37, "prefill_4k": 2710.6, "aggregate": {"c4": 190.96}, "c4_per_stream": [50.5, 51.51, 51.61, 49.48]},
+    "08:45:26 load-c2": {"server": "32K context, 4 slots (the recipe's launch)", "c1_decode": 94.01, "prefill_4k": 2691.0, "aggregate": {"c2": 136.26}},
+    "08:45:59 load-c4": {"server": "32K context, 4 slots (the recipe's launch)", "c1_decode": 93.82, "prefill_4k": 2693.5, "aggregate": {"c4": 194.73}}
+  },
+  "single_request": {
+    "note": "Three harness runs measured the four-slot 32K launch: 93.82 / 94.01 / 94.37 tok/s (median 94.01, best 94.37). The one-slot variants (32K and 64K context) measured 93.41-93.62 tok/s; a 16K-context four-slot run 94.21 and two runs against the two-slot server 93.63 / 93.73. The lab gate's 88.1 tok/s is its own 15.0 s answer window on its own prompt (temperature default), not part of this table.",
+    "decode_tps_four_slot_launch": [93.82, 94.01, 94.37],
+    "decode_tps_four_slot_launch_median": 94.01,
+    "decode_tps_four_slot_launch_best": 94.37,
+    "decode_tps_one_slot_variants": [93.41, 93.59, 93.6, 93.62],
+    "decode_tps_four_slot_16k_context_variant": 94.21,
+    "decode_tps_two_slot_server_runs": [93.63, 93.73],
+    "prefill_4k_tps_four_slot_launch": [2691.0, 2693.5, 2710.6],
+    "prefill_4k_tps_four_slot_launch_median": 2693.5,
+    "prefill_4k_tps_four_slot_16k_context_variant": 2702.4,
+    "prefill_4k_tps_two_slot_server_runs": [2690.1, 2724.2],
+    "prefill_16k_tps_one_slot_variant": [2779.9, 2800.3],
+    "prefill_32k_tps_64k_context_variant": 2714.8,
+    "ttft_short_ms": 100.1
+  },
+  "concurrent": {
+    "note": "The four-slot launch is the server with 4 slots; the harness clients are the cN number. The two-slot server answered four clients at once with 134.27 tok/s, so that number is not a four-slot result.",
+    "c2_aggregate_tps": 136.26,
+    "c4_aggregate_tps_four_slot_launch": [190.96, 194.73],
+    "c4_aggregate_tps_max": 194.73,
+    "c4_aggregate_tps_four_slot_16k_context_variant": 190.07,
+    "c4_aggregate_tps_two_slot_server": 134.27,
+    "c8_aggregate_tps_four_slot_16k_context_variant": 180.16,
+    "c4_per_stream_tps": [50.5, 51.51, 51.61, 49.48],
+    "c4_power_avg_w": 272,
+    "c4_power_max_w": 317,
+    "c4_hotspot_max_c": 79,
+    "single_power_avg_w": 265,
+    "single_hotspot_max_c": 84
+  },
+  "encode_under_concurrency": {
+    "note": "Wall-clock aggregate (sum of prompt tokens / seconds) with unique random prompts; the server's per-request prompt_ms is not used because it reports only the last chunk when slots interleave. p1 = one-slot launch, p4 = four-slot launch.",
+    "parallel_1_4_streams_short_prompts_tps": 2259.2,
+    "parallel_4_4_streams_short_prompts_tps": 1966.9,
+    "parallel_1_2_streams_long_prompts_14k_tps": 1442.1,
+    "parallel_4_4_streams_long_prompts_14k_tps": 1561.6
+  },
+  "lab_gates": {
+    "decode_tps": 88.1,
+    "decode_window": "1,325 tokens in a 15.0 s answer window (15.2 s including the request), counted by the served tokenizer",
+    "prefill_tps": 1854,
+    "prefill_note": "the gate's own 22,250-token context prompt divided by the whole request time including the answer; the comparable 4K prefill on this launch is 2,694 tok/s (median), 2,711 tok/s at best",
+    "context_gate_prompt_tokens": 22250
+  }
+}

@@ -1,0 +1,96 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-03 20:25:58,259 - omlx.settings - INFO - Saved settings to <workdir>/runtimes/omlx-0.8.4/state/nemotron-bolt-e4b-mlx4-omlx084-32k-m2air/settings.json
+2026-12-03 20:25:58,259 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: server.port: 8000 -> 18092
+2026-12-03 20:25:58,259 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: model.model_dirs: [] -> ['<workdir>/models/omlx-nemotron-bolt-e4b-mlx-4bit']
+2026-12-03 20:25:58,259 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: model.model_dir: None -> '<workdir>/models/omlx-nemotron-bolt-e4b-mlx-4bit'
+2026-12-03 20:25:58,259 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: memory.prefill_memory_guard: True -> False
+2026-12-03 20:25:58,259 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: scheduler.max_concurrent_requests: 8 -> 1
+2026-12-03 20:25:58,259 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: cache.enabled: True -> False
+2026-12-03 20:25:58,259 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: cache.gdn_ssd_split_enabled: True -> False
+2026-12-03 20:25:58,259 - omlx.cli - INFO - CLI flag changed a saved setting, it also applies to future runs: huggingface.hf_cache_enabled: (value hidden)
+INFO:     Uvicorn running on http://127.0.0.1:18092 (Press CTRL+C to quit)
+2026-12-03 20:25:59,785 - omlx.scheduler - INFO - ChunkedKVCache patch: methods already present upstream, skipped: size
+2026-12-03 20:26:02,343 - omlx.server - INFO - Headless mode: serving the API without the web UI
+2026-12-03 20:26:02,350 - omlx.settings - INFO - Saved settings to <workdir>/runtimes/omlx-0.8.4/state/nemotron-bolt-e4b-mlx4-omlx084-32k-m2air/settings.json
+2026-12-03 20:26:02,350 - omlx.server - INFO - Generated and saved new auth secret key
+2026-12-03 20:26:02,350 - omlx.server - INFO - CORS origins: ['*']
+2026-12-03 20:26:02,350 - omlx.model_settings - INFO - Loaded settings for 1 models
+2026-12-03 20:26:02,380 - omlx.model_discovery - INFO - Architecture 'Gemma4ForConditionalGeneration' is a VLM architecture but no vision_config / vit_config / mm_vision_tower found — treating as LLM (text-only quant)
+2026-12-03 20:26:02,380 - omlx.model_discovery - INFO - Model type 'gemma4' is in VLM_MODEL_TYPES but no vision_config / vit_config / mm_vision_tower found — treating as LLM (text-only quant)
+2026-12-03 20:26:02,413 - omlx.model_discovery - INFO - Discovered model: NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit (type: llm, engine: batched, size: 4.11GB)
+2026-12-03 20:26:02,414 - omlx.engine_pool - INFO - Pinned model: NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit
+2026-12-03 20:26:02,414 - omlx.engine_pool - INFO - Discovered 1 models
+2026-12-03 20:26:02,414 - omlx.engine_pool - INFO - Applied model_type override for NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit: type=llm, engine=batched
+2026-12-03 20:26:02,421 - omlx.server - INFO - Server initialized with 1 models
+2026-12-03 20:26:02,421 - omlx.server - INFO - Default model: NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit
+2026-12-03 20:26:02,421 - omlx.server - INFO - Memory guard tier: balanced (guard off)
+2026-12-03 20:26:02,421 - omlx.server - INFO - Default max tokens: 32768
+2026-12-03 20:26:02,421 - omlx.server - INFO - HF Downloader initialized
+2026-12-03 20:26:02,425 - omlx.server - INFO - ModelScope SDK not installed, MS downloader disabled
+2026-12-03 20:26:02,430 - omlx.server - INFO - oQ Quantizer initialized
+2026-12-03 20:26:02,490 - omlx.server - INFO - HF Uploader initialized
+INFO:     Started server process [84976]
+INFO:     Waiting for application startup.
+2026-12-03 20:26:02,561 - omlx.settings - INFO - Saved settings to <workdir>/runtimes/omlx-0.8.4/state/nemotron-bolt-e4b-mlx4-omlx084-32k-m2air/settings.json
+2026-12-03 20:26:02,561 - omlx.server - INFO - Auto-detected server aliases: ['localhost', '127.0.0.1', '<host>', '192.168.4.21', '100.98.213.52']
+2026-12-03 20:26:02,562 - omlx.process_memory_enforcer - INFO - Process memory enforcer started (tier=balanced, ceiling=0.0GB, interval=1.0s)
+2026-12-03 20:26:02,562 - omlx.engine_pool - INFO - Preloading pinned model: NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit
+2026-12-03 20:26:02,563 - omlx.engine_pool - INFO - Loading model: NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit
+INFO:     Application startup complete.
+2026-12-03 20:26:02,564 - omlx.utils.model_loading - INFO - M5 sorted gather_qmm reroute installed (issue #2267)
+2026-12-03 20:26:05,727 - omlx.patches.qwen35_moe_router - INFO - Qwen MoE fused router top-k patch applied
+2026-12-03 20:26:05,732 - omlx.patches.turboquant_attention - INFO - TurboQuant attention patch applied
+2026-12-03 20:26:05,732 - omlx.engine.batched - INFO - KV cache compression enabled: turboquant, 4.0 bits
+2026-12-03 20:26:05,732 - omlx.patches.sdpa256_attention - INFO - sdpa256 attention patch applied (head_dim=256 prefill, kv_len>=8192, always force bounded for qualifying calls (#2025))
+2026-12-03 20:26:06,328 - omlx.patches.qwen35_fa256_attention - INFO - Qwen FA-256 dispatch budget auto-calibrated: 9.69e+08 work/s -> 20000000 (target 10ms/dispatch)
+2026-12-03 20:26:06,329 - omlx.patches.qwen35_fa256_attention - INFO - Qwen3.5/3.6 FA-256 steel attention patch applied (min_kv_len=2048, q_block=32, k_block=8, dispatch_budget=20000000)
+2026-12-03 20:26:06,333 - omlx.patches.qwen35_q4_mlp - INFO - Qwen quantized MLP prefill patch applied (variant=8, min_tokens=2048, q8_min_tokens=16384)
+2026-12-03 20:26:06,333 - omlx.patches.qwen35_q4_mlp - INFO - Qwen mlx-lm quantized prefill linear patch applied (variant=8, min_tokens=2048, q8_min_tokens=16384)
+2026-12-03 20:26:06,336 - omlx.patches.qwen35_moe_weighted_sum - INFO - Qwen3.5/3.6 MoE weighted-sum patch applied (min_tokens=1024)
+2026-12-03 20:26:06,337 - omlx.patches.qwen35_ragged_decode - INFO - qwen3_5 ragged decode threadgroup fallback patch applied
+2026-12-03 20:26:07,689 - omlx.scheduler - INFO - Loaded 2 additional EOS token(s) from generation_config.json: {106, 50}
+2026-12-03 20:26:07,693 - omlx.memory_monitor - INFO - MemoryMonitor initialized (estimator-only, eviction disabled)
+2026-12-03 20:26:07,715 - omlx.memory_monitor - INFO - Model info set: 42 layers (4 KVCache, rotating 20x@512), 2 KV heads, 8 Q heads, 256 head_dim. Estimated memory per 64-token block: 512.00 KB
+2026-12-03 20:26:07,715 - omlx.scheduler - INFO - oMLX cache disabled (mlx-lm BatchGenerator manages KV internally)
+2026-12-03 20:26:07,717 - omlx.scheduler - INFO - Output parser detected: gemma4 for NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit, stop_tokens=[]
+2026-12-03 20:26:07,719 - omlx.engine_core - INFO - Engine started
+2026-12-03 20:26:07,725 - omlx.memory_monitor - INFO - Model info set: 42 layers (4 KVCache, rotating 20x@512), 2 KV heads, 8 Q heads, 256 head_dim. Estimated memory per 64-token block: 225.50 KB
+2026-12-03 20:26:07,725 - omlx.engine.batched - INFO - BatchedEngine loaded: <workdir>/models/omlx-nemotron-bolt-e4b-mlx-4bit/NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit
+2026-12-03 20:26:07,728 - omlx.engine_pool - INFO - Loaded model: NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit (actual: 4.23GB, local estimate: 4.11GB, full model: 4.11GB, total: 4.11GB)
+2026-12-03 20:26:10,043 - omlx.scheduler - INFO - Enabled boundary cache snapshots for stateful non-sliceable cache layers
+2026-12-03 20:26:10,752 - omlx.scheduler - INFO - turboquant: converted 3/24 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-03 20:26:13,382 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=12.3ms/1
+2026-12-03 20:26:13,383 - omlx.server - INFO - Chat completion: model=NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit, 68 tokens in 5.58s (12.2 tok/s), prompt: 24, finish_reason=stop, max_tokens=32768, request_max_tokens=None
+2026-12-03 20:26:13,603 - omlx.scheduler - INFO - turboquant: converted 3/24 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-03 20:26:24,288 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=24.7ms/2
+2026-12-03 20:26:24,289 - omlx.server - INFO - Chat completion: model=NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit, 303 tokens in 10.89s (27.8 tok/s), prompt: 65, finish_reason=stop, max_tokens=32768, request_max_tokens=None
+2026-12-03 20:26:24,615 - omlx.scheduler - INFO - turboquant: converted 3/24 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-03 20:26:34,806 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=37.1ms/3
+2026-12-03 20:26:34,807 - omlx.server - INFO - Chat completion: model=NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit, 289 tokens in 10.50s (27.5 tok/s), prompt: 79, finish_reason=stop, max_tokens=32768, request_max_tokens=None
+2026-12-03 20:26:35,247 - omlx.scheduler - INFO - turboquant: converted 3/24 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-03 20:26:40,965 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=49.7ms/4
+2026-12-03 20:26:40,966 - omlx.server - INFO - Chat completion: model=NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit, 159 tokens in 6.14s (25.9 tok/s), prompt: 137, finish_reason=stop, max_tokens=32768, request_max_tokens=None
+2026-12-03 20:26:46,285 - omlx.scheduler - INFO - Reserved prefill capacity for 25746 tokens across 4 caches (+0.36GB)
+2026-12-03 20:27:55,685 - omlx.scheduler - INFO - turboquant: converted 3/24 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-03 20:28:01,580 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=63.7ms/5
+2026-12-03 20:28:01,587 - omlx.server - INFO - Chat completion: model=NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit, 119 tokens in 80.57s (1.5 tok/s), prompt: 25746, finish_reason=stop, max_tokens=32768, request_max_tokens=None
+2026-12-03 20:28:01,825 - omlx.scheduler - INFO - turboquant: converted 3/24 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-03 20:28:34,677 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=76.3ms/6
+2026-12-03 20:28:34,680 - omlx.server - INFO - Chat completion: model=NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit, 934 tokens in 32.99s (28.5 tok/s), prompt: 31, finish_reason=stop, max_tokens=32768, request_max_tokens=None, stream_model_ttft=0.19s, stream_visible_ttft=0.27s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-03 20:28:34,949 - omlx.process_memory_enforcer - INFO - Process memory enforcer stopped
+2026-12-03 20:28:34,950 - omlx.server - INFO - Process memory enforcer stopped
+2026-12-03 20:28:34,951 - omlx.admin.hf_downloader - INFO - HF Downloader shut down
+2026-12-03 20:28:34,952 - omlx.server - INFO - HF Downloader stopped
+2026-12-03 20:28:34,952 - omlx.engine_pool - INFO - Unloading model: NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit (immediate abort)
+2026-12-03 20:28:34,953 - omlx.engine_core - INFO - Engine stopped
+2026-12-03 20:28:34,955 - omlx.scheduler - INFO - Scheduler shutdown initiated...
+2026-12-03 20:28:34,955 - omlx.scheduler - INFO - Scheduler shutdown completed
+2026-12-03 20:28:35,405 - omlx.scheduler - INFO - Deep reset completed - all caches cleared
+2026-12-03 20:28:35,703 - omlx.engine.batched - INFO - BatchedEngine stopped
+2026-12-03 20:28:36,375 - omlx.engine_pool - INFO - Unloaded model: NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit, freed=3.91GB (expected>=2.11GB), active_memory: 2.20MB (settled)
+2026-12-03 20:28:36,476 - omlx.engine_pool - INFO - Engine pool shutdown complete
+2026-12-03 20:28:36,476 - omlx.server - INFO - Engine pool shutdown
+INFO:     Application shutdown complete.
+INFO:     Finished server process [84976]

@@ -1,0 +1,63 @@
+{
+  "id": "llama.cpp-metal-welp-35b-a3b-b12843-256k",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "Welp-35B-A3B (mixed K-quants, 100% GPU resident, f16 KV, 256K, b4096) on llama.cpp b12843 Metal",
+  "command": [
+    "llama-b12843/llama-server",
+    "-m",
+    "models/quaedra-Welp-35B-A3B-GGUF-3e4a3adb/Welp-35B-A3B.gguf",
+    "-c",
+    "262144",
+    "-np",
+    "1",
+    "-fit",
+    "off",
+    "-fa",
+    "on",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "-ngl",
+    "999",
+    "-b",
+    "4096",
+    "-ub",
+    "2048",
+    "--no-mmproj",
+    "--poll",
+    "0",
+    "--jinja",
+    "--reasoning-format",
+    "deepseek",
+    "--alias",
+    "Welp-35B-A3B-GGUF",
+    "--metrics",
+    "--no-ui",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18085"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b12843/llama-b12843-bin-macos-arm64.tar.gz",
+  "env": {},
+  "port": 18085,
+  "weights": [
+    {
+      "repo": "quaedra/Welp-35B-A3B-GGUF",
+      "revision": "3e4a3adbda8df07d2889978170d9955c2e59fb7a",
+      "at": "models/quaedra-Welp-35B-A3B-GGUF-3e4a3adb",
+      "layout": "dir",
+      "files": [
+        "Welp-35B-A3B.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "variant": "b12843",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
+}

@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "bonsai-2-9b",
+  "weights": "prism-ml/Ternary-Bonsai-2-9B-gguf@5b2abb02362efbed46bbe204014b02837778b2c2",
+  "engine": "llama.cpp-metal-bonsai-2-9b-q2-0-b12843-64k-m2air@05d079ae2b67",
+  "set": {},
+  "card": "apple-m2-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory",
+  "launch_sha256": "66fba594aa7b52ff927006bfd2f3766ac1ff36d3622633b0cd1534c348d3f378",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 16.8,
+  "prefill": 102,
+  "served": "Bonsai-2-9B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 6251,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "hn4CuEeMhDbUnzhb8KLoLfI5J4kdmFQL"
+    }
+   ],
+   "reply": "The weather in Paris right now is:\n- **Temperature:** 17°C\n- **Sky condition:** Overcast\n\nHere's the code the tool returned: **a4310e6a**",
+   "code": "a4310e6a",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 408
+  },
+  "context": {
+   "prompt_tokens": 52583,
+   "seconds": 514.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 504,
+   "tokens_total": 2002,
+   "seconds_total": 118.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 102,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

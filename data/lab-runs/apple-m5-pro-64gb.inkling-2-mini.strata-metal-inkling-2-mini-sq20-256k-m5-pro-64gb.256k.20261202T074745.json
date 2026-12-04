@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "strata-engine/Inkling-2-Mini-Strata@5623ceb47d7a01db827460ce1c23e7818a75661b",
+  "engine": "strata-metal-inkling-2-mini-sq20-256k-m5-pro-64gb@10c1c71c268c",
+  "set": {},
+  "card": "apple-m5-pro-64gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Pro (20-core GPU), 64 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-02",
+  "on": "owner",
+  "gpu": "Apple M5 Pro (20-core GPU), 64 GB unified memory",
+  "launch_sha256": "6b872bcab65dcca1d49bf750a446b7458c241e10ed4f53b81577500d8f5b988c",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 41.6,
+  "prefill": 520,
+  "served": "inkling-2-mini-sq-20"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 225,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_47a1d88902444793a6fa0387",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: c8a7ef81",
+   "code": "c8a7ef81",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 286
+  },
+  "context": {
+   "prompt_tokens": 184730,
+   "seconds": 355.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 26.3,
+   "tokens_in_window": 1095,
+   "tokens_total": 1095,
+   "seconds_total": 26.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 520,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "cf788e7c2daf1ed5c51541320169a24602c9217247019eee8632aae3f5fa3cc8"
+}

@@ -1,0 +1,343 @@
+{
+  "started": "2026-12-04T23:29:11+0530",
+  "url": "http://127.0.0.1:18083",
+  "model": "Qwen4-35B-A3B-EXL3-3.65bpw",
+  "sweep": {
+    "card": "rx9070xt",
+    "config": "exllamav3-ba401909-rdna4-3af17edc-turboderp-3.65bpw-split128-pin0-256k-q4-dflash2-bf16",
+    "model": "Qwen4-35B-A3B-EXL3-3.65bpw",
+    "started": "2026-12-04T23:29:11+0530",
+    "ctx_len": 262144,
+    "protocol": "sybil-PROTOCOL.md-oai v1",
+    "prefill": {
+      "8192": {
+        "median": 1904.2,
+        "min": 1883.6,
+        "max": 1923.0,
+        "n": 3,
+        "all": [
+          1883.6,
+          1923.0,
+          1904.2
+        ],
+        "prompt_tokens": [
+          13633,
+          13603,
+          13690
+        ]
+      },
+      "16384": {
+        "median": 1950.5,
+        "min": 1603.3,
+        "max": 1959.0,
+        "n": 3,
+        "all": [
+          1959.0,
+          1950.5,
+          1603.3
+        ],
+        "prompt_tokens": [
+          27368,
+          27296,
+          27402
+        ]
+      },
+      "32768": {
+        "median": 1929.9,
+        "min": 1919.6,
+        "max": 1940.2,
+        "n": 3,
+        "all": [
+          1940.2,
+          1919.6,
+          1929.9
+        ],
+        "prompt_tokens": [
+          55482,
+          55447,
+          55472
+        ]
+      },
+      "65536": {
+        "median": 1898.7,
+        "min": 1895.4,
+        "max": 1903.5,
+        "n": 3,
+        "all": [
+          1898.7,
+          1895.4,
+          1903.5
+        ],
+        "prompt_tokens": [
+          112125,
+          111702,
+          112018
+        ]
+      }
+    },
+    "decode": {
+      "C1": {
+        "aggregate": {
+          "median": 70.63,
+          "min": 61.64,
+          "max": 79.62,
+          "n": 2,
+          "all": [
+            61.64,
+            79.62
+          ]
+        },
+        "per_stream_mean": {
+          "median": 70.6,
+          "min": 61.61,
+          "max": 79.59,
+          "n": 2,
+          "all": [
+            61.61,
+            79.59
+          ]
+        },
+        "rounds": [
+          {
+            "aggregate": 61.64,
+            "per_stream_mean": 61.61,
+            "per_stream_min": 61.61,
+            "tokens": 1785,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 0.3
+          },
+          {
+            "aggregate": 79.62,
+            "per_stream_mean": 79.59,
+            "per_stream_min": 79.59,
+            "tokens": 2517,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 0.3
+          }
+        ],
+        "gpu_power_w_mean": 246.3
+      },
+      "C2": {
+        "aggregate": {
+          "median": 81.56,
+          "min": 77.92,
+          "max": 85.2,
+          "n": 2,
+          "all": [
+            77.92,
+            85.2
+          ]
+        },
+        "per_stream_mean": {
+          "median": 43.4,
+          "min": 39.47,
+          "max": 47.33,
+          "n": 2,
+          "all": [
+            39.47,
+            47.33
+          ]
+        },
+        "rounds": [
+          {
+            "aggregate": 77.92,
+            "per_stream_mean": 39.47,
+            "per_stream_min": 38.1,
+            "tokens": 2914,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 0.55
+          },
+          {
+            "aggregate": 85.2,
+            "per_stream_mean": 47.33,
+            "per_stream_min": 46.82,
+            "tokens": 5279,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 0.57
+          }
+        ],
+        "gpu_power_w_mean": 214.9
+      },
+      "C3": {
+        "aggregate": {
+          "median": 102.65,
+          "min": 86.17,
+          "max": 119.12,
+          "n": 2,
+          "all": [
+            86.17,
+            119.12
+          ]
+        },
+        "per_stream_mean": {
+          "median": 45.43,
+          "min": 42.57,
+          "max": 48.29,
+          "n": 2,
+          "all": [
+            42.57,
+            48.29
+          ]
+        },
+        "rounds": [
+          {
+            "aggregate": 86.17,
+            "per_stream_mean": 42.57,
+            "per_stream_min": 38.13,
+            "tokens": 7110,
+            "finish": [
+              "length",
+              "stop"
+            ],
+            "ttft_max": 0.84
+          },
+          {
+            "aggregate": 119.12,
+            "per_stream_mean": 48.29,
+            "per_stream_min": 40.7,
+            "tokens": 7341,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 0.87
+          }
+        ],
+        "gpu_power_w_mean": 227.4
+      },
+      "C4": {
+        "aggregate": {
+          "median": 127.53,
+          "min": 126.22,
+          "max": 128.83,
+          "n": 2,
+          "all": [
+            126.22,
+            128.83
+          ]
+        },
+        "per_stream_mean": {
+          "median": 41.61,
+          "min": 40.69,
+          "max": 42.52,
+          "n": 2,
+          "all": [
+            40.69,
+            42.52
+          ]
+        },
+        "rounds": [
+          {
+            "aggregate": 126.22,
+            "per_stream_mean": 40.69,
+            "per_stream_min": 35.75,
+            "tokens": 9889,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 0.98
+          },
+          {
+            "aggregate": 128.83,
+            "per_stream_mean": 42.52,
+            "per_stream_min": 39.91,
+            "tokens": 9383,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 1.36
+          }
+        ],
+        "gpu_power_w_mean": 224.3
+      },
+      "C1@32k": {
+        "aggregate": {
+          "median": 74.41,
+          "min": 68.64,
+          "max": 80.17,
+          "n": 2,
+          "all": [
+            80.17,
+            68.64
+          ]
+        },
+        "rounds": [
+          {
+            "aggregate": 80.17,
+            "per_stream_mean": 80.11,
+            "per_stream_min": 80.11,
+            "tokens": 1320,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 28.76
+          },
+          {
+            "aggregate": 68.64,
+            "per_stream_mean": 68.58,
+            "per_stream_min": 68.58,
+            "tokens": 1055,
+            "finish": [
+              "stop"
+            ],
+            "ttft_max": 0.52
+          }
+        ],
+        "gpu_power_w_mean": 237.6
+      }
+    },
+    "status": "DONE",
+    "prompt_sha256": [
+      "776dfa862daf27018d420eb206bc93f59c908dd2f7444f4c7072eb2e82788ee9",
+      "6c99d268e9fabf051c0964134a6d4ec068bd8067175f72d6fb79f94384a8cffa",
+      "776dfa862daf27018d420eb206bc93f59c908dd2f7444f4c7072eb2e82788ee9",
+      "9afc2466ba6c129a5cb497829071ca5655cb933f4201a699186bd79a1792ec97",
+      "6c99d268e9fabf051c0964134a6d4ec068bd8067175f72d6fb79f94384a8cffa",
+      "f45b605ef1ff47f86d7d7fd781c8626a8b9a10a30eff49ee361dc2d00402997c",
+      "776dfa862daf27018d420eb206bc93f59c908dd2f7444f4c7072eb2e82788ee9",
+      "9afc2466ba6c129a5cb497829071ca5655cb933f4201a699186bd79a1792ec97",
+      "c4ec4d82f98998189ffbf854cb77877476e1622c964b5b7d497a0609a6180b88",
+      "6c99d268e9fabf051c0964134a6d4ec068bd8067175f72d6fb79f94384a8cffa",
+      "f45b605ef1ff47f86d7d7fd781c8626a8b9a10a30eff49ee361dc2d00402997c",
+      "8c79e446246e96103cb6680810611c93c3a837dad0bf00166dbe6893c2bbd038",
+      "776dfa862daf27018d420eb206bc93f59c908dd2f7444f4c7072eb2e82788ee9",
+      "9afc2466ba6c129a5cb497829071ca5655cb933f4201a699186bd79a1792ec97",
+      "c4ec4d82f98998189ffbf854cb77877476e1622c964b5b7d497a0609a6180b88",
+      "db7d63827d0c904cd25c7dc83cbd50af84586258b6ce6bb243659eaf7d47b759",
+      "6c99d268e9fabf051c0964134a6d4ec068bd8067175f72d6fb79f94384a8cffa",
+      "f45b605ef1ff47f86d7d7fd781c8626a8b9a10a30eff49ee361dc2d00402997c",
+      "8c79e446246e96103cb6680810611c93c3a837dad0bf00166dbe6893c2bbd038",
+      "51516baef9c5629d557b445ea930551386b9896649e2d1537950b0ba629d21d0",
+      "b71ee658a3b07679fbe4230dbd37b4e1f2eef2f4c0c5b2a51a3e70bdb1ff64d1",
+      "ecf25d8b7ee6482925365552645c66e7dfc2cc856892976237704e2fcf96e973"
+    ],
+    "nonce_prefix": "e510ca04699824297ade12b53a066fb9",
+    "finished": "2026-12-04T23:43:24+0530"
+  },
+  "needles": {
+    "131072": {
+      "prompt_tokens": 139080,
+      "depth": 0.6,
+      "code": "3780-1871",
+      "answer": "3780-1871",
+      "pass": true,
+      "seconds": 71.3
+    },
+    "245760": {
+      "prompt_tokens": 260951,
+      "depth": 0.6,
+      "code": "2328-2869",
+      "answer": "2328-2869",
+      "pass": true,
+      "seconds": 105.9
+    }
+  },
+  "finished": "2026-12-04T23:46:21+0530"
+}

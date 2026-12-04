@@ -1,0 +1,78 @@
+{
+  "id": "llama.cpp-unsloth-qwen4-35b-a3b-ud-iq4-xs-mtp1-q8kv-128k-rtx-3090-24gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "variant": "mtp1-q8kv",
+  "about": "Qwen4 35B A3B (3B active, 256 experts) UD-IQ4_XS on one 24 GB card at 131,072 tokens, text only, with the model's built-in MTP head as a one-token draft. The quant's second shard is the 20B n-gram Engram table: it is only looked up, so it stays in system RAM (-ot per_layer_token_embd=CPU) and everything else is on the GPU. --load-mode none --lazy-mode off keep that table resident; with this build's default lazy mode its rows are read from disk on demand, and on the test machine (weights on a Windows drive seen through WSL2) decode fell to 9-13 tok/s. q8_0 KV leaves room for the MTP draft context: with f16 KV and no draft the same launch decoded at 119.9 tok/s, and f16 KV with the draft ran out of memory. Draft depth 2 gave the same speed as depth 1 (137.0 vs 137.6 tok/s). The server takes 22,543 MiB; on an RTX 3090 also driving a desktop (1,412 MiB) the card peaked at 24,081 of 24,576 MiB. Mainline llama.cpp b12973 (the first ggml-org release used here with the qwen4exp architecture), Qwen's thinking-mode sampling. Measured under WSL2 (Ubuntu 24.04 on Windows 11), not bare-metal Linux.",
+  "command": [
+    "llama-b12973/llama-server",
+    "-m",
+    "models/Qwen4-35B-A3B-GGUF-3ef64303/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "-ngl",
+    "all",
+    "--fit",
+    "off",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "-c",
+    "131072",
+    "-np",
+    "1",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--presence-penalty",
+    "0.0",
+    "--jinja",
+    "--alias",
+    "qwen4-35b-a3b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--load-mode",
+    "none",
+    "--lazy-mode",
+    "off",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "1"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-ubuntu-cuda-13.5-x64.tar.gz#sha256=095fc3cc21193ad7a809d6d45c0c74d9a37244975c011e7e691ef6fa57b084fa",
+  "env": {
+    "LD_LIBRARY_PATH": "llama-b12973:cuda13-runtime"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3ef64303abd0e81681d257437fc35d1ab0d49519",
+      "at": "models/Qwen4-35B-A3B-GGUF-3ef64303",
+      "layout": "dir",
+      "files": [
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "needs": {
+    "host_ram_gb": 16,
+    "disk_gb": 32.04
+  },
+  "setup": "Not Docker; Linux x86-64 with an NVIDIA driver for CUDA 13. Unpack the release archive into llama-b12973/ next to models/ and run from that directory. The archive does not bundle the CUDA runtime: put libcudart.so.13, libcublas.so.13 and libcublasLt.so.13 (for example from PyPI nvidia-cuda-runtime and nvidia-cublas 13) in cuda13-runtime/ and install libgomp1. The 20B n-gram table (about 11 GB, the second shard) is held in system RAM, so the host needs about 16 GB of free memory. The launch uses nearly all of a 24 GB card; close other GPU programs first.",
+  "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12973"
+}

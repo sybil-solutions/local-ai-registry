@@ -1,0 +1,11 @@
+[strata] 2026-12-04 09:19:53 engine started: $HOME/.local/share/strata/components/shapes/inkling2/engine/0.1.73-linux-x86_64-hip-rx7900/strata-inkling --serve --native $HOME/Documents/deepseek-harness/default-workspace/inkling/packs/Inkling-2-Mini-SQ-20.strata --max-context 32768 --vision $HOME/Documents/deepseek-harness/default-workspace/inkling/packs/Inkling-2-Mini-Vision.strata --vram-experts-gb 18 --turbo-max --parallel 4 --draft off
+[ink-hip] dispatch guard: max_prefill_chunk 8192 (cu_count 48 as HIP reports it)
+[kv] hip: K/V cache fp16 (auto: AMD default: FP16 (FP8 from 16 slots on a card of 36 GiB or less; --kv fp8 asks for it))
+[ink-hip] SWA KV ring 1536 positions (window 1024, forward_batch span cap 512)
+[ink-hip] elastic expert pool: 3072 experts, 14.60 GiB in 7475 chunks of 2 MiB (virtual memory; the K/V may take chunks from the coldest experts)
+[ink-hip] expert codec classes over 24 layers: gate_up S_K 0 / SF4 20 / MX8 4 / other (GGUF or mixed) 0; down S_K 0 / SF4 20 / MX8 4 / other 0
+[ink-hip] elastic K/V: the 8 global pools reserve 4.00 GiB of address space and map 2 MiB chunks as the context grows (free floor 256 MiB, the coldest experts give chunks when the card is full)
+[InkCUDA] STRATA_INK_TAIL_SKIP is ON (answers differ slightly): thr=0.0800 first rank=6 cap=0.000 renorm=1 visits mask=0xffffffffffff
+[inkling] tail skip on (turbo-max): answers differ slightly from exact
+[inkling2-vision] picture reader: GPU - pictures are read on the card (24.0 GiB, 24 GB or more)
+[ink-hip] VRAM guard on: driver only (not Windows or no DXGI) (low 192 MiB, target 352 MiB, high 512 MiB)

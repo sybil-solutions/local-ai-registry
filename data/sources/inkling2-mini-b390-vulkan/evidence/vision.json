@@ -1,0 +1,37 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Red",
+        "reasoning_content": "The user is asking what single color the image is. The image appears to be a solid red square. Need reply with one word. Ensure no extra. The image is red. Final only one word."
+      }
+    }
+  ],
+  "created": 1796273295,
+  "model": "inkling-2-mini",
+  "system_fingerprint": "b12868-94b31f9ba",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 49,
+    "prompt_tokens": 34,
+    "total_tokens": 83,
+    "prompt_tokens_details": {
+      "cached_tokens": 12
+    }
+  },
+  "id": "chatcmpl-O0k8WU2EQeuCRSOBgxswhyrkNRHKPmeR",
+  "timings": {
+    "cache_n": 12,
+    "prompt_n": 22,
+    "prompt_ms": 420.863,
+    "prompt_per_token_ms": 19.130136363636364,
+    "prompt_per_second": 52.27354269679207,
+    "predicted_n": 49,
+    "predicted_ms": 1906.291,
+    "predicted_per_token_ms": 39.714395833333334,
+    "predicted_per_second": 25.179786297055383
+  }
+}

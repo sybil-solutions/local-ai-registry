@@ -1,0 +1,95 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "turboderp/Qwen3.8-Flash-Next-exl3@69e33439ae950f17bcbe95c98f117d80f759ab6d",
+  "engine": "sglang-exl3-offload-multiarch@fc147f4dd42b",
+  "set": {
+   "ctx": 131072,
+   "cache": "1.25",
+   "elastic": "4.0",
+   "chunk": 8192,
+   "subchunk": 2048,
+   "parts": 8,
+   "mem": "0.88",
+   "mamba": 5,
+   "graphs": 1,
+   "alloc": "expandable_segments:True",
+   "cpu_tier": 1,
+   "ngram_ram": 2,
+   "ram": 59,
+   "disk": 86,
+   "kv_bits": 5
+  },
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti (220 W cap, desktop on the card, gpu-fan-curve on)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-29",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti (220 W cap, desktop on the card, gpu-fan-curve on)",
+  "launch_sha256": "7eb9ff4af375cdec38eae37dccf276d0a0d630808a83d19503eb3fdd65c51298",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 39.3,
+  "prefill": 1661,
+  "served": "Qwen3.8-Flash-Next-exl3-69e33439"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "\n\nred, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 200,
+   "content": "\n\n130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_3d81ab713e2e4582a1d4ce1d",
+     "index": 0,
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "\n\nThe current weather in Paris is **overcast** with a temperature of **17°C**.\n\nThe code returned by the tool is: `39b72447`",
+   "code": "39b72447",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 1272
+  },
+  "context": {
+   "prompt_tokens": 106294,
+   "seconds": 64.0,
+   "content": "\n\n58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1180,
+   "tokens_total": 15258,
+   "seconds_total": 416.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1661,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

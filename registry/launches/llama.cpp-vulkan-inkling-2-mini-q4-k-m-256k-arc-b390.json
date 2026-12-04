@@ -1,0 +1,75 @@
+{
+  "id": "llama.cpp-vulkan-inkling-2-mini-q4-k-m-256k-arc-b390",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "Inkling-2-Mini (GGUF · Q4_K_M + BF16 mmproj vision) on Vulkan (synacktic/llama.cpp inkling2-b390-vulkan, built from source) for Intel Arc B390 64 GB unified memory: 262,144-token context, q8_0 KV cache, native indexed relative-position bias in Vulkan flash attention, load-time Inkling-2 folding (shortconv + F16 loop controllers), batch 2048 / micro-batch 1024, all layers on GPU, one slot.",
+  "command": [
+    "llama.cpp/build/bin/llama-server",
+    "-m",
+    "models/Inkling-2-Mini-GGUF-23c938b0/Inkling-2-Mini-Q4_K_M.gguf",
+    "--mmproj",
+    "models/Inkling-2-Mini-GGUF-23c938b0/mmproj-Inkling-2-Mini-BF16.gguf",
+    "--alias",
+    "inkling-2-mini",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18080",
+    "--ctx-size",
+    "262144",
+    "--n-gpu-layers",
+    "999",
+    "--fit",
+    "off",
+    "--parallel",
+    "1",
+    "--flash-attn",
+    "on",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--batch-size",
+    "2048",
+    "--ubatch-size",
+    "1024",
+    "--jinja",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0.0",
+    "--no-webui",
+    "--metrics"
+  ],
+  "install": "https://github.com/synacktic/llama.cpp/tree/94b31f9ba5a003eb564029ffaf9112e57a166367",
+  "env": {
+    "GGML_VK_MAX_NODES_PER_SUBMIT": "500"
+  },
+  "port": 18080,
+  "weights": [
+    {
+      "repo": "lmstudio-community/Inkling-2-Mini-GGUF",
+      "revision": "23c938b028945d4b0fa9f71fb603b5cd1a683e71",
+      "at": "models/Inkling-2-Mini-GGUF-23c938b0",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-Q4_K_M.gguf",
+        "mmproj-Inkling-2-Mini-BF16.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "intel-xpu",
+  "needs": {
+    "host_ram_gb": 26,
+    "disk_gb": 18.2
+  },
+  "setup": "Linux x86-64 on Intel Arc B390 (Panther Lake / Xe3, 64 GB unified LPDDR5X) with Linux xe driver and Mesa 26.2+ ANV Vulkan (vulkan-intel). After cloning llama.cpp at the pinned commit, build the Vulkan server next to models/: cmake -S llama.cpp -B llama.cpp/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DGGML_VULKAN=ON -DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_APP=OFF -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_OPENSSL=OFF && cmake --build llama.cpp/build --target llama-server -j$(nproc). Official unmodified Q4_K_M + BF16 mmproj weights are loaded directly; Inkling-2 short convolutions, relative-position bias padding, and F16 loop controllers are folded automatically in memory at startup.",
+  "source": "https://github.com/synacktic/llama.cpp/blob/94b31f9ba5a003eb564029ffaf9112e57a166367/docs/backend/Vulkan-Inkling2-B390.md"
+}

@@ -1,0 +1,77 @@
+{
+  "id": "llama.cpp-unsloth-qwen4-35b-a3b-ud-iq4-xs-mtp1-q8kv-128k-tesla-v100s-32gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "variant": "mtp1-q8kv",
+  "about": "Qwen4-35B-A3B (3B active, 256 experts) UD-IQ4_XS on one NVIDIA Tesla V100S PCIe 32 GB (Volta, sm_70, 1134 GB/s HBM2) at 131,072 tokens, text only, with the built-in MTP head as a one-token draft. The second shard (11.52 GB) holds the 20B n-gram Engram table and stays off GPU (-ot per_layer_token_embd=CPU) via llama.cpp default lazy NVMe mapping, keeping VRAM usage around 22.6 GiB on a 32 GiB card. Mainline llama.cpp b12987 (CUDA 12.8 build for sm_70 Volta support and qwen4exp architecture), Qwen thinking-mode sampling.",
+  "command": [
+    "llama-b12987/llama-server",
+    "-m",
+    "models/Qwen4-35B-A3B-GGUF-85a51187/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "-ngl",
+    "all",
+    "--fit",
+    "off",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "-c",
+    "131072",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "1",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--presence-penalty",
+    "0.0",
+    "--jinja",
+    "--alias",
+    "qwen4-35b-a3b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b12987/llama-b12987-bin-ubuntu-cuda-12.8-x64.tar.gz#sha256=1dd20e7ca43821de19e7cda3e6f07eddae1738412569077fc964be9d19d818dd",
+  "env": {
+    "LD_LIBRARY_PATH": "llama-b12987:cudart-b12987"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "models/Qwen4-35B-A3B-GGUF-85a51187",
+      "layout": "dir",
+      "files": [
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "needs": {
+    "host_ram_gb": 8,
+    "disk_gb": 32.04,
+    "fast_storage": "nvme"
+  },
+  "setup": "Linux x86-64 with an NVIDIA driver supporting CUDA 12.8 (required for Volta sm_70). Unpack llama-b12987-bin-ubuntu-cuda-12.8-x64.tar.gz into llama-b12987/ and cudart-llama-b12987-bin-ubuntu-cuda-12.8-x64.tar.gz (sha256 62bbe10f6f8826edfd43dfce683e1a99a9d5ebfcf87372d7e123b6fd04936ff1) into cudart-b12987/ next to models/ on local NVMe storage, and run from that directory.",
+  "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12987"
+}

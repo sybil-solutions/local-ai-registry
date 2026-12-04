@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "turboderp/Inkling-2-Mini-exl3@695fb8e18d3fead8bf87a5db15038fd6da236435",
+  "engine": "exllamav3-rocm-inkling-2-mini-exl3-4.1bpw-mtp4dyn-vision-192k-rx-7900-xtx-24gb@68a6e3f194f2",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "ae42ebefeb2fa9f1128f1d4d58121535da1f92a6db8af4b343c3a83f9c9afa8a",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 47.7,
+  "prefill": 2605,
+  "served": "Inkling-2-Mini-exl3-4.10bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 405,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_4eb699e2634e4af79d07ae55",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: 3702b75b",
+   "code": "3702b75b",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 393
+  },
+  "context": {
+   "prompt_tokens": 138310,
+   "seconds": 53.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1430,
+   "tokens_total": 3036,
+   "seconds_total": 55.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2605,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "2bca0398bb70d41ea8a85f412288cfd88a8c45da69848aecf16ec574d9295e7d"
+}

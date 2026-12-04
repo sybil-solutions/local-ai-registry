@@ -1,0 +1,134 @@
+{
+  "id": "llama.cpp-vulkan-inkling-2-mini-q2-k-attn-q4-k-128k-arc-140v",
+  "engine": "llama.cpp",
+  "about": "Inkling 2 Mini (26B looped MoE, ~3B active, thinking) on the Intel Arc 140V iGPU (Lunar Lake, 32 GB LPDDR5X shared) with llama.cpp Vulkan (official server-vulkan image, b12921), every layer on the GPU. A layout for Xe2 Vulkan, quantized on first start from Unsloth's UD-Q4_K_M (original NVFP4 experts, q8_0 attention and LM head) with mradermacher's i1 importance matrix: experts q2_K (down-projections q4_0, their 1152 inner size rules out K-quants), attention and LM head q4_K. On this GPU the q6_K, q8_0, NVFP4, q2_K and q3_K matrix-vector kernels are far slower than q4_K and q4_0: the same experts with q2_K attention and a q6_K LM head (mradermacher's i1-Q2_K as published) decode at 10.4 tok/s, this layout at ~17 (short context), and the 2-bit attention also looped on the 85% context gate. --fit off: auto-fit sees only the free part of shared memory and silently leaves layers on the CPU. 131,072-token window, f16 KV, one slot, Thinking Machines' recommended sampling.",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:ed4391b3f595d86b137aab92bd88a6110a25ae7a529b1b5d8f42c7c470607a8d",
+  "backend": "intel-xpu",
+  "port": 8080,
+  "entrypoint": "/usr/bin/env",
+  "args": [
+    "/app/llama-server",
+    "-m",
+    "/prepared/Inkling-2-Mini-Q2_K-attn-q4_K.gguf",
+    "--alias",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "-c",
+    "131072",
+    "-ngl",
+    "999",
+    "--fit",
+    "off",
+    "--parallel",
+    "1",
+    "--cache-ram",
+    "0",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--no-mmproj"
+  ],
+  "env": {},
+  "shm": "8g",
+  "weights": [
+    {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+      "at": "/models",
+      "layout": "dir",
+      "files": "Inkling-2-Mini-UD-Q4_K_M.gguf"
+    },
+    {
+      "repo": "mradermacher/Inkling-2-Mini-i1-GGUF",
+      "revision": "9de9256bb6ca1ce48e3ab2b31e0463337242b5b8",
+      "at": "/imatrix",
+      "layout": "dir",
+      "files": "Inkling-2-Mini.imatrix.gguf"
+    }
+  ],
+  "prepare": {
+    "at": "/prepared",
+    "args": [
+      "/app/llama",
+      "quantize",
+      "--allow-requantize",
+      "--imatrix",
+      "/imatrix/Inkling-2-Mini.imatrix.gguf",
+      "--output-tensor-type",
+      "q4_K",
+      "--token-embedding-type",
+      "q2_K",
+      "--tensor-type",
+      "attn_(q|k|v|output|gate|rel|sink_proj|k_conv_proj|v_conv_proj)\\.weight=q4_K",
+      "--tensor-type",
+      "ffn_gate_up_exps=q2_K",
+      "--tensor-type",
+      "ffn_down_exps=q4_0",
+      "/models/Inkling-2-Mini-UD-Q4_K_M.gguf",
+      "/prepared/Inkling-2-Mini-Q2_K-attn-q4_K.gguf",
+      "Q2_K"
+    ],
+    "verifyArgs": [
+      "sh",
+      "-c",
+      "echo 'ca1f93eaaaf98cd0ac61269d8b5590e2d229b89c972102cde1706016291c460a  /prepared/Inkling-2-Mini-Q2_K-attn-q4_K.gguf' | sha256sum -c -"
+    ],
+    "gpu": false,
+    "sizeGb": 10.87
+  },
+  "config": null,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "plugin": {
+    "name": "Inkling-2-Mini",
+    "family": "inkling",
+    "format": "GGUF · Q2_K experts, q4_K attention",
+    "engine": "llama.cpp",
+    "servedName": "inkling-2-mini",
+    "sizeGb": 16.7,
+    "minDriver": "",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "video": false,
+      "vision": false
+    },
+    "serving": {
+      "ctxTokens": 131072,
+      "kvTokens": 0
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 16.61
+      },
+      {
+        "dir": "",
+        "files": "Inkling-2-Mini.imatrix.gguf",
+        "layout": "dir",
+        "mountPath": "/imatrix",
+        "sizeGb": 0.09
+      }
+    ],
+    "asset": null
+  },
+  "ids": {
+    "intel-arc-140v-32gb": "inkling2-mini-q2k-attnq4k-arc140v-llamacpp-vulkan"
+  }
+}

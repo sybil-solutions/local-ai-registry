@@ -1,0 +1,95 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "turboderp/Qwen3.8-Flash-Next-exl3@69e33439ae950f17bcbe95c98f117d80f759ab6d",
+  "engine": "sglang-exl3-offload-multiarch@fc147f4dd42b",
+  "set": {
+   "ctx": 131072,
+   "cache": "1.25",
+   "elastic": "4.0",
+   "chunk": 8192,
+   "subchunk": 2048,
+   "parts": 8,
+   "mem": "0.88",
+   "mamba": 5,
+   "graphs": 1,
+   "alloc": "expandable_segments:True",
+   "cpu_tier": 1,
+   "ngram_ram": 2,
+   "ram": 55,
+   "disk": 86,
+   "kv_bits": 5
+  },
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti (220 W cap, desktop on the card, gpu-fan-curve on)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-29",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti (220 W cap, desktop on the card, gpu-fan-curve on)",
+  "launch_sha256": "4176c8a318d8e073e840bee496330e8b482bf9ecab37f044cede3fc95628b503",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 39.1,
+  "prefill": 1663,
+  "served": "Qwen3.8-Flash-Next-exl3-69e33439"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "\n\nred, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 222,
+   "content": "\n\n130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_e661bfa884fa43a69eb88c49",
+     "index": 0,
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "ion ID, an auth token, etc.), let me know and I can dig into it — but I'd be cautious about echoing opaque codes from tool output, since they can sometimes be internal identifiers not meant for reuse.",
+   "code": "547439eb",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 2187
+  },
+  "context": {
+   "prompt_tokens": 106294,
+   "seconds": 63.9,
+   "content": "\n\n58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1172,
+   "tokens_total": 13414,
+   "seconds_total": 360.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1663,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

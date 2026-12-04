@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "lfm2.5-2.6b",
+  "weights": "plavno/LFM2.5-2.6B-AutoRound-W4A16@2244dd328189f0b58d9b938b576937ad7d216b7f",
+  "engine": "vllm@8a69ffad015f",
+  "set": {
+   "ctx": 131072,
+   "mem": "0.83",
+   "tools": "lfm2",
+   "think": "deepseek_r1"
+  },
+  "card": "rtx-2070-super-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER (215 W stock, driving desktop)"
+ },
+ "passed": false,
+ "proof": {
+  "at": "2026-12-01",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 2070 SUPER (215 W stock, driving desktop)",
+  "launch_sha256": "d214eb0822a4f7cda9364f3b14bc9d512beadcb0eb7b08f7a5edb143129eeb90",
+  "gates": "load chat reasoning tools speed",
+  "tps": 152.4,
+  "prefill": 253,
+  "served": "LFM2.5-2.6B-AutoRound-W4A16-2244dd32"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": false,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, green, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 2257,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-978f441a2aed99cf",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "**17°C** with **overcast** skies.\n\nHere is the detailed information from the tool:\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Weather Code:** 2a49659b\n\nIs there anything else I can help you with?",
+   "code": "2a49659b",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 322
+  },
+  "context": {
+   "prompt_tokens": 91882,
+   "seconds": 362.7,
+   "content": "The access code for the vault is **12**."
+  },
+  "speed": {
+   "window_s": 7.6,
+   "tokens_in_window": 1162,
+   "tokens_total": 1162,
+   "seconds_total": 8.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 253,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

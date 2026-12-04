@@ -1,0 +1,846 @@
+# Local AI registry
+
+**https://local.sybilsolutions.ai**
+
+The model to run on your GPU, and exactly how to run it. Every recipe here is the output of a run that passed six checks on that card: it loads, chats, reasons, calls tools, holds its context window, and decodes at 15 tok/s or more.
+
+```
+registry/                      the source of truth, tiny
+  cards/<vendor>/<card>.json          a GPU: name, memory, how programs detect it
+  engines/<profile>.json              an engine template: pinned image, arguments, config, defaults
+  launches/<name>.json                a launch frozen exactly as it was validated (one recipe each, until a lab run replaces it)
+  recipes/<vendor>/<card>/<model>.<engine>.<context>k[.<n>x].json   (n = cards in the setup)
+                                      one recipe (~400 bytes): weights, engine, settings, proof
+  models.json                         each model: family, release date, what it is for
+lab/            run, check and publish recipes (lab.py try | convert | render | check); digest.py: the Monday report
+dist/           catalog.json: everything above, rendered, at most 3 picks per GPU setup
+site/           local.sybilsolutions.ai and its API (static, on Cloudflare Pages)
+sdk/            js/ and python/: pick a recipe for a GPU, print the command
+app/            local-ai: run a recipe on any Linux, from a terminal or a status bar
+plugin/         what the Omarchy Local AI plugin reads (paths are fixed)
+data/           everything the registry held before, as it was; nothing reads it
+docs/           design.md
+```
+
+## A recipe
+
+`registry/recipes/nvidia/rtx-3070-ti-8gb/qwen3.5-9b.tabbyapi.64k.json`:
+
+```json
+{"model":"qwen3.5-9b","weights":"TheMelonGod/Qwen3.5-9B-exl3@22ef1303062e0f6d0b282440f8c1f685947f4938",
+ "engine":"tabbyapi-exl3@0f83e6198dc3","set":{"ctx":65536,"draft":"mtp"},"card":"rtx-3070-ti-8gb",
+ "proof":[{"at":"2026-09-25","on":"vast","gpu":"RTX 3070 Ti","gates":"load chat reasoning tools context speed",
+           "tps":105.3,"prefill":1485,"served":"Qwen3.5-9B-exl3-22ef1303","log":"sha256:6fc6fe2e6f2cead9"}]}
+```
+
+- `weights`: a Hugging Face repo at a full commit.
+- `engine`: a profile in `registry/engines/`, pinned to its image digest.
+
+A launch with a reproducible failure can be withdrawn by prepending a proof with
+`withdrawn: true`, its source URL and reason. Catalogs and plugin exports omit it;
+historical proofs and recipe IDs stay in source. Requalify the exact launch with
+a fresh passing lab proof before offering it again.
+- `set`: only the settings that differ from the profile's defaults.
+- `proof`: the latest passing runs. A proof marked `proxy` was run on the sibling card it names; one marked `legacy` passed the older acceptance (load and chat) and is waiting for a full run.
+
+`python3 lab/lab.py render <recipe>` prints the full launch: image, arguments, config file, weights location, port.
+
+A launch that keeps weights in system RAM or reads them from disk while serving also states what the host needs besides the card, and the plugin offers it only where the machine has it:
+
+```json
+"needs": {"host_ram_gb": 75, "disk_gb": 85.14, "fast_storage": "nvme"}
+```
+
+`host_ram_gb` is the required free system RAM: the measured fall in MemAvailable from before the start to its lowest point while the lab gates run, rounded up with any documented safety headroom (not the weight file sizes; the plugin compares it with MemAvailable). `disk_gb` is the space for the weights, and `fast_storage: "nvme"` means the weights directory must be on a local NVMe SSD. `lab.py check` validates it; plugin exports carry it.
+
+## Prepared weights and container resources
+
+The v3 plugin contract carries `prepare: {at, args, verifyArgs, gpu, sizeGb}` and
+`resources: {memoryBytes, memorySwapBytes, memlockUnlimited, ipcLock}`. Preparation
+uses the serving image, environment and resource limits. Raw inputs remain read-only;
+verification mounts every input and generated output read-only and receives no GPU.
+`memorySwapBytes` is Docker's total memory plus swap limit; equal memory and swap
+values disable swap. Arbitrary Docker flags remain excluded from plugin exports.
+
+The plugin stages generated packs privately, verifies them with the pinned image,
+and publishes them atomically under a hash of the complete preparation contract.
+It verifies every reuse. Stop retains completed packs; Forget removes only managed,
+unused downloads. Disk eligibility counts missing generated output separately from
+verified raw inputs. The by-hand SDK steps carry these same resource and verification
+arguments; they do not implement the plugin's managed lifecycle.
+
+Typed launches require a passing proof bound to the full rendered `launch_sha256`.
+Changing the image, inputs, environment, resources or preparation requires new
+acceptance evidence. v2 excludes any recipe requiring preparation or typed resources
+rather than silently dropping those requirements. This contract adds no new qualified
+hardware recipes by itself; fidelity, exact-image lab gates and promotion remain separate.
+
+Environment names use case-sensitive identifiers (`[A-Za-z_][A-Za-z0-9_]*`),
+including Intel's mixed-case runtime guards. Values must be strings without NUL;
+this does not admit arbitrary Docker options.
+
+### Intel Arc Pro B70 host-RAM offload
+
+`intel/intel-arc-pro-b70-32gb/qwen3.8-flash-next.sglang.64k` runs
+Qwen3.8-Flash-Next EXL3 3.05 bpw on one 32 GB B70. Routed experts and the complete
+n-gram table stay in host USM RAM; the GPU uses an expert cache without dropping
+expert picks. It requires **128 GB available host RAM**, including conservative
+headroom, and **85.14 GB disk** for the pinned weights. NVMe is not required.
+
+The launch limits context to 65,536 tokens, uses a private 64 GiB shared-memory
+mount and a 128 GiB container memory limit with swap disabled. Intel driver-owned
+host allocations are not fully reflected in Docker's memory counter: eligibility
+uses host MemAvailable, not the container counter. It needs no host IPC,
+unconfined seccomp or privileged container. Vision is image-only; this pinned
+image has no video decoder. The exact launch, image and weights are bound to its
+lab proof; Omarchy Local AI's v3 catalog preserves the resource requirements.
+
+## Running a recipe
+
+Every program runs one the same way:
+
+1. Download the weights at the pinned commit.
+2. Write the config file.
+3. Start the image on a bridge network with the card passed through (`--gpus` on NVIDIA, the render node on AMD and Intel).
+4. Put the [gateway](https://github.com/sybil-solutions/local-ai-images) in front, which serves the OpenAI, Anthropic and Responses APIs.
+
+## Browsing models and hardware
+
+[Models](https://local.sybilsolutions.ai/models/) and
+[hardware](https://local.sybilsolutions.ai/hardware/) are full-text searchable.
+Directories and configurations use the original padded card layout: two columns
+on wide screens, one on small screens. Every view has a "Sort by" control and
+direction toggle; numbers start largest-first and unknown values stay last.
+Each model has a `/models/<id>/` page with its rendered Hugging Face model card
+and every recorded hardware configuration. Hardware pages at `/gpu/<id>/`
+show original-source photos, specifications and configuration cards by model.
+Photo captions link the original manufacturer page and explicitly label
+representative family or chassis images.
+Hardware directory cards use self-hosted NVIDIA, AMD, Intel and Apple logos
+from [Simple Icons 16.0.0](https://github.com/simple-icons/simple-icons/tree/16.0.0/icons).
+Generic CPU hardware keeps a neutral CPU badge rather than inventing a manufacturer.
+Original product photos and their attribution remain on hardware detail pages.
+
+Configuration cards distinguish card count, machine count, total memory and
+documented host RAM, disk/NVMe and logical-CPU requirements. Each card shows
+separate decode, prefill and context tiles, plus the selected recipe's evidence.
+The recipe picker shows the selected recipe's engine and weight format; its
+options name engine, format and context. Selecting a recipe changes its decode,
+prefill, context, evidence and command together, and Command opens that exact
+command within the card with a copy button and a link to the full recipe.
+Unknown measurements show "—" and sort after recorded measurements.
+Configuration search also matches exact token counts, with or without thousands
+separators, as well as the short context labels shown in the picker.
+The command is one Bash invocation containing the existing SDK's pinned steps;
+engine prerequisites and source-specific setup still apply. Multi-machine
+recipes run on each machine with its documented rank and network settings.
+
+Model cards are public Hugging Face README snapshots pinned to their source
+commit, cached in `site/lib/model-cards.data.json` and sanitized during the
+static build. Missing catalog model links are resolved from verified upstream
+metadata or matching public repositories, with provenance shown on the page.
+`npm run build` fetches newly used cards; to refresh existing snapshots, run
+`node scripts/model-cards.mjs --refresh` from `site/`, then build.
+Hardware image provenance lives in `site/lib/hardware-photos.json`; add the
+original-source image and its attribution there when adding hardware.
+
+## Adding or updating a recipe
+
+Recipes are never written by hand. Run one:
+
+```bash
+python3 lab/lab.py try <repo>@<commit> --model <id> --engine tabbyapi-exl3 --card <card> --set ctx=65536 --set draft=mtp
+```
+
+`try` rents the card on Vast (or RunPod, or `--on endpoint --endpoint <url>` for your own machine), runs the six checks, writes the recipe only if all pass, and destroys the machine. `lab/campaign.py <plan>` runs many at once. `lab.py convert <card>` re-runs a `legacy` recipe the same way. Then `make` and open a pull request; CI runs `make check`.
+
+### Bounties
+
+Cards and models without a tested recipe carry a **$50 bounty**: [open bounties](https://github.com/sybil-solutions/local-ai-registry/issues?q=is%3Aissue+is%3Aopen+label%3Abounty).
+Claim one with `/attempt`, run it with the [recipe kit](https://github.com/sybil-solutions/local-ai-recipe-kit), and open one PR with the recipe `lab.py try --on endpoint` wrote and the kit's submission file under [`data/sources/recipe-kit/<card id>/`](data/sources/recipe-kit/README.md).
+The rules are in [BOUNTIES.md](https://github.com/sybil-solutions/.github/blob/main/BOUNTIES.md); every PR follows [CONTRIBUTING](https://github.com/sybil-solutions/.github/blob/main/CONTRIBUTING.md).
+
+## Using it
+
+- **Omarchy Local AI 6.10+** reads `plugin/v3/recipes.json`; older versions retain the independent v2 export and cache.
+- **Anything else** reads `dist/catalog.json` (or https://local.sybilsolutions.ai/api/v2/catalog.json): `cards.<card>.picks` lists recipe keys for one card, first one recommended; `cards.<card>.setups` does the same for each setup (one card, several cards in one machine, several machines); and `recipes.<key>.launch` is the rendered launch. The SDKs in `sdk/` do the matching for you.
+# Getting more data
+
+A recipe is only as good as the run behind it. There are three ways a recipe gets here, from strongest to weakest proof, and one rule: **no GGUF**. New recipes use EXL3 (ExLlamaV3, or SGLang with EXL3 kernels), or NVFP4, FP8 and AWQ on vLLM or SGLang.
+
+## GGUF
+
+- **NVIDIA and Intel: none in production.** Every NVIDIA card runs EXL3 (TabbyAPI or SGLang-EXL3) or NVFP4/FP8 (vLLM, SGLang), and the Arc Pro B70 runs EXL3 through vLLM on XPU. The GGUF recipes they had are kept in `data/archive/gguf-recipes/`.
+- **AMD: GGUF only until a ROCm run passes.** Nobody rents Radeon cards (neither Vast nor RunPod lists any), so these need an owner: vLLM or SGLang on ROCm with FP8/AWQ weights, through `lab.py try --on endpoint`. The MI300X is the one AMD card RunPod rents.
+- **Ranking:** a GGUF recipe never outranks another recipe on the same card (`catalog.py`).
+
+## Where the cards are
+
+Vast has most consumer and pro NVIDIA cards, some only on unverified hosts (`--any-host`; the gates are the same). RunPod adds the RTX PRO 4000/4500/6000 and the MI300X; a pod that never starts on one RunPod cloud is retried on the other. Neither has AMD Radeon, Intel Arc, laptops, the RTX 2000 Ada or the DGX Spark: those take `--on endpoint` from an owner, or a `proxy` from a sibling card (`lab.py proxy`).
+
+## 1. The lab rents the card (tested)
+
+`lab/lab.py try` rents the card on Vast, runs the six gates and writes the recipe only if all pass. It takes any template engine profile:
+
+| Profile | Engine | Weights | Cards |
+|---|---|---|---|
+| `tabbyapi-exl3` | TabbyAPI on ExLlamaV3 1.5.1 | EXL3 | every NVIDIA card from 8 GB up (CUDA 13.2 hosts) |
+| `sglang-exl3` | SGLang with EXL3 kernels (`ghcr.io/0xsero/sglang-exl3`) | EXL3 | Ampere and Ada, 24 GB up |
+| `vllm` | vLLM 0.30.0, upstream image | NVFP4 (Blackwell), FP8 (Ada, Blackwell), AWQ/GPTQ, BF16 | any NVIDIA card |
+| `sglang` | SGLang 0.5.20 (CUDA 13), upstream runtime image | NVFP4, FP8, AWQ/GPTQ, BF16 | any NVIDIA card |
+
+```
+python3 lab/lab.py try nvidia/Qwen3.8-27B-NVFP4@482ca0f3… --model qwen3.8-27b --engine vllm \
+    --card rtx-5090-32gb --set ctx=65536 --set mem=0.92
+python3 lab/campaign.py lab/plans/vllm-nvfp4.txt --engine vllm --jobs 5
+```
+
+Settings a recipe may change: `ctx`, `seqs`, `mem` (GPU memory fraction), `kv` (KV cache dtype), `tools` and `think` (parsers), `extra` (any further server flags, as one string). The plan files in `lab/plans/` are the campaigns: one line per card and build.
+
+What fits where:
+- **Blackwell (RTX 50, PRO 4000/4500/6000):** NVFP4 on vLLM or SGLang first (native FP4), EXL3 as the second pick.
+- **Ada (RTX 40, 4000/6000 Ada):** EXL3 on TabbyAPI or SGLang-EXL3; FP8 on vLLM or SGLang for 48 GB cards.
+- **Ampere (RTX 30, A6000):** EXL3; AWQ on vLLM.
+- **8-16 GB cards:** EXL3 at 2-4 bpw is the only way to fit 27B-class models; NVFP4 fits 9-12B models on 16 GB Blackwell.
+
+Cost: a run is 10-40 minutes on a $0.3-2.5/h machine.
+
+## 2. An owner runs the lab on their own machine (tested)
+
+Some cards are never for rent: the DGX Spark, AMD and Intel workstation cards, NPUs. Anyone who owns one starts the server themselves and points the lab at it:
+
+```
+python3 lab/lab.py try <repo>@<commit> --model <id> --engine <profile> --card dgx-spark-gb10-128gb \
+    --on endpoint --endpoint http://<host>:8000 --gpu "DGX Spark"
+```
+
+The same six gates run; the proof says `on: owner`. This is how the Spark recipes published by MiaAI-Lab become tested ones: MiaAI-Lab (or anyone with Sparks) runs `try --on endpoint` against their running server and opens a pull request with the recipe and `lab/runs/` evidence.
+
+## 3. Someone publishes a launch (reported)
+
+People publish working launches with measured numbers. `lab/import_reported.py` reads them from `data/reported/<source>/<repo>.json` (the launch copied from the source repository, pinned to its commit) and writes a frozen profile and a recipe marked `reported`: the site shows it as reported, links the source, and lists it below the tested picks. Only a lab run makes it a tested recipe.
+
+The first source is [MiaAI-Lab](https://github.com/MiaAI-Lab): 36 repositories, 78 launches, 63 recipes after keeping the fastest variant per file name (43 on the DGX Spark, the rest on the RTX 5090, PRO 6000, 6000 Ada and the 16 GB cards). Left out: GGUF launches, an abliterated build, and one launch with no stated card. `data/reported/miaai-lab/ENGINES.md` describes their engines (an ExLlamaV3 fork with an aarch64 build for GB10 and DSpark/DFlash2 drafts, sparkring, tool-eval-bench).
+
+## Swapping engines (ExLlamaV3 to SGLang-EXL3)
+
+A card's pick changes engine only after a controlled head-to-head on that card (`lab/compare.py`); until then a
+lab-template SGLang-EXL3 recipe ranks below the ExLlamaV3 one for the same model.
+
+- **Controls.** Both arms passed the six gates, with the same weights (repo@revision), context window and number of
+  requests served at once (at least 8, so no level queues). They use the same sampling and seed and the same prompts
+  in the same order. Both run on the same rented machine: A runs and is destroyed, then B is rented on that machine.
+  compare.py refuses a pair that differs in any of these.
+- **Workload.**
+  - Prefill: 5 waves per level of cold prompts with a unique random prefix.
+  - Decode: 3 waves per level of your own agent sessions (`~/tuning-kit/omp_replay_corpus.jsonl`), replayed turn by
+    turn with tools and thinking and no output cap.
+  - Levels: C = 1, 2, 4, 8.
+  - Tokens are counted with the model's tokenizer on the client.
+  - The corpus stays private; it goes only to the rented host.
+- **Decision.** A bootstrap 95% confidence interval of median(B)/median(A) for prefill, per-stream decode and
+  aggregate decode at each level. B replaces A only if every interval is above 1.0, with no failed request.
+  - The verdict and intervals go to `registry/prefer.json`; `catalog.py` reads it.
+  - Every sample goes to `lab/runs/`.
+- **Why.** An unmatched first run on the 3090 Ti (different bpw; SGLang serving one request at a time, TabbyAPI two)
+  looked like a clear SGLang decode win. It was a queueing artifact. Two runs of the same engine on one GPU also
+  differed by up to 80% in aggregate decode, so single numbers decide nothing.
+
+## Next
+
+- Run the MiaAI-Lab Spark launches through `try --on endpoint`, starting with the three picks.
+- A `exllamav3` template profile: the upstream ExLlamaV3 server (or MiaAI-Lab's fork for GB10) in an image built by `images/`, so EXL3 runs without TabbyAPI.
+- tool-eval-bench as a seventh, scored check once a pinned version and fixed flags are chosen.
+# Design
+
+The registry answers one question for a program: on this GPU, which model should I run, and exactly how? It holds only what has been run and checked. The data behind it lives in [local-ai-data](https://github.com/0xSero/local-ai-data).
+
+## Four kinds of file
+
+| File | What it is | Written by |
+|---|---|---|
+| `cards/<vendor>/<card>.json` | A GPU: name, vendor, backend, memory, bandwidth, and the `match` block programs use to recognise it | Hand, rarely |
+| `engines/<profile>.json` | An engine template (`tabbyapi-exl3`, `vllm`, `sglang`, `sglang-exl3`): pinned image, entrypoint, arguments, environment, port, config file, and `defaults` a recipe can change | Hand, reviewed |
+| `launches/<name>.json` | A launch frozen exactly as it was validated before the lab, or as its publisher runs it; one recipe points at it until a lab run replaces it | `lab/import_data.py`, `lab/import_reported.py` |
+| `recipes/<vendor>/<card>/<model>.<engine>.<ctx>k[.<n>x].json` | A recipe: weights at a commit, a profile pinned to its image digest, settings that differ from the profile's defaults, the card, and the proof | `lab/lab.py` only |
+| `dist/catalog.json`, `plugin/v2/recipes.json` | Everything above, rendered, with at most 3 picks per card setup | `make` |
+
+`lab/models.json` names each model (family, release date) and each build's size and format.
+
+## A recipe is output
+
+`lab.py try` runs weights on a card and writes the recipe only if all six gates pass:
+
+| Gate | Passes when |
+|---|---|
+| load | The server lists the model within an hour |
+| chat | A plain question gets an answer that ends on its own |
+| reasoning | The thinking comes back separately and a two-step train question is answered 130 |
+| tools | A weather tool is called with the right city, and its result is used in the reply |
+| context | A code planted in a prompt filling ~85% of the window is recalled |
+| speed | Decode over the first 30 seconds of an answer is at least 15 tok/s |
+
+No answer is ever capped; each runs to its natural end. The full evidence of every run goes to `lab/runs/` and then to `lab-runs/` in the data repo; the recipe keeps a hash of it.
+
+A proof may carry:
+- `proxy: <card>`: run on a sibling card, because nobody rents this one.
+- `legacy: true`: the recipe passed the older acceptance (load and chat only). `lab.py convert` re-runs it through all six gates.
+- `reported: true`: someone else published the launch and its numbers (`src` names their repo at a commit; `claims` what they say it does). `lab/import_reported.py` brings these in from `data/reported/<source>/`. Our gates have not run; a lab run replaces it.
+
+A recipe for several computers ends in `.<n>x` and its profile says `machines: n`. A profile may also name `flags` (host networking or IPC), a `build` (an image built from a source's Dockerfile at a commit), `setup` (what the source needs outside the container), `needs` (what the host needs besides the card, for launches that offload weights to it: `host_ram_gb` of free system RAM, `disk_gb` for the weights, `fast_storage: "nvme"` when they must be on a local NVMe SSD; validated by `lab.py check`, exported to the plugin) and `source`. A profile may also name a `companion`. That is a second container on a card of another kind in the same machine (`hw`, `cards`, a digest-pinned `image`, optional `entrypoint`, `environment`, `arguments`, typed `resources` and `shm`). It starts before the engine, gets the engine's read-only weights and prepared-pack mounts, and shares a tmpfs dir with the engine at `/run/local-ai/shared`; the recipe never names host paths. `lab.py check` validates it. No plugin runs companions yet, so `export_plugin.py` keeps such launches out of the plugin catalog. They are candidates, for example GLM-5.3-Flash on an RTX 3090 with a B70 expert server.
+
+A new proof from another host on the same recipe confirms it.
+
+## What gets picked
+
+For each card, `catalog.py` keeps at most three recipes, one per model, ranked by: lab proof over legacy over reported, then family order (Qwen, Gemma, DeepSeek, GLM, Step, Kimi, MiniMax), newest model, and decode speed. A model older than 240 days is dropped. The first pick is the recommended one. Every other recipe for the card is listed after the picks (`more`), best first. This happens once per setup (`setups`: cards per machine × machines, smallest first); the card's own `picks` and `more` are its one-card setup, so a one-card client never gets a recipe that needs several. See [data.md](data.md) for where recipes come from.
+
+## Running a recipe
+
+`lab.py render <recipe>` gives the full launch. Every program:
+1. downloads the weights at the pinned commit;
+2. writes the config file;
+3. starts the image on a bridge network, with no host IPC and no added capabilities, passing the card through;
+4. puts the Local AI gateway in front.
+
+A host profile runs on the machine itself instead: install its pinned pip packages, download the weights to the
+profile's paths, write the launcher, raise `iogpu.wired_limit_mb` to the card's memory less the profile's reserve
+(it resets on reboot), and start the launcher. `lab.py try --on endpoint` tests it where it runs.
+
+## Rules CI enforces
+
+- Every recipe is at its path, with weights pinned to a commit and a profile pinned to an image digest (or, for a host profile, the digest of its launch).
+- Every recipe's latest proof passed all six gates, or is marked `legacy`, or is `reported` with its source.
+- `dist/catalog.json` and `plugin/v2/recipes.json` are current.
+# Step-5 on two DGX Sparks: pending acceptance
+
+Status: experimental, not a catalog recipe. No validated launch or downloadable checkpoint is asserted. This document is a public, data-minimized release checklist; private calibration and evaluation data are not published.
+
+## Target
+
+- Exactly two DGX Sparks for serving; four may be used during research.
+- C1 prose decode at least 50 tokens/s; C8 aggregate at least 200 tokens/s, with all eight per-stream rates reported separately.
+- Cold, unique-prompt prefill at least 5,000 tokens/s.
+- 262,144 tokens per request; at least 2,097,152 logical KV tokens across eight simultaneous slots, with a 4,194,304-token pool explored if it fits.
+- Working text, reasoning, tools and vision; CUDA graphs preserved; MTP measured and validated.
+- Fixed-panel full-vocabulary KL at most 0.028, disjoint confirmation, and an independent original sparse-attention fidelity gate.
+
+No output caps, cache-hit credit, power/clock changes, context reduction or capability removal may be used to claim these targets. Run exactly four Terminal-Bench 2.1 tasks only after useful end-to-end speed is established; retain task durations and failure classifications.
+
+## Evidence boundary
+
+The current promising expert diagnostic quantizes only the later 44 expert layers to K4. It runs the full 92-layer model and measures mean KL 0.02088524 with top-1 agreement 0.96607971 on the development panel, while earlier experts and the body remain native. It is not a fully compressed two-Spark recipe and has no admitted two-Spark fit or disjoint-confirmation result. Uniform expert and body recipes tested so far fail the quality ceiling. The reference attention remains a hypothesis; original sparse semantics are not proven.
+
+A separate two-Spark **four-layer** native runtime test measured median replay-and-rollback latency of 69.856885 ms serial versus 44.113548 ms batched at C8. C1 was 8.737757 versus 8.791227 ms. These fixed-order component samples are not independent repeated benchmarks, generated tokens/s, HTTP performance, or full-model throughput. Occupied histories during timing were 1,016–1,035 tokens. Only 17 of 255 nonempty slot combinations have batched graphs; other combinations use serial graphs.
+
+A four-layer cache stress test committed 262,144 positions in each of eight slots with unchanged graphs. Full-attention storage retains the full history; sliding layers retain their bounded windows. This does not prove full-model memory fit or long-context recall. Native vision and HTTP component checks likewise do not establish a complete validated deployment.
+
+Only aggregate metrics and test scope are disclosed here. Raw prompts, token arrays, calibration data, generated responses, images, machine addresses, credentials, local paths and private source bundles are excluded. No hash is offered as a substitute for publicly reproducible end-to-end acceptance.
+
+## Container and promotion
+
+The companion [runtime foundation](https://github.com/0xSero/local-ai-images/tree/feat/step5-spark-runtime/step5-spark-runtime) contains public dependencies and an integrity-checking launcher only. It requires a separately admitted runtime bundle and model assets; it does not ship a Step-5 server or checkpoint. Its build context is allowlisted. An image build is not model acceptance.
+
+Before adding anything under `registry/recipes`:
+
+1. Record the attested ARM64 image digest, runtime revision, permitted model revision and exact precision recipe. Validate the container on the target Sparks.
+2. Prove full-model quality against the declared reference and on disjoint data. Resolve or explicitly retain the original sparse-fidelity blocker.
+3. Read back the effective two-host configuration, graphs, MTP, eight physical slots and actual full-pool occupancy. Test long-context recall and vision with changed images.
+4. Capture real HTTP text, reasoning and tool parsing in streaming and nonstreaming modes. Exercise natural EOS, irregular slot combinations, cancellation, refill, reuse and recovery.
+5. Run C1/C2/C4/C8 cold unique-prompt sweeps, sustained windows and a mixed-load soak. Report every stream, aggregate decode, prefill, TTFT, memory, errors and exact token accounting. Do not extrapolate from components.
+6. Run the registry's endpoint acceptance with the audited configuration. Generate the recipe through the lab tooling only after all required gates pass; then regenerate and check the catalog.
+
+The existing catalog remains unchanged until these gates are met.
+
+## Published dependency-image receipt
+
+The ARM64 build succeeded in [workflow run 36937550729](https://github.com/0xSero/local-ai-images/actions/runs/36937550729) at source revision `d356084b1afb2f2f825986b28b07fa4b66df0a31`. GitHub build-attestation verification passed, and an anonymous manifest read returned the ARM64 image:
+
+```text
+ghcr.io/0xsero/step5-spark-runtime@sha256:09c8b6893af160588bf22c865e5acf03e7537322252162aa01d1a401737537cc
+```
+
+This digest pins the dependency foundation only. An anonymous digest pull, dependency check and CUDA tensor smoke passed on a DGX Spark (GB10, PyTorch 2.13.0+cu130, CUDA 13.0), with zero model calls; no included serving bundle, full-model quality, vision-answer or speed acceptance is implied. The image is intentionally absent from validated engine/recipe entries.
+#!/usr/bin/env python3
+"""Build dist/hardware.json from data/registry/hardware/: every GPU and chip we have a spec sheet for (with or
+without a recipe), as the rows its page shows: memory, compute, throughput per precision, price, and the sources
+each came from. `--check` fails if it is stale. Standard library only."""
+import json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "data" / "registry" / "hardware"
+OUT = ROOT / "dist" / "hardware.json"
+
+COMPUTE = {  # scalar spec fields, in the order a page lists them
+    "architecture": "Architecture", "graphics_model": "Graphics", "cuda_cores": "CUDA cores", "tensor_cores": "Tensor cores",
+    "rt_cores": "RT cores", "compute_units": "Compute units", "graphics_compute_units": "Graphics compute units",
+    "stream_processors": "Stream processors", "matrix_cores": "Matrix cores", "ai_accelerators": "AI accelerators",
+    "xe_cores": "Xe cores", "xmx_engines": "XMX engines", "cpu_cores": "CPU cores", "tensor_ai_tops": "AI TOPS",
+    "overall_ai_tops": "AI TOPS (whole chip)", "npu_tops": "NPU TOPS", "fp4_tops": "FP4 TOPS", "int8_tops": "INT8 TOPS", "int4_tops": "INT4 TOPS",
+}
+PRECISIONS = ["fp4", "fp8", "int8", "fp16", "bf16", "tf32", "fp32"]
+PRICES = {"msrp": "MSRP", "current_street_price": "Street price", "current_system_price": "System price", "exact_configuration_price": "Configuration price"}
+AVAIL = {"available": "In stock", "limited": "Limited", "unavailable": "Not available", "discontinued": "Discontinued"}
+
+
+def num(v):
+    return f"{v:,.0f}" if isinstance(v, (int, float)) and v >= 100 else f"{v:g}" if isinstance(v, float) else str(v)
+
+
+def money(p):
+    if not isinstance(p, dict) or p.get("amount") is None:
+        return None
+    a = f"{p['amount']:,.0f}" if float(p["amount"]).is_integer() else f"{p['amount']:,.2f}"
+    return f"${a}" if p.get("currency", "USD") == "USD" else f"{a} {p['currency']}"
+
+
+def record(h):
+    m, c, com, acc = h.get("memory") or {}, h.get("compute") or {}, h.get("commercial") or {}, h.get("accelerator") or {}
+    memory = [["Memory", f"{m['vram_gb']} GB {m.get('vram_type') or ''}".strip()]]
+    if m.get("bandwidth_gb_per_s"):
+        memory.append(["Bandwidth", f"{num(m['bandwidth_gb_per_s'])} GB/s"])
+    if m.get("cpu_memory_gb") and h.get("kind") == "discrete":
+        memory.append(["Host memory", f"{m['cpu_memory_gb']} GB"])
+    compute = []
+    for k, label in COMPUTE.items():
+        v = c.get(k)
+        if v not in (None, ""):
+            compute.append([label, num(v)])
+    if isinstance(acc.get("gpu_cores"), dict):
+        g = acc["gpu_cores"]
+        compute.append(["GPU cores", f"{g['min']}–{g['max']}" if g.get("min") != g.get("max") else str(g["max"])])
+    elif acc.get("gpu_cores"):
+        compute.append(["GPU cores", str(acc["gpu_cores"])])
+    if acc.get("neural_engine_cores"):
+        compute.append(["Neural Engine cores", str(acc["neural_engine_cores"])])
+    if acc.get("scope"):
+        compute.append(["Form", acc["scope"]])
+    tflops = []  # [precision, dense, with 2:4 sparsity]
+    stats = c.get("stats") or {}
+    for p in PRECISIONS:
+        s = stats.get(p) or {}
+        d, sp = s.get("dense") or {}, s.get("structured_2_4") or {}
+        if d.get("state") == "known" or sp.get("state") == "known":
+            tflops.append([p.upper(), d.get("value") if d.get("state") == "known" else None, sp.get("value") if sp.get("state") == "known" else None])
+    price = [[label, money(com.get(k))] for k, label in PRICES.items() if money(com.get(k))]
+    av = (com.get("availability") or {}).get("state")
+    if av and av != "unknown":
+        price.append(["Availability", AVAIL.get(av, av)])
+    listings = sorted((p for p in com.get("prices") or [] if p.get("amount") is not None and (p.get("source") or {}).get("url")),
+                      key=lambda p: str(p.get("as_of") or p.get("captured_at")), reverse=True)
+    seen, sources = set(), []
+    for s in (h.get("sources") or []) + [x for f in (h.get("facts") or {}).values() for x in (f.get("provenance") or {}).get("sources") or []]:
+        if s.get("url") and s["url"] not in seen:
+            seen.add(s["url"])
+            sources.append({"publisher": s.get("publisher") or s.get("kind"), "url": s["url"], "at": (s.get("captured_at") or "")[:10]})
+    return {
+        "name": h["name"], "vendor": h["vendor"], "kind": h.get("kind"), "family": h.get("family"),
+        "vram_gb": m.get("vram_gb"), "bandwidth_gb_s": m.get("bandwidth_gb_per_s"),
+        "products": h.get("product_names") or [], "memory": memory, "compute": compute, "tflops": tflops, "price": price,
+        "listings": [{"what": p.get("configuration") or p.get("kind", "").replace("_", " "), "price": money(p), "at": str(p.get("as_of") or "")[:10],
+                      "publisher": p["source"].get("publisher"), "url": p["source"]["url"]} for p in listings[:6]],
+        "sources": sources, "captured_at": h.get("captured_at"),
+    }
+
+
+def build():
+    return {"schema": 1, "hardware": {f.stem: record(json.loads(f.read_text(encoding="utf-8"))) for f in sorted(SRC.glob("*.json"))}}
+
+
+if __name__ == "__main__":
+    text = json.dumps(build(), indent=1, ensure_ascii=False) + "\n"
+    if "--check" in sys.argv:
+        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
+            sys.exit("dist/hardware.json is stale: run python3 lab/hardware.py")
+    else:
+        OUT.write_text(text, encoding="utf-8")
+        print(f"{OUT.relative_to(ROOT)}: {len(json.loads(text)['hardware'])} records")
+#!/usr/bin/env python3
+"""Head-to-head of two engines serving the same weights on the same card: a controlled experiment.
+
+    lab/compare.py <recipe A> <recipe B> [--replay ~/tuning-kit/omp_replay_corpus.jsonl] [--levels 1,2,4,8]
+
+Hypothesis: B (e.g. SGLang-EXL3) is faster than A (e.g. TabbyAPI on ExLlamaV3) on this card.
+
+Controlled: both recipes passed the six gates; same weights (repo@revision), same context window, same number of
+requests served at once (>= the highest level), the same KV pool in tokens (`pool`), same sampling and per-request seed, same prompts
+in the same order. Both run on the same rented machine, one after the other: A boots and is measured and destroyed,
+then B is rented on the machine A ran on.
+
+Measured at each concurrency level C (the first request after boot is a discarded warm-up):
+  prefill:  PREFILL_WAVES waves of C concurrent cold prompts of N tokens (unique random prefix, so no cache can
+            help); one sample per wave = C*N / slowest time to first token.
+  decode:   DECODE_WAVES waves of C of your agent sessions replayed turn by turn (tools, thinking, growing context,
+            no output cap); per-stream samples = (tokens - 1) / (last token - first token) per request, aggregate
+            samples = output tokens / wall time per wave.
+  Tokens are counted with the model's tokenizer on the client, identically for both engines.
+
+Decision per metric and level: a bootstrap 95% confidence interval of median(B) / median(A). B is faster only if
+the whole interval is above 1.0, A only if it is entirely below; otherwise no difference is shown. B replaces A on
+the card only if B is faster on prefill, per-stream decode and aggregate decode at every level with no failed
+request. The decision goes to registry/prefer.json; every sample, both launches and the host go to lab/runs/.
+The replay corpus is private and never enters the repository.
+"""
+import argparse, asyncio, datetime as dt, json, random, statistics, string, sys, time, urllib.request
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lab
+import aiohttp
+from tokenizers import Tokenizer
+
+PREFER = lab.REG / "prefer.json"
+PREFILL_WAVES, DECODE_WAVES, TURNS, BOOT = 5, 3, 2, 2000
+
+
+def tokenizer(weights):
+    repo, rev = weights.split("@")
+    return Tokenizer.from_str(urllib.request.urlopen(f"https://huggingface.co/{repo}/resolve/{rev}/tokenizer.json", timeout=120).read().decode())
+
+
+async def stream(sess, url, body):
+    """One streamed request: when the first and last token arrived, and everything that came back."""
+    rec = {"t0": time.perf_counter(), "text": "", "ok": False}
+    try:
+        async with sess.post(url + "/v1/chat/completions", json=body, timeout=aiohttp.ClientTimeout(total=7200)) as r:
+            if r.status != 200:
+                rec["err"] = f"{r.status} {(await r.text())[:200]}"
+                return rec
+            async for line in r.content:
+                line = line.strip()
+                if not line.startswith(b"data:") or line == b"data: [DONE]":
+                    continue
+                try:
+                    d = json.loads(line[5:])["choices"][0]["delta"]
+                except (ValueError, KeyError, IndexError):
+                    continue
+                piece = (d.get("reasoning_content") or d.get("reasoning") or "") + (d.get("content") or "")
+                piece += "".join((t.get("function") or {}).get("arguments") or "" for t in d.get("tool_calls") or [])
+                if piece:
+                    rec.setdefault("t_first", time.perf_counter())
+                    rec["t_last"] = time.perf_counter()
+                    rec["text"] += piece
+            rec["ok"] = True
+    except Exception as e:
+        rec["err"] = repr(e)[:200]
+    return rec
+
+
+def workload(corpus, tok, ctx, levels, seed):
+    """Every prompt both engines will see, fixed before either boots: cold prefill prompts and replay turns per wave."""
+    rng = random.Random(seed)
+    words = Path("/usr/share/dict/words").read_text(encoding="utf-8").split() if Path("/usr/share/dict/words").exists() else list(string.ascii_lowercase)
+    n = min(8192, ctx // 2)
+    fits = []
+    for s in corpus:
+        ok = [c for c in s["cuts"] if len(tok.encode("\n".join(m.get("content") or "" for m in s["messages"][:c])).ids) <= int(ctx * 0.6)]
+        if len(ok) >= TURNS:
+            fits.append((s, ok))
+    if not fits:
+        raise SystemExit("no replay session fits this context")
+    rng.shuffle(fits)
+    plan, k = {}, 0
+    for C in levels:
+        prefill = []
+        for _ in range(PREFILL_WAVES):
+            wave = []
+            for _ in range(C):
+                text = "".join(rng.choice(string.ascii_lowercase) for _ in range(24)) + "\n"
+                while len(tok.encode(text).ids) < n:
+                    text += " ".join(rng.choice(words) for _ in range(300)) + "\n"
+                wave.append(text + "\nReply with only the word OK.")
+            prefill.append(wave)
+        decode = []
+        for _ in range(DECODE_WAVES):
+            wave = []
+            for _ in range(C):
+                s, cuts = fits[k % len(fits)]
+                k += 1
+                start = rng.randrange(0, len(cuts) - TURNS + 1)
+                wave.append([{"messages": s["messages"][:c], "tools": s.get("tools") or None} for c in cuts[start:start + TURNS]])
+            decode.append(wave)
+        plan[C] = {"prefill": prefill, "decode": decode, "prefill_tokens": n}
+    return plan
+
+
+def med(xs):
+    return round(statistics.median(xs), 1) if xs else None
+
+
+async def run(url, served, tok, plan, levels):
+    body = lambda msgs, extra={}: {"model": served, "stream": True, "temperature": 0.6, "top_p": 0.95, "seed": 7, "messages": msgs, **extra}
+    out = {}
+    async with aiohttp.ClientSession() as sess:
+        await stream(sess, url, body([{"role": "user", "content": "Say hi."}]))  # warm-up, discarded
+        for C in levels:
+            p = plan[C]
+            prefill, per, agg, fails = [], [], [], 0
+            for wave in p["prefill"]:
+                recs = await asyncio.gather(*[stream(sess, url, body([{"role": "user", "content": t}])) for t in wave])
+                fails += sum(not r["ok"] for r in recs)
+                if all(r.get("t_first") for r in recs):
+                    prefill.append(C * p["prefill_tokens"] / max(r["t_first"] - r["t0"] for r in recs))
+            for wave in p["decode"]:
+                recs, t0 = [], time.perf_counter()
+
+                async def agent(turns):
+                    for t in turns:
+                        r = await stream(sess, url, body(t["messages"], {"chat_template_kwargs": {"enable_thinking": True},
+                                                                         **({"tools": t["tools"]} if t["tools"] else {})}))
+                        r["tokens"] = len(tok.encode(r["text"]).ids)
+                        recs.append(r)
+                await asyncio.gather(*[agent(turns) for turns in wave])
+                wall = time.perf_counter() - t0
+                fails += sum(not r["ok"] for r in recs)
+                ok = [r for r in recs if r["ok"] and r.get("t_first")]
+                per += [(r["tokens"] - 1) / (r["t_last"] - r["t_first"]) for r in ok if r["tokens"] > 32 and r["t_last"] > r["t_first"]]
+                agg.append(sum(r["tokens"] for r in ok) / wall)
+            out[C] = {"prefill": [round(x, 1) for x in prefill], "decode_per_stream": [round(x, 1) for x in per],
+                      "decode_aggregate": [round(x, 1) for x in agg], "fails": fails}
+            lab.log(f"{served} C={C}: prefill {med(prefill)}, per-stream decode {med(per)}, aggregate decode {med(agg)}, fails {fails}")
+    return out
+
+
+def ratio_ci(a, b, n=4000, seed=11):
+    """Bootstrap 95% CI of median(b) / median(a), with the point estimate in the middle."""
+    if not a or not b:
+        return None
+    rng = random.Random(seed)
+    rs = sorted(statistics.median(rng.choices(b, k=len(b))) / statistics.median(rng.choices(a, k=len(a))) for _ in range(n))
+    return [round(rs[int(0.025 * n)], 3), round(statistics.median(b) / statistics.median(a), 3), round(rs[int(0.975 * n)], 3)]
+
+
+def boot(recipe, launch, args):
+    """Rent and start one arm; on a pinned machine, wait for the GPU the other arm gave back."""
+    t0 = time.monotonic()
+    while True:
+        try:
+            return lab.rented(recipe, launch, args)
+        except SystemExit as e:
+            if not args.machine or time.monotonic() - t0 > BOOT:
+                raise
+            lab.log(f"waiting for machine {args.machine}: {e}")
+            time.sleep(30)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("a")
+    ap.add_argument("b")
+    ap.add_argument("--replay", default=str(Path.home() / "tuning-kit" / "omp_replay_corpus.jsonl"))
+    ap.add_argument("--levels", default="1,2,4,8")
+    ap.add_argument("--any-host", action="store_true")
+    ap.add_argument("--max-price", type=float, default=1.5)
+    ap.add_argument("--min-inet", type=int, default=300)
+    ap.add_argument("--disk", type=int, default=90)
+    a = ap.parse_args()
+    ra, rb = json.loads(Path(a.a).read_text(encoding="utf-8")), json.loads(Path(a.b).read_text(encoding="utf-8"))
+    la, lb = lab.render(ra), lab.render(rb)
+    levels = [int(x) for x in a.levels.split(",")]
+    # the controls: an unfair comparison is refused, not run
+    problems = [f"{k} differs: {x} vs {y}" for k, x, y in (("card", ra["card"], rb["card"]), ("model", ra["model"], rb["model"]),
+                ("weights", ra["weights"], rb["weights"]), ("context", la["ctx"], lb["ctx"]), ("concurrency", la["seqs"], lb["seqs"]),
+                ("KV pool (set pool=)", ra.get("set", {}).get("pool"), rb.get("set", {}).get("pool"))) if x != y]
+    if not ra.get("set", {}).get("pool"):
+        problems.append("no KV pool set: give both arms the same `pool` (TabbyAPI cache_size, SGLang --max-total-tokens)")
+    chunks = [(l.get("config") or {}).get("text", "").split("chunk_size: ")[1].split()[0] if "chunk_size: " in ((l.get("config") or {}).get("text") or "")
+              else l["args"][l["args"].index("--chunked-prefill-size") + 1] if "--chunked-prefill-size" in l["args"] else None for l in (la, lb)]
+    if chunks[0] != chunks[1]:
+        problems.append(f"prefill chunk differs: {chunks[0]} vs {chunks[1]}")
+    for name, r, l in (("A", ra, la), ("B", rb, lb)):  # the pool must reach the engine, not only the recipe
+        pool = str(r.get("set", {}).get("pool"))
+        if f"cache_size: {pool}" not in ((l.get("config") or {}).get("text") or "") and f"--max-total-tokens {pool}" not in " ".join(l["args"]):
+            problems.append(f"{name}'s launch does not apply pool {pool}")
+    if la["seqs"] < max(levels):
+        problems.append(f"the arms serve {la['seqs']} requests at once; the highest level is {max(levels)}")
+    if problems:
+        raise SystemExit("not a controlled comparison: " + "; ".join(problems))
+    tok = tokenizer(ra["weights"])
+    with open(a.replay, encoding="utf-8") as replay:
+        corpus = [json.loads(line) for line in replay]
+    plan = workload(corpus, tok, la["ctx"], levels, f"{ra['card']}.{ra['model']}")
+    args = argparse.Namespace(on="vast", min_inet=a.min_inet, min_cuda=max(la.get("min_cuda") or 12.9, lb.get("min_cuda") or 12.9),
+                              max_price=a.max_price, disk=a.disk, proxy_gpu=None, proxy_vram=0, gpu=None, any_host=a.any_host, machine=None)
+    samples, hosts = {}, {}
+    for arm, recipe, launch in (("a", ra, la), ("b", rb, lb)):
+        endpoint, where, stop = boot(recipe, launch, args)
+        try:
+            served = json.loads(urllib.request.urlopen(endpoint + "/v1/models", timeout=60).read())["data"][0]["id"]
+            hosts[arm] = {"gpu": where.get("gpu"), "host": where.get("host"), "machine": where["handle"].get("machine"),
+                          "instance": where["handle"].get("id"), "served": served, "image": launch["image"], "args": launch["args"],
+                          "config_sha256": (launch.get("config") or {}).get("sha256")}
+            samples[arm] = asyncio.run(run(endpoint, served, tok, plan, levels))
+        finally:
+            stop()
+        args.machine = where["handle"].get("machine")  # B runs where A ran
+    if hosts["a"]["machine"] != hosts["b"]["machine"]:
+        raise SystemExit("B did not land on A's machine; the comparison is void")
+    verdict, replaces = {}, True
+    for C in levels:
+        verdict[C] = {}
+        for m in ("prefill", "decode_per_stream", "decode_aggregate"):
+            ci = ratio_ci(samples["a"][C][m], samples["b"][C][m])
+            verdict[C][m] = {"median_a": med(samples["a"][C][m]), "median_b": med(samples["b"][C][m]), "ratio_ci95": ci,
+                             "result": "b faster" if ci and ci[0] > 1 else "a faster" if ci and ci[2] < 1 else "no difference shown"}
+            replaces = replaces and verdict[C][m]["result"] == "b faster"
+        replaces = replaces and not samples["b"][C]["fails"]
+    at = dt.datetime.now(dt.timezone.utc)
+    ea, eb = lab.profile(ra["engine"]).get("engine"), lab.profile(rb["engine"]).get("engine")
+    lab.RUNS.mkdir(parents=True, exist_ok=True)
+    run_file = lab.RUNS / f"{ra['card']}.{ra['model']}.compare.{at.strftime('%Y%m%dT%H%M%S')}.json"
+    run_file.write_text(json.dumps({"hypothesis": f"{eb} is faster than {ea} for {ra['model']} on {ra['card']}",
+                                    "criteria": "Decision per metric" + __doc__.split("Decision per metric")[1].split("The decision goes")[0].rstrip(),
+                                    "a": {"recipe": a.a, **hosts["a"]}, "b": {"recipe": a.b, **hosts["b"]}, "levels": levels,
+                                    "waves": {"prefill": PREFILL_WAVES, "decode": DECODE_WAVES, "turns": TURNS},
+                                    "samples": samples, "verdict": verdict, "b_replaces_a": replaces, "at": at.isoformat()}, indent=1) + "\n", encoding="utf-8")
+    print(f"\n{ra['card']} {ra['model']}: {eb} (B) vs {ea} (A), same weights, machine {hosts['a']['machine']}")
+    print(f"{'C':>3} {'metric':<18} {'A':>9} {'B':>9}  B/A [95% CI]           result")
+    for C in levels:
+        for m, v in verdict[C].items():
+            ci = v["ratio_ci95"] or [None] * 3
+            print(f"{C:>3} {m:<18} {v['median_a']!s:>9} {v['median_b']!s:>9}  {ci[1]} [{ci[0]}, {ci[2]}]  {v['result']}")
+    prefer = json.loads(PREFER.read_text(encoding="utf-8")) if PREFER.exists() else {}
+    prefer[f"{ra['card']}/{ra['model']}"] = {"engine": eb if replaces else ea, "over": ea if replaces else eb, "weights": ra["weights"],
+                                             "at": at.strftime("%Y-%m-%d"), "evidence": run_file.name,
+                                             "c": {str(C): {m: v["ratio_ci95"] for m, v in verdict[C].items()} for C in levels}}
+    PREFER.write_text(json.dumps(dict(sorted(prefer.items())), indent=1) + "\n", encoding="utf-8")
+    lab.log(f"{'B replaces A' if replaces else 'A stays'}; evidence {run_file.relative_to(lab.ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+{
+  "id": "llama.cpp-vulkan-inkling-2-mini-q2-k-attn-q4-k-128k-arc-140v",
+  "engine": "llama.cpp",
+  "about": "Inkling 2 Mini (26B looped MoE, ~3B active, thinking) on the Intel Arc 140V iGPU (Lunar Lake, 32 GB LPDDR5X shared) with llama.cpp Vulkan (official server-vulkan image, b12921), every layer on the GPU. A layout for Xe2 Vulkan, quantized on first start from Unsloth's UD-Q4_K_M (original NVFP4 experts, q8_0 attention and LM head) with mradermacher's i1 importance matrix: experts q2_K (down-projections q4_0, their 1152 inner size rules out K-quants), attention and LM head q4_K. On this GPU the q6_K, q8_0, NVFP4, q2_K and q3_K matrix-vector kernels are far slower than q4_K and q4_0: the same experts with q2_K attention and a q6_K LM head (mradermacher's i1-Q2_K as published) decode at 10.4 tok/s, this layout at ~17 (short context), and the 2-bit attention also looped on the 85% context gate. --fit off: auto-fit sees only the free part of shared memory and silently leaves layers on the CPU. 131,072-token window, f16 KV, one slot, Thinking Machines' recommended sampling.",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:ed4391b3f595d86b137aab92bd88a6110a25ae7a529b1b5d8f42c7c470607a8d",
+  "backend": "intel-xpu",
+  "port": 8080,
+  "entrypoint": "/usr/bin/env",
+  "args": [
+    "/app/llama-server",
+    "-m",
+    "/prepared/Inkling-2-Mini-Q2_K-attn-q4_K.gguf",
+    "--alias",
+    "inkling-2-mini",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "-c",
+    "131072",
+    "-ngl",
+    "999",
+    "--fit",
+    "off",
+    "--parallel",
+    "1",
+    "--cache-ram",
+    "0",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "1.0",
+    "--top-k",
+    "0",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--no-mmproj"
+  ],
+  "env": {},
+  "shm": "8g",
+  "weights": [
+    {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "8078d149286eec7193795413b9e0643da6d11fa1",
+      "at": "/models",
+      "layout": "dir",
+      "files": "Inkling-2-Mini-UD-Q4_K_M.gguf"
+    },
+    {
+      "repo": "mradermacher/Inkling-2-Mini-i1-GGUF",
+      "revision": "9de9256bb6ca1ce48e3ab2b31e0463337242b5b8",
+      "at": "/imatrix",
+      "layout": "dir",
+      "files": "Inkling-2-Mini.imatrix.gguf"
+    }
+  ],
+  "prepare": {
+    "at": "/prepared",
+    "args": [
+      "/app/llama",
+      "quantize",
+      "--allow-requantize",
+      "--imatrix",
+      "/imatrix/Inkling-2-Mini.imatrix.gguf",
+      "--output-tensor-type",
+      "q4_K",
+      "--token-embedding-type",
+      "q2_K",
+      "--tensor-type",
+      "attn_(q|k|v|output|gate|rel|sink_proj|k_conv_proj|v_conv_proj)\\.weight=q4_K",
+      "--tensor-type",
+      "ffn_gate_up_exps=q2_K",
+      "--tensor-type",
+      "ffn_down_exps=q4_0",
+      "/models/Inkling-2-Mini-UD-Q4_K_M.gguf",
+      "/prepared/Inkling-2-Mini-Q2_K-attn-q4_K.gguf",
+      "Q2_K"
+    ],
+    "verifyArgs": [
+      "sh",
+      "-c",
+      "echo 'ca1f93eaaaf98cd0ac61269d8b5590e2d229b89c972102cde1706016291c460a  /prepared/Inkling-2-Mini-Q2_K-attn-q4_K.gguf' | sha256sum -c -"
+    ],
+    "gpu": false,
+    "sizeGb": 10.87
+  },
+  "config": null,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "plugin": {
+    "name": "Inkling-2-Mini",
+    "family": "inkling",
+    "format": "GGUF · Q2_K experts, q4_K attention",
+    "engine": "llama.cpp",
+    "servedName": "inkling-2-mini",
+    "sizeGb": 16.7,
+    "minDriver": "",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "video": false,
+      "vision": false
+    },
+    "serving": {
+      "ctxTokens": 131072,
+      "kvTokens": 0
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "Inkling-2-Mini-UD-Q4_K_M.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 16.61
+      },
+      {
+        "dir": "",
+        "files": "Inkling-2-Mini.imatrix.gguf",
+        "layout": "dir",
+        "mountPath": "/imatrix",
+        "sizeGb": 0.09
+      }
+    ],
+    "asset": null
+  },
+  "ids": {
+    "intel-arc-140v-32gb": "inkling2-mini-q2k-attnq4k-arc140v-llamacpp-vulkan"
+  }
+}

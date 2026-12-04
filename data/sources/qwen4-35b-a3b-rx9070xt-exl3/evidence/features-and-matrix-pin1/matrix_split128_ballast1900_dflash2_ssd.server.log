@@ -1,0 +1,104 @@
+23:12:58.765 INFO:     Using config file ~/Projects/exl3-rdna4/qwen4/results/turboderp-3.65bpw-s128-pin0_20261204_230727/matrix_split128_ballast1900_dflash2_ssd.config.yml
+23:12:58.769 INFO:     The 'config.yml' file cannot be found
+23:13:00.091 INFO:     exllamav3 version: 1.6.9
+23:13:00.335 WARNING:  No sampler overrides are configured (sampling.override_preset or inline overrides in the sampling section), so sampling parameters have no fallback values. Requests that omit them run untruncated: temperature 1.0,
+                       top_k 0, top_p 1.0, min_p 0. Set override_preset to safe_defaults unless this is intentional.
+23:13:01.225 INFO:     Using a pinned expert arena for CPU MoE (cpu_moe_pinned_arena).
+23:13:01.227 INFO:     Keeping vision model weights in system RAM (vision_offload).
+23:13:01.230 INFO:     Using draft model: ~/Projects/exl3-rdna4/models/Qwen4-35B-A3B-DFlash2-bf16
+23:13:01.231 INFO:     Draft windows are trimmed to keep speculative rounds within 16 decoding rows (draft_max_rows).
+23:13:01.231 INFO:     Disabling GPU split because one GPU is in use.
+23:13:01.231 INFO:     Context: max_seq_len 261,888 tokens (configured), cache_size 262,144 tokens
+23:13:01.231 INFO:     Recurrent state storage: fp16
+23:13:01.387 INFO:     Using template "qwen4-effort-aliases" for chat completions.
+23:13:01.387 INFO:     Response parsing: tool format qwen3_coder (config), reasoning tags <think> </think> (config)
+23:13:03.701 INFO:     Loading model ~/Projects/exl3-rdna4/models/Qwen4-35B-A3B-EXL3-3.65bpw (single GPU)
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.0.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.1.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.2.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.3.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.4.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.5.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.6.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.7.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.8.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.9.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.10.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.11.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.12.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.13.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.14.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.15.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.16.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.17.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.18.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.19.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.20.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.21.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.22.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.23.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.24.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.25.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.26.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.27.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.28.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.29.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.30.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.31.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.32.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.33.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.34.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.35.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.36.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.37.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.38.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.39.mlp [128..256) of 256, 4 spare slots, placement from saved profile
+Loading vision modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 30/30 0:00:00
+Loading draft modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 8/8   0:00:00
+Loading model modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━     93% 42/45 0:00:01
+23:13:08.761 INFO:     Model load failed, releasing the partially loaded model.
+23:13:10.379 INFO:     Model unloaded.
+
+Traceback (most recent call last):
+  File "~/Projects/exl3-rdna4/tabby-qwen4/main.py", line 264, in <module>
+    entrypoint()
+  File "~/Projects/exl3-rdna4/tabby-qwen4/main.py", line 260, in entrypoint
+    asyncio.run(entrypoint_async())
+  File "/usr/lib64/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "uvloop/loop.pyx", line 1515, in uvloop.loop.Loop.run_until_complete
+  File "~/Projects/exl3-rdna4/tabby-qwen4/main.py", line 96, in entrypoint_async
+    await model.load_model(
+  File "~/Projects/exl3-rdna4/tabby-qwen4/common/model.py", line 374, in load_model
+    async for _ in load_model_gen(model_path, **kwargs):
+  File "~/Projects/exl3-rdna4/tabby-qwen4/common/model.py", line 306, in load_model_gen
+    async for module, modules in load_status:
+  File "~/Projects/exl3-rdna4/tabby-qwen4/backends/exllamav3/model.py", line 1213, in load_gen
+    async for value in iterate_in_threadpool(generator):
+  File "~/Projects/exl3-rdna4/tabby-qwen4/common/concurrency.py", line 30, in iterate_in_threadpool
+    yield await asyncio.to_thread(gen_next, generator)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib64/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/Projects/exl3-rdna4/tabby-qwen4/common/concurrency.py", line 20, in gen_next
+    return next(generator)
+           ^^^^^^^^^^^^^^^
+  File "~/Projects/exl3-rdna4/exllamav3-rocm/.venv-rocm/lib64/python3.12/site-packages/torch/utils/_contextlib.py", line 61, in generator_context
+    response = gen.send(request)
+               ^^^^^^^^^^^^^^^^^
+  File "~/Projects/exl3-rdna4/tabby-qwen4/backends/exllamav3/model.py", line 1355, in load_model_sync
+    for value in self.model.load_gen(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/model/model.py", line 728, in load_gen
+    yield from self._load_autosplit(
+  File "~/Projects/exl3-rdna4/wt-ba401909/exllamav3/model/model_ls.py", line 443, in _load_autosplit
+    raise RuntimeError("Insufficient VRAM in split for model and cache")
+RuntimeError: Insufficient VRAM in split for model and cache

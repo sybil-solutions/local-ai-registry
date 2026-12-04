@@ -1,0 +1,38 @@
+{
+ "host": {
+  "kernel": "7.2.15-4-omarchy",
+  "cpu": "AMD Ryzen 5 5600 6-Core Processor",
+  "cpus": 12,
+  "avx512": false
+ },
+ "ram": {
+  "total_gb": 33.56,
+  "available_gb": 16.57,
+  "swap_total_gb": 50.24,
+  "swap_used_gb": 0.51
+ },
+ "storage": {
+  "path": "~/Work/llm/models/inkling",
+  "free_gb": 235.08,
+  "total_gb": 998.04,
+  "device": "/dev/mapper/root",
+  "fstype": "btrfs",
+  "physical_disks": [
+   {
+    "disk": "nvme0n1",
+    "nvme": true,
+    "rotational": false,
+    "model": "WD Blue SN5100 1TB"
+   }
+  ],
+  "all_nvme": true
+ },
+ "gpus": [
+  {
+   "vendor": "intel",
+   "card": "card0",
+   "name": "Intel Corporation Battlemage G21 [Arc B570]",
+   "vram_gb": null
+  }
+ ]
+}

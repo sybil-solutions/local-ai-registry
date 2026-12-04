@@ -1,0 +1,53 @@
+{
+  "id": "strata-metal-inkling-2-mini-sq20-256k-m5-pro-64gb",
+  "kind": "host",
+  "engine": "strata",
+  "about": "Inkling-2-Mini SQv2-20 (bit-exact lossless native SF4+MX8, 19.37 GB) on an Apple M5 Pro 64 GB (20-core GPU, Metal 4) with Strata v0.2.23 + 4-file M5 Pro lossless patch (github.com/MahmoudHilani/Strata@5b57d5a4): unlocks the M5 Metal 4 fast path and DFlash 2 drafter on M5 Pro 64 GB with lossless FP16 trunk and FP16 KV (STRATA_INK_M5MAX=1, I8_TRUNK=0, FP8_KV=0), raises the DFlash 2 context cutoff to 64K (STRATA_INK_DFLASH2_CTX_CUT=65536), and skips dead prefill tap chunks outside DFlash 2's 2,096-token sliding ring. Full 256K (262,144) context fits in unified memory (~34.4 GiB Metal total allocation), text-only, concurrency 1.",
+  "command": [
+    "sh",
+    "strata-inkling-m5pro-64gb.sh"
+  ],
+  "install": "git clone https://github.com/MahmoudHilani/Strata.git && cd Strata && git checkout 5b57d5a45f0a15a3b88fff2c43cea3c64a2612d8 && cmake -S engine/src/inkling2 -B build-inkling -DCMAKE_BUILD_TYPE=Release && cmake --build build-inkling --target strata-inkling -j && python3 -m venv terminal/.venv && terminal/.venv/bin/pip install -r terminal/requirements.txt (macOS 26+ on Apple M5 Pro 64 GB, Xcode Command Line Tools, CMake >= 3.24, Python >= 3.10)",
+  "env": {
+    "STRATA_INK_M5MAX": "1",
+    "STRATA_INK_M5MAX_I8_TRUNK": "0",
+    "STRATA_INK_M5MAX_FP8_KV": "0",
+    "STRATA_INK_DFLASH2_CTX_CUT": "65536"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "strata-engine/Inkling-2-Mini-Strata",
+      "revision": "5623ceb47d7a01db827460ce1c23e7818a75661b",
+      "at": "models/Inkling-2-Mini-Strata-5623ceb4",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-SQv2-20.strata",
+        "tokenizer.json",
+        "chat_template.jinja",
+        "config.json",
+        "tokenizer_config.json",
+        "special_tokens_map.json"
+      ]
+    },
+    {
+      "repo": "strata-engine/Inkling-2-Mini-DFlash2",
+      "revision": "04ecd36faef74e696f0a7b6b3c119264442a6234",
+      "at": "models/Inkling-2-Mini-DFlash2-04ecd36f",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-DFlash2-mix.safetensors"
+      ]
+    }
+  ],
+  "config": {
+    "at": "strata-inkling-m5pro-64gb.sh",
+    "text": "#!/bin/sh\nset -eu\nROOT=\"$PWD\"\nMODEL_DIR=\"$ROOT/models/Inkling-2-Mini-Strata-5623ceb4\"\nDFLASH_SRC=\"$ROOT/models/Inkling-2-Mini-DFlash2-04ecd36f/Inkling-2-Mini-DFlash2-mix.safetensors\"\n[ -e \"$MODEL_DIR/dflash2.safetensors\" ] || ln -sf \"$DFLASH_SRC\" \"$MODEL_DIR/dflash2.safetensors\"\ncat > \"$ROOT/strata-inkling-m5pro-64gb.json\" <<EOF\n{\n  \"exe\": \"$ROOT/Strata/build-inkling/strata-inkling\",\n  \"args\": [\"--native\", \"$MODEL_DIR/Inkling-2-Mini-SQv2-20.strata\", \"--max-context\", \"262144\"],\n  \"cwd\": \"$ROOT/Strata/terminal\",\n  \"tokenizer\": \"$MODEL_DIR\",\n  \"model_name\": \"inkling-2-mini-sq-20\",\n  \"arch\": \"inkling2_loop\",\n  \"port\": 8080,\n  \"drafting\": \"dflash2\",\n  \"parallel\": 1,\n  \"backend\": \"metal\",\n  \"host\": \"127.0.0.1\",\n  \"open_browser\": false\n}\nEOF\ncd \"$ROOT/Strata/terminal\"\nexec env PYTHONPATH=\"$ROOT/Strata/terminal\" \"$ROOT/Strata/terminal/.venv/bin/python\" -m serve.server --engine strata --config \"$ROOT/strata-inkling-m5pro-64gb.json\" --host 127.0.0.1 --port 8080\n"
+  },
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "source": "https://github.com/MahmoudHilani/Strata/tree/5b57d5a45f0a15a3b88fff2c43cea3c64a2612d8",
+  "setup": "macOS 26 on Apple M5 Pro (20-core GPU, Metal 4, 64 GB unified memory), on AC power, ~20 GB free disk for Inkling-2-Mini-SQv2-20.strata (19.37 GB) + Inkling-2-Mini-DFlash2-mix.safetensors (551 MB) + tokenizer files. Full 256K FP16 KV + weights + DFlash 2 takes ~34.4 GiB unified memory (no iogpu.wired_limit_mb change needed)."
+}

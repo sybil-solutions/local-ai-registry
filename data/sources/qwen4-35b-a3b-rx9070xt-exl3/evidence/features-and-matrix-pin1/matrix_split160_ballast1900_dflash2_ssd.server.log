@@ -1,0 +1,84 @@
+23:15:14.653 INFO:     Using config file ~/Projects/exl3-rdna4/qwen4/results/turboderp-3.65bpw-s128-pin0_20261204_230727/matrix_split160_ballast1900_dflash2_ssd.config.yml
+23:15:14.657 INFO:     The 'config.yml' file cannot be found
+23:15:15.970 INFO:     exllamav3 version: 1.6.9
+23:15:16.216 WARNING:  No sampler overrides are configured (sampling.override_preset or inline overrides in the sampling section), so sampling parameters have no fallback values. Requests that omit them run untruncated: temperature 1.0,
+                       top_k 0, top_p 1.0, min_p 0. Set override_preset to safe_defaults unless this is intentional.
+23:15:17.110 INFO:     Using a pinned expert arena for CPU MoE (cpu_moe_pinned_arena).
+23:15:17.112 INFO:     Keeping vision model weights in system RAM (vision_offload).
+23:15:17.115 INFO:     Using draft model: ~/Projects/exl3-rdna4/models/Qwen4-35B-A3B-DFlash2-bf16
+23:15:17.115 INFO:     Draft windows are trimmed to keep speculative rounds within 16 decoding rows (draft_max_rows).
+23:15:17.116 INFO:     Disabling GPU split because one GPU is in use.
+23:15:17.116 INFO:     Context: max_seq_len 261,888 tokens (configured), cache_size 262,144 tokens
+23:15:17.116 INFO:     Recurrent state storage: fp16
+23:15:17.281 INFO:     Using template "qwen4-effort-aliases" for chat completions.
+23:15:17.281 INFO:     Response parsing: tool format qwen3_coder (config), reasoning tags <think> </think> (config)
+23:15:19.590 INFO:     Loading model ~/Projects/exl3-rdna4/models/Qwen4-35B-A3B-EXL3-3.65bpw (single GPU)
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.0.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.1.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.2.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.3.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.4.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.5.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.6.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.7.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.8.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.9.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.10.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.11.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.12.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.13.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.14.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.15.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.16.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.17.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.18.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.19.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.20.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.21.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.22.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.23.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.24.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.25.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.26.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.27.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.28.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.29.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.30.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.31.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.32.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.33.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.34.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.35.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.36.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.37.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.38.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+ -- CPU split experts (worker, promote-on-miss): model.language_model.layers.39.mlp [96..256) of 256, 4 spare slots, placement from saved profile
+Loading vision modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 30/30 0:00:00
+Loading draft modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 8/8   0:00:00
+Loading model modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 45/45 0:00:00
+23:15:25.231 INFO:     Model loaded in 7.9 s
+
+23:15:25.232 WARNING:  Disabling authentication makes your instance vulnerable. Set the `disable_auth` flag to False in config.yml if you want to share this instance with others.
+23:15:25.232 WARNING:  With authentication disabled and `allowed_origins` left at ["*"], any website open in a browser on this machine can send requests to this instance and read the responses, including admin endpoints. Set
+                       `network.allowed_origins` to your own frontends (or []) unless you use a browser-based frontend that needs it.
+23:15:25.235 INFO:     Serving OAI API on http://127.0.0.1:18082 (docs at http://127.0.0.1:18082/redoc)
+23:15:25.235 INFO:     Chat client at http://127.0.0.1:18082/ui/
+23:15:25.236 INFO:     Server status and model loading at http://127.0.0.1:18082/ui/status
+23:15:25.485 INFO:     #2 chat/completions: 26 prompt tokens · temperature: 0, greedy (req), max_tokens: 16 (req)
+ -- CPU MoE worker started: 40 layers, avx512-vbmi, 7 threads
+ -- CPU MoE host affinity: host on LPs [7, 15]
+23:15:26.610 INFO:     #2 chat/completions: 11 tokens generated at 15.2 T/s · prompt 26 tokens, none cached, 26 new in 0.40 s · first token 0.40 s, total 1.13 s · draft 8/21 accepted (38%)
+23:15:26.612 INFO:     #3 chat/completions: 47 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:15:32.295 INFO:     #3 chat/completions: 600 tokens generated at 128.9 T/s · prompt 47 tokens, none cached, 47 new in 1.02 s · first token 1.02 s, total 5.68 s · draft 479/847 accepted (57%) · max_tokens reached
+23:15:32.297 INFO:     #4 chat/completions: 47 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:15:32.478 INFO:     #5 chat/completions: 48 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:15:32.683 INFO:     #6 chat/completions: 47 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:15:32.739 INFO:     #7 chat/completions: 48 prompt tokens · temperature: 0, greedy (req), max_tokens: 600 (req)
+23:15:42.949 INFO:     #4 chat/completions: 600 tokens generated at 58.3 T/s · prompt 47 tokens, none cached, 47 new in 0.14 s · first token 0.14 s, total 10.4 s · draft 423/560 accepted (76%) · max_tokens reached
+23:15:43.411 INFO:     #7 chat/completions: 600 tokens generated at 59.0 T/s · prompt 48 tokens, none cached, 48 new in 0.14 s · queued 0.17 s, first token 0.31 s, total 10.5 s · draft 420/554 accepted (76%) · max_tokens reached
+23:15:43.481 INFO:     #6 chat/completions: 600 tokens generated at 60.7 T/s · prompt 47 tokens, none cached, 47 new in 0.14 s · queued 0.67 s, first token 0.81 s, total 10.7 s · draft 422/555 accepted (76%) · max_tokens reached
+23:15:43.482 INFO:     #5 chat/completions: 600 tokens generated at 55.3 T/s · prompt 48 tokens, none cached, 48 new in 0.14 s · first token 0.14 s, total 11.0 s · draft 409/631 accepted (65%) · max_tokens reached
+23:15:43.532 INFO:     #11 chat/completions (stream): 32,924 prompt tokens · temperature: 0, greedy (req), max_tokens: 200 (req)
+23:16:03.925 INFO:     #11 chat/completions (stream): 12 tokens generated at 60.2 T/s · prompt 32,924 tokens, none cached, 32,924 new in 20.1 s (1,642 T/s) · first token 20.1 s, total 20.2 s · draft 7/35 accepted (20%)
+23:16:04.126 WARNING:  Shutdown signal called. Exiting gracefully.
+23:16:05.398 INFO:     Model unloaded.

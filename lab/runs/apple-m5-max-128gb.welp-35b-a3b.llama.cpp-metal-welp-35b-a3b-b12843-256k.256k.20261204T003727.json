@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "welp-35b-a3b",
+  "weights": "quaedra/Welp-35B-A3B-GGUF@3e4a3adbda8df07d2889978170d9955c2e59fb7a",
+  "engine": "llama.cpp-metal-welp-35b-a3b-b12843-256k@4f0ca9f0fa0b",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "83e841630a3a8afd3120653c3b085029755210fee0390d26633edabc2c6094a5",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 125.8,
+  "prefill": 819,
+  "served": "Welp-35B-A3B-GGUF"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 2009,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "4XDwahLHH2bDWH06fBT3kZq1mpJdwDu3"
+    }
+   ],
+   "reply": "The current weather in Paris is 17°C with overcast skies. The code provided is f9773cbd.",
+   "code": "f9773cbd",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 512
+  },
+  "context": {
+   "prompt_tokens": 213570,
+   "seconds": 260.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 27.3,
+   "tokens_in_window": 3433,
+   "tokens_total": 3433,
+   "seconds_total": 27.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 819,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

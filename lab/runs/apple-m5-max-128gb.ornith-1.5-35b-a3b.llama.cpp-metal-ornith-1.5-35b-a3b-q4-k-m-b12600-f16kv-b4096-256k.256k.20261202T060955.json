@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "ornith-1.5-35b-a3b",
+  "weights": "ornith-ai/Ornith-1.5-35B-A3B-GGUF@12393612fd4f730ff5aadc23e9b8f9648aa49ceb",
+  "engine": "llama.cpp-metal-ornith-1.5-35b-a3b-q4-k-m-b12600-f16kv-b4096-256k@3a40367c8628",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-02",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "701b81488d0cf2d2abda98423dd8201e3bb6adf0aa6ba806bab8245b7c579a89",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 124.5,
+  "prefill": 806,
+  "served": "Ornith-1.5-35B-A3B-GGUF"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 422,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "d0aJtuURHuZbAQw5PGz6Ud1vIe7GPaF3"
+    }
+   ],
+   "reply": "Here's the current weather in **Paris**:\n\n- **Temperature:** 17°C\n- **Conditions:** Overcast\n- **Code:** `58d38040`\n\nThe code returned by the tool is **58d38040**.",
+   "code": "58d38040",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 83
+  },
+  "context": {
+   "prompt_tokens": 213570,
+   "seconds": 264.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 7.7,
+   "tokens_in_window": 955,
+   "tokens_total": 955,
+   "seconds_total": 8.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 806,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

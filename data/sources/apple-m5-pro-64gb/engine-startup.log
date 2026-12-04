@@ -1,0 +1,6 @@
+[strata] 2026-12-02 10:40:12 engine started: $HOME/local-llm/opt-inkling/bin/strata-inkling --serve --native $HOME/.local/share/strata/Strata-data/models/inkling-2-mini/Inkling-2-Mini-SQv2-20.strata --max-context 262144 --draft dflash2 --draft-beam 1 --draft-adapt
+mtl: GPU keep-alive every 250 ms for 120 s after the last command buffer (#6078; STRATA_METAL_KEEPALIVE_MS=0 turns it off)
+[ink_metal] loaded $HOME/.local/share/strata/Strata-data/models/inkling-2-mini/Inkling-2-Mini-SQv2-20.strata (build=SQ-20, minor=1, 18.04 GiB, trunk=646, dspark=54, experts=3072, vram_order=3072, sec4_bufs=1) in 0.02s (workSet=51.8 GiB, maxBuf=38.9 GiB)
+[ink_metal_dflash2] loaded $HOME/.local/share/strata/Strata-data/models/inkling-2-mini/dflash2.safetensors in 0.29s (Q8_ROW 5L + Q8 unembed V=200058 nparts=3126, slots=1, rings=41.2 MiB)
+[ink_metal] DFlash 2 loaded: 1159 MiB allocated (the memory rule counted 1161 MiB)
+[ink_metal] runner ready: slots=1 ctx=262144 batch=8192 dflash2=1 dspark=0 vision=off mpp=1(trunk_f16=1,trunk_i8=0,kv_fp8=0) m5max=FAST | KV=8352.0 MiB SC=3.7 MiB TotalAlloc=34.36 GiB

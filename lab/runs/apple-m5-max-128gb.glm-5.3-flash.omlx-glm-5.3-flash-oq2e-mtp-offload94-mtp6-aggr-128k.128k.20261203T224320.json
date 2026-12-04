@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "glm-5.3-flash",
+  "weights": "Jundot/GLM-5.3-Flash-oQ2e-mtp@1ded42263305c0389534aa9a0f8905d373ef1e19",
+  "engine": "omlx-glm-5.3-flash-oq2e-mtp-offload94-mtp6-aggr-128k@4db9f3be552d",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "054e24e086fb1e2e9be2d3689ac77622db2271fb24450786b4ecac13984d9aae",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 31.7,
+  "prefill": 618,
+  "served": "GLM-5.3-Flash-oQ2e-mtp"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue\n\n(Note: for light-based color models like RGB, the primaries are red, green, and blue instead.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 162,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_f144ffb2",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd the code returned by the tool is: `0868b0ff`",
+   "code": "0868b0ff",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 202
+  },
+  "context": {
+   "prompt_tokens": 93437,
+   "seconds": 151.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 956,
+   "tokens_total": 23178,
+   "seconds_total": 531.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 618,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "c304f5f97afaa8811d34a19c520288f51ee1c4c0a215c8089097da9ea0a439e5"
+}

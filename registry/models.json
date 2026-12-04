@@ -43,6 +43,17 @@
       "logo": "qwen",
       "hf": "ConwayResearch/Underdog-Saluki-27B-1.0"
     },
+    "qwen4-35b-a3b": {
+      "family": "qwen",
+      "name": "Qwen4-35B-A3B",
+      "released": "2026-12-03",
+      "reasoning": true,
+      "vision": true,
+      "about": "Alibaba's first Qwen4 model, a 35B mixture of experts with 3B active parameters (256 experts, 8 used) on a hybrid of linear and sparse attention, with a 1,048,576-token native window. It adds a 20B n-gram embedding table (Engram) that is only looked up, so it can stay in system RAM, and a built-in multi-token-prediction head for speculative decoding.",
+      "good_for": "A fast agent and coding model on one 24 GB card, with the n-gram table in RAM",
+      "logo": "qwen",
+      "hf": "Qwen/Qwen4-35B-A3B"
+    },
     "qwen3.8-27b": {
       "family": "qwen",
       "name": "Qwen3.8-27B",
@@ -71,6 +82,17 @@
       "good_for": "Pi coding agents, tool use and long-context projects",
       "logo": "qwen",
       "hf": "bytkim/Qwen3.8-27B-pi"
+    },
+    "arete-27b": {
+      "family": "qwen",
+      "name": "Arete-27B",
+      "released": "2026-11-06",
+      "reasoning": true,
+      "vision": true,
+      "about": "Nous Research's supervised fine-tune of Qwen3.8-27B. Nous reports more factual answers on politically sensitive questions than the base model (answers flagged for propaganda down from 22% to 0.9% on its own evaluation) with general capability level with the base (Hermes Bench 65.60% against 65.77%). It ships without Qwen's MTP draft head; community GGUFs merge the head back in for speculative decoding.",
+      "good_for": "Agents and everyday assistant work on one 24 GB card",
+      "logo": "qwen",
+      "hf": "NousResearch/Arete-27B"
     },
     "qwen3.8-flash-next": {
       "family": "qwen",
@@ -202,6 +224,17 @@
       "good_for": "A 27B-class model on a 16 GB workstation card",
       "logo": "qwen",
       "hf": "prism-ml/Ternary-Bonsai-2-27B-gguf"
+    },
+    "bonsai-2.5-27b": {
+      "family": "qwen",
+      "name": "Ternary Bonsai 2.5 27B",
+      "released": "2026-11-24",
+      "reasoning": true,
+      "vision": true,
+      "about": "Prism ML's agentic release of the ternary Bonsai 27B line, on the Qwen3.8-27B hybrid-attention architecture: weights in {-1, 0, +1} with one FP16 scale per 128, about 1.76 bits per weight, so the whole 27B model is a 6 to 8 GB file. Ships with a multi-token-prediction draft head. Q2_0 runs on stock llama.cpp; PTQ1_0 and PQ2_0 need Prism's fork.",
+      "good_for": "A 27B agent with the full 262K window on one 24 GB card",
+      "logo": "qwen",
+      "hf": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
     },
     "welp-35b-a3b": {
       "family": "qwen",
@@ -942,6 +975,39 @@
       "aa": {
         "of": "qwen3.5-9b"
       }
+    },
+    "inkling-2-mini-uncensored": {
+      "family": "inkling",
+      "name": "Inkling-2-Mini Uncensored",
+      "released": "2026-11-20",
+      "reasoning": true,
+      "vision": true,
+      "about": "AtomicChat's uncensored Inkling-2-Mini (Thinking Machines' 26B looped MoE), baked into their AD-Q4_K GGUF.",
+      "good_for": "Uncensored long-context work with experts in system RAM",
+      "logo": "hf",
+      "hf": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF"
+    },
+    "qwen3.5-4b-3d-coder": {
+      "family": "qwen",
+      "name": "Qwen3.5-4B-3D-Coder",
+      "released": "2026-10-25",
+      "reasoning": true,
+      "vision": false,
+      "about": "ccore's Qwen3.5-4B fine-tune that writes complete three.js scenes as single HTML pages.",
+      "good_for": "Generating 3D web scenes fast on small cards",
+      "logo": "qwen",
+      "hf": "ccore/Qwen3.5-4B-3D-Coder"
+    },
+    "offrail-27b": {
+      "family": "qwen",
+      "name": "Offrail 27B",
+      "released": "2026-12-02",
+      "reasoning": true,
+      "vision": false,
+      "about": "OS-Software's uncensored Heretic build of Ternary Bonsai 2 27B, which runs on Qwen 3.8 27B, with Qwen's multi-token-prediction head grafted back on as block 64 and PrismML's PTQ1_0 ternary packing.",
+      "good_for": "Uncensored chat on 8 GB cards",
+      "logo": "qwen",
+      "hf": "sudoingx/Offrail-27B-Uncensored"
     }
   },
   "builds": {
@@ -960,6 +1026,10 @@
     "TheMelonGod/Qwen3.5-9B-exl3@e98453aa143a24fab9eb14b718daed02e2fa6eef": {
       "format": "EXL3 · 4 bpw, 6-bit head",
       "size_gb": 6.83
+    },
+    "turboderp/Inkling-2-Mini-exl3@91947fcbe5fc5a5486ca85f23979d39808a4d58f": {
+      "format": "EXL3 · SC 3.60bpw",
+      "size_gb": 12.68
     },
     "turboderp/Qwen3.8-27B-exl3@60d005a257b39ecb25e4ba23c1dd29df877d5c69": {
       "format": "EXL3 · SC 6.00bpw H6 V6",
@@ -1511,6 +1581,46 @@
     "ggml-org/Inkling-2-Mini-GGUF@e8a2cecf0e78914f07cc27b9be711a9b2c7561d9": {
       "format": "GGUF · IQ4_NL (experts in RAM)",
       "size_gb": 17.628
+    },
+    "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB@1db54d5b12533ff1bcaa8e42cf4c667988a1f1be": {
+      "format": "GGUF · Q4_K_M",
+      "size_gb": 6.18
+    },
+    "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash@0949a2eb7152ec6fda1a91ff9302aecbcd464fbf": {
+      "format": "GGUF · BF16 (DFlash drafter)",
+      "size_gb": 0.737
+    },
+    "AtomicChat/Inkling-2-Mini-Uncensored-GGUF@40886ab636cabb4decf4998224f790b462ab048e": {
+      "format": "GGUF · AD-Q4_K (experts in RAM)",
+      "size_gb": 16.526
+    },
+    "ccore/Qwen3.5-4B-3D-Coder@4b9f05f3a0382725b679c5e32a338b88acaf0064": {
+      "format": "GGUF · Q8_0",
+      "size_gb": 4.482
+    },
+    "oracomputing/Inkling-2-Mini-Ora-GGUF@bb3f8842fbaa865e000796de404d737b604b2728": {
+      "format": "GGUF · 2.4 bpw (Ora)",
+      "size_gb": 7.76
+    },
+    "sudoingx/Offrail-27B-Uncensored@3d9982fa0d342dffa8e95eb5b73e3275306c0579": {
+      "format": "GGUF · PTQ1_0 ternary + MTP",
+      "size_gb": 6.297658848
+    },
+    "strata-engine/Inkling-2-Mini-Strata@5623ceb47d7a01db827460ce1c23e7818a75661b": {
+      "format": "strata · SQ-20 pack + vision shard",
+      "size_gb": 19.983212544
+    },
+    "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c": {
+      "format": "GGUF · UD-IQ1_S, UD-IQ3_XXS + Engram IQ4_NL",
+      "size_gb": 28.73
+    },
+    "ggml-org/Qwen4-35B-A3B-GGUF@139730111990ae9f6dee8c4660d15a3b7a127c95": {
+      "format": "GGUF · Q4_K_M (n-gram table on NVMe)",
+      "size_gb": 36.01
+    },
+    "turboderp/Qwen4-35B-A3B-exl3@4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493": {
+      "format": "EXL3 · 3.65bpw H5 V6, 8-bit n-gram table and 3-bit MTP",
+      "size_gb": 38.8
     }
   }
 }

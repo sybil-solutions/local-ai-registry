@@ -1,0 +1,130 @@
+{
+ "id": "llama.cpp-vulkan-inkling-2-mini-gsq-rco-iq3-s-dspark-vision-128k-rx-9070-xt",
+ "engine": "llama.cpp",
+ "about": "Inkling 2 Mini GSQ-RCO IQ3_S (ISTA-DASLab) with the DSpark Q8_0 drafter and the BF16 vision projector, on one RX 9070 XT 16 GB. llama.cpp b12921 upstream Vulkan image (RADV), q8_0 KV for the model and the drafter, flash attention, ubatch 512, DSpark draft depth 3, one slot at 131,072 tokens. The projector runs on the CPU (--no-mmproj-offload), so its 0.6 GB stays off the card; an image costs CPU time instead: prompt processing took 0.7-1.1 s for a 640x360 image and 5.1-7.8 s for 1920x1080 on a Ryzen 7 9700X (twelve runs).",
+ "image": "ghcr.io/ggml-org/llama.cpp@sha256:ed4391b3f595d86b137aab92bd88a6110a25ae7a529b1b5d8f42c7c470607a8d",
+ "backend": "amd-vulkan",
+ "port": 8080,
+ "entrypoint": null,
+ "args": [
+  "-m",
+  "/models/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+  "--device",
+  "Vulkan0",
+  "-ngl",
+  "all",
+  "-fa",
+  "on",
+  "--fit",
+  "off",
+  "-c",
+  "131072",
+  "-np",
+  "1",
+  "-ctk",
+  "q8_0",
+  "-ctv",
+  "q8_0",
+  "-ub",
+  "512",
+  "-b",
+  "2048",
+  "--cache-ram",
+  "0",
+  "--mmproj",
+  "/models/mmproj-Inkling-2-Mini-BF16.gguf",
+  "--no-mmproj-offload",
+  "-md",
+  "/models/dspark-Inkling-2-Mini-Q8_0.gguf",
+  "--spec-type",
+  "draft-dspark",
+  "--spec-draft-n-max",
+  "3",
+  "-ngld",
+  "all",
+  "-ctkd",
+  "q8_0",
+  "-ctvd",
+  "q8_0",
+  "--spec-draft-n-ubatch",
+  "128",
+  "--temp",
+  "1.0",
+  "--top-p",
+  "1.0",
+  "--top-k",
+  "0",
+  "--min-p",
+  "0.0",
+  "--jinja",
+  "--alias",
+  "inkling-2-mini",
+  "--host",
+  "0.0.0.0",
+  "--port",
+  "8080",
+  "--metrics"
+ ],
+ "env": {
+  "MESA_VK_DEVICE_SELECT": "1002:7550!"
+ },
+ "shm": "8g",
+ "weights": [
+  {
+   "repo": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+   "revision": "f0da1097633dd7c2f5733e4077cff861be122245",
+   "at": "/models",
+   "layout": "dir",
+   "files": [
+    "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+    "dspark-Inkling-2-Mini-Q8_0.gguf",
+    "mmproj-Inkling-2-Mini-BF16.gguf"
+   ]
+  }
+ ],
+ "config": null,
+ "ctx": 131072,
+ "seqs": 1,
+ "vision": true,
+ "cards": 1,
+ "needs": {
+  "host_ram_gb": 6,
+  "disk_gb": 12.47
+ },
+ "plugin": {
+  "name": "Inkling-2-Mini",
+  "family": "inkling",
+  "format": "GGUF · GSQ-RCO IQ3_S + DSpark, vision (projector on CPU)",
+  "engine": "llama.cpp",
+  "servedName": "inkling-2-mini",
+  "sizeGb": 12.471,
+  "minDriver": "",
+  "scratch": null,
+  "capabilities": {
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "video": false,
+   "vision": true
+  },
+  "serving": {
+   "ctxTokens": 131072,
+   "kvTokens": 0
+  },
+  "weights": [
+   {
+    "sizeGb": 12.471,
+    "layout": "dir",
+    "mountPath": "/models",
+    "files": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf,dspark-Inkling-2-Mini-Q8_0.gguf,mmproj-Inkling-2-Mini-BF16.gguf"
+   }
+  ],
+  "asset": null
+ },
+ "ids": {
+  "rx-9070-xt-16gb": "inkling-2-mini-gsq-rco-iq3s-dspark-vision-128k-9070xt-vulkan"
+ },
+ "setup": "Linux x86-64 with Mesa RADV and one RX 9070 XT 16 GB. For this card the app passes every AMD render node into the container, and llama.cpp keeps the Vulkan device order, which can put an iGPU first; MESA_VK_DEVICE_SELECT=1002:7550! leaves only devices with that PCI ID visible (checked in the pinned image next to a Ryzen 7 9700X iGPU). The RX 9070, RX 9070 XT and RX 9070 GRE share it, so the machine should have exactly one of them. In the runs in the source README, llama-server's own VRAM (amdgpu fdinfo, sampled once a second) peaked at 14,325-14,346 MiB during the lab gates, 92k-token context check included, and at 14,365-14,407 MiB during the 1920x1080 image request; with nothing else on the card, the card's counter read up to 14,583 MiB. That leaves about 1.7 GB of the card's 16,304 MiB for a desktop and anything else on it, so close other GPU programs first. The projector's 0.6 GB sits in system RAM; MemAvailable fell by at most 5.5 GB during a run.",
+ "source": "https://github.com/ggml-org/llama.cpp/tree/08dc1cea9e96f2f6fab5ba0dcb29d5f2b802090d",
+ "variant": "vision"
+}

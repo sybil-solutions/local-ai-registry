@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen3.8-27b",
+  "weights": "Jundot/Qwen3.8-27B-oQ4e-mtp@836759eefbef7ef588a5ffd44cc59a640808f944",
+  "engine": "omlx-qwen3.8-27b-oq4e-mtp-080-a8-256k@6f75bed206ac",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-02",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "303b2477dac053c8c98a72c2c762c581c5bca9c42ecbbe7f29516a4718ed1565",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 54.5,
+  "prefill": 492,
+  "served": "Qwen3.8-27B-oQ4e-mtp"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 274,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_6279f23d",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris right now is **17°C** with **overcast** skies.\n\nThe code the tool gave me is: `9a66816b`",
+   "code": "9a66816b",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 219
+  },
+  "context": {
+   "prompt_tokens": 213612,
+   "seconds": 433.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1635,
+   "tokens_total": 19290,
+   "seconds_total": 210.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 492,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "32a428626dc39c2624965da136d2a0b47778ff3e9160d6159f9ce327128509c2"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "tesla-v100s-32gb",
+  "name": "NVIDIA Tesla V100S PCIe 32 GB",
+  "vendor": "nvidia",
+  "backend": "nvidia",
+  "vram_gb": 32,
+  "bandwidth_gb_s": 1134,
+  "match": {
+    "backend": "nvidia",
+    "name": "Tesla V100S-PCIE-32GB",
+    "names": [
+      "teslav100spcie32gb",
+      "teslav100s",
+      "v100s"
+    ],
+    "vramGb": 32
+  },
+  "notes": "NVIDIA Tesla V100S PCIe 32 GB HBM2 (Volta, sm_70, 1134 GB/s memory bandwidth)."
+}

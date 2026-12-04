@@ -1,0 +1,54 @@
+{
+  "id": "mlx-serve-gemma-4-26b-a4b-qat4-assistant-256k",
+  "kind": "host",
+  "engine": "mlx-serve",
+  "about": "Gemma 4 26B A4B (QAT MLX 4-bit + Google cross-attention assistant drafter, vision on, thinking default on, 256K) on mlx-serve 26.11.4 Metal",
+  "command": [
+    "sh",
+    "mlx-serve-gemma4-26b-qat4.sh",
+    "--serve",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18090",
+    "--ctx-size",
+    "262144",
+    "--no-pld",
+    "--no-plugins",
+    "--warmup-full",
+    "--prefix-cache-entries",
+    "0",
+    "--log-file",
+    "off"
+  ],
+  "install": "https://github.com/ddalcu/mlx-serve/releases/download/v26.11.4/mlx-serve-bin-macos-arm64.tar.gz#sha256=2079e8649b4a25aed267bf43117ef23b026c833453f0cdd0eff2d328aa1e0832",
+  "pip": [],
+  "env": {},
+  "port": 18090,
+  "weights": [
+    {
+      "repo": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit",
+      "revision": "aa5e2e50376f54254d503276ca2222ea8569b95e",
+      "at": "models/round14/gemma-4-26B-A4B-it-QAT-MLX-4bit-aa5e2e50",
+      "layout": "dir",
+      "files": null
+    },
+    {
+      "repo": "google/gemma-4-26B-A4B-it-assistant",
+      "revision": "6e5aaaf4c42b98394530b8fda2e95cadd65c151c",
+      "at": "models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "mlx-serve-gemma4-26b-qat4.sh",
+    "text": "#!/bin/sh\nset -eu\n# mlx-serve 26.11.4 requires absolute paths for --model (and --drafter when external).\nMODEL=\"$PWD/models/round14/gemma-4-26B-A4B-it-QAT-MLX-4bit-aa5e2e50\"\nDRAFTER=\"$PWD/models/round14/gemma-4-26B-A4B-it-assistant-6e5aaaf4\"\nHOME_DIR=\"$PWD/runtimes/mlx-serve-26.11.4/state/gemma4-26b-mlxserve-qat4/home\"\nmkdir -p \"$HOME_DIR/.mlx-serve\"\nprintf '{\"%s\":{\"chat_template_kwargs\":{\"enable_thinking\":true}}}\\n' \"$MODEL\" > \"$HOME_DIR/.mlx-serve/model-settings.json\"\nHOME=\"$HOME_DIR\" exec runtimes/mlx-serve-26.11.4/mlx-serve-macos-arm64/mlx-serve --model \"$MODEL\" --drafter \"$DRAFTER\" \"$@\"\n"
+  },
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "variant": "qat4-assistant",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
+}
