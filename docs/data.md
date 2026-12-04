@@ -48,7 +48,7 @@ python3 lab/lab.py try <repo>@<commit> --model <id> --engine <profile> --card dg
     --on endpoint --endpoint http://<host>:8000 --gpu "DGX Spark"
 ```
 
-The same six gates run; the proof says `on: owner`. This is how the Spark recipes published by MiaAI-Lab become tested ones: MiaAI-Lab (or anyone with Sparks) runs `try --on endpoint` against their running server and opens a pull request with the recipe and `lab/runs/` evidence.
+The same six gates run; the proof says `on: owner`. To find the fast settings before that run, use the [inference-optimisation skill](https://github.com/sybil-solutions/inference-optimisation-skill); the README's [Tuning it first](../README.md#tuning-it-first-the-inference-optimisation-skill) section has the steps from a tuned server to a recipe. This is how the Spark recipes published by MiaAI-Lab become tested ones: MiaAI-Lab (or anyone with Sparks) runs `try --on endpoint` against their running server and opens a pull request with the recipe and `lab/runs/` evidence.
 
 ## 3. Someone publishes a launch (reported)
 
