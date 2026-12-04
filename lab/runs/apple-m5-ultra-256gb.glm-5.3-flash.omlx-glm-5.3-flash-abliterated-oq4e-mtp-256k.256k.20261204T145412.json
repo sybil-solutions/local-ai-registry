@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "glm-5.3-flash",
+  "weights": "grant-ai/GLM-5.3-Flash-Abliterated-MLX-4bit@cbf4e8bd80e9227aa0a60c19b550bef6b390c04c",
+  "engine": "omlx-glm-5.3-flash-abliterated-oq4e-mtp-256k@4ab77978b00c",
+  "set": {},
+  "card": "apple-m5-ultra-256gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Ultra (80-core GPU, 256 GB)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M5 Ultra (80-core GPU, 256 GB)",
+  "launch_sha256": "ba2c50ba5582f69cb8ae5e1e6a41fad877f7da1fcbab3678511985bd4b1e6347",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 78.5,
+  "prefill": 1838,
+  "served": "glm-5.3-flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 234,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_bf1eaf31",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd here's the code from the tool: `5f2b043f`",
+   "code": "5f2b043f",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 193
+  },
+  "context": {
+   "prompt_tokens": 189501,
+   "seconds": 103.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2357,
+   "tokens_total": 20438,
+   "seconds_total": 218.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1838,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "98d1b084ae449e276914c0f7b7e319f27cc761d5bd70910c4080beed579cc0a8"
+}
