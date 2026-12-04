@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "llama.cpp-qwen4-35b-a3b-iq3_xxs-256k-rtx-6000-ada-48gb@fe0546ce6964",
+  "set": {},
+  "card": "rtx-6000-ada-48gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "launch_sha256": "441eae5df20f9d51bd168bc87f1dbdb929241b750f36474652a6335baf9725ea",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 182.2,
+  "prefill": 4506,
+  "served": "/root/models/UD-IQ3_XXS-00001-of-00002.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "**Red, yellow, blue**\n\nThese are the primary colors in the traditional (pigment/painting) color model. Note that other systems use different primaries — for light it's red, green, blue (RGB), and for printing it's cyan, magenta, yellow (CMY).",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 111,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "4BtSCGGLmE9mWiSpb3pWNyZ28mrQcdlu"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `321e42cd`\n\nAs requested, here's the code the tool returned: `321e42cd`",
+   "code": "321e42cd",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 175
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 47.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 12.2,
+   "tokens_in_window": 2216,
+   "tokens_total": 2216,
+   "seconds_total": 19.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4506,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
