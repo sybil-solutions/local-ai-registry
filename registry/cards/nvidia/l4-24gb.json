@@ -1,0 +1,17 @@
+{
+  "id": "l4-24gb",
+  "name": "NVIDIA L4",
+  "vendor": "nvidia",
+  "backend": "nvidia",
+  "vram_gb": 24,
+  "bandwidth_gb_s": null,
+  "match": {
+    "backend": "nvidia",
+    "name": "NVIDIA L4",
+    "names": [
+      "l4"
+    ],
+    "vramGb": 24
+  },
+  "notes": "NVIDIA L4, 23034 MiB, compute capability 8.9 (Ada), as Google Cloud g2 provides it. Measured on g2-standard-8, us-central1-b. Memory bandwidth is not measured in this submission."
+}

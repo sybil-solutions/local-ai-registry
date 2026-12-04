@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "llama.cpp-qwen4-35b-a3b-iq3_xxs-128k-l4-24gb@f2d24d08dd52",
+  "set": {},
+  "card": "l4-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA L4"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "NVIDIA L4",
+  "launch_sha256": "b87272a2f6abc555778b3c2401ae278d214990d2fc80086f2e5c48831e3a3e22",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 49.9,
+  "prefill": 555,
+  "served": "/opt/models/UD-IQ3_XXS-00001-of-00002.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the primary colors in the traditional pigment/color-wheel model. If you mean additive light instead, the primaries are red, green, and blue.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 111,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "Lgi4LeZl4yqGZcVhsmWZFrftW0tAU9sn"
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `c12d7f8e`\n\nAs requested, here's the code the tool returned: **`c12d7f8e`**",
+   "code": "c12d7f8e",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 169
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 191.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 26.5,
+   "tokens_in_window": 1324,
+   "tokens_total": 1324,
+   "seconds_total": 34.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 555,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
