@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "Jundot/Qwen3.8-Flash-Next-oQ4e-mtp@b1fed839da5132038abb0e09ebf626064b7f8e21",
+  "engine": "omlx-qwen3.8-flash-next-oq4e-mtp-128k@edbbff3f504d",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-02",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "a322b8aa1bf05e8b46f1309b464729fe11cc9ea2d5883d8a30af77726f08ad92",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 95.7,
+  "prefill": 2357,
+  "served": "Qwen3.8-Flash-Next-oQ4e-mtp"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 244,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_f958b7c3",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris right now: **17°C, overcast**.\n\nThe code returned by the tool is: `d453f708`",
+   "code": "d453f708",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 326
+  },
+  "context": {
+   "prompt_tokens": 106294,
+   "seconds": 45.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 2879,
+   "tokens_total": 17252,
+   "seconds_total": 154.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2357,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "4238c6017e9d2a219fe820bb125c777be50058d56fe7d425f88227030c73afb4"
+}
