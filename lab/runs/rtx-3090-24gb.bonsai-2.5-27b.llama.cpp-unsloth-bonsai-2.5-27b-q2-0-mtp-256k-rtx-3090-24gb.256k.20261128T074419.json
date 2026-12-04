@@ -1,0 +1,87 @@
+{
+ "recipe": {
+  "model": "bonsai-2.5-27b",
+  "weights": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF@28a7093cc25bc151cc2b284c5570f12ce343fdcf",
+  "engine": "llama.cpp-unsloth-bonsai-2.5-27b-q2-0-mtp-256k-rtx-3090-24gb@3e47b5cc9594",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-28",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "launch_sha256": "b4537bbb409418784c97b9656885d095d2292d8df2fa8bc833713e5fb5e160a0",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 95.8,
+  "prefill": 638,
+  "served": "bonsai-2.5-27b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-min",
+   "0",
+   "--spec-draft-n-max",
+   "3",
+   "--spec-draft-p-min",
+   "0.1"
+  ],
+  "chat": {
+   "content": "Red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "391"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "udff6DcDdDXrHGvaeah3XZ5PmI2qRg2C"
+    }
+   ],
+   "reply": "The weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd here's the code the tool returned:\n\n```\nd8c5cba1\n```",
+   "code": "d8c5cba1",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 587
+  },
+  "context": {
+   "prompt_tokens": 213612,
+   "seconds": 334.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2874,
+   "tokens_total": 10423,
+   "seconds_total": 95.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 638,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
