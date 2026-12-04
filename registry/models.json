@@ -43,6 +43,17 @@
       "logo": "qwen",
       "hf": "ConwayResearch/Underdog-Saluki-27B-1.0"
     },
+    "qwen4-35b-a3b": {
+      "family": "qwen",
+      "name": "Qwen4-35B-A3B",
+      "released": "2026-12-03",
+      "reasoning": true,
+      "vision": true,
+      "about": "The first Qwen4 model: a 35B mixture-of-experts with 3B active parameters, plus a 20B n-gram embedding table and a one-layer MTP head. Gated DeltaNet layers alternate with Qwen Sparse Attention, the native context is 1M tokens, and it reads images and video.",
+      "good_for": "Fast general work, long documents, agents",
+      "logo": "qwen",
+      "hf": "Qwen/Qwen4-35B-A3B"
+    },
     "qwen3.8-27b": {
       "family": "qwen",
       "name": "Qwen3.8-27B",
