@@ -1,0 +1,77 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "turboderp/Qwen3.8-Flash-Next-exl3@69e33439ae950f17bcbe95c98f117d80f759ab6d",
+  "engine": "sglang-exl3-offload-multiarch@fc147f4dd42b",
+  "set": {
+   "ctx": 131072,
+   "cache": "1.75",
+   "elastic": "4.0",
+   "chunk": 8192,
+   "subchunk": 2048,
+   "parts": 8,
+   "mem": "0.88",
+   "mamba": 5,
+   "graphs": 1,
+   "alloc": "expandable_segments:True",
+   "cpu_tier": 1,
+   "ngram_ram": 2,
+   "ram": 55,
+   "disk": 86,
+   "kv_bits": 5
+  },
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti (220 W cap, desktop on the card, gpu-fan-curve on)"
+ },
+ "passed": false,
+ "proof": {
+  "at": "2026-11-29",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti (220 W cap, desktop on the card, gpu-fan-curve on)",
+  "launch_sha256": "64f3b01f91d202be91da018a981703040e6581916eff891b65694b6b6b002a7f",
+  "gates": "",
+  "tps": 0,
+  "prefill": null,
+  "served": null
+ },
+ "evidence": {
+  "spec": null,
+  "chat": {
+   "content": "\n\nred, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 227,
+   "content": "\n\n130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_8caba39fda144b77a9639dff",
+     "index": 0,
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "\n\nParis right now: **17°C, overcast** 🌥️\n\nCode returned by the tool: `053bcecc`",
+   "code": "053bcecc",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 813
+  },
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true
+  },
+  "error": "SystemExit('context gate: the server refused the prompt: 500 Internal Server Error')"
+ },
+ "launch_config_sha256": null
+}

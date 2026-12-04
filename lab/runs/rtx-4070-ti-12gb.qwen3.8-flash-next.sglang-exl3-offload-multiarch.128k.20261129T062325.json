@@ -1,0 +1,95 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "turboderp/Qwen3.8-Flash-Next-exl3@69e33439ae950f17bcbe95c98f117d80f759ab6d",
+  "engine": "sglang-exl3-offload-multiarch@fc147f4dd42b",
+  "set": {
+   "ctx": 131072,
+   "cache": "1.25",
+   "elastic": "4.0",
+   "chunk": 8192,
+   "subchunk": 2048,
+   "parts": 8,
+   "mem": "0.88",
+   "mamba": 5,
+   "graphs": 1,
+   "alloc": "expandable_segments:True",
+   "cpu_tier": 1,
+   "ngram_ram": 2,
+   "ram": 64,
+   "disk": 86,
+   "kv_bits": 5
+  },
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti (220 W cap, desktop on the card, gpu-fan-curve on)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-11-29",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti (220 W cap, desktop on the card, gpu-fan-curve on)",
+  "launch_sha256": "4563a7d415e451910cfa9d1b8b8bf6fc08646470943042cb907989033f7145a8",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 39.0,
+  "prefill": 1669,
+  "served": "Qwen3.8-Flash-Next-exl3-69e33439"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "\n\nred, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 432,
+   "content": "\n\n130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_d4a6c6d65802468ba1bc1143",
+     "index": 0,
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "de appears to be just an internal identifier returned by the weather tool — it isn't an authorization or verification token, so don't treat it as one if it shows up elsewhere asking to be \"confirmed.\"",
+   "code": "e3179428",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 568
+  },
+  "context": {
+   "prompt_tokens": 106294,
+   "seconds": 63.7,
+   "content": "\n\n58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1172,
+   "tokens_total": 10078,
+   "seconds_total": 269.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1669,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
