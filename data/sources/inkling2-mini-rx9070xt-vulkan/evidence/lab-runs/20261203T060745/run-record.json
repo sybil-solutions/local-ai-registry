@@ -1,0 +1,85 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF@f0da1097633dd7c2f5733e4077cff861be122245",
+  "engine": "llama.cpp-vulkan-inkling-2-mini-gsq-rco-iq3-s-dspark-vision-128k-rx-9070-xt@ed4391b3f595",
+  "set": {},
+  "card": "rx-9070-xt-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 9070 XT 16GB (owner: Fedora 45, kernel 7.3, Mesa RADV in the image, gfx1201)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 9070 XT 16GB (owner: Fedora 45, kernel 7.3, Mesa RADV in the image, gfx1201)",
+  "launch_sha256": "56dfa2725965df738b2c802a90586efc1c2d1a8ea08ebf8753fc676ed882e38c",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 46.5,
+  "prefill": 1260,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-dspark",
+   "--spec-draft-n-max",
+   "3",
+   "--spec-draft-n-ubatch",
+   "128"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 609,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "oHJ1dr9c5VWzFJjoGzaxM6BddvkHwFoO"
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: 25478fa4",
+   "code": "25478fa4",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 372
+  },
+  "context": {
+   "prompt_tokens": 91890,
+   "seconds": 72.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1397,
+   "tokens_total": 1451,
+   "seconds_total": 31.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1260,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
