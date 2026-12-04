@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "nemotron-3.5-bolt-e4b",
+  "weights": "lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit@4274caa99dbacb12cbbca9bd9595a5063a33880f",
+  "engine": "omlx-nemotron-3.5-bolt-e4b-mlx-4bit-084-32k-tq4-m2air@f3394a0ab1db",
+  "set": {},
+  "card": "apple-m2-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory",
+  "launch_sha256": "bf30cec449d79178a95f901fe06436e532735cb687bfa13ee0897434380e423c",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 24.0,
+  "prefill": 253,
+  "served": "NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 790,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_1245181d",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris is overcast with a temperature of 17°C.\n\n540ca4dd",
+   "code": "540ca4dd",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 484
+  },
+  "context": {
+   "prompt_tokens": 25746,
+   "seconds": 101.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 722,
+   "tokens_total": 843,
+   "seconds_total": 35.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 253,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "215974d197ae5caa1e074dab53dc0e8a248befca5dd07e8dd8176f433fc6356c"
+}

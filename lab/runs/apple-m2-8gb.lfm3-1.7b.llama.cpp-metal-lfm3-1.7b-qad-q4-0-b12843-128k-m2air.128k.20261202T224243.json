@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm3-1.7b",
+  "weights": "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "engine": "llama.cpp-metal-lfm3-1.7b-qad-q4-0-b12843-128k-m2air@74e34375a2ff",
+  "set": {},
+  "card": "apple-m2-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-02",
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory",
+  "launch_sha256": "3292354c89997551f27ee1c2ed89c63fcc71b509439819d9dd9501f51536f71e",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 67.2,
+  "prefill": 414,
+  "served": "LFM3-1.7B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, green, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1853,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "mhLEhm2NAqnXH9Umi7xjYPxrJigAMELe"
+    }
+   ],
+   "reply": "The current weather in Paris is **overcast** with a temperature of **17°C**.  \nThe code returned by the tool is **`ca481faf`**.",
+   "code": "ca481faf",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 755
+  },
+  "context": {
+   "prompt_tokens": 91882,
+   "seconds": 222.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2017,
+   "tokens_total": 4102,
+   "seconds_total": 61.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 414,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

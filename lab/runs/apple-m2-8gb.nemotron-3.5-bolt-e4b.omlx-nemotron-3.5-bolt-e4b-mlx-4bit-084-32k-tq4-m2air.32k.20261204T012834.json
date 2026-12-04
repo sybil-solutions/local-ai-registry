@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "nemotron-3.5-bolt-e4b",
+  "weights": "lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit@4274caa99dbacb12cbbca9bd9595a5063a33880f",
+  "engine": "omlx-nemotron-3.5-bolt-e4b-mlx-4bit-084-32k-tq4-m2air@f3394a0ab1db",
+  "set": {},
+  "card": "apple-m2-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M2 (10-core GPU), 8 GB unified memory",
+  "launch_sha256": "bf30cec449d79178a95f901fe06436e532735cb687bfa13ee0897434380e423c",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 28.6,
+  "prefill": 319,
+  "served": "NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 684,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_46405beb",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris is overcast with a temperature of 17°C.\n\nThe code is: e3c8475f",
+   "code": "e3c8475f",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 455
+  },
+  "context": {
+   "prompt_tokens": 25746,
+   "seconds": 80.7,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 858,
+   "tokens_total": 932,
+   "seconds_total": 33.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 319,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "215974d197ae5caa1e074dab53dc0e8a248befca5dd07e8dd8176f433fc6356c"
+}
