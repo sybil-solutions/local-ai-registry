@@ -2,7 +2,7 @@
  "recipe": {
   "model": "inkling-2-mini",
   "weights": "lmstudio-community/Inkling-2-Mini-GGUF@23c938b028945d4b0fa9f71fb603b5cd1a683e71",
-  "engine": "llama.cpp-vulkan-inkling-2-mini-q4k-down-q40-64k-x2-arc-140t@ad40211012ab",
+  "engine": "llama.cpp-vulkan-inkling-2-mini-q4k-down-q40-64k-x2-arc-140t@8e6e38a7f79c",
   "set": {},
   "card": "intel-arc-140t-64gb"
  },
@@ -12,13 +12,13 @@
  },
  "passed": true,
  "proof": {
-  "at": "2026-12-02",
+  "at": "2026-12-05",
   "on": "owner",
   "gpu": "Intel Arc 140T iGPU (Core Ultra 9 285H, 64 GB DDR5-6400)",
-  "launch_sha256": "75c83bc52fe24180155fc2e48e7a0ea41394186c8bea1879d81a133aad78e997",
+  "launch_sha256": "e41c50f39fc791481417e126fb75fcdab2511164ee21955e11e9e290c98c5197",
   "gates": "load chat reasoning tools context speed",
-  "tps": 16.3,
-  "prefill": 83,
+  "tps": 16.1,
+  "prefill": 87,
   "served": "inkling-2-mini"
  },
  "evidence": {
@@ -36,7 +36,7 @@
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 395,
+   "thinking_chars": 315,
    "content": "130"
   },
   "tools": {
@@ -47,30 +47,30 @@
       "name": "get_weather",
       "arguments": "{\"city\":\"Paris\"}"
      },
-     "id": "v5hGZ2PdrVbV7VhspjuX1WEVSkgJH2Rh"
+     "id": "nPphCfbVyv0TtEOV0UCUEslVlRYS3S67"
     }
    ],
-   "reply": "Paris is overcast at 17°C. Code: 75be6373",
-   "code": "75be6373",
+   "reply": "Paris is overcast with a temperature of 17°C. The code is: a8b7479b",
+   "code": "a8b7479b",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 500
+   "thinking_chars": 537
   },
   "context": {
    "prompt_tokens": 45470,
-   "seconds": 547.4,
+   "seconds": 522.2,
    "content": "58213"
   },
   "speed": {
    "window_s": 30.0,
-   "tokens_in_window": 488,
-   "tokens_total": 2523,
-   "seconds_total": 155.7,
+   "tokens_in_window": 484,
+   "tokens_total": 1614,
+   "seconds_total": 103.3,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 83,
+   "value": 87,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },
