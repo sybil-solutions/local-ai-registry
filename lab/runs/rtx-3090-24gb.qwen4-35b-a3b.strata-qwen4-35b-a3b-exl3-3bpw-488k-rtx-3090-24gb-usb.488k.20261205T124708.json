@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "0xSero/Qwen4-35B-A3B-EXL3-MCG3@893b386483abe42e0e8533c3b0456567daf99c0a",
+  "engine": "strata-qwen4-35b-a3b-exl3-3bpw-488k-rtx-3090-24gb-usb@fe1cc4935513",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "GeForce RTX 3090 (Chestnut USB dock, Mac mini M4)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "GeForce RTX 3090 (Chestnut USB dock, Mac mini M4)",
+  "launch_sha256": "b83404a5b307b3de8873c044834b87409ef5e8581b4aceda66c14d9e689b424b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 70.5,
+  "prefill": 1615,
+  "served": "qwen4-35b-a3b-exl3-mcg-k3-q4lite"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. In light/additive color the primaries are red, green, blue, and in modern printing cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_ad802f023be74e128ec560ff",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `29b2d1db`\n\nAs requested, the code returned by the tool is: **29b2d1db**",
+   "code": "29b2d1db",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 114
+  },
+  "context": {
+   "prompt_tokens": 416471,
+   "seconds": 257.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 19.4,
+   "tokens_in_window": 1364,
+   "tokens_total": 1364,
+   "seconds_total": 20.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1615,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "b41275cd3e69acd4e34f489b1ba47bbe363237f2d0c7d6472de4da4959a60a37"
+}
