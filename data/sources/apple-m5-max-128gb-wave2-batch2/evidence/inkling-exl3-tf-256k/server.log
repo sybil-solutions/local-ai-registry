@@ -1,0 +1,60 @@
+HF_HUB_OFFLINE=1 <workdir>/runtimes/tensorfold-main/zig-out/native/bin/tensorfold-native serve <workdir>/models/round13/Inkling-2-Mini-EXL3-d3319e99 --host 127.0.0.1 --port 18094 --name Inkling-2-Mini-EXL3 --context 262144 --parallel 1 --prompt-cache-gib 0 --no-update-check
+Using grant-ai/Inkling-2-Mini-EXL3 at d3319e990944b0d5dd6478cd6b1d14ce1907a412 (<workdir>/models/round13/Inkling-2-Mini-EXL3-d3319e99)
+info: inkling2_loop: Metal device Apple M5 Max (gen=17, tensorUnits=true)
+info: inkling2_loop: fast profile active (tensor_units=true, prompt_rows=4096, sliding_ring=5120)
+info: exl3 rotate hoist: 24 of 24 layers share their gate and up input scales
+info: exl3 units: codebook 1 computed in registers
+info: exl3 units: O(1) simd_match 4KB-TG group+compact enabled (rows<=64, 0-ULP)
+info: exl3 units: 32-TG parallel group + natural-order compact enabled
+info: exl3 units: prefill W6 trellis-prefetched 8KB-TG 0-ULP NAX kernel compiled over 256 rows
+info: exl3 units: 2D-tiled M=128 (N=64 gate/up, N=32 down) 8-SG 8KB-TG sorted-IO exact 8-slice NAX prefill + vec4 FP32 epilogues compiled over 256 rows
+info: exl3 units: hybrid SLC 8x8 hot-expert M=64 NAX + overlapped cold M=128 EXL3 prefill compiled over 3072 rows
+info: exl3 units: per-halves compiled kernels for 2 expert formats in 5 ms; 0 of 72 launches mix formats and keep the general kernels
+info: inkling2_loop: native exact Block-FP8 enabled (Metal 4 NAX, attn=true, unembed=true, embed=exl3)
+info: inkling2: prompt attention uses zero-TG-memory 64-pair M5 tensor-unit kernels
+info: inkling2: global prompt attention uses sub-chunk tensor-unit kernel at >=4096 keys
+info: inkling2: GQA3 V2 decode attention enabled (R=2 6-lane-SFU, 1-lane merge, bfloat4 rel_tab, rows<=64)
+info: inkling2: GQA3 V2 direct + R=2 tree V2 attention enabled (0B-TG direct1/tree_v2, rows<=64)
+info: inkling2: exact 0-TG GQA 3:1 decode KV reuse and multi-stream batched attention enabled
+info: inkling2: M5+ NAX 4-SG 13KB-TG cooperative matmul2d prompt attention enabled (0-ULP)
+info: inkling2: high-grid decode loop controllers enabled (rows<=64)
+info: inkling2: decode W10 tree post-conv enabled (32-thr high-grid post_conv)
+info: inkling2_loop: prefill loop W7 enabled (8x16 zeta + 32x32 blend + 8-entry messages)
+info: inkling2_loop: --drafter-bits 4 is not wired for DFlash2 on Metal; loading bf16
+info: inkling2 DFlash2: drafter head on a 32768-word shortlist (TF_INK_DF2_VOCAB=<workdir>/models/round13/Inkling-2-Mini-EXL3-d3319e99/dflash2/df2-vocab-32k.u32)
+info: inkling2 DFlash2: linear weights in MLX affine 4-bit group 64 (NVFP4 auto-load)
+info: inkling2 DFlash2: draft head in MLX affine 4-bit group 64
+info: inkling2 DFlash2: fused Q4 ops enabled (fast_hold=true, q4_8kb=true)
+info: inkling2 DFlash2: verify rows priced by draft chances (TF_INK_DF2_CHANCES), confidence floor (TF_INK_DF2_FLOOR)
+info: inkling2 DFlash2: fixed-budget calibrated best-first tree enabled (budget=8, slope=0.85)
+info: inkling2 DFlash2: keyed Gumbel-coupled sampled drafting enabled (TF_INK_DF2_GUMBEL_COUPLE=1, alpha=0.85, softcap=30.0)
+info: inkling2_loop: 77.4 GiB for stream and prompt state, context up to 262144 tokens
+info: inkling2_loop: rounds of 13 or more drafted streams decode plain (TF_INK_DRAFT_MAX_LANES)
+[tensorfold] chat template: the checkpoint's
+[tensorfold] prompt chunks of up to 4,096 tokens, cut at replies 256+ tokens apart
+warning: libtfgrammar.dylib is required for structured output and required tool calls (HTTP 400 when missing); restore the matching release archive's lib/ directory or run zig build grammar -Dxgrammar=DIR; prepare DIR with git clone --branch v0.2.8 --recurse-submodules https://github.com/mlc-ai/xgrammar
+[tensorfold] profile: stable; registered overrides: none
+[tensorfold] serving Inkling-2-Mini-EXL3 at http://127.0.0.1:18094/v1 (sampling: temperature 1.0; drafts: DFlash2 (<workdir>/models/round13/Inkling-2-Mini-EXL3-d3319e99/dflash2) + copies; context: 262144; loaded in 3.3s)
+[tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "GET /v1/models HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-38861d00a6fb3241e8ee0d21e9ce956d prompt=23 cached=0 thinking=True effort=none tokens=125 sha=f4e0466f5769 finish=stop rounds=27 accepted=99/184 ttft=0.075 decode=0.667 elapsed=0.742 queued=0.000 tok/s=185.9 seed=1919076951892049621
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-e10d5b15c64eb64d5adff38a685b5f7f prompt=60 cached=0 thinking=True effort=none tokens=84 sha=9fb5034150cf finish=stop rounds=19 accepted=67/136 ttft=0.074 decode=0.460 elapsed=0.534 queued=0.000 tok/s=180.6 seed=5338363213349301075
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-aadb8f7e70cfe324211cdc98cfd0c468 prompt=119 cached=0 thinking=True effort=none tokens=87 sha=5aa93b6e2e2c finish=stop rounds=19 accepted=70/128 ttft=0.133 decode=0.469 elapsed=0.602 queued=0.000 tok/s=183.3 seed=1850666790255624012
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-21785a5ba2198c12854af408dae89d19 prompt=195 cached=0 thinking=True effort=none tokens=220 sha=598996984885 finish=stop rounds=52 accepted=169/360 ttft=0.206 decode=1.339 elapsed=1.545 queued=0.000 tok/s=163.6 seed=2051893540843121767
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-1af41b9d43f78c3e226092efc1b34557 prompt=184730 cached=0 thinking=True effort=none tokens=83 sha=a94540ce3603 finish=stop rounds=19 accepted=65/144 ttft=122.184 decode=1.481 elapsed=123.665 queued=0.000 tok/s=55.4 seed=7953417519917240604
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-404d0617797ac723a1a26975522157cc prompt=30 cached=0 thinking=True effort=none tokens=1286 sha=6556279f796c finish=stop rounds=517 accepted=769/2545 ttft=0.073 decode=12.134 elapsed=12.206 queued=0.000 tok/s=105.9 seed=3096202186827533059
+[tensorfold] 127.0.0.1 "POST /v1/token/encode HTTP/1.1" 404 -
+[tensorfold] 127.0.0.1 "POST /tokenize HTTP/1.1" 200 -
+[tensorfold] 127.0.0.1 "POST /v1/token/encode HTTP/1.1" 404 -
+[tensorfold] 127.0.0.1 "POST /tokenize HTTP/1.1" 200 -
+[tensorfold] done chatcmpl-190652318c1a3ce9ece97ca0f2853628 prompt=229843 cached=0 thinking=False effort=none tokens=179 sha=783843acd0e7 finish=stop rounds=48 accepted=131/352 ttft=170.273 decode=4.038 elapsed=174.311 queued=0.000 tok/s=44.1
+[tensorfold] 127.0.0.1 "POST /v1/chat/completions HTTP/1.1" 200 -
+[tensorfold] shutting down (SIGTERM): draining: new requests get 503; 0 request(s) in progress may finish within 20.0 s
+[tensorfold] shutting down: drained
+[tensorfold] shutting down: stopped

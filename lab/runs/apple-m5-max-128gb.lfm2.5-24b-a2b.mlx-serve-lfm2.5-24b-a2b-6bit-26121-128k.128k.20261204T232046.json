@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm2.5-24b-a2b",
+  "weights": "LiquidAI/LFM2.5-24B-A2B-MLX-6bit@1deec53eb49571e21cdcbf82fd5839248f07ed88",
+  "engine": "mlx-serve-lfm2.5-24b-a2b-6bit-26121-128k@488c1fe48142",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "a2f624158a447ee0650afa5becdcd80a07f8dd3021e424edbd98e7c73414aaf4",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 164.3,
+  "prefill": 3247,
+  "served": "LFM2.5-24B-A2B-MLX-6bit-1deec53e"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, blue, yellow (in traditional pigment mixing; for light it's red, green, blue; for printing it's cyan, magenta, yellow).",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1909,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_uUASFVKHDWNvS-1Cs3WXW0zx",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "17°C\n- **Sky condition:** Overcast\n- **Code:** `935e9f1f`\n\nHere is the code (JSON response) from the tool:\n\n```json\n{\n  \"city\": \"Paris\",\n  \"temp_c\": 17,\n  \"sky\": \"overcast\",\n  \"code\": \"935e9f1f\"\n}\n```",
+   "code": "935e9f1f",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 264
+  },
+  "context": {
+   "prompt_tokens": 91882,
+   "seconds": 28.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 27.3,
+   "tokens_in_window": 4491,
+   "tokens_total": 4491,
+   "seconds_total": 27.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3247,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

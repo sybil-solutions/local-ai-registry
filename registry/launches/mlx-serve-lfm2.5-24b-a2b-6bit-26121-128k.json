@@ -1,0 +1,44 @@
+{
+  "id": "mlx-serve-lfm2.5-24b-a2b-6bit-26121-128k",
+  "kind": "host",
+  "engine": "mlx-serve",
+  "about": "LFM2.5-24B-A2B (LiquidAI MLX 6-bit, 128K, thinking default on via model-settings.json) on mlx-serve 26.12.1 Metal, one request at a time",
+  "command": [
+    "runtimes/mlx-serve-26.12.1/mlx-serve-macos-arm64/mlx-serve",
+    "--model",
+    "models/round9/LFM2.5-24B-A2B-MLX-6bit-1deec53e",
+    "--serve",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18090",
+    "--ctx-size",
+    "131072",
+    "--no-pld",
+    "--no-plugins",
+    "--warmup-full",
+    "--prefix-cache-entries",
+    "0",
+    "--log-file",
+    "off"
+  ],
+  "install": "https://github.com/ddalcu/mlx-serve/releases/download/v26.12.1/mlx-serve-bin-macos-arm64.tar.gz#sha256=f1ee80f296ff004de2f43b13973230267f620a7eecd5a30d0c502df1765a4978",
+  "env": {
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 18090,
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM2.5-24B-A2B-MLX-6bit",
+      "revision": "1deec53eb49571e21cdcbf82fd5839248f07ed88",
+      "at": "models/round9/LFM2.5-24B-A2B-MLX-6bit-1deec53e",
+      "layout": "dir"
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0. Unpack mlx-serve v26.12.1 into runtimes/mlx-serve-26.12.1/.",
+  "variant": "6bit-26121"
+}
