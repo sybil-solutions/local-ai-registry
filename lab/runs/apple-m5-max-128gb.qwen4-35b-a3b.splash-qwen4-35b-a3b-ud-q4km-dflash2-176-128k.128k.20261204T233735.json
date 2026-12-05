@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "splash-qwen4-35b-a3b-ud-q4km-dflash2-176-128k@93dd263a3810",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "4b7b0ecaf460411d678e158f78069dd281669595645369863d91967cd4e146a0",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 162.1,
+  "prefill": 4251,
+  "served": "local/qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--draft-model",
+   "models/round15/Qwen4-35B-A3B-Dflash2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(Note: these are the traditional art/painting primaries. In light-based/additive color the primaries are **red, green, blue**, and in printing the primaries are **cyan, magenta, yellow**.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_a94fa3d3a629de4b4c1087ec9b95e070_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** 971e0e49\n\nA cool, cloudy day in Paris! ☁️",
+   "code": "971e0e49",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 335
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 25.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 7.4,
+   "tokens_in_window": 1201,
+   "tokens_total": 1201,
+   "seconds_total": 7.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4251,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

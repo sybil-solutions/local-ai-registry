@@ -1,0 +1,46 @@
+{
+  "id": "mlx-serve-qwen4-35b-a3b-oq4e-mtp-26122-256k",
+  "kind": "host",
+  "engine": "mlx-serve",
+  "about": "Qwen4-35B-A3B (mlx-community oQ4e 4-bit + native MTP head + GPU-resident PLE --ple-gpu, 32.8 GiB, 256K) on mlx-serve 26.12.2 Metal NAX (8K past-128K draft window), one request at a time",
+  "command": [
+    "runtimes/mlx-serve-26.12.2/mlx-serve-macos-arm64/mlx-serve",
+    "--model",
+    "models/round15/Qwen4-35B-A3B-oQ4e-mtp",
+    "--serve",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18090",
+    "--ctx-size",
+    "262144",
+    "--mtp",
+    "--ple-gpu",
+    "--no-pld",
+    "--no-plugins",
+    "--warmup-full",
+    "--prefix-cache-entries",
+    "0",
+    "--log-file",
+    "off"
+  ],
+  "install": "https://github.com/ddalcu/mlx-serve/releases/download/v26.12.2/mlx-serve-bin-macos-arm64.tar.gz#sha256=1a51266901f533323d1167437d9bbc1c26b1b83beb55b8c3347eee6b11c01689",
+  "env": {
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 18090,
+  "weights": [
+    {
+      "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "revision": "1818a053e7a73515b84be7661dd628c4db7e375f",
+      "at": "models/round15/Qwen4-35B-A3B-oQ4e-mtp",
+      "layout": "dir"
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0. Unpack mlx-serve v26.12.2 into runtimes/mlx-serve-26.12.2/.",
+  "variant": "oq4e-mtp-26122"
+}

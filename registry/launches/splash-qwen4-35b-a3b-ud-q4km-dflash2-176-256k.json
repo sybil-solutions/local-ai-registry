@@ -1,0 +1,64 @@
+{
+  "id": "splash-qwen4-35b-a3b-ud-q4km-dflash2-176-256k",
+  "kind": "host",
+  "engine": "splash",
+  "about": "Qwen4-35B-A3B (Unsloth UD-Q4_K_M GGUF, 32.76 GiB + RadixArk DFlash2 drafter, resident PLE --ple-memory off, 256K, text-only) on Splash 1.7.6 Metal NAX (40-core M5 Max 128 GB)",
+  "command": [
+    "runtimes/splash-1.7.6/splash-1.7.6-arm64-macos26/python/bin/python3",
+    "-m",
+    "install.launcher",
+    "serve",
+    "--model",
+    "local/qwen4-35b-a3b",
+    "--model-dir",
+    "models/round15/unsloth-Qwen4-35B-A3B-GGUF-85a51187/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "--draft-model",
+    "models/round15/Qwen4-35B-A3B-Dflash2",
+    "--offline",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18095",
+    "--max-context",
+    "256K",
+    "--ple-memory",
+    "off",
+    "--max-concurrent-requests",
+    "1",
+    "--max-cache-disk",
+    "0",
+    "--idle-release",
+    "off",
+    "--no-webui"
+  ],
+  "install": "https://github.com/incoai/splash/releases/download/1.7.6/splash-1.7.6-arm64-macos26.tar.gz#sha256=c46573ebf623a2a7e54c9a1a8b676783bdca6a9ff013a47cf26743f75ef93765",
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "PYTHONPATH": "runtimes/splash-1.7.6/splash-1.7.6-arm64-macos26"
+  },
+  "port": 18095,
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "models/round15/unsloth-Qwen4-35B-A3B-GGUF-85a51187",
+      "layout": "dir",
+      "files": [
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+      ]
+    },
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "at": "models/round15/Qwen4-35B-A3B-Dflash2",
+      "layout": "dir"
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "setup": "Run on an Apple M3+ Mac (128 GB unified memory, macOS 26.4+) on AC power with default iogpu.wired_limit_mb=0. Unpack Splash v1.7.6 into runtimes/splash-1.7.6/.",
+  "variant": "ud-q4km-dflash2"
+}

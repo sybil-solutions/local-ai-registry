@@ -1,0 +1,55 @@
+Splash 1.7.6 local model verified -> <workdir>/runtimes/splash-1.7.6/state.nosync/qwen4-35b-a3b-splash176-udq4km/models/.resolved/539e239ee0e33f7b9c8b9460ace1a99539069032e3d1ebc099282c061d02ade7
+HF_HUB_OFFLINE=1 SPLASH_DATA_DIR=<workdir>/runtimes/splash-1.7.6/state.nosync/qwen4-35b-a3b-splash176-udq4km PYTHONPATH=<workdir>/runtimes/splash-1.7.6/splash-1.7.6-arm64-macos26 <workdir>/runtimes/splash-1.7.6/splash-1.7.6-arm64-macos26/python/bin/python3 -m install.launcher serve --model local/qwen4-35b-a3b --model-dir <workdir>/models/round15/unsloth-Qwen4-35B-A3B-GGUF-85a51187/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf --draft-model <workdir>/models/round15/Qwen4-35B-A3B-Dflash2 --offline --host 127.0.0.1 --port 18095 --max-context 128K --ple-memory off --max-concurrent-requests 1 --max-cache-disk 0 --idle-release off --no-webui
+Using unsloth/Qwen4-35B-A3B-GGUF at 85a51187d937d87d799be9a10fa30732ee31432c (<workdir>/models/round15/unsloth-Qwen4-35B-A3B-GGUF-85a51187/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf)
+18:36:49 Loading · local/qwen4-35b-a3b
+18:36:50 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 4-5 tokens
+18:36:53 Weights loaded in 4.20 s.
+18:36:53 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+18:36:53 Routed experts load with their layers: memory holds their 19233 MiB (--expert-memory auto).
+18:36:53 Long requests keep their KV in memory, the SSD cache is off: 1048576 tokens of context.
+18:36:54 Warming up · 0 of 11 steps
+18:36:55 Warming up · 1 of 11 steps
+18:36:56 Warming up · 2 of 11 steps
+18:36:56 Warming up · 3 of 11 steps
+18:36:56 Warming up · 4 of 11 steps
+18:36:56 Warming up · 5 of 11 steps
+18:36:56 Warming up · 6 of 11 steps
+18:36:57 Warming up · 7 of 11 steps
+18:36:57 Warming up · 8 of 11 steps
+18:36:57 Warming up · 9 of 11 steps
+18:36:59 Decode step costs of 1 lane measured: 2:8:11.943625 3:8:12.382417 4:8:13.225125 8:8:14.71175 9:16:15.064291 15:16:16.185458 16:16:16.604375
+18:36:59 Warming up · 10 of 11 steps
+18:36:59 Warming up · 11 of 11 steps
+18:36:59 Runtime precision on GPU family 10 with 40 cores: weights original, as their files store them (--weights), KV cache int8 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+18:36:59 Thermal state: fair
+18:36:59 Ready · local/qwen4-35b-a3b · context 128K · text only · http://127.0.0.1:18095
+18:37:00 Error · not_found · POST /v1/token/encode
+18:37:00 Error · invalid_request_error · POST /tokenize
+18:37:00 Error · not_found · POST /v1/tokenize
+18:37:00 Started · request 1 · input 30 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+18:37:01 TTFT of request 1: 36.7073 ms: own prefill 35.9948, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.712416
+18:37:01 Done · request 1 · input 30 · cached 0 · output 167 · TTFT 0.0s · 233.3 tok/s · 3.8 tok/cycle
+18:37:01 Started · request 2 · input 72 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+18:37:01 TTFT of request 2: 60.0315 ms: own prefill 59.885, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.1465
+18:37:01 Done · request 2 · input 72 · cached 0 · output 60 · TTFT 0.1s · 398.8 tok/s · 6.6 tok/cycle
+18:37:01 Started · request 3 · input 185 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+18:37:02 TTFT of request 3: 79.3783 ms: own prefill 79.2835, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.0947921
+18:37:02 Done · request 3 · input 185 · cached 0 · output 55 · tools 1·afb6a1b0 · TTFT 0.1s · 224.6 tok/s · 3.6 tok/cycle
+18:37:02 Started · request 4 · input 257 · cached 160 · reuse ended: prompt parts from the cache at 160 · effort absent · thinking on
+18:37:02 TTFT of request 4: 67.4097 ms: own prefill 67.2375, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.172166
+18:37:02 Done · request 4 · input 257 · cached 160 · output 130 · tools 1·afb6a1b0 · TTFT 0.1s · 214.9 tok/s · 3.3 tok/cycle
+18:37:02 Started · request 5 · input 106,264 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+18:37:05 Thermal state: fair → nominal
+18:37:27 TTFT of request 5: 24814.9 ms: own prefill 24805.4, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 9.55642
+18:37:27 Done · request 5 · input 106,264 · cached 0 · output 26 · TTFT 24.8s · 198.3 tok/s · 3.6 tok/cycle
+18:37:27 Started · request 6 · input 37 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+18:37:27 TTFT of request 6: 29.9623 ms: own prefill 29.8385, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.123833
+18:37:35 Done · request 6 · input 37 · cached 0 · output 1,204 · TTFT 0.0s · 162.4 tok/s · 2.4 tok/cycle
+18:37:35 Error · not_found · POST /v1/token/encode
+18:37:35 Error · invalid_request_error · POST /tokenize
+18:37:35 Error · not_found · POST /v1/tokenize
+18:37:35 Error · not_found · POST /v1/token/encode
+18:37:35 Error · invalid_request_error · POST /tokenize
+18:37:35 Error · not_found · POST /v1/tokenize
+18:37:35 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+18:37:35 Stopping · releasing engine resources
