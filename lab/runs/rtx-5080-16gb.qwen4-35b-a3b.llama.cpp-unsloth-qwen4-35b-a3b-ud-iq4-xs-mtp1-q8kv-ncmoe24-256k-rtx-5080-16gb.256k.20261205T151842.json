@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@3ef64303abd0e81681d257437fc35d1ab0d49519",
+  "engine": "llama.cpp-unsloth-qwen4-35b-a3b-ud-iq4-xs-mtp1-q8kv-ncmoe24-256k-rtx-5080-16gb@ad7fb8c76914",
+  "set": {},
+  "card": "rtx-5080-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 5080"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "RTX 5080",
+  "launch_sha256": "5dab946c26387b3e7dec6516e9bac14a8e38a263d4348d6efc0c9139746a65cf",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 61.1,
+  "prefill": 558,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primaries for pigments. In light/additive color the primaries are red, green, blue; in printing they're cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "Q0GLQHkXS5xuX4400AhO39aFCW3TqIV8"
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `5db78f50`\n\nThe code returned by the tool is **5db78f50**, as requested.",
+   "code": "5db78f50",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 323
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 382.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 25.4,
+   "tokens_in_window": 1551,
+   "tokens_total": 1551,
+   "seconds_total": 27.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 558,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
