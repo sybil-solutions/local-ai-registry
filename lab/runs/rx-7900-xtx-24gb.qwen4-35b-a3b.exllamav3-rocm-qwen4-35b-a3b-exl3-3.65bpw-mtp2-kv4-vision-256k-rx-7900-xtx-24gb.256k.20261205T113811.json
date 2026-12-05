@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "turboderp/Qwen4-35B-A3B-exl3@4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493",
+  "engine": "exllamav3-rocm-qwen4-35b-a3b-exl3-3.65bpw-mtp2-kv4-vision-256k-rx-7900-xtx-24gb@6489d2d04090",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "8b551a9979a0b9743ab191d893e049509810b5a284334e80a881084a1b657295",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 90.3,
+  "prefill": 3702,
+  "served": "Qwen4-35B-A3B-exl3-3.65bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional art/pigment primaries. In light-based systems the primaries are red, green, blue; in printing they're cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 156,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_f5fd47aa174e45cf967837b9",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** 092a81bd",
+   "code": "092a81bd",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 150
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 57.7,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 18.1,
+   "tokens_in_window": 1631,
+   "tokens_total": 1631,
+   "seconds_total": 18.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3702,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "0f6c76385397b297b97c772c0d6595ce6ccdac7e7b66c303bbe82c13c0c0f08e"
+}

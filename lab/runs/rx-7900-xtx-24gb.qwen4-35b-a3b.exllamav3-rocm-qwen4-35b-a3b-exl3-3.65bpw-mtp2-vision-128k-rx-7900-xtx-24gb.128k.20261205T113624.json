@@ -1,0 +1,79 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "turboderp/Qwen4-35B-A3B-exl3@4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493",
+  "engine": "exllamav3-rocm-qwen4-35b-a3b-exl3-3.65bpw-mtp2-vision-128k-rx-7900-xtx-24gb@5d98d423877a",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX",
+  "launch_sha256": "e85f2362696d9c6440ee959d870a4d68ab16762e60825c76baff18609a4039db",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 93.0,
+  "prefill": 3768,
+  "served": "Qwen4-35B-A3B-exl3-3.65bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primary colors used in art/painting. Note that light uses red, green, blue, and printing uses cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_1930a8ef482d4126bb4ef1a0",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "ht now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `a325ea63`\n\nHere's the raw tool response, as requested:\n\n```\n{\"city\": \"Paris\", \"temp_c\": 17, \"sky\": \"overcast\", \"code\": \"a325ea63\"}\n```",
+   "code": "a325ea63",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 105
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 28.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 19.7,
+   "tokens_in_window": 1832,
+   "tokens_total": 1832,
+   "seconds_total": 19.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3768,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "bb6a525d4b21868105b008f5eebfd22eadb66e440853b9781f3aefec1e36ec42"
+}
