@@ -1,0 +1,65 @@
+{
+  "id": "gufo-rocm-qwen4-35b-a3b-q8-0-dflash2-vision-128k-radeon-8060s-128gb",
+  "kind": "host",
+  "engine": "gufo",
+  "about": "Qwen4-35B-A3B (Unsloth GGUF Q8_0 + RadixArk DFlash2 Q4_K_M drafter + BF16 vision, 128K context, 4 concurrent sessions) on Gufo ROCm (gfx1151, Strix Halo 128 GB unified memory) built from gufo-org/gufo@1f7792ba plus Q8_0 WMMA routed MoE prefill (#1645), wave32 split batched Q8_0 MoE (#1649), OS-cached n-gram PLE reads (#1671), page-sized shared state claims (#1668), and RadixArk Qwen4 DFlash2 support (#1660).",
+  "command": [
+    "./build/release/gufo",
+    "serve",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18400",
+    "--sessions",
+    "4",
+    "llm",
+    "--model",
+    "models/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+    "--mmproj",
+    "models/mmproj-BF16.gguf",
+    "--served-model-name",
+    "qwen4-35b-a3b",
+    "--context",
+    "131072",
+    "--cache-ram-bytes",
+    "off",
+    "--speculative",
+    "dflash2",
+    "--dflash-model",
+    "models/dflash2/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf"
+  ],
+  "install": "https://github.com/poitee/gufo/tree/1a1313fb32dd16295a6cb0bd56eb78d9d79bffdf",
+  "env": {},
+  "port": 18400,
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "models",
+      "layout": "dir",
+      "files": [
+        "Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+        "Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+        "mmproj-BF16.gguf"
+      ]
+    },
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "at": "models/dflash2/hf",
+      "layout": "dir"
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 4,
+  "vision": true,
+  "cards": 1,
+  "backend": "amd-rocm",
+  "needs": {
+    "host_ram_gb": 54,
+    "disk_gb": 61.7,
+    "fast_storage": "nvme"
+  },
+  "setup": "Linux on AMD Strix Halo (Ryzen AI MAX+ 395 / Radeon 8060S gfx1151, 128 GB unified LPDDR5X-8000, ROCm 10.2, Minisforum MS-S1 MAX with amdgpu power_dpm_force_performance_level=high and GTT pool unlocked via amdgpu.gttsize/ttm.pages_limit). Build gufo from the pinned commit (gufo-org/gufo@1f7792ba + #1645, #1649, #1671, #1668, #1660) with `cmake --preset release -DGUFO_EXTENSIONS=qwen4_35b_a3b -DGUFO_EXTENSIONS_FROM_LOCK=OFF && cmake --build build/release --target gufo -j$(nproc)`. Convert the pinned RadixArk DFlash2 snapshot with `PYTHONPATH=<llama.cpp>/gguf-py python3 tools/models/qwen4_35b_a3b/convert_dflash2.py models/dflash2/hf models/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf models/dflash2/Qwen4-35B-A3B-DFlash2-BF16.gguf` and quantize with `llama-quantize models/dflash2/Qwen4-35B-A3B-DFlash2-BF16.gguf models/dflash2/Qwen4-35B-A3B-DFlash2-Q4_K_M.gguf Q4_K_M`. Peak unified memory during 128K context and 4 sessions is 49.35 GiB; the 21.76 GB Q8_0 per-layer n-gram table is read via OS page cache from NVMe.",
+  "source": "https://github.com/poitee/gufo/tree/1a1313fb32dd16295a6cb0bd56eb78d9d79bffdf"
+}
