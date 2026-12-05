@@ -1,0 +1,45 @@
+{
+  "id": "tensorfold-inkling-2-mini-exl3-liberated-dflash2-256k",
+  "kind": "host",
+  "engine": "tensorfold",
+  "about": "Inkling-2-Mini EXL3 Liberated (grant-ai: 2.67 bpw EXL3 trellis experts, Block-FP8 dense, Ablagent-liberated in place, bundled DFlash2 drafter) on TensorFold 1.3.8, thinking on, --context 262144 --parallel 1, on Apple M5 Max 128GB",
+  "command": [
+    "tensorfold",
+    "serve",
+    "models/Inkling-2-Mini-EXL3-Liberated-5d1e425f",
+    "--name",
+    "inkling-2-mini-liberated",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--context",
+    "262144",
+    "--max-tokens",
+    "32768",
+    "--thinking",
+    "--parallel",
+    "1",
+    "--no-update-check"
+  ],
+  "install": "https://github.com/ashhart/TensorFold/releases/download/v1.3.8/tensorfold-1.3.8-macos-arm64.tar.gz#sha256=fb7a255b1644cb7540382bb0b6ea2460f8c751f26703dc98da65172eb8fec031 (Homebrew: brew install ashhart/tensorfold/tensorfold, 1.3.8)",
+  "env": {
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "grant-ai/Inkling-2-Mini-EXL3-Liberated",
+      "revision": "5d1e425f9402947842f0d11b424eca16d83a9ebe",
+      "at": "models/Inkling-2-Mini-EXL3-Liberated-5d1e425f",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": null,
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "setup": "TensorFold 1.3.8 is the first release with the Inkling 2 Mini EXL3 Metal engine (ashhart/TensorFold#5610); 1.3.7 refuses EXL3 Inkling checkpoints. The bundled DFlash2 drafter (dflash2/) loads automatically. About 10 GB resident before any context fills."
+}
