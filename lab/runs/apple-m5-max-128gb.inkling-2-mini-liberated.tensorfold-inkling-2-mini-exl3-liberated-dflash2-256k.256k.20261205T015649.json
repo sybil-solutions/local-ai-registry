@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini-liberated",
+  "weights": "grant-ai/Inkling-2-Mini-EXL3-Liberated@5d1e425f9402947842f0d11b424eca16d83a9ebe",
+  "engine": "tensorfold-inkling-2-mini-exl3-liberated-dflash2-256k@0fda682bd810",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)",
+  "launch_sha256": "bd44ff704390daf1ab9237eee8caa5009c23f6469582f0881d5f6e1c138b2574",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 88.3,
+  "prefill": 1305,
+  "served": "inkling-2-mini-liberated"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 468,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_5d33e9f1996c69a57c0574c1",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris is currently overcast at 17°C. The code is: 0490a0d6",
+   "code": "0490a0d6",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 545
+  },
+  "context": {
+   "prompt_tokens": 184730,
+   "seconds": 141.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 14.1,
+   "tokens_in_window": 1245,
+   "tokens_total": 1245,
+   "seconds_total": 14.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1305,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
