@@ -6,9 +6,9 @@
   "command": [
     "llama-b12973/llama-server",
     "-m",
-    "models/ggml-org-Qwen4-35B-A3B-GGUF-13973011/Qwen4-35B-A3B-Q8_0.gguf",
+    "models/ggml-org-Qwen4-35B-A3B-GGUF-d41263c4/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
     "-md",
-    "models/ggml-org-Qwen4-35B-A3B-GGUF-13973011/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+    "models/ggml-org-Qwen4-35B-A3B-GGUF-d41263c4/mtp-Qwen4-35B-A3B-Q8_0.gguf",
     "-c",
     "262144",
     "-np",
@@ -49,11 +49,13 @@
   "weights": [
     {
       "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
-      "revision": "139730111990ae9f6dee8c4660d15a3b7a127c95",
-      "at": "models/ggml-org-Qwen4-35B-A3B-GGUF-13973011",
+      "revision": "d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e",
+      "at": "models/ggml-org-Qwen4-35B-A3B-GGUF-d41263c4",
       "layout": "dir",
       "files": [
-        "Qwen4-35B-A3B-Q8_0.gguf",
+        "Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+        "Qwen4-35B-A3B-Q8_0-00002-of-00003.gguf",
+        "Qwen4-35B-A3B-Q8_0-00003-of-00003.gguf",
         "mtp-Qwen4-35B-A3B-Q8_0.gguf"
       ]
     }

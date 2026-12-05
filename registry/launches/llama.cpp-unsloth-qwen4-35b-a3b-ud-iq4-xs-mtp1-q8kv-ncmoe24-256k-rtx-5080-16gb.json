@@ -1,0 +1,80 @@
+{
+  "id": "llama.cpp-unsloth-qwen4-35b-a3b-ud-iq4-xs-mtp1-q8kv-ncmoe24-256k-rtx-5080-16gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "variant": "mtp1-q8kv-ncmoe24",
+  "about": "The RTX 3090 UD-IQ4_XS launch (llama.cpp-unsloth-qwen4-35b-a3b-ud-iq4-xs-mtp1-q8kv-128k-rtx-3090-24gb) fitted to one 16 GB RTX 5080 at 262,144 tokens: the same weights, flags and one-token MTP draft, with the routed experts of the first 24 of 40 layers kept in system RAM (--n-cpu-moe 24) and the 20B n-gram Engram table (second shard) held in RAM with -ot per_layer_token_embd=CPU and --lazy-mode off. Attention, the shared experts, the other layers' experts, q8_0 KV for the main and MTP contexts and the MTP head are on the GPU. The MTP draft context allocates its own KV at the full window, which sets the offload: at this window 21 layers ran out of memory creating it. Measured before the lab: 61.5 tok/s decode on a 600-token answer, 15561 MiB peak of 16,303. Mainline llama.cpp b12973, CUDA 12.8 build (the host driver supports CUDA 13.2, older than the 13.5 build the 3090 launch uses). Host: Intel i9-9900K (8 cores), 64 GB RAM, Ubuntu, the card not driving a display.",
+  "command": [
+    "llama-b12973/llama-server",
+    "-m",
+    "models/Qwen4-35B-A3B-GGUF-3ef64303/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+    "-ngl",
+    "all",
+    "--n-cpu-moe",
+    "24",
+    "--fit",
+    "off",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "-c",
+    "262144",
+    "-np",
+    "1",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--presence-penalty",
+    "0.0",
+    "--jinja",
+    "--alias",
+    "qwen4-35b-a3b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--load-mode",
+    "none",
+    "--lazy-mode",
+    "off",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "1"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-ubuntu-cuda-12.8-x64.tar.gz#sha256=82b3f9079add7d141315bb194bd8b2e875b8c00f1960f9e16227be2a38733f36",
+  "env": {
+    "LD_LIBRARY_PATH": "llama-b12973"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3ef64303abd0e81681d257437fc35d1ab0d49519",
+      "at": "models/Qwen4-35B-A3B-GGUF-3ef64303",
+      "layout": "dir",
+      "files": [
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "needs": {
+    "host_ram_gb": 24,
+    "disk_gb": 32.04
+  },
+  "setup": "Not Docker; Linux x86-64 with an NVIDIA driver for CUDA 12.8 or newer. Unpack the release archive and its CUDA runtime bundle (cudart-llama-b12973-bin-ubuntu-cuda-12.8-x64.tar.gz, sha256 3e17b4e70e317ae2074fa100e1483526e9666b557eea2b7ec156a0f5d231738b) together into llama-b12973/ next to models/, install libgomp1 and run from that directory. The n-gram table (about 11 GB) and the offloaded experts sit in system RAM: the server's resident memory is 20 to 23 GB, so the host needs about 24 GB free. The launch uses nearly all of the 16 GB card; close other GPU programs first, and on a machine with more than one GPU expose only the 5080 (CUDA_VISIBLE_DEVICES).",
+  "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12973"
+}
