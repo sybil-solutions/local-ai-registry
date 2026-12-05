@@ -1,0 +1,121 @@
+{
+  "id": "llama.cpp-vulkan-qwen4-35b-a3b-ud-q4-k-xl-mtp-vision-512k-b390",
+  "engine": "llama.cpp",
+  "about": "Qwen4-35B-A3B (UD-Q4_K_XL, 35B MoE / 3B active) on Intel Arc B390 (64 GB unified LPDDR5X-9600) via Mesa ANV Vulkan: 524,288 context, f16 target KV + q8_0 draft KV, vision (mmproj-F16), 10.7 GiB Engram lookup table kept on NVMe via lazy mmap, and built-in 1-layer hybrid MTP speculative decoding with fused sync+draft and 96K Q3_K draft-only LM head.",
+  "image": "ghcr.io/sybil-solutions/llamacpp-vulkan-qwen4-b390@sha256:e96394378fb43e00a68858f602d33463ad5f1029239acd7c2558411daeaa71a2",
+  "provenance": "https://github.com/sybil-solutions/local-ai-images/actions/runs/47433603287",
+  "backend": "intel-xpu",
+  "port": 8080,
+  "entrypoint": "/opt/llama/entrypoint.sh",
+  "args": [
+    "/opt/llama/llama-server",
+    "-m",
+    "/models/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+    "--mmproj",
+    "/models/mmproj-F16.gguf",
+    "--alias",
+    "qwen4-35b-a3b",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "-ngl",
+    "999",
+    "-c",
+    "524288",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "--jinja",
+    "--load-mode",
+    "mmap",
+    "--lazy-mode",
+    "on",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "1",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "--spec-draft-type-k",
+    "q8_0",
+    "--spec-draft-type-v",
+    "q8_0",
+    "--spec-draft-backend-sampling"
+  ],
+  "env": {
+    "GGML_VK_MAX_NODES_PER_SUBMIT": "10000",
+    "GGML_VK_FUSE_HC_POST_3OP": "1",
+    "GGML_VK_COMPUTE_BARRIER_ONLY": "1",
+    "GGML_VK_INTEL_LARGE_WG_M": "2048",
+    "QWEN4_FOLD_HC_SCALE": "1",
+    "QWEN4_MERGE_PROJ": "1",
+    "QWEN4_MTP_FUSE_SYNC": "1",
+    "QWEN4_MTP_VOCAB_LIMIT": "96000",
+    "QWEN4_MTP_HEAD_QUANT": "q3_K"
+  },
+  "shm": "8g",
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "/models",
+      "layout": "dir",
+      "files": [
+        "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+        "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+        "mmproj-F16.gguf"
+      ]
+    }
+  ],
+  "config": null,
+  "ctx": 524288,
+  "seqs": 1,
+  "vision": true,
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 46,
+    "disk_gb": 37.14,
+    "fast_storage": "nvme"
+  },
+  "setup": "One Intel Arc B390 (Xe3, 64 GB unified LPDDR5X-9600), render-node passthrough only (--device /dev/dri/renderD128). Requires 46 GB available unified RAM (measured peak 41.8-43.0 GiB GPU GTT + anon at 524,288 context) and 37.14 GB on a local NVMe SSD: the 10.73 GiB IQ4_NL per-layer Engram shard stays on disk via lazy mmap (~0.09% page-cache resident). Built from pinned ggml-org/llama.cpp@7a7142b2 plus qwen4-vulkan-b390.patch on Arch Linux + Mesa 26.3+ ANV Vulkan. Includes vision (mmproj-F16.gguf), Qwen4 reasoning/tool parsers, and lossless built-in 1-layer hybrid MTP speculative decoding (target 248K Q6_K LM head untouched; draft-only 96K Q3_K LM head + fused MTP sync/draft).",
+  "source": "https://github.com/sybil-solutions/local-ai-images/tree/6f8a9f3bb3578897bbc6ba0955ac3df0df1a75da/llamacpp-vulkan-qwen4-b390",
+  "plugin": {
+    "name": "Qwen4-35B-A3B",
+    "family": "qwen",
+    "format": "GGUF · UD-Q4_K_XL · MTP · vision (Engram on NVMe)",
+    "engine": "llama.cpp",
+    "servedName": "qwen4-35b-a3b",
+    "sizeGb": 37.14,
+    "minDriver": "",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": true
+    },
+    "serving": {
+      "ctxTokens": 524288,
+      "kvTokens": 525312
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf,UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf,mmproj-F16.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 37.14
+      }
+    ],
+    "asset": null
+  },
+  "ids": {
+    "intel-arc-b390-64gb": "qwen4-35b-a3b.llama.cpp.512k.intel-arc-b390-64gb"
+  }
+}
