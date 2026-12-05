@@ -1,0 +1,221 @@
+HF_HUB_OFFLINE=1 <workdir>/runtimes/mlx-serve-26.12.2/mlx-serve-macos-arm64/mlx-serve --model <workdir>/models/round15/Qwen4-35B-A3B-oQ4e-mtp --serve --host 127.0.0.1 --port 18090 --ctx-size 262144 --mtp --ple-gpu --no-pld --no-plugins --warmup-full --prefix-cache-entries 0 --log-file off
+Using mlx-community/Qwen4-35B-A3B-oQ4e-mtp at 1818a053e7a73515b84be7661dd628c4db7e375f (<workdir>/models/round15/Qwen4-35B-A3B-oQ4e-mtp)
+[mem] MLX buffer-pool cap 8192 MB (was 124518 MB)
+mlx-serve 26.12.2 (MLX 0.33.0)
+[args] model: <workdir>/models/round15/Qwen4-35B-A3B-oQ4e-mtp
+[args] drafter: <none>
+[args] serve: 127.0.0.1:18090, ctx-size=262144, pld=off, no-vision=false, prevent-sleep=true
+[args] kv-quant: off
+[args] kv-attn-mode: auto
+Metal GPU: true
+Model: qwen4_exp (40 layers, 2048-dim, head_dim=256, 16h/2kv, 4-bit affine quant)
+Loading tokenizer...
+  parsed tokenizer (12 MB) in 48ms
+  loaded 248044 vocab entries in 5ms
+  loaded 500709 merges in 18ms
+Tokenizer loaded: 248077 vocab, 500709 merges, 33 special tokens (byte-level BPE)
+chat: qwen4_moe checkpoint ships no chat_template — using our pinned template
+[registry] max_resident_models=3, max_resident_mem=107.5 GB
+[preflight] weights ~20.88 GB, available 107.52 GB
+[preflight] mtp coarse head ~0.21 GB
+Loading model-00005-of-00007.safetensors...
+Loading model-00001-of-00007.safetensors...
+Loading model-00004-of-00007.safetensors...
+Loading model-00007-of-00007.safetensors...
+Loading model-00002-of-00007.safetensors...
+Loading model-00006-of-00007.safetensors...
+Loading model-00003-of-00007.safetensors...
+Loaded 2875 weights from 7 file(s)
+[qwen4] inferred delta norm convention from loaded trunk indexer norms: <workdir>/models/round15/Qwen4-35B-A3B-oQ4e-mtp
+[qsa-score] engaged (S=16 nb=700 layout=base nsg=4 nsh=22)
+Precomputing MoE layer weights...
+[load] row-joined projection groups: 30
+Eval all weights, a layer at a time: 1645ms
+[qwen4] ple gather: embedded shards repacked into one buffer in 1.2 s
+[qwen4] ple gather: gpu (no-copy 11.9 GB table buffer, weights 19.6 GB, working set 107.5 GB)
+Precomputing MoE layer weights...
+[qwen4] MTP head loaded (1 hyper-connected QSA+MoE layer; drafts armed by --mtp)
+[qwen4] n-gram table 160003584 rows x 128 (4-bit, mmapped), PLE at layer 1, QSA budget 2048/4
+MoE routing compiled (kernel fusion enabled)
+GDN gate compiled (kernel fusion enabled); recurrent state float32, gate float32
+[qwen4] hyper-connection and PLE tails compiled (6/6 kernels)
+[plugin] qwen4_exp serves qwen4_exp (40 layers)
+Context size of Qwen4-35B-A3B-oQ4e-mtp: 262144 tokens (launch_flag; model max 1048576; memory 1720320) [epoch 0]
+[suppress] 15 of 27 flagged specials masked from sampling (template + eos exempt); 243 padding rows past id 248077 of 248320
+[suppress] suppress_cjk ready: 66548 CJK tokens of 248320
+[wired] mode=max limit=110100 MB
+[vision] qwen tower prefix: vision_tower.
+[vision] qwen patch_embed layout: channels_last
+Vision encoder: Qwen3-VL ViT (depth=27, hidden=1152, heads=16, merge=2, out_hidden=2048)
+[qwen4] MTP draft rerank: coarse lm_head 3-bit (212 MB, 49 ms) + exact top-32 rescoring
+[dtype-trace] qwen4: residual in = bfloat16, first weight = uint32
+[qwen4] two-launch hyper-connection read engaged: hc=4 hidden=2048 lowrank=256 8-bit g64
+[moe] fused router kernel engaged: mode=softmax_gate E=256 K=8 tg=256
+[mlp] fused silu kernel engaged: n=512 tg=256
+[moe] affine-4 decode kernels engaged: topk=8 inter=512 hidden=2048 gs=64 ungated_shared=0
+[attn] fused QK-norm+RoPE (hd-256) engaged: hq=16 hk=2 hv=0 S=1 rd=64
+[dtype-trace] qwen4: residual out = bfloat16
+[vqmm] NAX verify lane engaged at 8-bit (nax tile, 16 rows): M=8 K=2048 N=8192 gs=64
+[moe] fused rows gate+up+SwiGLU kernel engaged: B=8 E_topk=8 inter=512 bits=4 gs=64
+[moe] fused rows down+reduce kernel engaged: B=8 E_topk=8 hidden=2048 bits=4 gs=64
+[moe-rows] verify rows engaged: S=8 K=8
+[qsa] fused pooled-key upkeep engaged (blocks=2 ratio=4 rope=64)
+[nax-sdpa] engaged: stock fused sdpa (force_fused) serves hd-256 causal prefill and verify blocks > 8 rows; msv_attn_p256 causal arm declined
+[sdpa-split] engaged: qL=8 kL=8 Hq=16 Hkv=2 rows/group=4
+[gdn] packed prework engaged: Hk=16 Hv=32 S=32 B=1
+[gdn] fused norm-gate engaged: Hv=32 S=32 gate=sigmoid
+[nax-sdpa] force_fused dispatch engaged: qL=32 kL=32 Hq=16 Hkv=2 hd=256
+[gdn] decode recur engaged: Hk=16 Hv=32 gate=sigmoid
+[vqmm] plain-SIMD verify lane engaged at 6-bit: lane=msg M=2 K=2048 N=248320 gs=64
+[sdpa-split] engaged: qL=5 kL=13 Hq=16 Hkv=2 rows/group=4
+[sdpa-split] engaged: qL=6 kL=14 Hq=16 Hkv=2 rows/group=4
+[sdpa-split] engaged: qL=7 kL=15 Hq=16 Hkv=2 rows/group=4
+Warmup complete (2680 ms).
+[dtype-trace] qwen4: residual in = bfloat16, first weight = uint32
+[qwen4] two-launch hyper-connection read engaged: hc=4 hidden=2048 lowrank=256 8-bit g64
+[vqmm] NAX verify lane engaged at 8-bit (nax tile, 16 rows): M=8 K=2048 N=8192 gs=64
+[moe] fused router kernel engaged: mode=softmax E=256 K=8 tg=256
+[moe] fused rows gate+up+SwiGLU kernel engaged: B=8 E_topk=8 inter=512 bits=4 gs=64
+[moe] fused rows down+reduce kernel engaged: B=8 E_topk=8 hidden=2048 bits=4 gs=64
+[moe-rows] verify rows engaged: S=8 K=8
+[mlp] fused silu kernel engaged: n=4096 tg=256
+[qsa] fused pooled-key upkeep engaged (blocks=2 ratio=4 rope=64)
+[attn] fused QK-norm+RoPE (hd-256) engaged: hq=16 hk=2 hv=0 S=8 rd=64
+[nax-sdpa] engaged: stock fused sdpa (force_fused) serves hd-256 causal prefill and verify blocks > 8 rows; msv_attn_p256 causal arm declined
+[sdpa-split] engaged: qL=8 kL=8 Hq=16 Hkv=2 rows/group=4
+[dtype-trace] qwen4: residual out = bfloat16
+[gdn] verify fold engaged: S=2 Hk=16 Hv=32
+[vqmm] plain-SIMD verify lane engaged at 6-bit: lane=msg M=2 K=2048 N=248320 gs=64
+[sdpa-split] engaged: qL=5 kL=22 Hq=16 Hkv=2 rows/group=4
+[sdpa-split] engaged: qL=6 kL=28 Hq=16 Hkv=2 rows/group=4
+[sdpa-split] engaged: qL=7 kL=35 Hq=16 Hkv=2 rows/group=4
+[batched] row-axis mtp verify engaged (slots=2, width=2)
+[batched] row-axis mtp verify grouped MoE engaged (slots=2)
+[batched] joined hyper-connection verify reads engaged
+[batched] GDN verify projections engaged (slots=2)
+[batched] shared-expert verify projections engaged (slots=2)
+[batched] shared-expert gate tail engaged (slots=2)
+[batched] attention verify projections engaged (slots=2)
+[mtp-verify] fused expert reduction verify engaged (tokens=10)
+[batched] wider dense verify tiles engaged
+[moe] affine-4 decode kernels engaged: topk=8 inter=512 hidden=2048 gs=64 ungated_shared=0
+[spec-warmup] verify widths 1..6 solo, group rows 2..4 at up to 7 tokens each, head width 1 (1425 ms).
+First load of this build with this model: compiling its kernels before it reports ready.
+[nax-sdpa] force_fused dispatch engaged: qL=23 kL=23 Hq=16 Hkv=2 hd=256
+[mtp] draft rerank engaged (3-bit coarse -> top-32 -> trunk re-score)
+[gdn] verify fold engaged: S=2 Hk=16 Hv=32
+[mtp] padded head history engaged
+[mtp] lazy predraft engaged
+[mtp] prompt-lookup drafts engaged: k=2 suffix=8
+[moe] prefill counting-sort route packing engaged (assignments=2040)
+[gather-nax] paired SwiGLU engaged: M=2040 E=256 N=512 K=2048
+[gather-nax] engaged: db bm=64 bk=64 M=2040 E=256 N=2048 K=512
+[moe] fused prefill weighted sum engaged (tokens=255)
+[moe] prefill counting-sort route packing engaged (assignments=2040)
+[gather-nax] paired SwiGLU engaged: M=2040 E=256 N=512 K=2048
+[gather-nax] engaged: db bm=64 bk=64 M=2040 E=256 N=2048 K=512
+[moe] fused prefill weighted sum engaged (tokens=255)
+[hc-prefill] engaged: S=767 B=1 pending=false fused_inject=true
+[hc-prefill] up+mix NAX engaged: S=767 H=2048 R=256 bits=8
+[gdn-prefill] engaged: S=767 B=1 cold=true
+[hc-prefill] engaged: S=767 B=1 pending=false fused_inject=true
+[hc-prefill] up+mix NAX engaged: S=767 H=2048 R=256 bits=8
+[qsa] sparse attention engaged: kv=2052 blocks=513 top-512 (budget 2048, ratio 4)
+[qsa-score] engaged (S=4 nb=513 layout=base nsg=4 nsh=17)
+[qsa-select] engaged (S=4 nb=513 k=512 tg=1024)
+[qsa-attn] engaged (S=4 kv=2052 kv-bits=16/gs0 gqa=8 bk=16 nsplit=16 tgs=128)
+[qsa-select] engaged (S=3071 nb=767 k=512 tg=256)
+[qsa-gather] engaged: msv_qsa_nax_precise (paired) S=3071 kv=3071 blocks=512 bk=32 tgmem=7188
+[qsa] sparse attention engaged: kv=3071 blocks=767 top-512 (budget 2048, ratio 4)
+[qsa-select] engaged (S=3071 nb=767 k=512 tg=256)
+[qsa-gather] engaged: msv_qsa_nax_precise (paired) S=3071 kv=3071 blocks=512 bk=32 tgmem=7188
+[qsa-score] engaged (S=1 nb=768 layout=base nsg=4 nsh=24)
+[qsa-select] engaged (S=1 nb=768 k=512 tg=1024)
+[qsa-dec] engaged (kv=3072)
+[qsa-select] engaged (S=1 nb=768 k=512 tg=1024)
+[qsa-dec] engaged (kv=3072)
+[qsa-select] engaged (S=4 nb=770 k=512 tg=1024)
+[qsa-attn] engaged (S=4 kv=3083 kv-bits=16/gs0 gqa=8 bk=16 nsplit=16 tgs=128)
+[qsa] one-row key mask kernel engaged
+[mtp] regime gate: two-chunk 13.37 ms/tok vs single 15.79 ms/tok -> two-chunk every round (period 37)
+Warm requests complete (20 of 20, 17321 ms).
+Model ready (loaded on inference thread).
+Concurrency: --max-concurrent=1, batched decode on
+Request timeout: 300s
+Reasoning budget: unlimited
+
+Server listening on http://127.0.0.1:18090
+  GET  /
+  GET  /health
+  GET  /props
+  GET  /v1/models
+  POST /v1/chat/completions
+  POST /v1/completions
+  POST /v1/embeddings
+  POST /v1/decisions, /v1/systemone (Laya, Kev, D1, Clef)
+  POST /v1/messages (Anthropic)
+  POST /v1/responses (OpenAI Responses)
+  POST /v1/responses/compact
+  GET  /v1/responses/{id}
+  DEL  /v1/responses/{id}
+  POST /tokenize
+  POST /detokenize
+
+RSS: 31.5G  Mem: 48%  CPU: 10%  GPU: 98%
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=20, stream=false, thinking=true, sys=0b, user=43b, tools=0b, tool_msgs=0) 
+  > "Name three primary colors, comma separated."
+[admission] needed=658 MB available=77128 MB reclaimable=0 MB width=8192 verdict=admit
+  prompt=30 tokens, max_gen=262114, ctx=262144
+[mtp] cost table: bucket <2k measured w2:5.76/3 (ms/tok) replaces the fitted surface (scale 0.1042 at w2)
+  [spec-stats] mode=mtp attempts=66 accepts=59 avg_per_round=0.89 per_draft_pct=61.5% depth=6 drafted=96 ext_rounds=0 partial_rounds=27 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=11.35 two_ms_tok=0.00 one_ms_tok=6.33 verdict_round=0 trials=0 width_trials=4 table=<2k:w1:5.91/33,w2:6.36/10,w3:7.36/1 table_drops=t22/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=accept lookup=0/0/0
+  [spec-stats] lazy=0/0
+  <- 30+125 tokens (910ms) [prefill: 311.2 tok/s, decode: 154.4 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=20, stream=false, thinking=true, sys=0b, user=174b, tools=0b, tool_msgs=0) 
+  > "A train departs at 14:35 and arrives at 17:10. A second train on the same route ..."
+  prompt=72 tokens, max_gen=262072, ctx=262144
+  [spec-stats] mode=mtp attempts=30 accepts=29 avg_per_round=0.97 per_draft_pct=87.9% depth=6 drafted=33 ext_rounds=0 partial_rounds=4 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=11.52 two_ms_tok=0.00 one_ms_tok=5.99 verdict_round=0 trials=0 width_trials=1 table=<2k:w1:6.00/56,w2:6.36/11,w3:7.36/1 table_drops=t28/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=accept lookup=0/0/0
+  [spec-stats] lazy=0/0
+  <- 72+58 tokens (425ms) [prefill: 973.9 tok/s, decode: 168.6 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=20, stream=false, thinking=true, sys=0b, user=85b, tools=204b, tool_msgs=0) 
+  > "What's the weather in Paris right now? Use the tool and repeat the code it gives..."
+  prompt=185 tokens, max_gen=261959, ctx=262144
+  [spec-stats] mode=mtp attempts=19 accepts=22 avg_per_round=1.16 per_draft_pct=91.7% depth=6 drafted=24 ext_rounds=0 partial_rounds=3 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=12.67 two_ms_tok=0.00 one_ms_tok=5.86 verdict_round=0 trials=0 width_trials=1 table=<2k:w1:5.77/70,w2:6.36/11,w3:7.36/1 table_drops=t33/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=accept lookup=1/7/2
+  [spec-stats] lazy=0/0
+  [spec-stats] lookup_table=<2k:
+  <- 185+42 tokens (401ms) [prefill: 2394.5 tok/s, decode: 131.4 tok/s] [tool_calls: 1]
+POST /v1/chat/completions (3 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=20, stream=false, thinking=true, sys=0b, user=85b, tools=204b, tool_msgs=1) 
+  > "{"city": "Paris", "temp_c": 17, "sky": "overcast", "code": "ff8eb7f2"}"
+  prompt=255 tokens, max_gen=261889, ctx=262144
+  [spec-stats] mode=mtp attempts=37 accepts=55 avg_per_round=1.49 per_draft_pct=66.3% depth=6 drafted=83 ext_rounds=0 partial_rounds=21 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=14.12 two_ms_tok=0.00 one_ms_tok=6.00 verdict_round=0 trials=0 width_trials=3 table=<2k:w1:5.77/70,w2:5.91/31,w3:4.95/4 table_drops=t47/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=accept lookup=0/0/0
+  [spec-stats] lazy=0/0
+  <- 255+91 tokens (613ms) [prefill: 2882.5 tok/s, decode: 174.5 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.60, top_p=0.95, top_k=20, stream=false, thinking=true, sys=0b, user=668572b, tools=0b, tool_msgs=0) 
+  > "Line 0: the archive notes that shipment 0 left dock 0 on schedule. Line 1: the a..."
+  prompt=213582 tokens, max_gen=48562, ctx=262144
+[qsa-select] engaged (split G=16 S=2 nb=24576 k=512 tg=512)
+[qsa-select] engaged (split G=16 S=1 nb=53395 k=512 tg=512)
+[mtp] regime gate: two-chunk 14.43 ms/tok vs single 20.60 ms/tok -> two-chunk every round (period 86)
+  [spec-stats] mode=mtp attempts=11 accepts=17 avg_per_round=1.55 per_draft_pct=47.2% depth=6 drafted=36 ext_rounds=0 partial_rounds=10 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=2.41 round_ms=25.04 two_ms_tok=13.51 one_ms_tok=15.83 verdict_round=15 trials=0 width_trials=1 table=128-256k:w3:5.10/1,w4:10.26/1 table_drops=t52/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=legacy lookup=0/0/0
+  [spec-stats] lazy=0/0
+  [qsa-arms] qsa=prefill_gather calls=390 mask=0 decode=10 verify=110 prefill=270
+  <- 213582+28 tokens (51685ms) [prefill: 4152.6 tok/s, decode: 112.4 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.80, top_p=0.95, top_k=20, stream=true, thinking=true, sys=0b, user=58b, tools=0b, tool_msgs=0) 
+  > "Write a detailed 600-word story about a lighthouse keeper."
+  prompt=37 tokens, max_gen=262107, ctx=262144
+  mtp=enabled (streaming, depth=6)
+[gdn] verify recur engaged: S=15 Hk=16 Hv=32
+  [spec-stats] mode=mtp attempts=1345 accepts=1309 avg_per_round=0.97 per_draft_pct=53.0% depth=6 drafted=2469 ext_rounds=0 partial_rounds=790 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=0.00 round_ms=16.07 two_ms_tok=0.00 one_ms_tok=7.38 verdict_round=0 trials=0 width_trials=61 table=2-4k:w1:7.71/8,w2:7.43/198,w3:6.62/26,w4:6.54/1 table_drops=t325/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=accept lookup=26/265/184
+  [spec-stats] lazy=0/0
+  [spec-stats] lookup_table=2-4k:k7:62.9/6,k8:28.6/1,k9:30.2/1,k14:36.1/4
+  [qsa-arms] qsa=verify_gather calls=3260 mask=0 decode=0 verify=3260 prefill=0
+  <- 37+2863 tokens streamed [prefill: 574.3 tok/s, decode: 134.7 tok/s] [stop]
+POST /v1/chat/completions (1 msgs, max_tokens=auto, temp=0.00, top_p=0.95, top_k=20, stream=false, thinking=false, sys=0b, user=1077343b, tools=0b, tool_msgs=0) 
+  > "Canyon orchard willow cobalt mountain lantern heron tide harbor ember prairie mo..."
+  prompt=222906 tokens, max_gen=39238, ctx=262144
+  [spec-stats] mode=mtp attempts=4 accepts=4 avg_per_round=1.00 per_draft_pct=33.3% depth=6 drafted=12 ext_rounds=0 partial_rounds=5 runtime_disabled=false reason=none adaptive=undecided serial_cell=0.00 sync_ms=2.57 round_ms=26.78 two_ms_tok=25.98 one_ms_tok=9.44 verdict_round=0 trials=0 width_trials=0 table=128-256k:w3:5.10/1,w4:10.26/1 table_drops=t327/c0/b0/i0 serial_drops=t0/c0/b0 depth_policy=legacy lookup=1/7/0
+  [spec-stats] lazy=4/3
+  [spec-stats] lookup_table=128-256k:k7:77.0/1
+  [qsa-arms] qsa=prefill_gather calls=340 mask=0 decode=10 verify=50 prefill=280
+  <- 222906+9 tokens (55307ms) [prefill: 4042.7 tok/s, decode: 54.1 tok/s] [stop]
+
+Shutting down gracefully...

@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "splash-qwen4-35b-a3b-ud-q4km-dflash2-176-128k@93dd263a3810",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "4b7b0ecaf460411d678e158f78069dd281669595645369863d91967cd4e146a0",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 213.9,
+  "prefill": 4200,
+  "served": "local/qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--draft-model",
+   "models/round15/Qwen4-35B-A3B-Dflash2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primary colors used in art and pigments. In light and screens, the primaries are red, green, and blue.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_cb4efdfc23cf605782f0d7425f49e1a3_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `134788db`\n\nLooks like a cool, cloudy day in Paris! ☁️",
+   "code": "134788db",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 117
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 25.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 9.9,
+   "tokens_in_window": 2111,
+   "tokens_total": 2111,
+   "seconds_total": 9.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4200,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
