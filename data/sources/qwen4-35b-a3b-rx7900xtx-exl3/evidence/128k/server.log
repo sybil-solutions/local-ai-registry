@@ -1,0 +1,296 @@
+13:53:55.918 INFO:     Using config file config.yml
+13:53:56.973 INFO:     exllamav3 version: 1.7.0
+13:53:57.184 WARNING:  No sampler overrides are configured
+                       (sampling.override_preset or inline overrides in the
+                       sampling section), so sampling parameters have no
+                       fallback values. Requests that omit them run untruncated:
+                       temperature 1.0, top_k 0, top_p 1.0, min_p 0. Set
+                       override_preset to safe_defaults unless this is
+                       intentional.
+13:53:58.057 INFO:     Using main model MTP component for drafting
+13:53:58.057 INFO:     Disabling GPU split because one GPU is in use.
+13:53:58.058 INFO:     Context: max_seq_len 131,072 tokens (configured),
+                       cache_size 131,072 tokens
+13:53:58.058 INFO:     Recurrent state storage: fp16
+13:53:58.218 INFO:     Using template "chat_template" for chat completions.
+13:53:58.218 INFO:     Response parsing: tool format qwen3_coder (config),
+                       reasoning tags <think> </think> (template)
+13:54:00.683 INFO:     Loading model
+                       ~/.t3/scratch/2026-12-04-make-a-new-recipe-pr-6
+                       4f5b65a/work/clean/tabbyAPI/models/Qwen4-35B-A3B-exl3-3.6
+                       5bpw (single GPU)
+Loading vision modules ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 30/30 0:00:00
+Loading draft modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 3/3   0:00:00
+Loading model modules  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100% 45/45 0:00:00
+13:54:06.074 INFO:     Model loaded in 7.9 s
+
+13:54:06.075 WARNING:  Disabling authentication makes your instance vulnerable.
+                       Set the `disable_auth` flag to False in config.yml if you
+                       want to share this instance with others.
+13:54:06.075 INFO:     Serving OAI API on http://127.0.0.1:5000 (docs at
+                       http://127.0.0.1:5000/redoc)
+13:54:06.076 INFO:     Chat client at http://127.0.0.1:5000/ui/
+13:54:06.076 INFO:     Server status and model loading at
+                       http://127.0.0.1:5000/ui/status
+13:54:07.833 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:07.840 INFO:     #4 completions (stream): 521 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 16 (req)
+13:54:09.262 WARNING:  #4 completions: client disconnected, generation cancelled
+13:54:09.275 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:09.275 INFO:     #7 completions (stream): 8,392 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:11.696 WARNING:  #7 completions: client disconnected, generation cancelled
+13:54:11.708 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:11.709 INFO:     #10 completions (stream): 8,367 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:14.112 WARNING:  #10 completions: client disconnected, generation
+                       cancelled
+13:54:14.127 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:14.128 INFO:     #13 completions (stream): 8,376 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:16.544 WARNING:  #13 completions: client disconnected, generation
+                       cancelled
+13:54:16.562 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:16.563 INFO:     #16 completions (stream): 16,753 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:21.279 WARNING:  #16 completions: client disconnected, generation
+                       cancelled
+13:54:21.297 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:21.298 INFO:     #19 completions (stream): 16,770 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:26.007 WARNING:  #19 completions: client disconnected, generation
+                       cancelled
+13:54:26.021 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:26.022 INFO:     #22 completions (stream): 16,788 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:30.698 WARNING:  #22 completions: client disconnected, generation
+                       cancelled
+13:54:30.738 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:30.739 INFO:     #25 completions (stream): 33,535 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:39.724 WARNING:  #25 completions: client disconnected, generation
+                       cancelled
+13:54:39.760 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:39.761 INFO:     #28 completions (stream): 33,508 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:48.835 WARNING:  #28 completions: client disconnected, generation
+                       cancelled
+13:54:48.881 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:48.882 INFO:     #31 completions (stream): 33,520 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:54:57.839 WARNING:  #31 completions: client disconnected, generation
+                       cancelled
+13:54:57.955 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:54:57.957 INFO:     #34 completions (stream): 67,097 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:55:15.845 WARNING:  #34 completions: client disconnected, generation
+                       cancelled
+13:55:16.014 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:55:16.015 INFO:     #37 completions (stream): 67,126 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:55:33.886 WARNING:  #37 completions: client disconnected, generation
+                       cancelled
+13:55:34.071 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:55:34.072 INFO:     #40 completions (stream): 67,171 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 16 (req)
+13:55:52.025 WARNING:  #40 completions: client disconnected, generation
+                       cancelled
+13:55:52.026 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:55:52.027 INFO:     #42 completions (stream): 70 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 130938 (req)
+13:56:06.767 INFO:     #42 completions (stream): 1,462 tokens generated at 102.5
+                       T/s · prompt 70 tokens, none cached, 70 new in 0.15 s ·
+                       first token 0.15 s, total 14.4 s · draft 750/1424
+                       accepted (53%)
+13:56:06.769 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:56:06.770 INFO:     #44 completions (stream): 73 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 130935 (req)
+13:56:25.134 INFO:     #44 completions (stream): 1,902 tokens generated at 105.6
+                       T/s · prompt 73 tokens, none cached, 73 new in 0.11 s ·
+                       first token 0.11 s, total 18.1 s · draft 1004/1796
+                       accepted (56%)
+13:56:25.363 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:56:25.364 INFO:     #47 completions (stream): 70 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 65437 (req)
+13:56:25.366 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:56:25.502 INFO:     #48 completions (stream): 69 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 65437 (req)
+13:56:39.793 INFO:     #47 completions (stream): 1,462 tokens generated at 103.5
+                       T/s · prompt 70 tokens, none cached, 70 new in 0.12 s ·
+                       first token 0.12 s, total 14.2 s · draft 750/1424
+                       accepted (53%)
+13:56:51.379 INFO:     #48 completions (stream): 1,191 tokens generated at 104.0
+                       T/s · prompt 69 tokens, none cached, 69 new in 0.10 s ·
+                       queued 14.1 s, first token 14.2 s, total 25.7 s · draft
+                       618/1146 accepted (54%)
+13:56:51.381 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:56:51.382 INFO:     #51 completions (stream): 73 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 65435 (req)
+13:56:51.383 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:56:51.516 INFO:     #52 completions (stream): 73 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 65435 (req)
+13:57:09.490 INFO:     #51 completions (stream): 1,902 tokens generated at 106.9
+                       T/s · prompt 73 tokens, none cached, 73 new in 0.11 s ·
+                       first token 0.11 s, total 17.9 s · draft 1004/1796
+                       accepted (56%)
+13:57:23.153 INFO:     #52 completions (stream): 1,457 tokens generated at 107.6
+                       T/s · prompt 73 tokens, none cached, 73 new in 0.11 s ·
+                       queued 17.8 s, first token 17.9 s, total 31.4 s · draft
+                       791/1332 accepted (59%)
+13:57:23.348 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:57:23.349 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:57:23.350 INFO:     #56 completions (stream): 70 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 43603 (req)
+13:57:23.352 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:57:23.352 INFO:     #57 completions (stream): 69 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 43603 (req)
+13:57:23.482 INFO:     #58 completions (stream): 70 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 43603 (req)
+13:57:37.724 INFO:     #56 completions (stream): 1,462 tokens generated at 103.8
+                       T/s · prompt 70 tokens, none cached, 70 new in 0.11 s ·
+                       first token 0.11 s, total 14.2 s · draft 750/1424
+                       accepted (53%)
+13:57:49.167 INFO:     #57 completions (stream): 1,191 tokens generated at 105.2
+                       T/s · prompt 69 tokens, none cached, 69 new in 0.10 s ·
+                       queued 14.2 s, first token 14.3 s, total 25.6 s · draft
+                       618/1146 accepted (54%)
+13:58:08.013 INFO:     #58 completions (stream): 1,923 tokens generated at 102.7
+                       T/s · prompt 70 tokens, none cached, 70 new in 0.11 s ·
+                       queued 25.5 s, first token 25.6 s, total 44.3 s · draft
+                       995/1856 accepted (54%)
+13:58:08.015 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:58:08.016 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:58:08.017 INFO:     #62 completions (stream): 73 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 43602 (req)
+13:58:08.019 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:58:08.019 INFO:     #63 completions (stream): 74 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 43602 (req)
+13:58:08.150 INFO:     #64 completions (stream): 73 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 43602 (req)
+13:58:26.241 INFO:     #62 completions (stream): 1,902 tokens generated at 106.1
+                       T/s · prompt 73 tokens, none cached, 73 new in 0.11 s ·
+                       first token 0.11 s, total 18.0 s · draft 1004/1796
+                       accepted (56%)
+13:58:37.275 INFO:     #63 completions (stream): 1,133 tokens generated at 103.7
+                       T/s · prompt 74 tokens, none cached, 74 new in 0.10 s ·
+                       queued 18.0 s, first token 18.1 s, total 29.1 s · draft
+                       595/1076 accepted (55%)
+13:58:50.625 INFO:     #64 completions (stream): 1,457 tokens generated at 110.2
+                       T/s · prompt 73 tokens, none cached, 73 new in 0.10 s ·
+                       queued 28.9 s, first token 29.0 s, total 42.2 s · draft
+                       791/1332 accepted (59%)
+13:58:50.706 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:58:50.707 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:58:50.708 INFO:     #69 completions (stream): 70 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 32686 (req)
+13:58:50.710 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:58:50.710 INFO:     #70 completions (stream): 69 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 32686 (req)
+13:58:50.712 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:58:50.841 INFO:     #71 completions (stream): 70 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 32686 (req)
+13:58:50.869 INFO:     #72 completions (stream): 70 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 32686 (req)
+13:59:04.925 INFO:     #69 completions (stream): 1,441 tokens generated at 103.5
+                       T/s · prompt 70 tokens, none cached, 70 new in 0.11 s ·
+                       first token 0.11 s, total 14.0 s · draft 746/1390
+                       accepted (54%)
+13:59:16.455 INFO:     #70 completions (stream): 1,191 tokens generated at 104.2
+                       T/s · prompt 69 tokens, none cached, 69 new in 0.10 s ·
+                       queued 14.0 s, first token 14.1 s, total 25.6 s · draft
+                       618/1146 accepted (54%)
+13:59:34.980 INFO:     #71 completions (stream): 1,923 tokens generated at 104.3
+                       T/s · prompt 70 tokens, none cached, 70 new in 0.10 s ·
+                       queued 25.4 s, first token 25.5 s, total 44.0 s · draft
+                       995/1856 accepted (54%)
+13:59:44.758 INFO:     #72 completions (stream): 1,056 tokens generated at 109.2
+                       T/s · prompt 70 tokens, none cached, 70 new in 0.10 s ·
+                       queued 43.9 s, first token 44.0 s, total 53.7 s · draft
+                       573/966 accepted (59%)
+13:59:44.761 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:59:44.762 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:59:44.762 INFO:     #77 completions (stream): 73 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 32685 (req)
+13:59:44.765 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:59:44.765 INFO:     #78 completions (stream): 73 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 32685 (req)
+13:59:44.767 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+13:59:44.906 INFO:     #79 completions (stream): 74 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 32685 (req)
+13:59:44.934 INFO:     #80 completions (stream): 73 prompt tokens · temperature:
+                       0, greedy (req), max_tokens: 32685 (req)
+13:59:59.994 INFO:     #77 completions (stream): 1,605 tokens generated at 107.5
+                       T/s · prompt 73 tokens, none cached, 73 new in 0.12 s ·
+                       first token 0.12 s, total 15.1 s · draft 873/1464
+                       accepted (60%)
+14:00:13.274 INFO:     #78 completions (stream): 1,457 tokens generated at 110.6
+                       T/s · prompt 73 tokens, none cached, 73 new in 0.10 s ·
+                       queued 15.0 s, first token 15.1 s, total 28.3 s · draft
+                       791/1332 accepted (59%)
+14:00:24.025 INFO:     #79 completions (stream): 1,133 tokens generated at 106.4
+                       T/s · prompt 74 tokens, none cached, 74 new in 0.10 s ·
+                       queued 28.2 s, first token 28.3 s, total 38.9 s · draft
+                       595/1076 accepted (55%)
+14:00:36.718 INFO:     #80 completions (stream): 1,298 tokens generated at 102.7
+                       T/s · prompt 73 tokens, none cached, 73 new in 0.10 s ·
+                       queued 38.9 s, first token 39.0 s, total 51.6 s · draft
+                       669/1258 accepted (53%)
+14:00:36.928 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+14:00:36.929 INFO:     #83 completions (stream): 33,615 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 97393 (req)
+14:01:04.045 INFO:     #83 completions (stream): 1,830 tokens generated at 103.2
+                       T/s · prompt 33,615 tokens, none cached, 33,615 new in
+                       9.15 s (3,674 T/s) · first token 9.15 s, total 26.9 s ·
+                       draft 980/1700 accepted (58%)
+14:01:04.099 WARNING:  Unable to switch model to x because
+                       "inline_model_loading" is not True in config.yml.
+14:01:04.100 INFO:     #85 completions (stream): 33,615 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 97393 (req)
+14:01:36.914 INFO:     #85 completions (stream): 3,231 tokens generated at 99.6
+                       T/s · prompt 33,615 tokens, 100% cached, 79 new in 0.12 s
+                       · first token 0.12 s, total 32.6 s · draft 1677/3108
+                       accepted (54%)
+14:01:36.985 WARNING:  Unable to switch model to flashnext because
+                       "inline_model_loading" is not True in config.yml.
+14:01:37.132 INFO:     #86 chat/completions: 129,507 prompt tokens ·
+                       temperature: 0, greedy (req), max_tokens: 1564 (auto)
+14:02:11.197 INFO:     #86 chat/completions: 10 tokens generated at 89.0 T/s ·
+                       prompt 129,507 tokens, none cached, 129,507 new in 33.5 s
+                       (3,867 T/s) · first token 33.5 s, total 33.6 s · draft
+                       5/10 accepted (50%)
+14:02:11.397 WARNING:  Shutdown signal called. Exiting gracefully.
+14:02:12.190 INFO:     Model unloaded.

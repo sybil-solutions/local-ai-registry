@@ -1,0 +1,444 @@
+{
+ "schema": "local-ai-recipe-kit/submission/v1",
+ "submitted": "2026-12-05",
+ "handle": "kamm3r",
+ "target": "qwen4-35b-a3b-rx-7900-xtx-24gb-256k",
+ "launch": {
+  "id": "exllamav3-rocm-qwen4-35b-a3b-exl3-3.65bpw-mtp2-kv4-vision-256k-rx-7900-xtx-24gb",
+  "kind": "host",
+  "engine": "exllamav3",
+  "about": "Qwen4-35B-A3B EXL3 3.65 bpw (turboderp's self-calibrated 3.65bpw_h5_ng8 quant) with its built-in MTP head drafting 2 tokens, 4-bit KV cache and GPU vision on one RX 7900 XTX at 256K: unpatched TabbyAPI 5a9afb1 on ExLlamaV3 v1.7.0 (56e5298) built from source for ROCm 10, gfx1100; the 20.8 GB n-gram table is streamed from disk. 4-bit KV runs at the same speed as 8-bit (interleaved A/B) and is what lets 256K fit with ~2 GB left for the desktop; 8-bit KV at 256K or 4-bit at 384K would leave under 1.5 GB. Hill-climb (bench.py, thinking on, temperature 1.0): ~96-98 tok/s decode; a 249,472-token needle document prefilled at 3,760 tok/s (66 s) with 3/3 needles found, decode at that depth ~96-118 tok/s. Peak ~22.0 GB whole card (with a ~1 GB desktop) on a 200K prompt.",
+  "command": [
+   "venv/bin/python",
+   "main.py",
+   "--config",
+   "config.yml"
+  ],
+  "install": "https://github.com/theroyallab/tabbyAPI/tree/5a9afb1620734c22aeb46af86cdd6642ea7fa970",
+  "env": {
+   "HIP_VISIBLE_DEVICES": "0",
+   "PYTORCH_HIP_ALLOC_CONF": "expandable_segments:True"
+  },
+  "port": 5000,
+  "weights": [
+   {
+    "repo": "turboderp/Qwen4-35B-A3B-exl3",
+    "revision": "4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493",
+    "at": "models/Qwen4-35B-A3B-exl3-3.65bpw",
+    "layout": "dir"
+   }
+  ],
+  "config": {
+   "at": "config.yml",
+   "text": "# Qwen4-35B-A3B EXL3 3.65 bpw on one RX 7900 XTX (24 GB): 256K context, 4-bit KV cache, MTP draft 2, vision\nnetwork:\n  host: 127.0.0.1\n  port: 5000\n  disable_auth: true\n  allowed_origins: []\nlogging:\n  log_prompt: false\n  log_requests: false\nmodel:\n  model_dir: models\n  model_name: Qwen4-35B-A3B-exl3-3.65bpw\n  backend: exllamav3\n  max_seq_len: 262144\n  cache_size: 262144\n  cache_mode: 4,4\n  max_batch_size: 1\n  chunk_size: 4096\n  vision: true\n  vision_offload: false\n  reasoning: true\n  tool_format: qwen3_coder\ndraft_model:\n  draft_mode: mtp\n  draft_cache_mode: 4,4\n  draft_num_tokens: 2\n"
+  },
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "amd-rocm",
+  "needs": {
+   "host_ram_gb": 5,
+   "disk_gb": 38.8,
+   "fast_storage": "nvme"
+  },
+  "setup": "Not Docker; Linux on an RX 7900 XTX (gfx1100), host amdgpu driver, git and uv only; no system ROCm. ExLlamaV3 v1.7.0 (the first release with Qwen4) is built from its release commit for gfx1100 (the prebuilt ROCm wheels have faulted on model load on this card in earlier releases, the source build runs). Steps, run once (the build takes about 15 min on 16 threads): git clone https://github.com/theroyallab/tabbyAPI && cd tabbyAPI && git checkout 5a9afb1620734c22aeb46af86cdd6642ea7fa970; uv venv -p 3.12 venv; export VIRTUAL_ENV=$PWD/venv; IDX='--index-strategy unsafe-best-match --extra-index-url https://stable.repo.amd.com/rocm/pytorch/whl-next/ --extra-index-url https://stable.repo.amd.com/rocm/core/whl-next/'; uv pip install $IDX torch==2.13.0+rocm10.0.0 'rocm[libraries,devel]==10.0.0' amd-torch-device-gfx1100==2.13.0+rocm10.0.0 setuptools==84.0.0 wheel packaging ninja numpy safetensors tokenizers; venv/bin/python -m rocm_sdk init; PYTORCH_ROCM_ARCH=gfx1100 uv pip install $IDX --no-build-isolation 'exllamav3 @ git+https://github.com/turboderp-org/exllamav3@56e52987512477e61531ea52b9faaf2b885b0f8f'; uv pip install --no-deps .; then TabbyAPI's own dependencies without its CUDA wheels: uv pip install 'fastapi-slim>=0.115' 'pydantic>=2.11,<3' ruamel.yaml rich 'uvicorn>=0.28.1' 'jinja2>=3.1.0' loguru 'sse-starlette>=2.2.0' aiofiles aiohttp async_lru huggingface_hub psutil 'httptools>=0.5.0' pillow requests uvloop. Download the 3.65bpw_h5_ng8 branch of turboderp/Qwen4-35B-A3B-exl3 at the pinned revision to models/Qwen4-35B-A3B-exl3-3.65bpw (38.8 GB: 17.9 GB of GPU weights plus the 20.8 GB n-gram table) on a local NVMe SSD and write this config to config.yml. The n-gram table is not loaded: ExLlamaV3 streams the rows each token needs from disk (the page cache keeps the hot rows), so the weights must be on an NVMe SSD. The MTP head and vision encoder ship inside the quant; no separate draft model. TabbyAPI 5a9afb1 parses Qwen4 tool calls with tool_format qwen3_coder and splits <think> reasoning. HIP_VISIBLE_DEVICES hides a Ryzen iGPU. PYTORCH_HIP_ALLOC_CONF=expandable_segments:True stops the caching allocator from fragmenting on long prefills: without it a 100K-200K prompt of varied text left the server ~2.5 GB larger and the whole card at 23.9-24.3 of 24 GB; with it the same prompts peak ~1.2 GB above the loaded size at the same speed. The first requests after a fresh install compile Triton kernels for each new prompt shape (a cold prompt can take ~15 s once); the cache persists in ~/.triton.",
+  "source": "https://github.com/turboderp-org/exllamav3/tree/56e52987512477e61531ea52b9faaf2b885b0f8f"
+ },
+ "probe": {
+  "host": {
+   "kernel": "7.3.6-11-omarchy",
+   "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
+   "cpus": 16,
+   "avx512": true
+  },
+  "ram": {
+   "total_gb": 32.45,
+   "available_gb": 18.61,
+   "swap_total_gb": 41.04,
+   "swap_used_gb": 2.26
+  },
+  "storage": {
+   "path": "~/.t3/scratch/2026-12-04-make-a-new-recipe-pr-64f5b65a/work/clean/tabbyAPI/models",
+   "free_gb": 617.91,
+   "total_gb": 1998.23,
+   "device": "/dev/mapper/root",
+   "fstype": "btrfs",
+   "physical_disks": [
+    {
+     "disk": "nvme0n1",
+     "nvme": true,
+     "rotational": false,
+     "model": "KINGSTON SFYRD2000G"
+    }
+   ],
+   "all_nvme": true
+  },
+  "gpus": [
+   {
+    "vendor": "amd",
+    "rocm_smi": {
+     "card0": {
+      "VRAM Total Memory (B)": "25753026560",
+      "VRAM Total Used Memory (B)": "650141696",
+      "Card Series": "AMD Radeon RX 7900 XTX",
+      "Card Model": "0x744c",
+      "Card Vendor": "Advanced Micro Devices, Inc. [AMD/ATI]",
+      "Card SKU": "D702BS0",
+      "Subsystem ID": "0x0506",
+      "Device Rev": "0xc8",
+      "Node ID": "1",
+      "GUID": "57376",
+      "GFX Version": "gfx1100"
+     },
+     "card1": {
+      "VRAM Total Memory (B)": "536870912",
+      "VRAM Total Used Memory (B)": "16699392",
+      "Card Series": "AMD Ryzen 7 7800X3D 8-Core Processor",
+      "Card Model": "0x164e",
+      "Card Vendor": "Advanced Micro Devices, Inc. [AMD/ATI]",
+      "Card SKU": "RAPHAEL",
+      "Subsystem ID": "0x7d75",
+      "Device Rev": "0xcb",
+      "Node ID": "2",
+      "GUID": "52930",
+      "GFX Version": "gfx1036"
+     }
+    }
+   }
+  ]
+ },
+ "quality": {
+  "panel": {
+   "top1_agreement": null,
+   "mean_kl_top20": null,
+   "positions": null
+  },
+  "needle": {
+   "prompt_tokens": 259067,
+   "depth": 0.8,
+   "code": "4118-1974",
+   "answer": "4118-1974",
+   "pass": true,
+   "seconds": 69.7
+  }
+ },
+ "speed": {
+  "status": "DONE",
+  "config": "tabbyAPI 5a9afb1 + exllamav3 v1.7.0 56e5298 (gfx1100 source build), exllamav3-rocm-qwen4-35b-a3b-exl3-3.65bpw-mtp2-kv4-vision-256k-rx-7900-xtx-24gb, PYTORCH_HIP_ALLOC_CONF=expandable_segments:True",
+  "prefill": {
+   "8192": {
+    "median": 3574.0,
+    "min": 3571.8,
+    "max": 3577.1,
+    "n": 3,
+    "all": [
+     3571.8,
+     3574.0,
+     3577.1
+    ]
+   },
+   "16384": {
+    "median": 3639.2,
+    "min": 3611.4,
+    "max": 3647.5,
+    "n": 3,
+    "all": [
+     3611.4,
+     3647.5,
+     3639.2
+    ]
+   },
+   "32768": {
+    "median": 3767.6,
+    "min": 3395.2,
+    "max": 3775.0,
+    "n": 3,
+    "all": [
+     3775.0,
+     3767.6,
+     3395.2
+    ]
+   },
+   "65536": {
+    "median": 3788.1,
+    "min": 3780.4,
+    "max": 3817.1,
+    "n": 3,
+    "all": [
+     3817.1,
+     3788.1,
+     3780.4
+    ]
+   }
+  },
+  "decode": {
+   "C1": {
+    "aggregate": {
+     "median": 104.94,
+     "min": 102.57,
+     "max": 107.31,
+     "n": 2,
+     "all": [
+      102.57,
+      107.31
+     ]
+    },
+    "per_stream_mean": {
+     "median": 104.89500000000001,
+     "min": 102.5,
+     "max": 107.29,
+     "n": 2,
+     "all": [
+      102.5,
+      107.29
+     ]
+    },
+    "gpu_power_w_mean": 267.8,
+    "rounds": [
+     {
+      "aggregate": 102.57,
+      "tokens": 1444,
+      "ttft_max": 0.37,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 107.31,
+      "tokens": 5844,
+      "ttft_max": 0.18,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   },
+   "C2": {
+    "aggregate": {
+     "median": 107.345,
+     "min": 105.81,
+     "max": 108.88,
+     "n": 2,
+     "all": [
+      105.81,
+      108.88
+     ]
+    },
+    "per_stream_mean": {
+     "median": 107.125,
+     "min": 105.89,
+     "max": 108.36,
+     "n": 2,
+     "all": [
+      105.89,
+      108.36
+     ]
+    },
+    "gpu_power_w_mean": 272.2,
+    "rounds": [
+     {
+      "aggregate": 105.81,
+      "tokens": 2857,
+      "ttft_max": 14.12,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 108.88,
+      "tokens": 7225,
+      "ttft_max": 53.68,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   },
+   "C3": {
+    "aggregate": {
+     "median": 106.435,
+     "min": 105.46,
+     "max": 107.41,
+     "n": 2,
+     "all": [
+      105.46,
+      107.41
+     ]
+    },
+    "per_stream_mean": {
+     "median": 106.195,
+     "min": 105.62,
+     "max": 106.77,
+     "n": 2,
+     "all": [
+      105.62,
+      106.77
+     ]
+    },
+    "gpu_power_w_mean": 270.7,
+    "rounds": [
+     {
+      "aggregate": 105.46,
+      "tokens": 4484,
+      "ttft_max": 27.11,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 107.41,
+      "tokens": 8633,
+      "ttft_max": 67.11,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   },
+   "C4": {
+    "aggregate": {
+     "median": 105.055,
+     "min": 104.83,
+     "max": 105.28,
+     "n": 2,
+     "all": [
+      104.83,
+      105.28
+     ]
+    },
+    "per_stream_mean": {
+     "median": 104.985,
+     "min": 104.85,
+     "max": 105.12,
+     "n": 2,
+     "all": [
+      105.12,
+      104.85
+     ]
+    },
+    "gpu_power_w_mean": 271.6,
+    "rounds": [
+     {
+      "aggregate": 104.83,
+      "tokens": 6056,
+      "ttft_max": 44.33,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 105.28,
+      "tokens": 8065,
+      "ttft_max": 63.35,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   },
+   "C1@32k": {
+    "aggregate": {
+     "median": 105.06,
+     "min": 101.46,
+     "max": 108.66,
+     "n": 2,
+     "all": [
+      108.66,
+      101.46
+     ]
+    },
+    "per_stream_mean": null,
+    "gpu_power_w_mean": null,
+    "rounds": [
+     {
+      "aggregate": 108.66,
+      "tokens": 2395,
+      "ttft_max": 9.19,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 101.46,
+      "tokens": 2828,
+      "ttft_max": 0.2,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   }
+  },
+  "prompt_sha256": [
+   "a6d6ec3d12c1f19d8e03e3caf4898b0a1d10e7671d4d639bb74f32cb27845718",
+   "fb2f516009d4c22ff4640f9f49ddaad4fae0f45dde35d7a054effdba5cd8d03b",
+   "a6d6ec3d12c1f19d8e03e3caf4898b0a1d10e7671d4d639bb74f32cb27845718",
+   "8e4b5f09de58f66bdab094d7789a642736ef522b22980132ddd2d6770534ad90",
+   "fb2f516009d4c22ff4640f9f49ddaad4fae0f45dde35d7a054effdba5cd8d03b",
+   "68203a53189f0c9c35ecf7f413dd5ec5de6829d9daf86ad196fed471229fc145",
+   "a6d6ec3d12c1f19d8e03e3caf4898b0a1d10e7671d4d639bb74f32cb27845718",
+   "8e4b5f09de58f66bdab094d7789a642736ef522b22980132ddd2d6770534ad90",
+   "6a1f91568a27869e87e704af5c20b4f5736d318f119dd5de3a8a563d35f37769",
+   "fb2f516009d4c22ff4640f9f49ddaad4fae0f45dde35d7a054effdba5cd8d03b",
+   "68203a53189f0c9c35ecf7f413dd5ec5de6829d9daf86ad196fed471229fc145",
+   "b4bf00fa7268af3396844ab8b4850d1c9a8ad3eac81330ff47c22f682170db2d",
+   "a6d6ec3d12c1f19d8e03e3caf4898b0a1d10e7671d4d639bb74f32cb27845718",
+   "8e4b5f09de58f66bdab094d7789a642736ef522b22980132ddd2d6770534ad90",
+   "6a1f91568a27869e87e704af5c20b4f5736d318f119dd5de3a8a563d35f37769",
+   "d9af5a6375718e805c1b74ef3dc4cc7498d965716a6088ff05b7a7245e300430",
+   "fb2f516009d4c22ff4640f9f49ddaad4fae0f45dde35d7a054effdba5cd8d03b",
+   "68203a53189f0c9c35ecf7f413dd5ec5de6829d9daf86ad196fed471229fc145",
+   "b4bf00fa7268af3396844ab8b4850d1c9a8ad3eac81330ff47c22f682170db2d",
+   "87402f4a8ce64e4dd85561cfe37038146e570543b76a31f83e8cb4bacd7454e1",
+   "af683012aea2f4d515bcdc90419d0bdf3adc44aecd3adebb9d7287623ea7930f",
+   "353f3db67b91d78b01bd8ac37f332f86c555750f7e7d80458b18944e161b97f1"
+  ],
+  "server_args": {
+   "max_running_requests": 1,
+   "chunked_prefill_size": 4096,
+   "kv_cache_dtype": "4,4",
+   "context_length": 262144
+  },
+  "gates": {
+   "prefill_8192": {
+    "value": 3574.0,
+    "best_known": null,
+    "pass": true
+   },
+   "prefill_16384": {
+    "value": 3639.2,
+    "best_known": null,
+    "pass": true
+   },
+   "prefill_32768": {
+    "value": 3767.6,
+    "best_known": null,
+    "pass": true
+   },
+   "prefill_65536": {
+    "value": 3788.1,
+    "best_known": null,
+    "pass": true
+   },
+   "decode_C1": {
+    "value": 104.94,
+    "best_known": null,
+    "pass": true
+   },
+   "decode_C4": {
+    "value": 105.06,
+    "best_known": null,
+    "pass": true
+   }
+  }
+ },
+ "needs_measured": {
+  "samples": 676,
+  "mem_available_start_gb": 19.5,
+  "mem_available_min_gb": 15.17,
+  "host_ram_drop_peak_gb": 4.33,
+  "swap_used_max_gb": 3.07,
+  "gpu_used_peak_mib": 22071.0
+ },
+ "notes": "Non-Docker native ROCm install (registry launch exllamav3-rocm-qwen4-35b-a3b-exl3-3.65bpw-mtp2-kv4-vision-256k-rx-7900-xtx-24gb). Speed from tools/sweep_openai.py, a port of kit tools/sweep.py @ ef9782c to TabbyAPI's OpenAI API. GPU memory from amdgpu sysfs (tools/memwatch-amd.sh). gpu_used_peak_mib is the whole card and includes about 0.57 GB of desktop."
+}
