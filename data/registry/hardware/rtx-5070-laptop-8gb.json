@@ -1,0 +1,140 @@
+{
+  "accelerator_backend": "nvidia",
+  "aliases": [
+    "rtx 5070 laptop gpu"
+  ],
+  "captured_at": "2026-12-04",
+  "compute": {
+    "architecture": "NVIDIA Blackwell",
+    "cuda_cores": 4608,
+    "stats": {},
+    "tensor_ai_tops": 798
+  },
+  "facts": {
+    "compute.architecture": {
+      "provenance": {
+        "captured_at": "2026-12-04T18:00:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-04T18:00:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+          }
+        ]
+      },
+      "state": "known"
+    },
+    "compute.cuda_cores": {
+      "provenance": {
+        "captured_at": "2026-12-04T18:00:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-04T18:00:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+          }
+        ]
+      },
+      "state": "known",
+      "unit": "cores"
+    },
+    "compute.tensor_ai_tops": {
+      "provenance": {
+        "captured_at": "2026-12-04T18:00:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-04T18:00:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+          }
+        ]
+      },
+      "state": "known",
+      "unit": "tops"
+    },
+    "memory.bandwidth_gb_per_s": {
+      "provenance": {
+        "captured_at": "2026-12-04T18:00:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-04T18:00:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+          }
+        ]
+      },
+      "reason": "The cited NVIDIA laptop specifications do not state memory bandwidth for this GPU.",
+      "state": "unknown"
+    },
+    "memory.cpu_memory_gb": {
+      "provenance": {
+        "captured_at": "2026-12-04T18:00:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-04T18:00:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+          }
+        ]
+      },
+      "reason": "System RAM belongs to the laptop configuration and benchmark run, not this discrete GPU specification.",
+      "state": "not_applicable"
+    },
+    "memory.vram_gb": {
+      "provenance": {
+        "captured_at": "2026-12-04T18:00:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-04T18:00:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+          }
+        ]
+      },
+      "state": "known",
+      "unit": "GB"
+    },
+    "memory.vram_type": {
+      "provenance": {
+        "captured_at": "2026-12-04T18:00:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-04T18:00:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+          }
+        ]
+      },
+      "state": "known"
+    }
+  },
+  "family": "rtx-5070-laptop",
+  "id": "rtx-5070-laptop-8gb",
+  "kind": "discrete",
+  "memory": {
+    "bandwidth_gb_per_s": null,
+    "cpu_memory_gb": null,
+    "vram_gb": 8,
+    "vram_type": "GDDR7"
+  },
+  "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "product_names": [],
+  "products": [],
+  "schema_version": "local-ai-registry/v1",
+  "sources": [
+    {
+      "captured_at": "2026-12-04T18:00:00Z",
+      "kind": "vendor",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/geforce/laptops/compare/"
+    }
+  ],
+  "vendor": "nvidia"
+}

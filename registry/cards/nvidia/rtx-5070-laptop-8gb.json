@@ -1,0 +1,17 @@
+{
+  "id": "rtx-5070-laptop-8gb",
+  "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "vendor": "nvidia",
+  "backend": "nvidia",
+  "vram_gb": 8,
+  "bandwidth_gb_s": null,
+  "match": {
+    "backend": "nvidia",
+    "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "names": [
+      "rtx5070laptopgpu"
+    ],
+    "vramGb": 8
+  },
+  "notes": "8 GiB GDDR7 Blackwell laptop GPU (GB206M, compute capability 12.0, PCI device 0x2D18), reported by nvidia-smi as 'NVIDIA GeForce RTX 5070 Laptop GPU' (8151 MiB). Measured D2D copy bandwidth on 100 W laptop config: 335.6 GB/s."
+}

@@ -942,6 +942,17 @@
       "aa": {
         "of": "qwen3.5-9b"
       }
+    },
+    "qwen4-35b-a3b": {
+      "family": "qwen",
+      "name": "Qwen4-35B-A3B",
+      "released": "2026-12-03",
+      "reasoning": true,
+      "vision": true,
+      "about": "Alibaba's Qwen4-35B-A3B: 35B hybrid Gated DeltaNet + Qwen Sparse Attention MoE (3B active, 256 experts), with a 20.5B per-layer Engram n-gram table and a built-in MTP head. 1M native context, multimodal.",
+      "good_for": "Agentic, coding, and multimodal work on hybrid GPU+RAM+NVMe setups",
+      "logo": "qwen",
+      "hf": "Qwen/Qwen4-35B-A3B"
     }
   },
   "builds": {
@@ -1511,6 +1522,10 @@
     "ggml-org/Inkling-2-Mini-GGUF@e8a2cecf0e78914f07cc27b9be711a9b2c7561d9": {
       "format": "GGUF · IQ4_NL (experts in RAM)",
       "size_gb": 17.628
+    },
+    "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c": {
+      "format": "GGUF · UD-Q3_K_XL + Engram IQ4_NL + F16 vision",
+      "size_gb": 31.78
     }
   }
 }

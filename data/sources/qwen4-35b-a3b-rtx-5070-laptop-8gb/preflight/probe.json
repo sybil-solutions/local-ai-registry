@@ -1,0 +1,63 @@
+{
+ "host": {
+  "kernel": "7.3.4-200.fc44.x86_64",
+  "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+  "cpus": 32,
+  "avx512": true
+ },
+ "ram": {
+  "total_gb": 32.75,
+  "available_gb": 26.75,
+  "swap_total_gb": 77.31,
+  "swap_used_gb": 0.02
+ },
+ "storage": {
+  "path": "<models-dir>",
+  "free_gb": 733.68,
+  "total_gb": 1006.98,
+  "device": "<nvme-device>",
+  "fstype": "ext4",
+  "physical_disks": [
+   {
+    "disk": "nvme1n1",
+    "nvme": true,
+    "rotational": false,
+    "model": "SAMSUNG MZVL81T0HELB-00BTW"
+   }
+  ],
+  "all_nvme": true
+ },
+ "gpus": [
+  {
+   "vendor": "nvidia",
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+   "vram_gb": 8,
+   "vram_mib": 8151,
+   "vram_used_mib": 54,
+   "unified_memory": false,
+   "pci": "00000000:01:00.0",
+   "pcie_gen_max": "5",
+   "pcie_width_max": "16",
+   "driver": "620.70.06"
+  },
+  {
+   "vendor": "amd",
+   "rocm_smi": {
+    "card0": {
+     "VRAM Total Memory (B)": "536870912",
+     "VRAM Total Used Memory (B)": "455770112",
+     "Card Series": "N/A",
+     "Card Model": "0x164e",
+     "Card Vendor": "Advanced Micro Devices, Inc. [AMD/ATI]",
+     "Card SKU": "RAPHAEL",
+     "Subsystem ID": "0x14a0",
+     "Device Rev": "0xd8",
+     "Node ID": "1",
+     "GUID": "39493",
+     "GFX Version": "gfx1036"
+    }
+   }
+  }
+ ]
+}
