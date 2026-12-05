@@ -1,0 +1,89 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "llama.cpp-vulkan-qwen4-35b-a3b-ud-q4-k-m-256k-arc-b390@b9cd7901e3f9",
+  "set": {},
+  "card": "intel-arc-b390-64gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Intel Arc B390 (Core Ultra X7 358H, 64 GB unified LPDDR5X)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-08",
+  "on": "owner",
+  "gpu": "Intel Arc B390 (Core Ultra X7 358H, 64 GB unified LPDDR5X)",
+  "launch_sha256": "05dae10a164dbd12ffdc3151b71fbe234e8b042b4258a30a4f88f5aedd171684",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 38.4,
+  "prefill": 837,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2",
+   "--spec-draft-p-min",
+   "0",
+   "--spec-draft-sampling",
+   "probabilistic",
+   "LLAMA_MTP_HEAD_QUANT=q4_K",
+   "LLAMA_MTP_HEAD_ROWS=98304"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. In light/additive color the primaries are red, green, blue; in printing they're cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "k5tqfalOs8lZdJ49rhTfbR1Lwk3lEkat"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** 72103038",
+   "code": "72103038",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 120
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 255.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1153,
+   "tokens_total": 1537,
+   "seconds_total": 41.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 837,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

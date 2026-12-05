@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Red",
+        "reasoning_content": "The user wants a single-word answer identifying the color of the image. The image is a solid red square. The most direct, one-word answer is \"Red\". No need for elaboration."
+      }
+    }
+  ],
+  "created": 1796737175,
+  "model": "qwen4-35b-a3b",
+  "system_fingerprint": "b12885-503f993a3",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 42,
+    "prompt_tokens": 45,
+    "total_tokens": 87,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    }
+  },
+  "id": "chatcmpl-GnrIl4rd9hXZAuG868C0x5RX1IbEvpkw",
+  "timings": {
+    "cache_n": 13,
+    "prompt_n": 32,
+    "prompt_ms": 421.839,
+    "prompt_per_token_ms": 13.18246875,
+    "prompt_per_second": 75.85832509559334,
+    "predicted_n": 42,
+    "predicted_ms": 997.624,
+    "predicted_per_token_ms": 24.33229268292683,
+    "predicted_per_second": 41.09764801167574,
+    "draft_n": 38,
+    "draft_n_accepted": 22
+  }
+}
