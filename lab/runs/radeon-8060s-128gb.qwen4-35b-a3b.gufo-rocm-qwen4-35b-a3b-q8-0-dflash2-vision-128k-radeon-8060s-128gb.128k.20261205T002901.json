@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "gufo-rocm-qwen4-35b-a3b-q8-0-dflash2-vision-128k-radeon-8060s-128gb@b297ac70e68e",
+  "set": {},
+  "card": "radeon-8060s-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon 8060S (owner: nomarchy-strix, Ryzen AI MAX+ 395 128GB, ROCm 10.2 gfx1151)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "AMD Radeon 8060S (owner: nomarchy-strix, Ryzen AI MAX+ 395 128GB, ROCm 10.2 gfx1151)",
+  "launch_sha256": "abee823ef5b06ef4d091009da9a6f0fccdba7b8be452f0005987e98b8a43c6cb",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 48.7,
+  "prefill": 2223,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative",
+   "dflash2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. In additive light it's red, green, blue; in printing it's cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_b49sm8d9d989jy859b5w",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `dbb0fab6`",
+   "code": "dbb0fab6",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 93
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 47.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1461,
+   "tokens_total": 1488,
+   "seconds_total": 30.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2223,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
