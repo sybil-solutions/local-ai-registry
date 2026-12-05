@@ -43,25 +43,35 @@ export default function Docs() {
       </section>
 
       <section><span className="label">The six checks</span>
-        <table className="t"><tbody>
-          <tr><td>load</td><td className="dim">The server lists the model within an hour</td></tr>
-          <tr><td>chat</td><td className="dim">A plain question gets an answer that ends on its own</td></tr>
-          <tr><td>reasoning</td><td className="dim">The thinking comes back separately, and 17 × 23 is answered 391</td></tr>
-          <tr><td>tools</td><td className="dim">A weather tool is called with the right city, and its result is used in the reply</td></tr>
-          <tr><td>context</td><td className="dim">A code planted in a prompt filling 85% of the window is recalled</td></tr>
-          <tr><td>speed</td><td className="dim">Decode over the first 30 seconds of an answer is at least 15 tok/s. No answer is ever cut short.</td></tr>
-        </tbody></table>
+        <div className="table-wrap">
+          <table className="t">
+            <thead><tr><th>Gate</th><th>Requirement</th></tr></thead>
+            <tbody>
+              <tr><td className="key">load</td><td className="dim">The server lists the model within an hour</td></tr>
+              <tr><td className="key">chat</td><td className="dim">A plain question gets an answer that ends on its own</td></tr>
+              <tr><td className="key">reasoning</td><td className="dim">The thinking comes back separately, and 17 × 23 is answered 391</td></tr>
+              <tr><td className="key">tools</td><td className="dim">A weather tool is called with the right city, and its result is used in the reply</td></tr>
+              <tr><td className="key">context</td><td className="dim">A code planted in a prompt filling 85% of the window is recalled</td></tr>
+              <tr><td className="key">speed</td><td className="dim">Decode over the first 30 seconds of an answer is at least 15 tok/s. No answer is ever cut short.</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section><span className="label">The repository</span><pre className="code tree">{TREE}</pre></section>
 
       <section id="api"><span className="label">API</span>
-        <table className="t"><tbody>
-          <tr><td><code>GET /api/v2/catalog.json</code></td><td className="dim">Everything: every GPU, its picks, every recipe with its rendered launch</td></tr>
-          <tr><td><code>GET /api/v2/gpus/&lt;gpu&gt;.json</code></td><td className="dim">One GPU and its top recipes, launches included</td></tr>
-          <tr><td><code>GET /api/v2/pick?gpu=RTX%203090&amp;vram=24</code></td><td className="dim">The recommended recipe for the GPU a program detected</td></tr>
-        </tbody></table>
-        <pre className="code" style={{ marginTop: 14 }}>{`curl -s "${SITE}/api/v2/pick?gpu=RTX%204090&vram=24" | jq .recipe.launch.image`}</pre>
+        <div className="table-wrap">
+          <table className="t">
+            <thead><tr><th>Endpoint</th><th>Returns</th></tr></thead>
+            <tbody>
+              <tr><td className="key"><code>GET /api/v2/catalog.json</code></td><td className="dim">Everything: every GPU, its picks, every recipe with its rendered launch</td></tr>
+              <tr><td className="key"><code>GET /api/v2/gpus/&lt;gpu&gt;.json</code></td><td className="dim">One GPU and its top recipes, launches included</td></tr>
+              <tr><td className="key"><code>GET /api/v2/pick?gpu=RTX%203090&amp;vram=24</code></td><td className="dim">The recommended recipe for the GPU a program detected</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre className="code" style={{ marginTop: 18 }}>{`curl -s "${SITE}/api/v2/pick?gpu=RTX%204090&vram=24" | jq .recipe.launch.image`}</pre>
       </section>
 
       <section id="sdk"><span className="label">SDK</span>
