@@ -1,0 +1,45 @@
+{
+  "id": "tensorfold-inkling-2-mini-exl3-dflash2-256k",
+  "kind": "host",
+  "engine": "tensorfold",
+  "about": "Inkling-2-Mini (grant-ai V2 2.67 bpw EXL3 + EXL3-K4 emb + NVFP4-4/6 vision + bundled NVFP4-4/6 DFlash2 r4, 256K) on upstream TensorFold main Metal (@f38491ee), one request at a time",
+  "command": [
+    "runtimes/tensorfold-main/zig-out/native/bin/tensorfold-native",
+    "serve",
+    "models/round13/Inkling-2-Mini-EXL3-d3319e99",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18094",
+    "--name",
+    "Inkling-2-Mini-EXL3",
+    "--context",
+    "262144",
+    "--parallel",
+    "1",
+    "--prompt-cache-gib",
+    "0",
+    "--no-update-check"
+  ],
+  "install": "git clone -b main https://github.com/ashhart/TensorFold.git TensorFold && cd TensorFold && git checkout f38491ee6bc12b856d409917e5fc4a8b2ca1f3a0 && zig build native -Doptimize=ReleaseFast",
+  "pip": [],
+  "env": {
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 18094,
+  "weights": [
+    {
+      "repo": "grant-ai/Inkling-2-Mini-EXL3",
+      "revision": "d3319e990944b0d5dd6478cd6b1d14ce1907a412",
+      "at": "models/round13/Inkling-2-Mini-EXL3-d3319e99",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "variant": "exl3-dflash2",
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD."
+}
