@@ -49,20 +49,33 @@ export default function Landing() {
     <div className={s.page}>
       <SiteNav />
 
-      <section className={s.hero}>
-        <h1>{copy.sHead}</h1>
-        {copy.sSub && <p>{copy.sSub}</p>}
-        <div className={s.cmd}>
-          <span className={s.prompt}>$</span>
-          <code title={INSTALL}>{copy.sCmd}</code>
-          <Copy text={INSTALL} event="install_copied" props={{ from: "landing" }} />
-        </div>
-        <div className={s.heroGet}><Link href="/download/" className={`${s.btn} ${s.dl}`}>{copy.sGet}</Link></div>
-      </section>
+      <div className={s.heroWrap}>
+        <svg aria-hidden="true" viewBox="0 0 800 800" className={s.rings} fill="none">
+          <circle cx="400" cy="400" r="392" stroke="currentColor" strokeWidth="0.8" opacity="0.35" />
+          <circle cx="400" cy="400" r="340" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 7" opacity="0.44" />
+          <circle cx="400" cy="400" r="286" stroke="currentColor" strokeWidth="0.8" opacity="0.53" />
+          <circle cx="400" cy="400" r="230" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 7" opacity="0.62" />
+          <circle cx="400" cy="400" r="172" stroke="currentColor" strokeWidth="0.8" opacity="0.71" />
+          <circle cx="400" cy="400" r="112" stroke="currentColor" strokeWidth="0.8" strokeDasharray="2 7" opacity="0.8" />
+          <circle cx="400" cy="400" r="52" stroke="currentColor" strokeWidth="1.4" opacity="0.89" />
+          <circle cx="400" cy="400" r="7" fill="currentColor" />
+        </svg>
+        <section className={s.hero}>
+          <p className={s.eyebrow}>Local AI Registry · Sybil Solutions</p>
+          <h1>{copy.sHead}</h1>
+          {copy.sSub && <p className={s.sub}>{copy.sSub}</p>}
+          <div className={s.cmd}>
+            <span className={s.prompt}>$</span>
+            <code title={INSTALL}>{copy.sCmd}</code>
+            <Copy text={INSTALL} event="install_copied" props={{ from: "landing" }} />
+          </div>
+          <div className={s.heroGet}><Link href="/download/" className={`${s.btn} ${s.dl}`}>{copy.sGet}</Link></div>
+        </section>
 
-      <div className={s.art}>
-        <img src="/landing/hands.svg" alt="Two hands drawn in dots, reaching for each other" />
-        {copy.credit && <span className={s.credit}>{copy.credit}</span>}
+        <div className={s.art}>
+          <img src="/landing/hands.svg" alt="Two hands drawn in dots, reaching for each other" />
+          {copy.credit && <span className={s.credit}>{copy.credit}</span>}
+        </div>
       </div>
 
       <section id="what" className={s.section}>
