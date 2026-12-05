@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "0xSero/Qwen4-35B-A3B-EXL3-MCG3@893b386483abe42e0e8533c3b0456567daf99c0a",
+  "engine": "strata-qwen4-35b-a3b-exl3-3bpw-488k-rtx-3090-24gb-usb@9f7b06125396",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "GeForce RTX 3090 (Chestnut USB dock, Mac mini M4)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "GeForce RTX 3090 (Chestnut USB dock, Mac mini M4)",
+  "launch_sha256": "7c6d2b9dcab50275ca8435d7341c1ec6fae2da7bc2f56806dac94e874c230886",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 64.7,
+  "prefill": 1617,
+  "served": "qwen4-35b-a3b-exl3-mcg-k3-q4lite"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(For light/screens, the primaries are red, green, blue; for printing, cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_251e73b708884714abe6ff30",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `feb84597`\n\nLooks like a cloudy day in Paris! Let me know if you'd like the weather anywhere else.",
+   "code": "feb84597",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 111
+  },
+  "context": {
+   "prompt_tokens": 416471,
+   "seconds": 257.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 26.0,
+   "tokens_in_window": 1682,
+   "tokens_total": 1682,
+   "seconds_total": 27.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1617,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "455449acccda11d112f7813156b3857a2c918dc1e2fb0ce28fe532baef43b4aa"
+}
