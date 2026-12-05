@@ -15,10 +15,10 @@
   "at": "2026-12-05",
   "on": "owner",
   "gpu": "AMD Radeon RX 7900 XTX",
-  "launch_sha256": "e85f2362696d9c6440ee959d870a4d68ab16762e60825c76baff18609a4039db",
+  "launch_sha256": "96e9b251f4a6badb6c8107f78ca1a1a60ea47ed119e72bad140a68dec54be038",
   "gates": "load chat reasoning tools context speed",
-  "tps": 93.0,
-  "prefill": 3768,
+  "tps": 90.2,
+  "prefill": 3782,
   "served": "Qwen4-35B-A3B-exl3-3.65bpw"
  },
  "evidence": {
@@ -32,17 +32,17 @@
   },
   "spec": null,
   "chat": {
-   "content": "Red, yellow, blue\n\n(These are the traditional primary colors used in art/painting. Note that light uses red, green, blue, and printing uses cyan, magenta, yellow.)",
+   "content": "Red, yellow, blue\n\n(In light rather than pigment, the primaries are red, green, blue.)",
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 114,
+   "thinking_chars": 122,
    "content": "130"
   },
   "tools": {
    "call": [
     {
-     "id": "call_1930a8ef482d4126bb4ef1a0",
+     "id": "call_55aee07c45064824813c7b52",
      "function": {
       "name": "get_weather",
       "arguments": "{\"city\": \"Paris\"}"
@@ -51,27 +51,27 @@
      "index": 0
     }
    ],
-   "reply": "ht now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `a325ea63`\n\nHere's the raw tool response, as requested:\n\n```\n{\"city\": \"Paris\", \"temp_c\": 17, \"sky\": \"overcast\", \"code\": \"a325ea63\"}\n```",
-   "code": "a325ea63",
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `f5817e26`",
+   "code": "f5817e26",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 105
+   "thinking_chars": 80
   },
   "context": {
    "prompt_tokens": 106264,
-   "seconds": 28.2,
+   "seconds": 28.1,
    "content": "58213"
   },
   "speed": {
-   "window_s": 19.7,
-   "tokens_in_window": 1832,
-   "tokens_total": 1832,
-   "seconds_total": 19.8,
+   "window_s": 21.7,
+   "tokens_in_window": 1958,
+   "tokens_total": 1958,
+   "seconds_total": 21.8,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 3768,
+   "value": 3782,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },

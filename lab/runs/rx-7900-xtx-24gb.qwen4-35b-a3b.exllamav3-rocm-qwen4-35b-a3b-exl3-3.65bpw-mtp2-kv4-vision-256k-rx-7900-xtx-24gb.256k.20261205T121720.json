@@ -15,10 +15,10 @@
   "at": "2026-12-05",
   "on": "owner",
   "gpu": "AMD Radeon RX 7900 XTX",
-  "launch_sha256": "8b551a9979a0b9743ab191d893e049509810b5a284334e80a881084a1b657295",
+  "launch_sha256": "317c8bf7165692812a9a30492fb6413a8c868c5224c1d27cf2bdf37bb7c6f9ef",
   "gates": "load chat reasoning tools context speed",
-  "tps": 90.3,
-  "prefill": 3702,
+  "tps": 92.6,
+  "prefill": 3708,
   "served": "Qwen4-35B-A3B-exl3-3.65bpw"
  },
  "evidence": {
@@ -32,17 +32,17 @@
   },
   "spec": null,
   "chat": {
-   "content": "Red, yellow, blue\n\n(These are the traditional art/pigment primaries. In light-based systems the primaries are red, green, blue; in printing they're cyan, magenta, yellow.)",
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. If you meant light/additive primaries, they'd be: red, green, blue.)",
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 156,
+   "thinking_chars": 114,
    "content": "130"
   },
   "tools": {
    "call": [
     {
-     "id": "call_f5fd47aa174e45cf967837b9",
+     "id": "call_9143853fc92949ce8b96891e",
      "function": {
       "name": "get_weather",
       "arguments": "{\"city\": \"Paris\"}"
@@ -51,27 +51,27 @@
      "index": 0
     }
    ],
-   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** 092a81bd",
-   "code": "092a81bd",
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `58d51225`",
+   "code": "58d51225",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 150
+   "thinking_chars": 205
   },
   "context": {
    "prompt_tokens": 213582,
-   "seconds": 57.7,
+   "seconds": 57.6,
    "content": "58213"
   },
   "speed": {
-   "window_s": 18.1,
-   "tokens_in_window": 1631,
-   "tokens_total": 1631,
-   "seconds_total": 18.2,
+   "window_s": 17.1,
+   "tokens_in_window": 1581,
+   "tokens_total": 1581,
+   "seconds_total": 17.2,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 3702,
+   "value": 3708,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },

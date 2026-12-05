@@ -1,0 +1,19 @@
+prefill 8192: 3571.8 tok/s
+prefill 8192: 3574.0 tok/s
+prefill 8192: 3577.1 tok/s
+prefill 16384: 3611.4 tok/s
+prefill 16384: 3647.5 tok/s
+prefill 16384: 3639.2 tok/s
+prefill 32768: 3775.0 tok/s
+prefill 32768: 3767.6 tok/s
+prefill 32768: 3395.2 tok/s
+prefill 65536: 3817.1 tok/s
+prefill 65536: 3788.1 tok/s
+prefill 65536: 3780.4 tok/s
+decode C1: aggregate 104.94 tok/s, per-stream 104.90
+decode C2: aggregate 107.34 tok/s, per-stream 107.12
+decode C3: aggregate 106.44 tok/s, per-stream 106.19
+decode C4: aggregate 105.06 tok/s, per-stream 104.98
+decode C1@32k: 105.06 tok/s
+SWEEP DONE $WORK/evidence/256k/sweep.json
+sweep rc 0
