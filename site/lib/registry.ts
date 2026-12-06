@@ -17,8 +17,10 @@ export type Launch = {
 export type Recipe = { key: string; slug: string; model: string; weights: string; engine: string; profile: string; card: string; proof: Proof[]; launch: Launch };
 export type Model = { family: string; name: string; released: string; reasoning: boolean; vision: boolean; about?: string; good_for?: string; logo?: string; hf?: string };
 /** One way to run a card: one card, several in one machine, or several machines. Picks and more are recipe keys. */
-export type Setup = { cards: number; machines: number; label: string; vram_gb: number; picks: string[]; more: string[] };
-export type Card = { id: string; name: string; vendor: string; backend: string; vram_gb: number; bandwidth_gb_s: number | null; picks: string[]; more?: string[]; setups: Setup[] };
+/** One model on a setup, as lab/catalog.py ranked it: its default recipe, the fastest measured, the longest context, and every recipe best first. */
+export type ModelPick = { model: string; default: string; fastest: string | null; longest: string; recipes: string[] };
+export type Setup = { cards: number; machines: number; label: string; vram_gb: number; picks: string[]; more: string[]; models: ModelPick[] };
+export type Card = { id: string; name: string; vendor: string; backend: string; vram_gb: number; bandwidth_gb_s: number | null; picks: string[]; more?: string[]; models?: ModelPick[]; setups: Setup[] };
 
 type Raw = { models: Record<string, Model>; builds: Record<string, { format: string; size_gb: number }>; cards: Record<string, Omit<Card, "id">>; recipes: Record<string, Omit<Recipe, "key" | "slug">> };
 const raw = catalog as unknown as Raw;
@@ -105,16 +107,14 @@ export function format(r: Recipe) {
   return "";
 }
 
-/** Why a pick is in the top three on its card: the first is recommended, the others say what they are best at. */
-export function role(r: Recipe, all: Recipe[]) {
-  if (all[0]?.key === r.key) return "Recommended";
-  const fastest = [...all].sort((a, b) => (b.proof[0].tps ?? 0) - (a.proof[0].tps ?? 0))[0];
-  if (fastest.key === r.key) return "Fastest";
-  const longest = [...all].sort((a, b) => b.launch.ctx - a.launch.ctx)[0];
-  if (longest.key === r.key && longest.launch.ctx > all[0].launch.ctx) return "Longest context";
-  if (model(r).family !== model(all[0]).family) return "Another family";
-  return "Alternative";
-}
+/** Where the catalog put a recipe: its model's place among the models of its setup (0 is the recommended one), its
+ *  own place among that model's recipes there (0 is the default), and what it is best at. The order is decided once,
+ *  in lab/catalog.py; the site only reads it. */
+export type Place = { model: number; recipe: number; isDefault: boolean; isFastest: boolean; isLongest: boolean; alone: boolean };
+const places = new Map<string, Place>();
+for (const c of cards) for (const setup of c.setups) setup.models.forEach((m, i) => m.recipes.forEach((key, j) =>
+  places.set(key, { model: i, recipe: j, isDefault: key === m.default, isFastest: key === m.fastest, isLongest: key === m.longest, alone: m.recipes.length === 1 })));
+export const place = (r: Recipe): Place => places.get(r.key) ?? { model: 9999, recipe: 9999, isDefault: false, isFastest: false, isLongest: false, alone: true };
 
 /** The exact steps to run a recipe by hand: the SDK's, so the site and every client say the same thing. */
 export const steps = (r: Recipe) => sdkSteps(r);

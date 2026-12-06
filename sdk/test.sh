@@ -143,6 +143,27 @@ for (const [id, c] of Object.entries(cat.cards)) {
   if (!c.picks?.length && (await pick({ gpu: c.name, vram: c.vram_gb }, cat)) !== null) throw new Error(`JS pick returned non-null for ${id}`);
 }
 """], check=True)
+# With a model, both SDKs give that model's default on the card (the first of its recipes there), every recipe of it
+# with all, and nothing for a model the card does not have.
+for card_id, c in cat["cards"].items():
+    for m in c.get("models") or []:
+        assert L.pick(c["name"], c["vram_gb"], cat=cat, model=m["model"])["key"] == m["default"] == m["recipes"][0], (card_id, m["model"])
+        assert [r["key"] for r in L.pick(c["name"], c["vram_gb"], all=True, cat=cat, model=m["model"])] == m["recipes"], (card_id, m["model"])
+    assert L.pick(c["name"], c["vram_gb"], cat=cat, model="no-such-model") is None, card_id
+    assert [m["default"] for m in (c.get("models") or [])[:3]] == c["picks"], card_id
+subprocess.run(["node", "--input-type=module", "-e", """
+import { readFileSync } from "node:fs"; import { pick } from "./sdk/js/index.js";
+const cat = JSON.parse(readFileSync("dist/catalog.json", "utf8"));
+for (const [id, c] of Object.entries(cat.cards)) {
+  for (const m of c.models ?? []) {
+    const one = await pick({ gpu: c.name, vram: c.vram_gb, model: m.model }, cat);
+    if (one?.key !== m.default) throw new Error(`JS pick(model) is not the default: ${id} ${m.model}`);
+    const every = await pick({ gpu: c.name, vram: c.vram_gb, model: m.model, all: true }, cat);
+    if (every.map((r) => r.key).join() !== m.recipes.join()) throw new Error(`JS pick(model, all) differs: ${id} ${m.model}`);
+  }
+  if ((await pick({ gpu: c.name, vram: c.vram_gb, model: "no-such-model" }, cat)) !== null) throw new Error(`JS pick(unknown model) is not null: ${id}`);
+}
+"""], check=True)
 # Python catalog() sends a User-Agent header so proxies/CDNs that reject Python-urllib do not return 403.
 import io, unittest.mock
 seen_req = []

@@ -7,6 +7,7 @@ Two tiny clients for the registry, one file each, no dependencies. Both fetch `h
 ```js
 import { pick, command } from "@sybilsolutions/local-ai";
 const r = await pick({ gpu: "NVIDIA GeForce RTX 4090", vram: 24 });   // or { all: true } for the top three
+const q = await pick({ gpu: "NVIDIA GeForce RTX 4090", vram: 24, model: "qwen3.8-27b" });   // one model's default on that card
 console.log(command(r));
 ```
 
@@ -17,12 +18,12 @@ from local_ai_registry import pick, command
 print(command(pick("NVIDIA GeForce RTX 4090", vram=24)))
 ```
 
-or straight from a shell: `python3 sdk/python/local_ai_registry.py "RTX 4090" 24`.
+or straight from a shell: `python3 sdk/python/local_ai_registry.py "RTX 4090" 24` (add a model id, `qwen3.8-27b`, for that model's default).
 
 | Function | Returns |
 |---|---|
-| `catalog()` | The whole catalog: cards with their picks, recipes with rendered launches, models |
+| `catalog()` | The whole catalog: cards with their picks and their models (each with its default recipe), recipes with rendered launches, models |
 | `detect(catalog, gpu, vram)` | The card id for a GPU name as nvidia-smi, amd-smi or lspci prints it |
-| `pick(gpu, vram, all)` | The recommended recipe, or the card's top three |
+| `pick(gpu, vram, all, model)` | The recommended recipe, or the card's top three. With `model`, that model's default on the card, or every recipe of it there, best first |
 | `steps(recipe)` | Download the weights, write the config, start the container: title and code each |
 | `command(recipe)` | The same steps as one shell script |

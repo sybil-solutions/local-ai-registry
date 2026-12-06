@@ -51,13 +51,17 @@ def detect(cat, gpu, vram=None):
     return hits[0][0] if hits else None
 
 
-def pick(gpu, vram=None, all=False, cat=None):
-    """The recommended recipe for a GPU (or None); all=True returns the card's top three."""
+def pick(gpu, vram=None, all=False, cat=None, model=None):
+    """The recommended recipe for a GPU (or None); all=True returns the card's top three. With `model` (an id in the
+    catalog's models) it is that model's default on the card, or None; with all=True every recipe of the model
+    there, best first."""
     cat = cat or catalog()
     i = detect(cat, gpu, vram)
     if not i:
         return [] if all else None
-    rs = [{"key": k, **cat["recipes"][k]} for k in cat["cards"][i]["picks"]]
+    c = cat["cards"][i]
+    keys = c["picks"] if model is None else next((m["recipes"] for m in c.get("models") or [] if m["model"] == model), [])
+    rs = [{"key": k, **cat["recipes"][k]} for k in keys]
     return rs if all else (rs[0] if rs else None)
 
 
@@ -187,5 +191,5 @@ def command(r):
 
 
 if __name__ == "__main__":
-    r = pick(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else None)
+    r = pick(sys.argv[1], float(sys.argv[2]) if len(sys.argv) > 2 else None, model=sys.argv[3] if len(sys.argv) > 3 else None)
     print(command(r) if r else f"no tested recipe for {sys.argv[1]!r} yet: https://local.sybilsolutions.ai")

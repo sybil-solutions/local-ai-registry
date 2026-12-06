@@ -12,7 +12,7 @@ const TREE = `registry/                     the source of truth, tiny
                                     one recipe (~400 bytes): weights, engine, settings, proof
   models.json                       each model: family, release date, what it is for
 lab/            make recipes: lab.py (try, convert, render, check), catalog.py
-dist/           catalog.json: everything above, rendered, 3 picks per GPU
+dist/           catalog.json: everything above, rendered: each GPU's models best first, each with its default, and 3 picks
 site/           this website and its API
 sdk/            js/ and python/: pick a recipe for a GPU, print the command
 app/            local-ai: run a recipe on any Linux
@@ -65,9 +65,10 @@ export default function Docs() {
           <table className="t">
             <thead><tr><th>Endpoint</th><th>Returns</th></tr></thead>
             <tbody>
-              <tr><td className="key"><code>GET /api/v2/catalog.json</code></td><td className="dim">Everything: every GPU, its picks, every recipe with its rendered launch</td></tr>
-              <tr><td className="key"><code>GET /api/v2/gpus/&lt;gpu&gt;.json</code></td><td className="dim">One GPU and its top recipes, launches included</td></tr>
+              <tr><td className="key"><code>GET /api/v2/catalog.json</code></td><td className="dim">Everything: every GPU, its picks, its models with each one&apos;s default recipe, every recipe with its rendered launch</td></tr>
+              <tr><td className="key"><code>GET /api/v2/gpus/&lt;gpu&gt;.json</code></td><td className="dim">One GPU, its top recipes and each model&apos;s default recipe, launches included</td></tr>
               <tr><td className="key"><code>GET /api/v2/pick?gpu=RTX%203090&amp;vram=24</code></td><td className="dim">The recommended recipe for the GPU a program detected</td></tr>
+              <tr><td className="key"><code>GET /api/v2/pick?gpu=RTX%203090&amp;vram=24&amp;model=qwen3.8-27b</code></td><td className="dim">That model&apos;s default recipe on the GPU</td></tr>
             </tbody>
           </table>
         </div>

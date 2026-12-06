@@ -1,12 +1,12 @@
 # Getting more data
 
-A recipe is only as good as the run behind it. There are three ways a recipe gets here, from strongest to weakest proof, and one rule: **no GGUF**. New recipes use EXL3 (ExLlamaV3, or SGLang with EXL3 kernels), or NVFP4, FP8 and AWQ on vLLM or SGLang.
+A recipe is only as good as the run behind it. There are three ways a recipe gets here, from strongest to weakest proof, and one preference: **GGUF only where nothing else runs**. Where a card can run them, new recipes use EXL3 (ExLlamaV3, or SGLang with EXL3 kernels), or NVFP4, FP8 and AWQ on vLLM or SGLang.
 
 ## GGUF
 
-- **NVIDIA and Intel: none in production.** Every NVIDIA card runs EXL3 (TabbyAPI or SGLang-EXL3) or NVFP4/FP8 (vLLM, SGLang), and the Arc Pro B70 runs EXL3 through vLLM on XPU. The GGUF recipes they had are kept in `data/archive/gguf-recipes/`.
-- **AMD: GGUF only until a ROCm run passes.** Nobody rents Radeon cards (neither Vast nor RunPod lists any), so these need an owner: vLLM or SGLang on ROCm with FP8/AWQ weights, through `lab.py try --on endpoint`. The MI300X is the one AMD card RunPod rents.
-- **Ranking:** a GGUF recipe never outranks another recipe on the same card (`catalog.py`).
+- **Every vendor has some.** llama.cpp recipes that pass the six gates are in production on NVIDIA, Intel, AMD and Apple cards. The GGUF recipes the registry held before the lab are kept in `data/archive/gguf-recipes/`.
+- **AMD: mostly GGUF until a ROCm run passes.** Nobody rents Radeon cards (neither Vast nor RunPod lists any), so these need an owner: vLLM or SGLang on ROCm with FP8/AWQ weights, through `lab.py try --on endpoint`. The MI300X is the one AMD card RunPod rents.
+- **Ranking:** among models with the same proof, one that has another format on the card comes before one with GGUF alone (`catalog.py`, the order of models). Within one model the format does not decide: its default is the fastest tested recipe any machine with the card can run ([design.md](design.md), "What gets picked").
 
 ## Where the cards are
 

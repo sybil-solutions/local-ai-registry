@@ -10,7 +10,7 @@ The registry answers one question for a program: on this GPU, which model should
 | `engines/<profile>.json` | An engine template (`tabbyapi-exl3`, `vllm`, `sglang`, `sglang-exl3`): pinned image, entrypoint, arguments, environment, port, config file, and `defaults` a recipe can change | Hand, reviewed |
 | `launches/<name>.json` | A launch frozen exactly as it was validated before the lab, or as its publisher runs it; one recipe points at it until a lab run replaces it | `lab/import_data.py`, `lab/import_reported.py` |
 | `recipes/<vendor>/<card>/<model>.<engine>.<ctx>k[.<n>x].json` | A recipe: weights at a commit, a profile pinned to its image digest, settings that differ from the profile's defaults, the card, and the proof | `lab/lab.py` only |
-| `dist/catalog.json`, `plugin/v2/recipes.json` | Everything above, rendered, with at most 3 picks per card setup | `make` |
+| `dist/catalog.json`, `plugin/v2/recipes.json`, `plugin/v3/recipes.json` | Everything above, rendered: each card setup's models best first, each with its default recipe, and at most 3 picks | `make` |
 
 `lab/models.json` names each model (family, release date) and each build's size and format.
 
@@ -25,7 +25,7 @@ The registry answers one question for a program: on this GPU, which model should
 | reasoning | The thinking comes back separately and a two-step train question is answered 130 |
 | tools | A weather tool is called with the right city, and its result is used in the reply |
 | context | A code planted in a prompt filling ~85% of the window is recalled |
-| speed | Decode over the first 30 seconds of an answer is at least 15 tok/s |
+| speed | Decode over the first 30 seconds of an answer is at least 15 tok/s (the median of three answers) |
 
 No answer is ever capped; each runs to its natural end. The full evidence of every run goes to `lab/runs/` and then to `lab-runs/` in the data repo; the recipe keeps a hash of it.
 
@@ -40,7 +40,31 @@ A new proof from another host on the same recipe confirms it.
 
 ## What gets picked
 
-For each card, `catalog.py` keeps at most three recipes, one per model, ranked by: lab proof over legacy over reported, then family order (Qwen, Gemma, DeepSeek, GLM, Step, Kimi, MiniMax), newest model, and decode speed. A model older than 240 days is dropped. The first pick is the recommended one. Every other recipe for the card is listed after the picks (`more`), best first. This happens once per setup (`setups`: cards per machine × machines, smallest first); the card's own `picks` and `more` are its one-card setup, so a one-card client never gets a recipe that needs several. See [data.md](data.md) for where recipes come from.
+`catalog.py` keeps every recipe that is not withdrawn; none is left out for its model's age. For each setup of a card (`setups`: cards per machine × machines, smallest first) it orders them by two rules, and reads no clock, so one repository always builds one catalog.
+
+**The default of a model.** The recipes of one model on one setup, best first (`models[].recipes`); the first is its `default`:
+
+1. an owner decision that names the recipe (`registry/prefer.json` `recipe`), once it is lab-proven;
+2. proof: passed the six gates (on the card or its sibling), then the older acceptance (`legacy`), then `reported`;
+3. runs on any machine with the card, before one that also `needs` host RAM, disk or NVMe;
+4. a measured decode speed before none;
+5. the winner of a head-to-head on the card (`prefer.json` `engine`, `lab/compare.py`) before the loser; until a head-to-head, a lab-template SGLang-EXL3 recipe stays below the ExLlamaV3 one;
+6. a context of at least 64,000 tokens before a smaller one;
+7. decode speed, fastest first.
+
+Beside the default each model names its `fastest` recipe (the highest decode speed the lab measured, or a claimed one where the lab measured none) and its `longest` context.
+
+**The order of models.** The models of a setup, best first (`models`), each placed by its best recipe:
+
+1. an owner decision, then proof, as above;
+2. GGUF only where nothing else runs: a model with another format on the setup before one with GGUF alone;
+3. runs on any machine with the card;
+4. a current model before one of an older generation: one released more than `max_age_days` (240) before the newest model in `registry/models.json`. It is ranked later, never removed;
+5. family order in `registry/models.json`, then the newest model, then the default's decode speed.
+
+The first three models' defaults are the setup's `picks`; the first is the recommended recipe. Every other recipe follows in `more`, model by model. The card's own `picks`, `more` and `models` are its one-card setup, so a one-card client never gets a recipe that needs several. The site, the SDKs, the pick API and the plugin export all read this order; none ranks recipes itself. See [data.md](data.md) for where recipes come from.
+
+The speed a proof carries is the median of three answers to one question (`lab.py` `SPEED_RUNS`), each measured over the first 30 seconds after its first token; the run's evidence keeps all three. Proofs written before that carry one answer's rate.
 
 ## Running a recipe
 
