@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "unsloth/Inkling-2-Mini-GGUF@ea0c79b2ecd73669e774c8519b79bfabfddbc027",
+  "engine": "llama.cpp-inkling-2-mini-ud-q2-k-xl-128k-rtx-3060-12gb@05b0827cc6df",
+  "set": {},
+  "card": "l4-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA L4"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-06",
+  "on": "owner",
+  "gpu": "NVIDIA L4",
+  "launch_sha256": "5f059a155a90fb939416fe3d2692bbaaa0c5e45c6cc36412ca2578ef71141a1f",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 46.2,
+  "prefill": 685,
+  "served": "inkling-2-mini-ud-q2-k-xl"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 230,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "HT6eaPo1islpdqU709snOmN2gpeMLuyC"
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. The code the tool returned is: 8162d7ac",
+   "code": "8162d7ac",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 479
+  },
+  "context": {
+   "prompt_tokens": 91888,
+   "seconds": 134.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1388,
+   "tokens_total": 1467,
+   "seconds_total": 32.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 685,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "a4e935205cbf3a19cd28033589e619b1f5544efe5ae62e6a936dfdc6a546e320"
+}
