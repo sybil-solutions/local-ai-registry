@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "glm-5.3-flash",
+  "weights": "peasantsmith/GLM-5.3-Flash-Maya-GGUF@6f6c6a8394c32f556c09bea0a06dce0b76a3dc37",
+  "engine": "maya-glm-5.3-flash-maya-xs-576k-rtx-3090-24gb@a3752bf23f29",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-06",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "launch_sha256": "19471684bf01d5f01dd2afed4deec44e1ac21969db20ab8f37b0a8a4b66b3063",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 30.7,
+  "prefill": 1216,
+  "served": "glm-5.3-flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue.",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 418,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_5ec24052fd924b78977e5351",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris right now is **17°C and overcast**. ☁️\n\nThe code from the tool is: **65cf95c3**",
+   "code": "65cf95c3",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 209
+  },
+  "context": {
+   "prompt_tokens": 419542,
+   "seconds": 344.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 923,
+   "tokens_total": 7310,
+   "seconds_total": 293.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1216,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "218386c9c500738ed653c96b6b17573c602e79c51399121c8f0843f59b7f91dd"
+}
