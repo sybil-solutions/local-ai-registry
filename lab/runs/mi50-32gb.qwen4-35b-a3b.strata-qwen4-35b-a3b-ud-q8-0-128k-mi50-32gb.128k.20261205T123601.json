@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "strata-qwen4-35b-a3b-ud-q8-0-128k-mi50-32gb@f846da5ef125",
+  "set": {},
+  "card": "mi50-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon Instinct MI50 32GB"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "AMD Radeon Instinct MI50 32GB",
+  "launch_sha256": "927ccaa3cf3257b5de0b80a2077bcbf243109ec907ec7e1e7ace2f0208d6ff38",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 65.9,
+  "prefill": 680,
+  "served": "qwen4-35b-a3b-ud-q8_0"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries; for light/screens the primaries are red, green, blue.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_8f7d28a262e8455d975730d3",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris right now: 17°C and overcast. 🌥️\n\nAnd as requested, here's the code the tool returned: `482e74fc`",
+   "code": "482e74fc",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 143
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 156.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 20.8,
+   "tokens_in_window": 1369,
+   "tokens_total": 1369,
+   "seconds_total": 21.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 680,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "170883e38ca1f53468ac632bb65ad4243ee7c023ed86914a025342ab86159502"
+}
