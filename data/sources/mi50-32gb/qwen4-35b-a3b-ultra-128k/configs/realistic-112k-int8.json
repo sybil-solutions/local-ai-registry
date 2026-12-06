@@ -1,0 +1,15 @@
+{
+ "name": "ultra-real-112k-int8-note50",
+ "harness": "Ultra/realistic_test.py 112000 0.5 (thinking off)",
+ "server_profile": "strata-qwen4-35b-a3b-ultra-128k-int8.json",
+ "max_ctx": 131072,
+ "kv": "int8",
+ "prompt_tokens_local": 112046,
+ "document": "36 real engine source files (q4lite + strata headers + cuda kernels), 60 KB cap each, cut at 112k tokens",
+ "needle": "API NOTE for STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS = ZX81-4711 at 50% depth",
+ "question": "names the setting; answer expected: 4711",
+ "base_url": "http://127.0.0.1:8082",
+ "model": "qwen4-35b-a3b-ultra",
+ "temperature": 0.0,
+ "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+}

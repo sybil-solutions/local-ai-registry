@@ -1,0 +1,40 @@
+[strata] 2026-12-05 12:09:44 engine started: <build-906>/strata --serve --pack <data>/packs/pack-Q8_0 --native <data>/Q8_0/trunk40.gguf --native-dense-gguf <data>/Q8_0/trunk40.gguf --ple-gguf <data>/Q8_0/shard2.gguf --expert-profile <data>/Q8_0/expert-profile-40x256.bin --expert-cache auto --prefill 2048 --max-context 131072 --kv int8 --spec 2 --vram-reserve-mib 512 --mtp <data>/mtp/rt --spec-min-p 0.5 --ple-row-cache 8388608
+strata generate: PCIe probe: 28.6 GB/s host->device (best of 28.6 28.3 28.5 28.5) -> pcie_frac 0.55 (default 0.55)
+strata generate: PLE direct read probe: 34263 rows/s (fine)
+strata mtp: draft layer loaded (native Q8_0/Q8_0), 2072 MiB of VRAM (experts 816, dense 580), files read in 5.04 s (277 MiB/s)
+strata generate: expert cache auto: 25.33 GiB free, 512 MiB reserved (+91 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 7868 slots
+strata generate: expert cache 7868 slots, 24.49 GiB of VRAM; policy is
+strata mtp: draft head over 40525 tokens (84.1 MiB)
+strata serve: after the expert cache was written 862 MiB were free; 244 MiB were taken since (priced: 91 MiB of draft head and buffers + 256 MiB for the rest), 153 MiB of it for the rest
+strata serve: window warm-up: ms per width 1:82 2:30 3:35 4:38 12:89, total 1200 ms
+strata serve: --lookup-max-t 12: MTP windows up to 2 tokens, window sizes 1,2,3,4,12
+strata serve: prompt 36 tokens = 0 reused + 36 read in 356 ms (101.2 tok/s), 11 generated in 232 ms (47.5 tok/s), drafts accepted 4 of 4, 1 checkpoints
+strata serve: decode expert cache hit rate: 83.1% (2646 hits / 3185 lookups); 335 more read by the GPU over PCIe or from another GPU (9.5% of all 3520 routed)
+strata serve: prompt 36 tokens = 0 reused + 36 read in 368 ms (97.7 tok/s), 18 generated in 279 ms (64.6 tok/s), drafts accepted 7 of 8, 1 checkpoints
+strata serve: decode expert cache hit rate: 89.4% (5285 hits / 5914 lookups); 166 more read by the GPU over PCIe or from another GPU (2.7% of all 6080 routed)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 92 ms (54.5 tok/s), 11 generated in 156 ms (70.5 tok/s), drafts accepted 4 of 5, 1 checkpoints
+strata serve: decode expert cache hit rate: 95.0% (3639 hits / 3829 lookups); 11 more read by the GPU over PCIe or from another GPU (0.3% of all 3840 routed)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 105 ms (47.8 tok/s), 18 generated in 221 ms (81.5 tok/s), drafts accepted 7 of 8, 1 checkpoints
+strata serve: decode expert cache hit rate: 97.2% (5904 hits / 6077 lookups); 3 more read by the GPU over PCIe or from another GPU (0.0% of all 6080 routed)
+strata serve: prompt 36 tokens = 0 reused + 36 read in 316 ms (113.8 tok/s), 23 generated in 318 ms (72.4 tok/s), drafts accepted 8 of 9, 1 checkpoints
+strata serve: decode expert cache hit rate: 94.6% (7238 hits / 7655 lookups); 25 more read by the GPU over PCIe or from another GPU (0.3% of all 7680 routed)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 111 ms (45.0 tok/s), 14 generated in 175 ms (79.9 tok/s), drafts accepted 5 of 5, 1 checkpoints
+strata serve: decode expert cache hit rate: 98.2% (4400 hits / 4479 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 4480 routed)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 98 ms (51.2 tok/s), 18 generated in 217 ms (83.0 tok/s), drafts accepted 7 of 8, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.1% (6023 hits / 6080 lookups)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 96 ms (51.8 tok/s), 22 generated in 310 ms (70.9 tok/s), drafts accepted 6 of 8, 1 checkpoints
+strata serve: decode expert cache hit rate: 97.4% (7478 hits / 7680 lookups)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 118 ms (42.5 tok/s), 11 generated in 136 ms (81.1 tok/s), drafts accepted 4 of 4, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.0% (3486 hits / 3520 lookups)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 109 ms (45.9 tok/s), 18 generated in 216 ms (83.2 tok/s), drafts accepted 7 of 8, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.1% (6028 hits / 6080 lookups)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 108 ms (46.1 tok/s), 23 generated in 291 ms (79.2 tok/s), drafts accepted 8 of 9, 1 checkpoints
+strata serve: decode expert cache hit rate: 98.4% (7559 hits / 7679 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 7680 routed)
+strata serve: prompt 36 tokens = 31 reused + 5 read in 96 ms (51.9 tok/s), 14 generated in 172 ms (81.4 tok/s), drafts accepted 5 of 5, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.0% (4433 hits / 4480 lookups)
+strata serve: prompt 29 tokens = 0 reused + 29 read in 213 ms (136.3 tok/s), 12 generated in 693 ms (17.3 tok/s), drafts accepted 5 of 6, 1 checkpoints
+strata serve: decode expert cache hit rate: 95.3% (3962 hits / 4159 lookups); 1 more read by the GPU over PCIe or from another GPU (0.0% of all 4160 routed)
+strata serve: prompt 30 tokens = 0 reused + 30 read in 224 ms (133.7 tok/s), 2 generated in 45 ms (44.5 tok/s), drafts accepted 0 of 1, 1 checkpoints
+strata serve: decode expert cache hit rate: 96.0% (922 hits / 960 lookups)
+strata serve: prompt 47 tokens = 0 reused + 47 read in 416 ms (112.9 tok/s), 4329 generated in 50164 ms (86.3 tok/s), drafts accepted 2126 of 2372, 1 checkpoints
+strata serve: decode expert cache hit rate: 98.3% (1438563 hits / 1463800 lookups); 200 more read by the GPU over PCIe or from another GPU (0.0% of all 1464000 routed)

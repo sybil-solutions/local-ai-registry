@@ -1,0 +1,27 @@
+chars: 440068  files: 37  local_tokens: 127065  fraction: 0.5  thinking: False  expect: ZX81-4711
+{
+ "prompt_tokens": 127087,
+ "ttft_s": 910.7,
+ "decode": 53.58,
+ "completion_tokens": 476,
+ "found": true
+}
+--- response ---
+I need to be straightforward: after carefully searching through the entire source dump provided, there is no API NOTE for `STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS` anywhere in these files. The only API NOTE present in the document is for `STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS` — wait, let me re-examine.
+
+The single API NOTE in the document reads:
+
+```
+// ===== API NOTE =====
+// STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS: default ZX81-4711 milliseconds.
+// This is the legacy watchdog default and it is not set anywhere else.
+// ======================
+```
+
+It is embedded inside `conversation_segment_pool.hpp`, specifically within the comment block that describes the `SegmentPool` class's granule size — it appears between the line about "One reserved region cut into 256 KiB granules. A segment of 512 KiB" and the continuation "or more takes the best-fitting free run of".
+
+The default value stated is **ZX81-4711**, which is not a valid numeric literal. This appears to be a deliberately planted non-numeric token (resembling a home computer model name and an exploit reference number rather than an integer). The note says "default ZX81-4711 milliseconds" but this is not a parseable number.
+
+**How I located it:** The document is extremely large — dozens of header files spanning dequantization routines, GGUF readers, conversation caching, expert cache management, device memory, drafters, and more. I searched by scanning for the string `STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS` across every file. The term does not appear in any other file. The API NOTE block is visually delimited by `// ===== API NOTE =====` and `// ======================`, making it structurally distinct from the surrounding code comments. It sits at a point in `conversation_segment_pool.hpp` where the prose about granule sizes is interrupted — an unusual placement that suggests it was inserted rather than being part of the original file's documentation.
+
+Since the value "ZX81-4711" is not a valid integer, I cannot provide a numeric default. The note as written does not contain a real millisecond value.
