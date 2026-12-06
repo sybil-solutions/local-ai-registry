@@ -1,0 +1,9 @@
+{
+  "name": "ultra-32k-int8-spec2-baseline",
+  "base_url": "http://127.0.0.1:8082",
+  "model": "qwen4-35b-a3b-ultra",
+  "concurrency": 1,
+  "prefill_lengths": [4096, 16384],
+  "temperature": 0.0,
+  "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+}

@@ -1,0 +1,45 @@
+{
+ "exe": "<data>/build-q4lite-906/strata",
+ "args": [
+  "--pack",
+  "<data>/packs/pack-Q8_0",
+  "--native",
+  "<data>/Q8_0/trunk40.gguf",
+  "--native-dense-gguf",
+  "<data>/Q8_0/trunk40.gguf",
+  "--ple-gguf",
+  "<data>/Q8_0/shard2.gguf",
+  "--expert-profile",
+  "<data>/Q8_0/expert-profile-40x256.bin",
+  "--expert-cache",
+  "auto",
+  "--prefill",
+  "2048",
+  "--max-context",
+  "131072",
+  "--kv",
+  "int8",
+  "--spec",
+  "2",
+  "--vram-reserve-mib",
+  "512",
+  "--mtp",
+  "<data>/mtp/rt",
+  "--spec-min-p",
+  "0.5"
+ ],
+ "cwd": "<data>",
+ "tokenizer": "<data>/packs/pack-Q8_0/tokenizer",
+ "model_name": "qwen4-35b-a3b-ud-q8_0",
+ "arch": "qwen4exp_q4_lite",
+ "backend": "hip",
+ "gpu": [
+  1
+ ],
+ "env": {
+  "LD_LIBRARY_PATH": "<rocm-gfx906>/lib:<rocm-gfx906>/lib/rocblas/library",
+  "ROCBLAS_TENSILE_LIBPATH": "<rocm-gfx906>/lib/rocblas/library"
+ },
+ "log": "<data>/logs/strata-qwen4-q8-mtp2-128k.log",
+ "port": 8082
+}

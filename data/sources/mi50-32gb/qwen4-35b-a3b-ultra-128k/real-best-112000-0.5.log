@@ -1,0 +1,21 @@
+chars: 389731  files: 36  local_tokens: 112069  fraction: 0.5  thinking: False  expect: ZX81-4711
+{
+ "prompt_tokens": 112091,
+ "ttft_s": 799.6,
+ "decode": 50.72,
+ "completion_tokens": 408,
+ "found": true
+}
+--- response ---
+ZX81-4711
+
+The API note for `STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS` is located inside the `conversation_file.hpp` header, specifically embedded within the comment block that documents the `session_file_write` function signature. In the provided source dump, it appears between the comment line describing the function's behavior ("...flushes it, re") and the continuation of that same comment ("// names it over `path`...").
+
+To locate this note within such a large document, I employed the following strategy:
+
+1.  **Keyword Search**: I searched for the exact string "STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS". Since environment variable names are unique identifiers, this provides an immediate hit location without needing to parse the entire file structure.
+2.  **Contextual Anchoring**: Once the keyword was found, I examined the surrounding lines to confirm it was indeed an "API NOTE" and not merely a mention in a changelog or unrelated comment. The note is explicitly delimited by `// ===== API NOTE ... =====` markers, making it visually distinct from standard documentation comments.
+3.  **Syntactic Validation**: I verified that the note was physically located inside a C++ comment block (lines starting with `//`) rather than being active code or a preprocessor directive. This confirmed it is metadata/documentation rather than functional logic.
+4.  **Value Extraction**: Within the identified note block, I read the line specifying the default value. The note states "default ZX81-4711 milliseconds," which directly answers the question. The unusual format of the value (alphanumeric rather than purely numeric) was noted as-is from the source, as the task requires reporting what the document says rather than interpreting or correcting it.
+
+This approach—targeted keyword search followed by contextual verification—is the most reliable method for finding specific configuration notes in large, multi-file source dumps where the target information may be embedded unexpectedly within unrelated code sections.

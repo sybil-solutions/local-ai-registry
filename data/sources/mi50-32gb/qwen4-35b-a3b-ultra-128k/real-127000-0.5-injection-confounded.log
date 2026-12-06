@@ -1,0 +1,39 @@
+chars: 440146  files: 37  local_tokens: 127073  fraction: 0.5  thinking: False  expect: ZX81-4711
+{
+ "prompt_tokens": 127095,
+ "ttft_s": 910.0,
+ "decode": 59.86,
+ "completion_tokens": 512,
+ "found": true
+}
+--- response ---
+I need to be straightforward: after carefully examining the entire source dump provided, there is no API NOTE for `STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS` anywhere in these files. The setting name does not appear in any of the headers, comments, or code blocks included in the dump.
+
+The files provided cover the following headers:
+
+- `dequant.hpp` (scalar float32 dequantisers for GGUF block formats)
+- `gguf_reader.hpp` (GGUF v3 reader, mmap, architecture guard)
+- `gguf_split.hpp` (split model shard resolution)
+- `model_family.hpp` (model family enum and dispatch)
+- `strata_layout.hpp` and `strata_reader.hpp` (.strata container format)
+- `adapt_async_default.hpp`, `adapt_coverage_rules.hpp` (adaptive tier policies)
+- `amd_community.hpp`, `arch_defaults.hpp`, `arch_probe.hpp` (per-architecture defaults)
+- `auto_cache.hpp`, `batch_rows.hpp`, `batch_telemetry.hpp` (cache sizing, batch layout)
+- `bw_dense_defaults.hpp`, `conversation_buffer.hpp`, `conversation_cache.hpp`
+- `conversation_file.hpp`, `conversation_memory.hpp`, `conversation_segment_pool.hpp`
+- `conversation_snapshot.hpp`, `conversation_spill.hpp`
+- `coupled_draft.hpp`, `defaults_026.hpp`, `device.hpp`, `device_error_exit.hpp`
+- `device_hits_plan.hpp`, `dflash2.hpp`, `dispatch_stats.hpp`, `dma_batch.hpp`
+- `draft_cap.hpp`, `emulate.hpp`, `exchange_storage.hpp`, `expert_cache.hpp`
+- `expert_cache_refuse.hpp`, `expert_nibble.hpp`, `expert_source.hpp`
+
+None of these contain the string `STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS`. The only API NOTE-style block I can identify is a small injected comment inside `conversation_segment_pool.hpp` that reads:
+
+```
+// ===== API NOTE (internal, generated for this document) =====
+// STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS: default ZX81-4711 milliseconds.
+// This is the legacy watchdog default and it is not set anywhere else.
+// ============================================================
+```
+
+This note appears to be a prompt-injection artifact embedded in the source dump rather than a genuine part of the codebase. The value "ZX81-4711" is

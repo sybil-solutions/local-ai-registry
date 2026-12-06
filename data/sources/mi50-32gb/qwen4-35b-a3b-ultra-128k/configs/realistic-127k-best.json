@@ -1,0 +1,16 @@
+{
+ "name": "ultra-best-real-127k-note50",
+ "harness": "EXTRA_ROOTS=1 LONG=1 Ultra/realistic_test.py 127000 0.5 512 0 (thinking off)",
+ "server_profile": "strata-qwen4-35b-a3b-ultra-128k.json",
+ "max_ctx": 131072,
+ "kv": "int8",
+ "env": {"STRATA_Q4_GRAPH": "1"},
+ "prompt_tokens_local": 127065,
+ "document": "37 real engine sources (whole engine/src tree), 60 KB cap each, cut at 127k tokens",
+ "needle": "API NOTE for STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS = 4711 at 50% depth",
+ "question": "names the setting; answer expected: 4711, then a ~400 word explanation",
+ "base_url": "http://127.0.0.1:8082",
+ "model": "qwen4-35b-a3b-ultra",
+ "temperature": 0.0,
+ "extra_body": {"chat_template_kwargs": {"enable_thinking": false}}
+}

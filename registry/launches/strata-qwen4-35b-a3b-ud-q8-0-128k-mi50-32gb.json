@@ -1,0 +1,58 @@
+{
+  "id": "strata-qwen4-35b-a3b-ud-q8-0-128k-mi50-32gb",
+  "kind": "host",
+  "engine": "strata",
+  "about": "Qwen4-35B-A3B (Unsloth Q8_0, 40-layer trunk view, native-expert pack, MTP drafter with an English/code draft vocabulary) on one 32 GB Instinct MI50 (gfx906, wave64, 140 W): a source-built Strata 0.2.27 q4_lite engine keeps ~8k of the 10,240 experts in VRAM and the rest in a pinned RAM arena, MTP speculative decoding at K=2 (88 % draft acceptance), int8 KV, 128K context, one slot.",
+  "command": [
+    "strata",
+    "serve",
+    "--profile",
+    "strata-qwen4-35b-a3b-ud-q8_0-128k.json",
+    "--port",
+    "8082"
+  ],
+  "install": "Build the engine for gfx906 from Strata 0.2.27 (commit f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0) with the gfx906 guards of issue #7787 (engine/src/inkling2/CMakeLists.txt and engine/src/core/peer_experts.cpp) and the two HIP name mappings in engine/include/strata/platform/hip_compat/strata_hip.h (cudaErrorInvalidValue, a __forceinline__ fallback; the same four changes issue #7788's reporter lists), and with the q4_lite fp8 K/V path left out (-DSTRATA_NO_KV_FP8=ON; issue #8089 measures it at ~25 % decode on gfx1100 and it is neutral on gfx906). cmake -S engine -B build-906 -G Ninja -DCMAKE_BUILD_TYPE=Release -DSTRATA_HIP_GFX906=ON -DCMAKE_HIP_ARCHITECTURES=gfx906 -DSTRATA_GEOMETRY=q4_lite -DSTRATA_NATIVE_EXPERTS=ON -DSTRATA_BUILD_TESTS=OFF -DSTRATA_BUILD_INKLING=OFF -DSTRATA_BUILD_INKLING2=OFF -DSTRATA_NO_KV_FP8=ON -DCMAKE_C_COMPILER=/opt/rocm/llvm/bin/clang -DCMAKE_CXX_COMPILER=/opt/rocm/llvm/bin/clang++ -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ -DCMAKE_HIP_FLAGS=\"-include <src>/engine/include/strata/platform/hip_compat/strata_hip.h -mllvm -amdgpu-early-inline-all=true -mllvm -amdgpu-function-calls=false\" -DCMAKE_CXX_FLAGS=\"-march=native\" (target strata; build on the machine that serves, so -march=native matches its CPU). System ROCm 10.2 no longer ships gfx906 libraries: build and run with the community image mixa3607/rocm-gfx906:7.14-complete (extract /opt/rocm; LD_LIBRARY_PATH=<rocm>/lib, ROCBLAS_TENSILE_LIBPATH=<rocm>/lib/rocblas/library). Prepare the weights with terminal/tools/qwen4_split_gguf.py (40-block trunk view), iq_pack.py --compat-bf16 (native pack) and mtp_qwen4_rt.py (drafter), and copy terminal/data/draft_vocab_en.bin to <mtp>/draft_vocab.bin (the draft head then computes over 40,525 instead of 248,320 rows); the run config is the launch's config text (exe=<build>/strata, gpu=[1], backend=hip, arch=qwen4exp_q4_lite, qwen4_mtp=<drafter>, --ple-row-cache 8388608, STRATA_QFUSE=1).",
+  "config": {
+    "at": "~/.local/share/strata/install/strata-qwen4-35b-a3b-ud-q8_0-128k.json",
+    "text": "{\n \"exe\": \"<build-906>/strata\",\n \"args\": [\n  \"--pack\",\n  \"<data>/packs/pack-Q8_0\",\n  \"--native\",\n  \"<data>/Q8_0/trunk40.gguf\",\n  \"--native-dense-gguf\",\n  \"<data>/Q8_0/trunk40.gguf\",\n  \"--ple-gguf\",\n  \"<data>/Q8_0/shard2.gguf\",\n  \"--expert-profile\",\n  \"<data>/Q8_0/expert-profile-40x256.bin\",\n  \"--expert-cache\",\n  \"auto\",\n  \"--prefill\",\n  \"2048\",\n  \"--max-context\",\n  \"131072\",\n  \"--kv\",\n  \"int8\",\n  \"--spec\",\n  \"2\",\n  \"--vram-reserve-mib\",\n  \"512\",\n  \"--mtp\",\n  \"<data>/mtp/rt\",\n  \"--spec-min-p\",\n  \"0.5\",\n  \"--ple-row-cache\",\n  \"8388608\"\n ],\n \"cwd\": \"<data>\",\n \"tokenizer\": \"<data>/packs/pack-Q8_0/tokenizer\",\n \"model_name\": \"qwen4-35b-a3b-ud-q8_0\",\n \"arch\": \"qwen4exp_q4_lite\",\n \"backend\": \"hip\",\n \"gpu\": [\n  1\n ],\n \"env\": {\n  \"LD_LIBRARY_PATH\": \"<rocm-gfx906>/lib:<rocm-gfx906>/lib/rocblas/library\",\n  \"ROCBLAS_TENSILE_LIBPATH\": \"<rocm-gfx906>/lib/rocblas/library\",\n  \"STRATA_QFUSE\": \"1\"\n },\n \"log\": \"<data>/logs/final-q8-128k.log\",\n \"port\": 8082\n}",
+    "sha256": "170883e38ca1f53468ac632bb65ad4243ee7c023ed86914a025342ab86159502"
+  },
+  "env": {
+    "LD_LIBRARY_PATH": "<rocm-gfx906>/lib:<rocm-gfx906>/lib/rocblas/library",
+    "ROCBLAS_TENSILE_LIBPATH": "<rocm-gfx906>/lib/rocblas/library"
+  },
+  "port": 8082,
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "../qwen4/Q8_0",
+      "layout": "dir",
+      "files": [
+        "Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+        "Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf"
+      ]
+    },
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "../qwen4/mtp",
+      "layout": "dir",
+      "files": [
+        "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "amd-rocm",
+  "source": "https://github.com/Niko1221/Strata/tree/f73230dbdb1834a02c9aca7eb00b7eb1f5c150a0",
+  "needs": {
+    "host_ram_gb": 48.0,
+    "disk_gb": 120.0,
+    "fast_storage": "nvme",
+    "cpus": 6
+  },
+  "setup": "Needs one 32 GB Instinct MI50 (gfx906) at HIP device 1 (the gfx906 build refuses to start when a wave32 card is visible) next to a display card, 62 GB host RAM and local NVMe: 38.2 GB shard 1 + 21.8 GB shard 2 (PLE), a 38.2 GB trunk view, a 0.78 GB native pack, the 1.9 GB drafter runtime and the 162 KB English/code draft vocabulary. Measured peak host RAM ~48 GB. 140 W power cap; junction 70-85 C under load. 128K context keeps 7,868 of the 10,240 expert slots in VRAM (24.5 GiB); the rest runs from the pinned RAM arena at 98-99 % cache hits."
+}
