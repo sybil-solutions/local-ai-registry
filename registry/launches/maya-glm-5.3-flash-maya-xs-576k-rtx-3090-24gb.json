@@ -1,0 +1,55 @@
+{
+  "id": "maya-glm-5.3-flash-maya-xs-576k-rtx-3090-24gb",
+  "kind": "host",
+  "engine": "maya",
+  "about": "GLM-5.3-Flash (Maya-XS IQ1_S, 73.4 GB) at a 589,824-token (576K) context on one RTX 3090 24GB and 32 GB RAM with Project Maya v1.2.0 (github.com/mw00/project-maya f82df99). Three-tier expert placement: 15.81 GB VRAM expert pool (3,117 slots), 17.98 GB pinned RAM tier (3,549 slots) with 16-thread AVX-512 CPU lane, and 16 parallel O_DIRECT NVMe readers with lookahead=2 (MAYA_GLM_AHEAD=2) for cold experts. INT8 DSA latent cache streamed from 3.53 GB pinned RAM with 32,768 tokens resident on GPU (--kv-streaming on --kv-resident 32768). Fast mode enabled via MAYA_GLM_MISS_SKIP_W=0.12 and MAYA_GLM_MISS_SKIP_FROM=23 (skips NVMe misses with routing weight < 0.12 on layers 23+; documented by Project Maya at KL 0.037 vs exact routing; exact routing without miss-skip runs on the same setup at 16.6 tok/s prose / 17.8 tok/s code).",
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "serve.server",
+    "--engine",
+    "maya",
+    "--config",
+    "glm-maya-xs-576k.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "30508"
+  ],
+  "install": "git clone https://github.com/mw00/project-maya && git -C project-maya checkout f82df99de6685c8d27327ee9b00a811e99a542db && cmake -S project-maya/engine -B project-maya/build-cuda -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=86 -DMAYA_BUILD_GLM=ON && cmake --build project-maya/build-cuda -j --target maya (our CUDA 13.3.1 sm_86 build: build-cuda/maya sha256 c9bedcf9be27773fa9bc50de42179338d73075a87a4d00805f307dd2964e1903); download the pinned Maya-XS GGUF shards to fast NVMe and build the dense pack with python3 tools/glm_pack.py --gguf <Maya-XS>/GLM-5.3-Flash-Maya-XS-IQ1_S-00001-of-00002.gguf --out <Maya-XS>/pack; write glm-maya-xs-576k.json and serve via serve.server.",
+  "env": {
+    "MAYA_GLM_RAM_GB": "18.0",
+    "MAYA_GLM_DISK_READERS": "16",
+    "MAYA_GLM_AHEAD": "2",
+    "MAYA_GLM_MISS_SKIP_W": "0.12",
+    "MAYA_GLM_MISS_SKIP_FROM": "23"
+  },
+  "port": 30508,
+  "config": {
+    "at": "glm-maya-xs-576k.json",
+    "text": "{\n  \"exe\": \"@ROOT@/build-cuda/maya\",\n  \"args\": [\n    \"--glm-pack\", \"@DATA@/Maya-XS/pack\",\n    \"--expert-profile\", \"@ROOT@/data/expert-profile-glm.bin\",\n    \"--expert-cache\", \"auto\",\n    \"--vram-reserve-mib\", \"400\",\n    \"--max-context\", \"589824\",\n    \"--kv\", \"int8\",\n    \"--kv-streaming\", \"on\",\n    \"--kv-resident\", \"32768\",\n    \"--spec\", \"0\"\n  ],\n  \"env\": {\n    \"MAYA_GLM_RAM_GB\": \"18.0\",\n    \"MAYA_GLM_DISK_READERS\": \"16\",\n    \"MAYA_GLM_AHEAD\": \"2\",\n    \"MAYA_GLM_MISS_SKIP_W\": \"0.12\",\n    \"MAYA_GLM_MISS_SKIP_FROM\": \"23\"\n  },\n  \"cwd\": \"@ROOT@\",\n  \"tokenizer\": \"@DATA@/Maya-XS/pack/tokenizer\",\n  \"model_name\": \"glm-5.3-flash\",\n  \"port\": 30508,\n  \"gpu\": 0,\n  \"host\": \"127.0.0.1\"\n}\n"
+  },
+  "weights": [
+    {
+      "repo": "peasantsmith/GLM-5.3-Flash-Maya-GGUF",
+      "revision": "6f6c6a8394c32f556c09bea0a06dce0b76a3dc37",
+      "at": "models/GLM-5.3-Flash-Maya-GGUF-6f6c6a83",
+      "layout": "dir",
+      "files": [
+        "Maya-XS/GLM-5.3-Flash-Maya-XS-IQ1_S-00001-of-00002.gguf",
+        "Maya-XS/GLM-5.3-Flash-Maya-XS-IQ1_S-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "ctx": 589824,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/mw00/project-maya/tree/f82df99de6685c8d27327ee9b00a811e99a542db",
+  "needs": {
+    "host_ram_gb": 26,
+    "disk_gb": 75,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: one 24 GB NVIDIA GPU (sm_86 build, headless so ~23.56 GiB VRAM is available), 32 GB system RAM (measured MemAvailable drop 24.8 GiB: 17.98 GB pinned RAM expert tier + 3.53 GB pinned INT8 streamed KV + landing ring and engine buffers), and ~75 GB on fast local NVMe storage (73.4 GB Maya-XS GGUF shards + 0.9 GB dense pack). Measured on an RTX 3090 (stock 420 W VBIOS, PCIe 4.0 x16, headless, Ryzen 9 9950X3D, 32 GB DDR5, 3x NVMe RAID0 at ~11 GB/s): 23.56 GiB peak VRAM (588 MiB free), 3 s tier warm-up. Fast-mode tradeoff: MAYA_GLM_MISS_SKIP_W=0.12 with MAYA_GLM_MISS_SKIP_FROM=23 skips NVMe expert misses below 12% routing weight in layers 23-44 (Project Maya documented KL 0.037 vs exact routing). Remove MAYA_GLM_MISS_SKIP_W and MAYA_GLM_MISS_SKIP_FROM for exact routing (~16.6-17.8 tok/s on this host). One request at a time."
+}
