@@ -1,0 +1,53 @@
+{
+  "id": "strata-qwen4-35b-a3b-iq4xs-engram-q8-576k-rtx-3090-24gb",
+  "kind": "host",
+  "engine": "strata",
+  "about": "Qwen4-35B-A3B (Unsloth UD-IQ4_XS trunk-40 + Engram-Q8_0 at 0.53% RMSE vs BF16 + CPU Vision) at a 589,824-token (576K, YaRN 2.25) context on one RTX 3090 24GB with Strata (alesha-pro/Strata qwen4-opt @ 3c7556d8b, sm_86). All routed experts stay 100% VRAM resident (--resident-experts, zero-doorbell CUDA graphs up to 12 tokens); int8 KV cache keeps 196,608 tokens resident on the GPU and streams the remainder up to 589,824 from host RAM; the 21.8 GB Q8_0 Engram table is mmapped from local NVMe; native MTP speculative decoding (Q4_0 draft head over 40,525 EN vocab, --spec 4 --spec-min-p 0.35, lookup windows up to 12); vision runs on CPU via strata-vision (0 VRAM). One request at a time.",
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "serve.server",
+    "--engine",
+    "strata",
+    "--config",
+    "qwen4-iq4xs-576k.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "30504",
+    "--fit-max-tokens"
+  ],
+  "install": "git clone -b qwen4-opt https://github.com/alesha-pro/Strata strata-qwen4 && git -C strata-qwen4 checkout 3c7556d8b940b6547927767161afed78926ca7e6 && build engine/strata for sm_86 (CUDA 13.3.1 build-q4lite/strata sha256 2cb8d89c7f0a1c1dd2e9a7c72bde71975fe2252cbec284690348f2f4a441897b) and CPU vision helper strata-vision (sha256 eca905cd907dd36ee9700cc5daa4f3f885b24357eb97f24db69dc08cb7ad07fb); download pinned UD-IQ4_XS, engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file, MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf, and mmproj-F16.gguf from unsloth/Qwen4-35B-A3B-GGUF; create trunk40 GGUF + pack-trunk40 and Q4_0 MTP runtime with draft_vocab_en.bin using strata-qwen4/terminal/tools/; write qwen4-iq4xs-576k.json and serve from strata-qwen4/terminal.",
+  "env": {},
+  "port": 30504,
+  "config": {
+    "at": "qwen4-iq4xs-576k.json",
+    "text": "{\n  \"exe\": \"@ROOT@/build-q4lite/strata\",\n  \"arch\": \"qwen4exp\",\n  \"args\": [\n    \"--pack\", \"@DATA@/UD-IQ4_XS/pack-trunk40\",\n    \"--native\", \"@DATA@/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-trunk40.gguf\",\n    \"--ple-gguf\", \"@DATA@/engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file\",\n    \"--ple-io\", \"mmap\",\n    \"--resident-experts\",\n    \"--kv\", \"int8\",\n    \"--kv-resident\", \"196608\",\n    \"--max-context\", \"589824\",\n    \"--rope-scaling\", \"yarn\",\n    \"--rope-scale\", \"2.25\",\n    \"--vram-reserve-mib\", \"128\",\n    \"--expert-profile\", \"@DATA@/expert-profile-40x256.bin\",\n    \"--expert-cache\", \"auto\",\n    \"--mtp\", \"@DATA@/MTP/rt-q4_0-dvocab\",\n    \"--mtp-hnorm\", \"stream\",\n    \"--mtp-q4\", \"all\",\n    \"--spec\", \"4\",\n    \"--spec-min-p\", \"0.35\",\n    \"--prefill\", \"2048\",\n    \"--vision\"\n  ],\n  \"cwd\": \"@ROOT@/terminal\",\n  \"tokenizer\": \"@DATA@/UD-IQ4_XS/pack-trunk40/tokenizer\",\n  \"model_name\": \"qwen4-35b-a3b\",\n  \"vision\": {\n    \"exe\": \"@ROOT@/build-vision/bin/strata-vision\",\n    \"mmproj\": \"@DATA@/mmproj-F16.gguf\",\n    \"model\": \"@DATA@/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-trunk40.gguf\",\n    \"gpu\": false,\n    \"threads\": 16,\n    \"max_tokens\": 1024\n  },\n  \"port\": 30504,\n  \"gpu\": 0,\n  \"gpus_asked\": true,\n  \"host\": \"127.0.0.1\"\n}\n"
+  },
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "models/Qwen4-35B-A3B-GGUF-85a51187",
+      "layout": "dir",
+      "files": [
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+        "engram/Qwen4-35B-A3B-engram-Q8_0.gguf_file",
+        "MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+        "mmproj-F16.gguf"
+      ]
+    }
+  ],
+  "ctx": 589824,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "source": "https://github.com/alesha-pro/Strata/tree/3c7556d8b940b6547927767161afed78926ca7e6",
+  "needs": {
+    "host_ram_gb": 20,
+    "disk_gb": 75,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: one 24 GB NVIDIA GPU (sm_86 build, headless so ~23.65 GiB VRAM is available), 32 GB system RAM (measured MemAvailable drop ~13.4 GiB at load including 4.8 GiB conversation cache, plus streamed KV headroom up to 576K and OS page cache for the 21.8 GB mmapped Engram-Q8_0 table), and ~75 GB local NVMe SSD. Measured on an RTX 3090 (stock 420 W VBIOS, PCIe 4.0 x16, headless, Ryzen 9 9950X3D, 32 GB DDR5, NVMe): 23.65 GiB peak VRAM (492 MiB free), 100% VRAM-resident experts with zero-doorbell CUDA graphs captured up to window 12, int8 KV with 196K tokens resident on GPU and up to 576K streamed from RAM (YaRN 2.25). Vision runs on CPU via strata-vision (16 threads, 0 VRAM). One request at a time."
+}

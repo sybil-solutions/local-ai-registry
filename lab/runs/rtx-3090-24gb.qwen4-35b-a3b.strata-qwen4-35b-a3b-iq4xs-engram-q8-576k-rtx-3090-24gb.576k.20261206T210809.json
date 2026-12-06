@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "strata-qwen4-35b-a3b-iq4xs-engram-q8-576k-rtx-3090-24gb@644108aaeb37",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-06",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "launch_sha256": "0ee5eef83572ea2375cdc18e7f64113eec0e247d00462e612427955da1aa19d4",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 284.4,
+  "prefill": 2694,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primary colors in art/painting. Note that the primaries differ by system: red, green, blue for light, and cyan, magenta, yellow for printing ink.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_e4e19aa5160842d7a1f22327",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `2380f0ac`",
+   "code": "2380f0ac",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 145
+  },
+  "context": {
+   "prompt_tokens": 492792,
+   "seconds": 182.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 13.9,
+   "tokens_in_window": 3950,
+   "tokens_total": 3950,
+   "seconds_total": 14.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2694,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "18727b4e94f753bf8800ffe1e3e4c5f9617de69579b33dccd76b6b1cc57120ea"
+}
