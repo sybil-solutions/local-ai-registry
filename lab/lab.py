@@ -8,10 +8,14 @@ proof. Everything a program needs to launch it is rendered from the profile, so 
     lab.py try <repo>@<revision> --model <id> --engine <profile> --card <card> [--set k=v ...]
                [--on vast|runpod|endpoint] [--endpoint URL] [--proxy-gpu NAME]
     lab.py render <recipe.json>        # the launch a program runs, as JSON
-    lab.py check                       # every recipe: format, pins, profile, card, proof (CI)
+    lab.py build <recipe.json>         # the recipe's build record (format, size), from the Hugging Face Hub
+    lab.py files <recipe.json>         # the files a pull request for this recipe holds
+    lab.py check                       # every recipe: format, pins, profile, card, proof, run record, model, build (CI)
 
-Gates (all must pass): load, chat, reasoning, tools, context, speed. The full evidence goes to
-lab/runs/ (data, kept); the recipe goes to recipes/<card>/ (production). Standard library only.
+Gates (all must pass): load, chat, reasoning, tools, context, speed. A passing run writes the recipe to
+recipes/<card>/ (production), its evidence to lab/runs/ (the proof is that record's hash, so the record is committed
+with the recipe) and the build to builds/. A failed run's record goes to lab/runs/failed/, which git ignores.
+Standard library only.
 """
 
 import argparse
@@ -30,6 +34,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import image_trust
+import models as model_files
+
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "registry"
 ENGINES, RECIPES, RUNS, CARDS = REG / "engines", REG / "recipes", ROOT / "lab" / "runs", REG / "cards"
@@ -46,6 +53,12 @@ SPEC = re.compile(r"(speculative|dspark|spec[_-]|draft|mtp)", re.I)  # matched a
 KV_FLOOR_TOKENS = 131072
 KV_FLOOR_ABOVE_VRAM_GB = 8
 KV_FLOOR_EXEMPT = "kv-floor-exempt.json"  # next to recipes/
+# A lab proof's `log` is the hash of its run record, and the record is in lab/runs/. The proofs accepted before the
+# record had to be in the repository are listed in registry/run-record-exempt.json; a new proof is never added there.
+RECORD_EXEMPT = "run-record-exempt.json"  # next to recipes/
+FAILED = "failed"  # lab/runs/failed/: the records of runs that wrote no recipe; kept on the machine, never committed
+# A fine-tune is its own model: weights whose repository says one of these are never filed under the base model's id.
+FINE_TUNE = re.compile(r"abliterat|uncensor|heretic|derestrict|lorablated|obliterat", re.I)
 
 
 def log(msg):
@@ -218,6 +231,63 @@ def kv_floor_exempt():
     return set(json.loads(f.read_text(encoding="utf-8"))["recipes"]) if f.exists() else set()
 
 
+def record_exempt():
+    """Proof `log` hashes accepted before the run record had to be in lab/runs/."""
+    f = RECIPES.parent / RECORD_EXEMPT
+    return set(json.loads(f.read_text(encoding="utf-8"))["logs"]) if f.exists() else set()
+
+
+def record_hash(text):
+    """A proof's `log`: the hash of the run record as `try` wrote it (the file ends with one newline more)."""
+    return "sha256:" + hashlib.sha256(text.removesuffix("\n").encode()).hexdigest()[:16]
+
+
+def run_records():
+    """Every run record in lab/runs/ (not the failed runs below it), by the hash a proof's `log` carries."""
+    return {record_hash(f.read_text(encoding="utf-8")): f for f in sorted(RUNS.glob("*.json"))} if RUNS.exists() else {}
+
+
+def lab_proof(p):
+    """True for a proof the lab's gates wrote: not an older acceptance, a publisher's report or a withdrawal."""
+    return not (p.get("legacy") or p.get("reported") or p.get("withdrawn"))
+
+
+def model_problem(model, weights):
+    """Why `model` cannot be the id of these weights, or None: it has a file, and a fine-tune has its own."""
+    f = model_files.model_path(model, REG)
+    if not f.exists():
+        return (f"model {model} has no registry/models/{model}.json: add it first (CONTRIBUTING.md shows one), "
+                f"or pass the id of the model these weights are")
+    m = _read_json(f)
+    said = FINE_TUNE.search(weights.split("@")[0])
+    if said and not FINE_TUNE.search(" ".join([model, str(m.get("name")), str(m.get("hf"))])):
+        return (f"{weights.split('@')[0]} is a fine-tune ({said.group(0).lower()}...) and {model} is the base model: "
+                f"a fine-tune gets its own registry/models/<id>.json and that id as --model")
+    return None
+
+
+def check_record(r, p, records, exempt):
+    """A lab proof is the hash of a run record: the record is in lab/runs/, it passed, and it is this recipe's run."""
+    assert re.fullmatch(r"sha256:[0-9a-f]{16}", p.get("log") or ""), \
+        "the proof has no run-record hash (`log`): a proof is written by lab.py try, never by hand"
+    if p["log"] in exempt:
+        return
+    f = records.get(p["log"])
+    assert f, (f"its run record is not in lab/runs/ (proof log {p['log']}): commit the lab/runs/ file that "
+               f"`lab.py try` wrote with this recipe, unchanged")
+    run = _read_json(f)
+    assert run.get("passed") is True, f"its run record {f.name} did not pass"
+    ran = run.get("recipe")
+    if isinstance(ran, dict):
+        sibling = p.get("proxy") if re.fullmatch(r"[a-z0-9][a-z0-9-]*", p.get("proxy") or "") else None
+        for k in ("model", "weights", "engine", "set", "card"):
+            want = sibling if k == "card" and sibling else r[k]
+            assert ran.get(k) == want, (f"its run record {f.name} is a run of {k} {ran.get(k)!r}, and the recipe says "
+                                        f"{want!r}: the recipe or its launch changed after the run; rerun lab.py try")
+    differs = sorted(k for k, v in (run.get("proof") or {}).items() if p.get(k) != v)
+    assert not differs, f"the proof's {', '.join(differs)} differ from its run record {f.name}"
+
+
 # ----------------------------------------------------------------------------- the server under test
 def launch_hash(launch):
     return hashlib.sha256(json.dumps(launch, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
@@ -326,8 +396,8 @@ def is_diffusion_model(model):
     if "diffusion" in m_str:
         return True
     try:
-        models = json.loads((REG / "models.json").read_text(encoding="utf-8")).get("models", {})
-        if (models.get(model) or {}).get("diffusion"):
+        record = REG / "models" / f"{model}.json"
+        if record.exists() and _read_json(record).get("diffusion"):
             return True
     except Exception:
         pass
@@ -715,17 +785,20 @@ def _run_and_record(args, recipe, launch, slug):
         proof["proxy"] = note
         passed = passed and fits
     try:
-        RUNS.mkdir(parents=True, exist_ok=True)
+        # a passing run's record is committed with its recipe; a failed run's stays on this machine (git ignores failed/)
+        runs = RUNS if passed else RUNS / FAILED
+        runs.mkdir(parents=True, exist_ok=True)
         run = {"recipe": recipe, "where": {k: v for k, v in where.items() if k not in ("handle", "provider")}, "passed": passed, "proof": proof, "evidence": evidence, "launch_config_sha256": (launch["config"] or {}).get("sha256")}
         text = json.dumps(run, indent=1, ensure_ascii=False)
-        run_path = RUNS / f"{args.card}.{slug}.{at.strftime('%Y%m%dT%H%M%S')}.json"
+        run_path = runs / f"{args.card}.{slug}.{at.strftime('%Y%m%dT%H%M%S')}.json"
         run_path.write_text(text + "\n", encoding="utf-8")
     finally:
         stop()  # the box is destroyed after the record is written: a destroy failure cannot lose a paid run
-    proof["log"] = "sha256:" + hashlib.sha256(text.encode()).hexdigest()[:16]
+    proof["log"] = record_hash(text)
     log(f"gates: {evidence['ok']}  decode {proof['tps']} tok/s, prefill {proof['prefill']} tok/s; evidence {run_path.relative_to(ROOT)}")
     if failure is not None:
         raise failure
+    args.run_record = run_path
     return passed, proof
 
 
@@ -734,6 +807,19 @@ def cmd_try(args):
         raise SystemExit("weights must be <repo>@<40-hex revision>")
     card(args.card)
     p = profile(args.engine)
+    # everything a pull request would be refused for is said now, before the run
+    if args.on == "endpoint" and not args.endpoint:
+        raise SystemExit("--on endpoint needs --endpoint http://<host>:<port>: the server you started")
+    problem = model_problem(args.model, args.weights)
+    if problem:
+        raise SystemExit(problem)
+    if p.get("image") and not image_trust.admitted(p["image"]) and not getattr(args, "image_pending", False):
+        raise SystemExit(f"{p['image'].split('@')[0]} is not an image the registry admits (lab/image_trust.py), so the "
+                         f"recipe could not merge: open an issue asking for its builder to be admitted (a pull request "
+                         f"cannot add its own), or run now with --image-pending and wait for that decision")
+    if args.set and "defaults" not in p:
+        raise SystemExit(f"{p['id']} is a frozen launch and has no settings to --set: change "
+                         f"registry/launches/{p['id']}.json (the recipe pins what you ran), or use a template in registry/engines/")
     sets = {}
     for kv in args.set:
         k, _, v = kv.partition("=")
@@ -763,6 +849,76 @@ def cmd_try(args):
     proofs = [proof] + ([q for q in old["proof"] if old.get("weights") == recipe["weights"] and old.get("engine") == recipe["engine"] and old.get("set") == sets][:2] if old else [])
     out.write_text(json.dumps({**recipe, "proof": proofs}, separators=(",", ":")) + "\n", encoding="utf-8")
     log(f"PASSED: wrote {out.relative_to(ROOT)} ({out.stat().st_size} bytes)")
+    try:
+        write_build(recipe, launch, getattr(args, "format", None))
+    except (OSError, ValueError) as e:  # the Hub could not be reached: the recipe stands, the build is one command away
+        log(f"the build record was not written ({e}): run python3 lab/lab.py build {shown(out)}")
+    log("the pull request holds these files and nothing else (dist/ and plugin/ are built on main):\n"
+        + "\n".join(f"  {f}" for f in submission(out, getattr(args, "run_record", None))))
+    return 0
+
+
+def shown(path):
+    """A path as a message names it: from the repository's root when it is inside."""
+    path = Path(path).resolve()
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix()
+
+
+def main_weights(recipe, launch):
+    """The launch's download that the recipe's `weights` names (a launch may fetch a drafter or a vision file too)."""
+    ws = launch.get("weights") or []
+    return next((w for w in (ws if isinstance(ws, list) else [ws]) if f"{w.get('repo')}@{w.get('revision')}" == recipe["weights"]), None)
+
+
+def write_build(recipe, launch, fmt=None, tree=None):
+    """Write registry/builds/<weights>.json for a recipe: the size of what its launch downloads (from the Hub) and
+    the format line (`fmt`, or a guess from the names). A build another recipe of the same pin wrote is kept, and
+    widened when this launch takes other files (models.merge_build). Returns the file, or None when there is none."""
+    if recipe["weights"] == "baked-into-image":
+        return None
+    path = model_files.build_path(recipe["weights"], REG)
+    old = _read_json(path) if path.exists() else None
+    files = (main_weights(recipe, launch) or {}).get("files")
+    if old and not files and not fmt:
+        return path  # the whole repository, already recorded
+    new = model_files.build_from_hub(recipe["weights"], files, hint=recipe["engine"].split("@")[0], fmt=fmt,
+                                     **({"tree": tree} if tree else {}))
+    merged = {**model_files.merge_build(old, new), **({"format": fmt} if fmt else {})}
+    if merged != old:
+        model_files.write(path, merged)
+    return path
+
+
+def submission(recipe_file, run_record=None):
+    """The files a pull request for one recipe holds: the recipe, its run record, a frozen launch (and the script it
+    starts), the build and the model. Nothing generated: dist/ and plugin/ are built on main."""
+    r = json.loads(Path(recipe_file).read_text(encoding="utf-8"))
+    out = [Path(recipe_file).resolve()]
+    record = run_record or run_records().get(r["proof"][0].get("log"))
+    out += [record] if record else []
+    launch = LAUNCHES / f"{r['engine'].split('@')[0]}.json"
+    if launch.exists():
+        out.append(launch)
+        cfg = _read_json(launch).get("config") or {}
+        out += [LAUNCHES / cfg["file"]] if cfg.get("file") and (LAUNCHES / cfg["file"]).exists() else []
+    if r["weights"] != "baked-into-image":
+        out.append(model_files.build_path(r["weights"], REG))
+    out.append(model_files.model_path(r["model"], REG))
+    return [shown(f) + ("" if f.exists() else "   (missing)") for f in out]
+
+
+def cmd_build(args):
+    r = json.loads(Path(args.recipe).read_text(encoding="utf-8"))
+    try:
+        path = write_build(r, render(r), args.format)
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"could not read {r['weights']} from the Hub: {e}")
+    print(f"{shown(path)}: {json.dumps(_read_json(path), ensure_ascii=False)}" if path else "the weights are baked into the image: no build record")
+    return 0
+
+
+def cmd_files(args):
+    print("\n".join(submission(args.recipe)))
     return 0
 
 
@@ -829,11 +985,15 @@ def check_needs(n):
 
 
 def cmd_check(_):
-    bad = []
+    bad = model_files.problems(REG)
     exempt = kv_floor_exempt()
     gone = sorted(x for x in exempt if not (RECIPES / x).exists())
     if gone:
         bad.append(f"registry/{KV_FLOOR_EXEMPT}: lists recipes that do not exist: {', '.join(gone)}")
+    records, no_record = run_records(), record_exempt()
+    kept = sorted(x for x in no_record if x in records)
+    if kept:
+        bad.append(f"registry/{RECORD_EXEMPT}: lists proofs whose run record is in lab/runs/ now; remove {', '.join(kept)}")
     for f in sorted(RECIPES.rglob("*.json")):
         name = f.relative_to(ROOT)
         try:
@@ -876,6 +1036,15 @@ def cmd_check(_):
             assert not r["proof"][0].get("reported") or r["proof"][0].get("src"), "a reported proof names its source"
             assert need <= set(r["proof"][0]["gates"].split()), "latest proof lacks a gate"
             assert f.stat().st_size <= MAX_RECIPE_BYTES, f"{f.stat().st_size} bytes"
+            if lab_proof(p):  # a run of the lab: its record is here and is this recipe's, and the model id is the weights'
+                check_record(r, p, records, no_record)
+                problem = model_problem(r["model"], r["weights"])
+                assert not problem, problem
+            else:
+                assert model_files.model_path(r["model"], REG).exists(), f"model {r['model']} has no registry/models/{r['model']}.json"
+            if r["weights"] != "baked-into-image" and not p.get("withdrawn"):
+                assert model_files.build_path(r["weights"], REG).exists(), \
+                    f"its weights have no build record (format, size): run python3 lab/lab.py build {name.as_posix()}"
             rel = f.relative_to(RECIPES).as_posix()
             low = not p.get("withdrawn") and below_kv_floor(r, launch)
             if rel in exempt:
@@ -920,6 +1089,8 @@ def main():
     t.add_argument("--min-disk-bw", type=int, help="vast: minimum disk MB/s (default 1500 when the recipe reads from NVMe)")
     t.add_argument("--exclude-machine", type=int, action="append", help="vast: never rent this machine id (e.g. one whose runtime cannot start the container)")
     t.add_argument("--label", help="rented instance label (default local-ai-lab-<card>), e.g. to tell a campaign's boxes apart")
+    t.add_argument("--format", help="the build's format line when the lab's guess is not it, e.g. 'EXL3 · 4 bpw, 6-bit head'")
+    t.add_argument("--image-pending", action="store_true", help="run although the image's builder is not admitted yet; the recipe merges once it is")
     t.add_argument("--dry-run", action="store_true")
     cv = sub.add_parser("convert")
     cv.add_argument("card")
@@ -937,9 +1108,14 @@ def main():
     px.add_argument("card")
     px.add_argument("--from", dest="sibling", required=True)
     sub.add_parser("render").add_argument("recipe")
+    b = sub.add_parser("build")
+    b.add_argument("recipe")
+    b.add_argument("--format", help="the format line, when the guess from the file names is not it")
+    sub.add_parser("files").add_argument("recipe")
     sub.add_parser("check")
     a = ap.parse_args()
-    return {"try": cmd_try, "convert": cmd_convert, "proxy": cmd_proxy, "render": cmd_render, "check": cmd_check}[a.cmd](a)
+    return {"try": cmd_try, "convert": cmd_convert, "proxy": cmd_proxy, "render": cmd_render, "build": cmd_build,
+            "files": cmd_files, "check": cmd_check}[a.cmd](a)
 
 
 if __name__ == "__main__":

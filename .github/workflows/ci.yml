@@ -27,10 +27,15 @@ jobs:
           python3 lab/image_trust.py --base "$IMAGE_BASE"
       - name: Recipes are well-formed, pinned, in the right place and proven
         run: python3 lab/lab.py check
-      - name: dist/catalog.json is current
-        run: python3 lab/catalog.py --check
-      - name: plugin v2 and v3 recipes are current
-        run: python3 lab/export_plugin.py --check
+      # A pull request leaves dist/ and plugin/ alone: they are built on main (generate.yml), so two pull requests
+      # never conflict in them. Each must be byte for byte the base's, or what this tree builds. On a pull request the
+      # checkout is the merge commit, whose first parent is the base it was merged into.
+      - name: The generated files are as on main, or current
+        env:
+          BASE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || github.event.before }}
+        run: python3 lab/generated.py --check --base "$BASE"
+      - name: Build the generated files from this change, for the steps below
+        run: make
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22

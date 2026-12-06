@@ -48,7 +48,7 @@ python3 lab/lab.py try <repo>@<commit> --model <id> --engine <profile> --card dg
     --on endpoint --endpoint http://<host>:8000 --gpu "DGX Spark"
 ```
 
-The same six gates run; the proof says `on: owner`. This is how the Spark recipes published by MiaAI-Lab become tested ones: MiaAI-Lab (or anyone with Sparks) runs `try --on endpoint` against their running server and opens a pull request with the recipe and `lab/runs/` evidence.
+The same six gates run; the proof says `on: owner`. This is how the Spark recipes published by MiaAI-Lab become tested ones: MiaAI-Lab (or anyone with Sparks) runs `try --on endpoint` against their running server and opens a pull request with the files `try` lists: the recipe, its `lab/runs/` record and the build ([CONTRIBUTING.md](../CONTRIBUTING.md)).
 
 ## 3. Someone publishes a launch (reported)
 

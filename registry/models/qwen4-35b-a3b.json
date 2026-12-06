@@ -1,0 +1,11 @@
+{
+  "family": "qwen",
+  "name": "Qwen4-35B-A3B",
+  "released": "2026-12-03",
+  "reasoning": true,
+  "vision": true,
+  "about": "Alibaba's first Qwen4 model, a 35B mixture of experts with 3B active parameters (256 experts, 8 used) on a hybrid of linear and sparse attention, with a 1,048,576-token native window. It adds a 20B n-gram embedding table (Engram) that is only looked up, so it can stay in system RAM, and a built-in multi-token-prediction head for speculative decoding.",
+  "good_for": "A fast agent and coding model on one 24 GB card, with the n-gram table in RAM",
+  "logo": "qwen",
+  "hf": "Qwen/Qwen4-35B-A3B"
+}

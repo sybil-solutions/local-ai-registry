@@ -91,7 +91,9 @@ class RunEvidenceTests(unittest.TestCase):
         return raised.exception, errors.getvalue()
 
     def records(self):
-        return sorted((self.root / "lab/runs").glob("*.json"))
+        """A failed run's record: kept in lab/runs/failed/, which git ignores, and never beside the passing ones."""
+        self.assertEqual(sorted((self.root / "lab/runs").glob("*.json")), [])
+        return sorted((self.root / "lab/runs/failed").glob("*.json"))
 
     def test_a_failed_gate_still_leaves_the_run_record(self):
         error, _ = self.try_with(Provider(), lambda *a: (_ for _ in ()).throw(RuntimeError("the context gate exploded")))

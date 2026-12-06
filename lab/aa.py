@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Artificial Analysis Intelligence Index for every model in registry/models.json.
+"""Artificial Analysis Intelligence Index for every model in registry/models/.
 
 A card's "smart" pick is the model with the highest index among the recipes that run on it, so the registry
 keeps one number per model: `aa = {index, name, slug, estimated, at}`, or `aa = {of: <model>}` for a
@@ -9,13 +9,14 @@ not list has no `aa` and is never a card's smart pick.
 The index is read from AA's public leaderboard page (the API needs a key). Every model is served with
 reasoning on, so the variant taken is the reasoning one at its default effort, in this order: "(Reasoning)",
 "(Medium)", no suffix, "(High)", "(Xhigh)", "(Max)", "(Low)". The variant is recorded, so a number can be
-checked against the leaderboard. Run it by hand; it rewrites registry/models.json. Standard library only."""
+checked against the leaderboard. Run it by hand; it rewrites the model files. Standard library only."""
 import json, re, sys, urllib.request
 from datetime import date
 from pathlib import Path
 
+import models as model_files
+
 ROOT = Path(__file__).resolve().parent.parent
-MODELS = ROOT / "registry" / "models.json"
 URL = "https://artificialanalysis.ai/leaderboards/models"
 ORDER = ["(reasoning)", "(medium)", "", "(high)", "(xhigh)", "(max)", "(low)"]
 # Registry names AA writes differently. The value is AA's name without a variant suffix.
@@ -56,7 +57,7 @@ def base_of(key, models):
 def main():
     req = urllib.request.Request(URL, headers={"User-Agent": "local-ai-registry (lab/aa.py)"})
     rows = leaderboard(urllib.request.urlopen(req, timeout=60).read().decode("utf-8"))
-    meta = json.loads(MODELS.read_text(encoding="utf-8"))
+    meta = model_files.load()
     today = date.today().isoformat()
     scored, missing = 0, []
     for key, m in meta["models"].items():
@@ -72,7 +73,8 @@ def main():
         else:
             m.pop("aa", None)
             missing.append(key)
-    MODELS.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    for key, m in meta["models"].items():
+        model_files.write(model_files.model_path(key), m)
     print(f"aa: {scored} models scored from {len(rows)} on the leaderboard; not listed: {', '.join(missing) or 'none'}")
 
 

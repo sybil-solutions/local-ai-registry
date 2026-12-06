@@ -10,8 +10,9 @@ const TREE = `registry/                     the source of truth, tiny
   engines/<profile>.json            an engine: pinned image, arguments, config
   recipes/<vendor>/<card>/<model>.<engine>.<ctx>k.json
                                     one recipe (~400 bytes): weights, engine, settings, proof
-  models.json                       each model: family, release date, what it is for
-lab/            make recipes: lab.py (try, convert, render, check), catalog.py
+  models/<id>.json                  a model: family, release date, what it is for
+  builds/<org>/<repo>@<rev>.json    a build (pinned weights): format and size
+lab/            make recipes: lab.py (try, convert, render, build, files, check), catalog.py
 dist/           catalog.json: everything above, rendered: each GPU's models best first, each with its default, and 3 picks
 site/           this website and its API
 sdk/            js/ and python/: pick a recipe for a GPU, print the command

@@ -3,7 +3,7 @@
 its launch becomes a frozen launch in registry/launches/, and a recipe points at it with a legacy proof.
 A lab run of the card later replaces it.
 
-    lab/import_data.py <data recipe id> <model id in registry/models.json> [--profile <name>]
+    lab/import_data.py <data recipe id> <model id in registry/models/> [--profile <name>]
 
 Launches that need more than a plain container say so in the profile: `flags` (host IPC or networking),
 `machines` (several computers, one per rank) or `kind: host` (a program, not a container). A launch on several

@@ -1,0 +1,59 @@
+name: Generate
+
+# After every push to main: build dist/ and plugin/ from registry/ and data/, and commit them when they changed.
+# This is why a pull request does not carry the generated files, and why two pull requests never conflict in them.
+#
+# The commit is pushed with a deploy key (secret GENERATE_DEPLOY_KEY) that the ruleset on main lets bypass review:
+# the default token cannot push to main. Until the key is set this workflow only says so, and the generated files
+# are refreshed by hand (`make`, in a pull request). The push runs CI, which checks the files are what the tree builds.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: {group: generate, cancel-in-progress: false}
+
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Is there a key to push with?
+        id: key
+        env:
+          KEY: ${{ secrets.GENERATE_DEPLOY_KEY }}
+        run: |
+          if [ -n "$KEY" ]; then echo "set=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "set=false" >> "$GITHUB_OUTPUT"
+          echo "::warning::GENERATE_DEPLOY_KEY is not set, so dist/ and plugin/ were not rebuilt. Run make and open a pull request, or set the key (CONTRIBUTING.md, For maintainers)."
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.key.outputs.set == 'true'
+        with:
+          ref: main  # the tip now, not the commit that started this run: a later merge is included
+          ssh-key: ${{ secrets.GENERATE_DEPLOY_KEY }}
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.key.outputs.set == 'true'
+        with:
+          python-version: "3.12"
+      - name: Build, and commit what changed
+        if: steps.key.outputs.set == 'true'
+        run: |
+          set -euo pipefail
+          python3 lab/generated.py
+          git add dist plugin
+          if git diff --cached --quiet; then echo "the generated files are current"; exit 0; fi
+          built_from=$(git rev-parse HEAD)
+          git config user.name "registry-bot"
+          git config user.email "registry-bot@users.noreply.github.com"
+          git commit -qm "generated: dist and plugin for $(git rev-parse --short HEAD)"
+          if git push -q origin HEAD:main; then exit 0; fi
+          git fetch -q origin main
+          if [ "$(git rev-parse origin/main)" != "$built_from" ]; then
+            echo "::notice::main moved while this ran; the run for that push rebuilds the files"
+            exit 0
+          fi
+          echo "::error::the push to main was refused: the deploy key must be on the ruleset's bypass list"
+          exit 1

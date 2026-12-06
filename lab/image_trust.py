@@ -58,6 +58,13 @@ def images(ref):
     return found
 
 
+def admitted(image):
+    """True when the image is pinned by digest and named by an approved builder: what `lab.py try` asks before a run.
+    The attestation itself is verified in CI (`verify`)."""
+    match = re.fullmatch(r"([^@]+)@sha256:[0-9a-f]{64}", re.sub(r":[^/@]+(?=@sha256:)", "", image or ""))
+    return bool(match) and (match[1] in BUILDERS or match[1] in OFFICIAL)
+
+
 def verify(image, run=subprocess.run):
     match = re.fullmatch(r"([^@]+)@sha256:[0-9a-f]{64}", image)
     if not match or (match[1] not in BUILDERS and match[1] not in OFFICIAL):
