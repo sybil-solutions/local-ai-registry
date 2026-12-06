@@ -76,7 +76,7 @@ requests never conflict in them. CI accepts them unchanged, or exactly as `make`
 | model … has no registry/models/….json | Write the model file |
 | … is a fine-tune and … is the base model | Give the fine-tune its own model file and pass that id as `--model` |
 | registry/models.json: models and builds are one file each now | `python3 lab/models.py` |
-| dist/… is neither current nor as on main | `git checkout origin/main -- dist plugin` |
+| dist/… is neither current nor as on main | `git checkout origin/main -- dist plugin` (`upstream/main` in a fork's clone) |
 
 ## A branch older than this layout
 
@@ -84,7 +84,7 @@ Models and builds were one file, `registry/models.json`, and pull requests carri
 After merging or rebasing on main:
 
 ```bash
-git checkout origin/main -- dist plugin                          # the generated files are main's
+git checkout origin/main -- dist plugin                          # the generated files are main's (upstream/main in a fork's clone)
 git show <your branch>:registry/models.json > registry/models.json
 python3 lab/models.py                                            # moves only what main lacks, then removes the file
 python3 lab/lab.py build registry/recipes/<…>.json               # if check asks for the build

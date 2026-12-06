@@ -18,6 +18,7 @@ concurrency: {group: generate, cancel-in-progress: false}
 
 jobs:
   generate:
+    if: github.repository == 'sybil-solutions/local-ai-registry'  # a fork's main is not the registry
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
