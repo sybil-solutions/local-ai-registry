@@ -1,0 +1,60 @@
+{
+ "id": "strata-qwen4-35b-a3b-exl3-3bpw-488k-rtx-3090-24gb-usb-q8",
+ "kind": "host",
+ "engine": "strata-exl3",
+ "variant": "usb-mac-q8",
+ "about": "Qwen4-35B-A3B (EXL3: the routed experts at 3 bpw MCG; the dense projections, shared expert, hyper-connection projections and output head served as Q8_0 converted from the 16-bit weights) with a 500,480-token window on one RTX 3090 that hangs off a Mac mini M4 through a tinygrad Chestnut USB dock. Strata (github.com/Niko1221/Strata at fb58e0d plus three patches) runs on macOS through the tgcu CUDA shim on tinygrad's NV backend. All 10,240 experts, the dense layers, the head, the MTP draft layer (Q4_0 draft head) and a q4_0 KV cache for the whole window are resident on the card; the 41 GB n-gram table is read from the SSD per token; MTP speculative decoding with one draft per verify window, the next verify window launched on the card behind the draft; the vision tower runs on the Mac's GPU. One request at a time. Q8_0 is a labelled lossy step: mean KL 0.0235 nats vs 0.0229 for the 16-bit build on the same sealed panel.",
+ "command": [
+  "python",
+  "serve/server.py",
+  "--engine",
+  "strata",
+  "--config",
+  "../configs/best-config.json",
+  "--port",
+  "8097",
+  "--host",
+  "127.0.0.1"
+ ],
+ "install": "git clone https://github.com/sybil-solutions/qwen4-35b-a3b-3090-usb && git -C qwen4-35b-a3b-3090-usb checkout f80588ea112bf26b15ffdb63ca62a81910af1037 && follow docs/reproduce.md: the dock, the patched tinygrad NV backend and the tgcu shim from github.com/sybil-solutions/qwen38-flash-next-3090-usb-offload at fa41f7c plus patches/shim; Strata at fb58e0dbc8399662c0e47c76578c6e878b14f6cf with patches/strata/0001, 0002 and 0003 (device fatbins with nvcc 13.4 for sm_86, host objects with clang; our build: strata sha256 003d06c7c817e3b8b0dcbc81496354dc92f7850fec97a4f5383540d43ee0d9c1, placed at bin-v18/strata); the EXL3 library with exl3/build.sh exl3_strata_a4 and exl3/strata_m4/build_a4.sh; the runtime pack built from the pinned weights with the scripts in pack/, then pack/q8conv.py for dense-q4lite-q8hc.gguf (Q8HC=1) and head-q8.gguf; configs/render.sh best-config writes the config below. The command runs in the patched Strata tree with Strata's Python environment.",
+ "env": {},
+ "port": 8097,
+ "config": {
+  "at": "configs/best-config.json",
+  "text": "{\n \"exe\": \"@ROOT@/run-q4.sh\",\n \"cwd\": \"@ROOT@/src\",\n \"tokenizer\": \"@DATA@/pack/tokenizer\",\n \"model_name\": \"qwen4-35b-a3b-exl3-mcg-k3-q4lite\",\n \"log\": \"@ROOT@/logs/engine.log\",\n \"args\": [\n  \"--pack\",\n  \"@DATA@/pack\",\n  \"--native\",\n  \"@DATA@/dense-q4lite-q8hc.gguf\",\n  \"--native-dense-gguf\",\n  \"@DATA@/dense-q4lite-q8hc.gguf\",\n  \"--embd-gguf\",\n  \"@DATA@/embd-qwen4-bf16.gguf\",\n  \"--native-head-gguf\",\n  \"@DATA@/head-q8.gguf\",\n  \"--ple-gguf\",\n  \"@DATA@/model/ngram_embedding.safetensors\",\n  \"--ple-io\",\n  \"direct\",\n  \"--expert-profile\",\n  \"@DATA@/expert-profile.bin\",\n  \"--expert-cache\",\n  \"auto\",\n  \"--prefill\",\n  \"2048\",\n  \"--no-prefill-borrow\",\n  \"--mtp\",\n  \"@DATA@/mtp-rt\",\n  \"--kv\",\n  \"q4_0\",\n  \"--max-context\",\n  \"500480\",\n  \"--mmap-experts\",\n  \"--pcie-frac\",\n  \"0\",\n  \"--adapt-every\",\n  \"0\",\n  \"--resident-budget-gib\",\n  \"0.2\",\n  \"--vram-reserve-mib\",\n  \"256\",\n  \"--spec\",\n  \"8\",\n  \"--mtp-max-t\",\n  \"2\",\n  \"--spec-min-p\",\n  \"0\",\n  \"--mtp-q4\",\n  \"head\",\n  \"--mtp-window\",\n  \"4096\"\n ],\n \"env\": {\n  \"Q4_BIN\": \"@ROOT@/bin-v18/strata\",\n  \"TGCU_NO_USB_RESET\": \"1\",\n  \"TGCU_LAZY_D2H_MB\": \"0\",\n  \"TGCU_CODE_MIB\": \"32\",\n  \"TGCU_MAPPED_MIB\": \"16\",\n  \"TGCU_TOP_RESERVE_MIB\": \"170\",\n  \"TGCU_MEMINFO_FIXED_MIB\": \"840\",\n  \"TGCU_BESTFIT\": \"1\",\n  \"TGCU_MEMLOG\": \"1\",\n  \"TGCU_CENSUS\": \"1\",\n  \"TGCU_CENSUS_REQ\": \"@ROOT@/logs/census.req\",\n  \"TGCU_CENSUS_OUT\": \"@ROOT@/logs/census.log\",\n  \"TGCU_ALLOCLOG\": \"@ROOT@/logs/alloc.log\",\n  \"STRATA_TRACE\": \"1\",\n  \"TGCU_HANG_DUMP\": \"2\",\n  \"TGCU_ARM_EARLY\": \"1\",\n  \"TGCU_PULL_PACK\": \"1\",\n  \"TGCU_POKE1\": \"15\",\n  \"TGCU_FREE_DEFER\": \"1\",\n  \"TGCU_H2D_RELAX\": \"1\",\n  \"TGCU_LMEM_STACK\": \"480\",\n  \"STRATA_EXL3_GPU_LIB\": \"@ROOT@/exl3-q4lite/strata_m4/libstrata_exl3_a4.dylib\",\n  \"STRATA_EXL3_CPU_LIB\": \"@ROOT@/exl3-q4lite/cpu/libexl3cpu.dylib\",\n  \"STRATA_POOL_SPIN_US\": \"0\",\n  \"STRATA_EXL3_SLIM\": \"1\",\n  \"STRATA_HS_PRE\": \"1\",\n  \"STRATA_HS_DEFER\": \"1\",\n  \"STRATA_MAC_PULL\": \"1\",\n  \"STRATA_EXL3_METAL\": \"0\",\n  \"STRATA_ISA_FLOOR\": \"none\",\n  \"STRATA_DECODE_TIMING\": \"1\",\n  \"TGCU_BAR_WMAX\": \"4096\",\n  \"TGCU_SEM_CACHE\": \"1\",\n  \"TGCU_QUERY_LAZY\": \"1\",\n  \"STRATA_TGCU_PACK\": \"2\",\n  \"STRATA_PLE_PRE\": \"1\",\n  \"STRATA_SAMPLE_EARLY\": \"1\",\n  \"STRATA_MTP_CATCHUP_ALL\": \"1\",\n  \"STRATA_DCHAIN\": \"2\",\n  \"TGCU_TS_C\": \"32\",\n  \"TGCU_TS_G\": \"32\",\n  \"STRATA_F16_UNR\": \"2\",\n  \"STRATA_EXL3_A4\": \"1\",\n  \"STRATA_NATIVE_OVER16\": \"1\",\n  \"STRATA_HC_Q8\": \"1\"\n },\n \"vision\": {\n  \"exe\": \"@HOME@/strata-mac-vision/strata-vision-metal\",\n  \"mmproj\": \"@DATA@/mmproj-qwen4-f16.gguf\",\n  \"model\": \"@DATA@/dense-q4lite-f16.gguf\",\n  \"gpu\": true,\n  \"max_tokens\": 1024,\n  \"idle_unload_s\": 120\n },\n \"prefix_replay\": false\n}\n"
+ },
+ "weights": [
+  {
+   "repo": "0xSero/Qwen4-35B-A3B-EXL3-MCG3",
+   "revision": "893b386483abe42e0e8533c3b0456567daf99c0a",
+   "at": "data/model",
+   "layout": "dir",
+   "files": [
+    "model-00001-of-00005.safetensors",
+    "model-00002-of-00005.safetensors",
+    "model-00003-of-00005.safetensors",
+    "model-00004-of-00005.safetensors",
+    "model-00005-of-00005.safetensors",
+    "model.safetensors.index.json",
+    "ngram_embedding.safetensors",
+    "ngram_aux.safetensors",
+    "config.json",
+    "quantization_config.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "chat_template.jinja"
+   ]
+  }
+ ],
+ "ctx": 500480,
+ "seqs": 1,
+ "vision": true,
+ "backend": "nvidia",
+ "source": "https://github.com/sybil-solutions/qwen4-35b-a3b-3090-usb/tree/f80588ea112bf26b15ffdb63ca62a81910af1037",
+ "needs": {
+  "host_ram_gb": 11.0,
+  "disk_gb": 92.0,
+  "fast_storage": "nvme"
+ },
+ "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB, macOS 26), a tinygrad Chestnut USB dock with its firmware, and one RTX 3090 in the dock. This is not a card in a PC slot and not a stock CUDA install: the engine reaches the card over USB through tinygrad's NV backend. ~92 GB on the Mac's internal SSD (60.2 GB of weights from Hugging Face, of which the 41 GB n-gram table is read in place per token, plus ~30 GB of runtime pack and Q8_0 GGUFs built from them; the vision tower still reads the 16-bit dense GGUF). The engine takes ~11 GB of the Mac's RAM. Start takes ~90 s. VRAM: everything resident, ~2.5 GiB free at the 500,480-token window; KV is q4_0. Strata serves one request at a time, so concurrent requests queue. A 499K-token prompt takes ~316 s to the first token (1,578 tok/s). Stop the server with SIGTERM; after a crash or a forced kill the dock's bridge needs bench/recover.sh (PCIe power cycle and USB drain) before the next start. Measured with the repository's harness (prose, thinking off, medians): decode 134.0 tok/s with no context, 129.3 at 8K, 124.2 at 32K; prefill 1,623 tok/s at 8K and 1,801 at 32K; needles returned exactly at 7.8K, 31K, 128K, 250K and 499K prompt tokens; reasoning, a tool round trip and an image checked. host_ram_gb is the engine's resident memory, not a MemAvailable drop."
+}
