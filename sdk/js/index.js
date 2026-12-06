@@ -1,5 +1,6 @@
 // Local AI registry, JavaScript. No dependencies; works in Node 18+, Deno, Bun and browsers.
-//   const r = await pick({ gpu: "NVIDIA GeForce RTX 4090", vram: 24 });
+//   const r = await pick({ gpu: "NVIDIA GeForce RTX 4090", vram: 24 });                        // the card's recommended recipe
+//   const q = await pick({ gpu: "NVIDIA GeForce RTX 4090", vram: 24, model: "qwen3.8-27b" });  // one model's default there
 //   console.log(command(r));
 export const URL = "https://local.sybilsolutions.ai/api/v2/catalog.json";
 
@@ -31,12 +32,16 @@ export function detect(cat, gpu, vram) {
     (vram ? Math.abs(a[1].vram_gb - vram) - Math.abs(b[1].vram_gb - vram) : 0))[0]?.[0] ?? null;
 }
 
-/** The recommended recipe for a GPU (or null); `all: true` returns the card's top three. */
-export async function pick({ gpu, vram, all = false }, cat) {
+/** The recommended recipe for a GPU (or null); `all: true` returns the card's top three. With `model` (an id in the
+ *  catalog's models) it is that model's default on the card, or null; with `all: true` every recipe of the model
+ *  there, best first. */
+export async function pick({ gpu, vram, model, all = false }, cat) {
   cat ??= await catalog();
   const id = detect(cat, gpu, vram);
   if (!id) return all ? [] : null;
-  const rs = cat.cards[id].picks.map((k) => ({ key: k, ...cat.recipes[k] }));
+  const c = cat.cards[id];
+  const keys = model == null ? c.picks : ((c.models ?? []).find((m) => m.model === model)?.recipes ?? []);
+  const rs = keys.map((k) => ({ key: k, ...cat.recipes[k] }));
   return all ? rs : (rs[0] ?? null);
 }
 

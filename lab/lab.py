@@ -36,6 +36,7 @@ ENGINES, RECIPES, RUNS, CARDS = REG / "engines", REG / "recipes", ROOT / "lab" /
 LAUNCHES = REG / "launches"  # launches frozen exactly as they were validated, one per recipe, until a lab run replaces them
 GATES = ["load", "chat", "reasoning", "tools", "context", "speed"]
 MIN_TPS = 15.0
+SPEED_RUNS = 3  # answers the speed gate times; the proof carries the median
 MAX_RECIPE_BYTES = 1024
 SPEC = re.compile(r"(speculative|dspark|spec[_-]|draft|mtp)", re.I)  # matched against flag and env names, never values
 # The KV floor: a setup with more than KV_FLOOR_ABOVE_VRAM_GB of GPU memory (the card's vram_gb x cards x machines)
@@ -539,18 +540,21 @@ def run_gates(endpoint, launch, ev, ok):
     if u.get("peak_memory_gb"):
         ev["context"]["peak_gib"] = round(u["peak_memory_gb"] * 1e9 / 2**30, 2)
     # speed: decode at concurrency 1, measured over the first 30 s of a streamed answer; the answer still runs
-    # to its natural end (never capped), and its full length is kept as evidence
-    tps, total, secs, n, span, source = stream_rate(endpoint, served, "Write a detailed 600-word story about a lighthouse keeper.")
+    # to its natural end (never capped), and its full length is kept as evidence. One answer is one sample: the
+    # same question is asked SPEED_RUNS times and the proof carries the median run, so a recipe is not ranked by a
+    # lucky or an unlucky answer. The evidence is the median run's own, with every run's rate beside it.
+    runs = [stream_rate(endpoint, served, "Write a detailed 600-word story about a lighthouse keeper.") for _ in range(SPEED_RUNS)]
+    tps, total, secs, n, span, source = sorted(runs, key=lambda r: r[0])[len(runs) // 2]
     # a rate counted by characters is not a measurement: the gate needs the server's own tokenizer, and the
     # evidence says which of the two it used, so a reader can tell a measured rate from an estimated one
-    ok["speed"] = tps >= MIN_TPS and source == "tokenizer"
+    ok["speed"] = tps >= MIN_TPS and all(r[5] == "tokenizer" for r in runs)
     ev["speed"] = {"window_s": span, "tokens_in_window": n, "tokens_total": total, "seconds_total": round(secs, 1),
-                   "counted": source}
+                   "counted": source, "runs": [round(r[0], 1) for r in runs]}
     # a retried answer comes from the server's prefix cache, so its seconds is not a prefill time: leave the
     # number out rather than publish a cached rate (the run can be repeated for a real prefill measurement)
     prefill = None if dropped else (round(got / ev["context"]["seconds"]) if got and ev["context"]["seconds"] else None)
     proof = {"gates": " ".join(g for g in GATES if ok.get(g)), "tps": round(tps, 1), "prefill": prefill, "served": served}
-    ev["speed"]["accounting"] = "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+    ev["speed"]["accounting"] = f"the median of {SPEED_RUNS} answers to one question; client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
     ev["prefill"] = {"value": prefill,
                      "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"}
     return all(ok.get(g) for g in GATES), proof, {"ok": ok, **ev}

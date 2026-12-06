@@ -3,6 +3,7 @@ import threading
 import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from unittest.mock import patch
 
 import lab
 
@@ -96,6 +97,19 @@ class SpeedEvidenceTest(unittest.TestCase):
         self.assertAlmostEqual(speed["window_s"], speed["tokens_in_window"] / proof["tps"], delta=0.5)
         # and the evidence says where the token count came from
         self.assertEqual(speed["counted"], "estimate")
+
+    def test_the_speed_is_the_median_of_several_answers(self):
+        ok, proof, ev = lab.gates(self.endpoint, {"ctx": 4096, "port": 12434})
+        self.assertEqual(len(ev["speed"]["runs"]), lab.SPEED_RUNS)
+        self.assertEqual(proof["tps"], sorted(ev["speed"]["runs"])[lab.SPEED_RUNS // 2])
+        # one slow answer and one fast one do not move the number: the proof and its evidence are the middle run's
+        rates = iter([(10.0, 800, 80.0, 300, 30.0, "tokenizer"), (100.0, 900, 9.0, 3000, 30.0, "tokenizer"), (40.0, 700, 17.5, 1200, 30.0, "tokenizer")])
+        with patch.object(lab, "stream_rate", side_effect=lambda *a, **k: next(rates)):
+            ok, proof, ev = lab.gates(self.endpoint, {"ctx": 4096, "port": 12434})
+        self.assertEqual(proof["tps"], 40.0)
+        self.assertEqual(ev["speed"]["runs"], [10.0, 100.0, 40.0])
+        self.assertEqual((ev["speed"]["tokens_in_window"], ev["speed"]["window_s"]), (1200, 30.0))
+        self.assertTrue(ev["ok"]["speed"])
 
     def test_the_context_evidence_keeps_the_answer(self):
         ok, proof, ev = lab.gates(self.endpoint, {"ctx": 4096, "port": 12434})

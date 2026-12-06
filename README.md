@@ -2,7 +2,7 @@
 
 **https://local.sybilsolutions.ai**
 
-The model to run on your GPU, and exactly how to run it. Every recipe here is the output of a run that passed six checks on that card: it loads, chats, reasons, calls tools, holds its context window, and decodes at 15 tok/s or more.
+The model to run on your GPU, and exactly how to run it. A tested recipe is the output of a run that passed six checks on that card: it loads, chats, reasons, calls tools, holds its context window, and decodes at 15 tok/s or more. A recipe that has not passed them says so (an earlier check, or reported by its publisher) and never leads a card that has a tested one.
 
 ```
 registry/                      the source of truth, tiny
@@ -13,7 +13,7 @@ registry/                      the source of truth, tiny
                                       one recipe (~400 bytes): weights, engine, settings, proof
   models.json                         each model: family, release date, what it is for
 lab/            run, check and publish recipes (lab.py try | convert | render | check); digest.py: the Monday report
-dist/           catalog.json: everything above, rendered, at most 3 picks per GPU setup
+dist/           catalog.json: everything above, rendered: each GPU setup's models best first, each with its default recipe, and at most 3 picks
 site/           local.sybilsolutions.ai and its API (static, on Cloudflare Pages)
 sdk/            js/ and python/: pick a recipe for a GPU, print the command
 app/            local-ai: run a recipe on any Linux, from a terminal or a status bar
@@ -121,13 +121,16 @@ from [Simple Icons 16.0.0](https://github.com/simple-icons/simple-icons/tree/16.
 Generic CPU hardware keeps a neutral CPU badge rather than inventing a manufacturer.
 Original product photos and their attribution remain on hardware detail pages.
 
-Configuration cards distinguish card count, machine count, total memory and
-documented host RAM, disk/NVMe and logical-CPU requirements. Each card shows
-separate decode, prefill and context tiles, plus the selected recipe's evidence.
-The recipe picker shows the selected recipe's engine and weight format; its
-options name engine, format and context. Selecting a recipe changes its decode,
-prefill, context, evidence and command together, and Command opens that exact
-command within the card with a copy button and a link to the full recipe.
+A configuration card is one model on one hardware setup (card count, machine
+count, total memory). It opens on that model's default recipe there, the one
+`lab/catalog.py` ranks first, and its picker lists every recipe best first,
+marking the default, the fastest and the longest context. Each card shows
+separate decode, prefill and context tiles, the selected recipe's evidence and
+what it needs of the host (RAM, disk/NVMe, logical CPUs). Selecting a recipe
+changes its decode, prefill, context, host requirements, evidence and command
+together, and Command opens that exact command within the card with a copy
+button and a link to the full recipe. A hardware page lists its models in the
+catalog's order, the recommended one first.
 Unknown measurements show "—" and sort after recorded measurements.
 Configuration search also matches exact token counts, with or without thousands
 separators, as well as the short context labels shown in the picker.
@@ -163,4 +166,4 @@ The rules are in [BOUNTIES.md](https://github.com/sybil-solutions/.github/blob/m
 ## Using it
 
 - **Omarchy Local AI 6.10+** reads `plugin/v3/recipes.json`; older versions retain the independent v2 export and cache.
-- **Anything else** reads `dist/catalog.json` (or https://local.sybilsolutions.ai/api/v2/catalog.json): `cards.<card>.picks` lists recipe keys for one card, first one recommended; `cards.<card>.setups` does the same for each setup (one card, several cards in one machine, several machines); and `recipes.<key>.launch` is the rendered launch. The SDKs in `sdk/` do the matching for you.
+- **Anything else** reads `dist/catalog.json` (or https://local.sybilsolutions.ai/api/v2/catalog.json): `cards.<card>.picks` lists recipe keys for one card, first one recommended; `cards.<card>.models` lists the card's models best first, each with its `default` recipe, the `fastest`, the `longest` context and every recipe best first (`recipes`); `cards.<card>.setups` does the same for each setup (one card, several cards in one machine, several machines); and `recipes.<key>.launch` is the rendered launch. No recipe is left out for its model's age. The SDKs in `sdk/` do the matching for you (`pick` takes a `model` for that model's default).

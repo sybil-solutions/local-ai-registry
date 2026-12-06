@@ -1,17 +1,20 @@
 import { command as sdkCommand } from "../../sdk/js/index.js";
-import { card, cards, models, recipes, short, setupOf, format, engineKind, status, fmtDate, ctxLabel, type Recipe } from "./registry";
+import { card, cards, models, recipes, short, setupOf, format, engineKind, status, fmtDate, ctxLabel, place, type Recipe } from "./registry";
 
+/** A documented host requirement, split for display: "Host RAM" / "≥ 59.1 GB free". */
+export type HostNeed = { label: string; value: string };
+/** One recipe of a model on a setup. `tags` say what the catalog found it to be: "Default", "Fastest", "Longest context". */
 export type ConfigurationVariant = {
   key: string; label: string; href: string; engine: string; format: string;
   context: number; decode: number | null; prefill: number | null;
   status: string; statusTone: string; statusDetail: string; testedAt: string; command: string;
-  requirements: string; machines: number;
+  requirements: string; machines: number; host: string; needs: HostNeed[]; tags: string[];
 };
-/** A documented host requirement, split for display: "Host RAM" / "≥ 59.1 GB free". */
-export type HostNeed = { label: string; value: string };
+/** A model on a hardware setup. Its variants are best first: the first is the default (lab/catalog.py decides).
+ *  `rank` is the model's place among the models of that setup, 1 for the recommended one. */
 export type ConfigurationRow = {
   id: string; hardwareId: string; hardware: string; cardName: string; modelId: string; model: string; family: string;
-  memory: number; cards: number; machines: number; host: string; needs: HostNeed[]; variants: ConfigurationVariant[];
+  memory: number; cards: number; machines: number; rank: number; variants: ConfigurationVariant[];
 };
 
 /** A single shell invocation containing the SDK's exact, pinned launch steps. */
@@ -22,7 +25,9 @@ function oneCommand(r: Recipe): string {
   return `bash -e <<'${delimiter}'\n${script}\n${delimiter}`;
 }
 
-const hardwareConfigId = (r: Recipe) => `${r.card}/${r.launch.cards ?? 1}/${r.launch.machines ?? 1}/${r.launch.needs?.host_ram_gb ?? ""}/${r.launch.needs?.disk_gb ?? ""}/${r.launch.needs?.fast_storage ?? ""}/${r.launch.needs?.cpus ?? ""}`;
+/** A hardware setup: the card, how many in a machine, and how many machines. What a recipe needs of the host beside
+ *  the card (RAM, disk, CPUs) belongs to the recipe, so one model on one setup is one card whatever its recipes need. */
+const hardwareConfigId = (r: Recipe) => `${r.card}/${r.launch.cards ?? 1}/${r.launch.machines ?? 1}`;
 
 function hostNeeds(r: Recipe): HostNeed[] {
   const needs = r.launch.needs;
@@ -47,30 +52,37 @@ function hostRequirements(r: Recipe): string {
 
 export function configurationRows(selected: Recipe[]): ConfigurationRow[] {
   const groups = new Map<string, ConfigurationRow>();
+  const order = new Map<string, number>();
   for (const r of selected) {
     const c = card(r.card);
     if (!c) continue;
     const setup = setupOf(r);
     const id = `${r.model}/${hardwareConfigId(r)}`;
     let row = groups.get(id);
+    const at = place(r);
     if (!row) {
       row = { id, hardwareId: r.card, hardware: setup.name, cardName: short(c.name), modelId: r.model,
         model: models[r.model]?.name ?? r.model, family: models[r.model]?.family ?? "", memory: setup.vram_gb,
-        cards: setup.cards, machines: setup.machines, host: hostRequirements(r), needs: hostNeeds(r), variants: [] };
+        cards: setup.cards, machines: setup.machines, rank: at.model + 1, variants: [] };
       groups.set(id, row);
     }
     const proof = r.proof[0];
     const evidence = status(r);
     const engine = engineKind(r);
     const quant = format(r);
+    // a model with one recipe here has nothing to be the default of, or faster than
+    const tags = at.alone ? [] : [at.isDefault ? "Default" : "", at.isFastest ? "Fastest" : "", at.isLongest && !at.isDefault ? "Longest context" : ""].filter(Boolean);
+    order.set(r.key, at.recipe);
     row.variants.push({ key: r.key, label: [engine, quant, `${ctxLabel(r.launch.ctx)} context`].filter(Boolean).join(" · "),
       href: `/gpu/${r.card}/${r.slug}/`, engine, format: quant, context: r.launch.ctx,
       decode: proof.tps ?? null, prefill: proof.prefill ?? null, status: evidence.label, statusTone: evidence.tone,
       statusDetail: evidence.detail, testedAt: fmtDate(proof.at), command: oneCommand(r),
-      requirements: r.launch.setup ?? "", machines: setup.machines });
+      requirements: r.launch.setup ?? "", machines: setup.machines, host: hostRequirements(r), needs: hostNeeds(r), tags });
   }
-  // Short labels can collide (same engine, format and rounded context); fall back to the recipe slug there.
   for (const row of groups.values()) {
+    // best first, as the catalog ranked them: the first variant is the one the card opens on
+    row.variants.sort((a, b) => order.get(a.key)! - order.get(b.key)! || a.key.localeCompare(b.key));
+    // Short labels can collide (same engine, format and rounded context); fall back to the recipe slug there.
     const seen = new Map<string, number>();
     for (const v of row.variants) seen.set(v.label, (seen.get(v.label) ?? 0) + 1);
     for (const v of row.variants) if (seen.get(v.label)! > 1) v.label += ` · ${v.key.slice(v.key.lastIndexOf("/") + 1)}`;

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """plugin/v2 and plugin/v3 recipes for Omarchy Local AI, generated from
-dist/catalog.json: each card's picks, recommended first, then each validated model the picks lack (its first recipe),
-and any other recipe that states host `needs` (RAM, disk) for the plugin to offer only where the machine has them. Recipes validated before the lab keep their original ids,
+dist/catalog.json: each card's models in the catalog's order, recommended first, each with its first recipe the plugin can
+run, any other recipe that states host `needs` (RAM, disk) for the plugin to offer only where the machine has them, and
+its longest context when that is longer. Recipes validated before the lab keep their original ids,
 so running deployments stay recognised. `--check` fails if it is stale. Standard library only."""
 import json, re, sys
 from pathlib import Path
@@ -183,32 +184,42 @@ def build(version=2):
             entries[k] = entry(k, cat["recipes"][k], meta)
         return entries[k]
 
+    def offered(models, version, vram, ok):
+        """What a setup's models give the plugin, in the catalog's order: each model's first recipe the plugin can run
+        (its default, or the next best when the plugin cannot take the default), then its other recipes that state
+        host `needs` (RAM, disk), offered only where the machine has them, and the one with the longest context when
+        that is longer than the first's. A model whose name the card already has adds only those extras."""
+        names = {get_entry(k)["name"] for k in ok}
+        for m in models:
+            can = [k for k in m["recipes"] if k not in ok and eligible(cat["recipes"][k], version, vram, meta)]
+            if not can:
+                continue
+            ctx = lambda k: cat["recipes"][k]["launch"].get("ctx") or 0
+            first = can[0] if get_entry(can[0])["name"] not in names else None
+            longest = max(can, key=ctx)
+            for k in can:
+                if k == first or cat["recipes"][k]["launch"].get("needs") or (first and k == longest and ctx(k) > ctx(first)):
+                    ok.append(k)
+                    names.add(get_entry(k)["name"])
+
+    def models_of(setup):
+        """A setup's models, best first; a catalog that names only picks and more gives the same from their order."""
+        if setup.get("models"):
+            return setup["models"]
+        by_model = {}
+        for k in setup.get("picks", []) + setup.get("more", []):
+            by_model.setdefault(cat["recipes"][k].get("model"), []).append(k)
+        return [{"model": m, "recipes": ks} for m, ks in by_model.items()]
+
     hw = {}
     for card, c in sorted(cat["cards"].items()):
         vram = c.get("vram_gb") or 0  # one card's memory, for the KV floor (times the launch's cards)
-        # the picks, then any other recipe that states host `needs` (RAM, disk) or is the first recipe of a model the
-        # picks do not have, then each multi-card setup on one machine the same way
-        ok = [k for k in c["picks"] if eligible(cat["recipes"][k], version, vram, meta)]
-        names = {get_entry(k)["name"] for k in ok}
-        for k in c["more"]:
-            r = cat["recipes"][k]
-            if not eligible(r, version, vram, meta):
-                continue
-            name = get_entry(k)["name"]
-            if r["launch"].get("needs") or name not in names:
-                ok.append(k)
-                names.add(name)
-        multi = [k for st in c.get("setups", []) if st["cards"] > 1 and st["machines"] == 1 for k in st["picks"] + st["more"]]
-        for n in sorted({cat["recipes"][k]["launch"].get("cards", 1) for k in multi}):
-            seen = set()
-            for k in multi:
-                r = cat["recipes"][k]
-                if r["launch"].get("cards", 1) != n or k in ok or not eligible(r, version, vram, meta):
-                    continue
-                name = get_entry(k)["name"]
-                if name not in seen:
-                    ok.append(k)
-                    seen.add(name)
+        ok = []
+        offered(models_of(c), version, vram, ok)
+        for st in sorted((st for st in c.get("setups", []) if st["cards"] > 1 and st["machines"] == 1), key=lambda st: st["cards"]):
+            many = []  # each multi-card setup on one machine the same way, after the one-card recipes
+            offered(models_of(st), version, vram, many)
+            ok += many
         # the plugin refuses a whole catalog for one recipe it cannot take, so none such leaves here
         ok = [k for k in ok if mounts_ok(get_entry(k))]
         if ok:
