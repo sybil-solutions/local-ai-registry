@@ -1,0 +1,84 @@
+[transformers] PyTorch was not found. Models won't be available and only tokenizers, configuration and file/data utilities can be used.
+2026-12-05 21:05:08,664 - omlx.settings - INFO - Saved settings to <workdir>/omlx/state/qwen3.5-9b-omlx-4bit-llm-128k/settings.json
+INFO:     Uvicorn running on http://127.0.0.1:18092 (Press CTRL+C to quit)
+2026-12-05 21:05:09,076 - omlx.scheduler - INFO - ChunkedKVCache patch: methods already present upstream, skipped: size
+2026-12-05 21:05:09,697 - omlx.server - INFO - Headless mode: serving the API without the web UI
+2026-12-05 21:05:09,703 - omlx.server - INFO - CORS origins: ['*']
+2026-12-05 21:05:09,703 - omlx.model_settings - INFO - Loaded settings for 1 models
+2026-12-05 21:05:09,724 - omlx.model_discovery - INFO - Discovered model: Qwen3.5-9B-MLX-4bit (type: vlm, engine: vlm, size: 5.82GB, text-only: 4.93GB)
+2026-12-05 21:05:09,724 - omlx.engine_pool - INFO - Pinned model: Qwen3.5-9B-MLX-4bit
+2026-12-05 21:05:09,724 - omlx.engine_pool - INFO - Discovered 1 models
+2026-12-05 21:05:09,724 - omlx.engine_pool - INFO - Applied model_type override for Qwen3.5-9B-MLX-4bit: type=llm, engine=batched
+2026-12-05 21:05:09,724 - omlx.server_metrics - INFO - Loaded all-time stats from <workdir>/omlx/state/qwen3.5-9b-omlx-4bit-llm-128k/stats.json
+2026-12-05 21:05:09,726 - omlx.server - INFO - Server initialized with 1 models
+2026-12-05 21:05:09,726 - omlx.server - INFO - Default model: Qwen3.5-9B-MLX-4bit
+2026-12-05 21:05:09,726 - omlx.server - INFO - Memory guard tier: balanced (guard off)
+2026-12-05 21:05:09,726 - omlx.server - INFO - Default max tokens: 32768
+2026-12-05 21:05:09,726 - omlx.server - INFO - HF Downloader initialized
+2026-12-05 21:05:09,726 - omlx.server - INFO - ModelScope SDK not installed, MS downloader disabled
+2026-12-05 21:05:09,728 - omlx.server - INFO - oQ Quantizer initialized
+2026-12-05 21:05:09,732 - omlx.server - INFO - HF Uploader initialized
+INFO:     Started server process [9338]
+INFO:     Waiting for application startup.
+2026-12-05 21:05:09,739 - omlx.process_memory_enforcer - INFO - Process memory enforcer started (tier=balanced, ceiling=0.0GB, interval=1.0s)
+2026-12-05 21:05:09,740 - omlx.engine_pool - INFO - Preloading pinned model: Qwen3.5-9B-MLX-4bit
+2026-12-05 21:05:09,740 - omlx.engine_pool - INFO - Loading model: Qwen3.5-9B-MLX-4bit
+INFO:     Application startup complete.
+2026-12-05 21:05:09,743 - omlx.utils.model_loading - INFO - M5 sorted gather_qmm reroute installed (issue #2267)
+2026-12-05 21:05:09,748 - omlx.patches.mlx_lm_mtp.qwen35_model - INFO - Qwen3.5/3.6 MTP model patch applied (PR 990)
+2026-12-05 21:05:09,749 - omlx.patches.mlx_lm_mtp.nemotron_h_chain - INFO - nemotron_h MTP chain patch applied (depth-k drafting, sequential fused verify, replay-free rollback)
+2026-12-05 21:05:09,749 - omlx.patches.qwen35_verify_qmm - INFO - MTP verify qmm patch applied (rows 2..6 split-K, 7..8 sg8, 9..24 mma)
+2026-12-05 21:05:10,721 - omlx.patches.qwen35_moe_router - INFO - Qwen MoE fused router top-k patch applied
+2026-12-05 21:05:10,723 - omlx.patches.turboquant_attention - INFO - TurboQuant attention patch applied
+2026-12-05 21:05:10,723 - omlx.engine.batched - INFO - KV cache compression enabled: turboquant, 4.0 bits
+2026-12-05 21:05:10,723 - omlx.patches.sdpa256_attention - INFO - sdpa256 attention patch applied (head_dim=256 prefill, kv_len>=8192, always force bounded for qualifying calls (#2025))
+2026-12-05 21:05:10,986 - omlx.patches.qwen35_fa256_attention - INFO - Qwen FA-256 dispatch budget auto-calibrated: 2.20e+09 work/s -> 22035025 (target 10ms/dispatch)
+2026-12-05 21:05:10,987 - omlx.patches.qwen35_fa256_attention - INFO - Qwen3.5/3.6 FA-256 steel attention patch applied (min_kv_len=2048, q_block=32, k_block=8, dispatch_budget=22035025)
+2026-12-05 21:05:10,987 - omlx.patches.qwen35_q4_mlp - INFO - Qwen quantized MLP prefill patch applied (variant=8, min_tokens=2048, q8_min_tokens=16384)
+2026-12-05 21:05:10,987 - omlx.patches.qwen35_q4_mlp - INFO - Qwen mlx-lm quantized prefill linear patch applied (variant=8, min_tokens=2048, q8_min_tokens=16384)
+2026-12-05 21:05:10,988 - omlx.patches.qwen35_moe_weighted_sum - INFO - Qwen3.5/3.6 MoE weighted-sum patch applied (min_tokens=1024)
+2026-12-05 21:05:10,988 - omlx.patches.qwen35_ragged_decode - INFO - qwen3_5 ragged decode threadgroup fallback patch applied
+2026-12-05 21:05:11,459 - omlx.scheduler - INFO - Decode KV cache materialization interval set to 256 tokens
+2026-12-05 21:05:11,459 - omlx.memory_monitor - INFO - MemoryMonitor initialized (estimator-only, eviction disabled)
+2026-12-05 21:05:11,464 - omlx.memory_monitor - INFO - Model info set: 32 layers (8 KVCache), 4 KV heads, 16 Q heads, 256 head_dim. Estimated memory per 64-token block: 2.00 MB
+2026-12-05 21:05:11,464 - omlx.scheduler - INFO - oMLX cache disabled (mlx-lm BatchGenerator manages KV internally)
+2026-12-05 21:05:11,465 - omlx.engine_core - INFO - Engine started
+2026-12-05 21:05:11,468 - omlx.memory_monitor - INFO - Model info set: 32 layers (8 KVCache), 4 KV heads, 16 Q heads, 256 head_dim. Estimated memory per 64-token block: 711.00 KB
+2026-12-05 21:05:11,468 - omlx.engine.batched - INFO - BatchedEngine loaded: <workdir>/models/omlx-qwen3.5-9b-mlx-4bit/Qwen3.5-9B-MLX-4bit
+2026-12-05 21:05:11,487 - omlx.engine_pool - INFO - Loaded model: Qwen3.5-9B-MLX-4bit (actual: 5.09GB, local estimate: 4.93GB, full model: 5.82GB, total: 4.93GB)
+2026-12-05 21:05:15,145 - omlx.scheduler - INFO - turboquant: converted 7/32 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-05 21:06:33,830 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=16.9ms/1
+2026-12-05 21:06:33,832 - omlx.server - INFO - Chat completion: model=Qwen3.5-9B-MLX-4bit, 1483 tokens in 79.05s (18.8 tok/s), prompt: 18, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-05 21:06:34,313 - omlx.scheduler - INFO - turboquant: converted 7/32 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-05 21:07:08,996 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=35.1ms/2
+2026-12-05 21:07:08,997 - omlx.server - INFO - Chat completion: model=Qwen3.5-9B-MLX-4bit, 646 tokens in 35.15s (18.4 tok/s), prompt: 60, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-05 21:07:11,063 - omlx.scheduler - INFO - turboquant: converted 7/32 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-05 21:07:19,734 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=53.9ms/3
+2026-12-05 21:07:19,734 - omlx.server - INFO - Chat completion: model=Qwen3.5-9B-MLX-4bit, 160 tokens in 10.73s (14.9 tok/s), prompt: 291, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-05 21:07:22,251 - omlx.scheduler - INFO - turboquant: converted 7/32 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-05 21:07:25,637 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=71.9ms/4
+2026-12-05 21:07:25,638 - omlx.server - INFO - Chat completion: model=Qwen3.5-9B-MLX-4bit, 62 tokens in 5.90s (10.5 tok/s), prompt: 368, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-05 21:07:35,709 - omlx.scheduler - INFO - Reserved prefill capacity for 106252 tokens across 8 caches (+3.19GB)
+2026-12-05 21:22:33,883 - omlx.scheduler - INFO - turboquant: converted 7/32 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-05 21:28:31,935 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=98.2ms/5
+2026-12-05 21:28:31,939 - omlx.server - INFO - Chat completion: model=Qwen3.5-9B-MLX-4bit, 3976 tokens in 1266.17s (3.1 tok/s), prompt: 106252, finish_reason=stop, max_tokens=131072, request_max_tokens=None
+2026-12-05 21:28:32,184 - omlx.scheduler - INFO - turboquant: converted 7/32 cache layers to 4.0-bit, skipped last KVCache layer
+2026-12-05 21:35:12,828 - omlx.scheduler - INFO - Cache phase timings: cleanup_finished_sync=109.5ms/6
+2026-12-05 21:35:12,836 - omlx.server - INFO - Chat completion: model=Qwen3.5-9B-MLX-4bit, 6950 tokens in 400.86s (17.4 tok/s), prompt: 25, finish_reason=stop, max_tokens=131072, request_max_tokens=None, stream_model_ttft=0.30s, stream_visible_ttft=0.30s
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+2026-12-05 21:35:23,782 - omlx.process_memory_enforcer - INFO - Process memory enforcer stopped
+2026-12-05 21:35:23,782 - omlx.server - INFO - Process memory enforcer stopped
+2026-12-05 21:35:23,782 - omlx.admin.hf_downloader - INFO - HF Downloader shut down
+2026-12-05 21:35:23,782 - omlx.server - INFO - HF Downloader stopped
+2026-12-05 21:35:23,782 - omlx.engine_pool - INFO - Unloading model: Qwen3.5-9B-MLX-4bit (immediate abort)
+2026-12-05 21:35:23,783 - omlx.engine_core - INFO - Engine stopped
+2026-12-05 21:35:23,783 - omlx.scheduler - INFO - Scheduler shutdown initiated...
+2026-12-05 21:35:23,783 - omlx.scheduler - INFO - Scheduler shutdown completed
+2026-12-05 21:35:23,886 - omlx.scheduler - INFO - Deep reset completed - all caches cleared
+2026-12-05 21:35:24,017 - omlx.engine.batched - INFO - BatchedEngine stopped
+2026-12-05 21:35:24,658 - omlx.engine_pool - INFO - Unloaded model: Qwen3.5-9B-MLX-4bit, freed=4.69GB (expected>=2.93GB), active_memory: 712.66KB (settled)
+2026-12-05 21:35:24,780 - omlx.engine_pool - INFO - Engine pool shutdown complete
+2026-12-05 21:35:24,780 - omlx.server - INFO - Engine pool shutdown
+INFO:     Application shutdown complete.
+INFO:     Finished server process [9338]
