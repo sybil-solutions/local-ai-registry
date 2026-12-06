@@ -1,0 +1,74 @@
+{
+  "id": "exllamav3-qwen4-35b-a3b-exl3-e3-ne6-mtp-256k-rtx-pro-6000-blackwell-96gb",
+  "kind": "host",
+  "engine": "exllamav3",
+  "about": "Qwen4-35B-A3B (35B-A3B hybrid GDN/sparse-attention MoE + 41 GB BF16 n-gram PLE table) EXL3 on one RTX PRO 6000 Blackwell 96 GB at 262,144-token context: routed experts 3.0 bpw mcg, attention/GDN/shared-expert/MTP non-expert projections and LM head 6.0 bpw. MTP speculative decoding is always on (-mtp -ndt 2). Runs on sybil-solutions/exllamav3@ecab0d73 (v1.6.9 + Qwen4-MoE architecture) with device-resident n-gram lookups, piecewise CUDA graphs up to batch 4, graphed+merged MTP draft with async verify, shared-expert gate precomputed inside the cooperative MoE kernel, row-chunked hyper-connection decode kernel and batched-load router GEMM. Up to 16 concurrent requests share one 262,144-token cache.",
+  "command": [
+    "python3",
+    "serve_qwen4.py",
+    "-m",
+    "models/Qwen4-35B-A3B-EXL3-E3-NE6-f7d06ce8",
+    "-ngr",
+    "-mtp",
+    "-ndt",
+    "2",
+    "-cs",
+    "262144",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "30210",
+    "--served-model-name",
+    "qwen4-35b-a3b"
+  ],
+  "install": "Requires Linux x86_64 with an NVIDIA Blackwell GPU (96 GB VRAM, driver 580+), CUDA toolkit 13.0+ and PyTorch with CUDA pre-installed (tested on torch 2.13.0+cu130, driver 615.78.08). Build/install exllamav3 from sybil-solutions/exllamav3@ecab0d737981d6c10adabde9a2f881a58d4ce81e with TORCH_CUDA_ARCH_LIST=12.0a (pip --no-build-isolation), plus fastapi, uvicorn, transformers, tiktoken, huggingface_hub.",
+  "pip": [
+    "exllamav3 @ git+https://github.com/sybil-solutions/exllamav3.git@ecab0d737981d6c10adabde9a2f881a58d4ce81e",
+    "fastapi==0.136.3",
+    "uvicorn==0.54.0",
+    "transformers==5.17.0",
+    "tiktoken==0.14.0",
+    "huggingface_hub==1.33.0"
+  ],
+  "env": {
+    "EXL3_EMBED_DEVICE": "1",
+    "EXL3_PIECEWISE": "1",
+    "EXL3_PIECEWISE_MAX_B": "4",
+    "EXL3_MOE_SH_STREAM": "1",
+    "EXL3_MOE_COOP_WIDE_B": "1",
+    "EXL3_MOE_SHGATE_PRE": "1",
+    "EXL3_MTP_MERGE": "1",
+    "EXL3_MTP_GRAPH": "1",
+    "EXL3_GDN_REWIND_DEFER": "1",
+    "EXL3_NGRAM_DEVICE": "1",
+    "EXL3_VERIFY_ASYNC": "1",
+    "EXL3_GR_FUSED_MAX_R": "64",
+    "EXL3_ROUTER_PF": "8",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+  },
+  "port": 30210,
+  "weights": [
+    {
+      "repo": "0xSero/Qwen4-35B-A3B-EXL3-E3-NE6",
+      "revision": "f7d06ce8c32d81d5bb330da16f5e53783a192147",
+      "at": "models/Qwen4-35B-A3B-EXL3-E3-NE6-f7d06ce8",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "serve_qwen4.py",
+    "file": "exllamav3-qwen4-35b-a3b-serve.py"
+  },
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 44,
+    "disk_gb": 57.8
+  },
+  "setup": "NEEDS: 1x RTX PRO 6000 Blackwell 96 GB (62.8 GB VRAM in use at ready: 16.8 GB EXL3 weights, the 41.0 GB BF16 n-gram table on the GPU via EXL3_NGRAM_DEVICE=1, and a 262,144-token cache), >=44 GB free host RAM (-ngr stages the n-gram table in RAM; measured MemAvailable drop 43.1 GB from start through the 6-gate lab run including a 213,582-token context prompt), and 57.8 GB disk for 0xSero/Qwen4-35B-A3B-EXL3-E3-NE6@f7d06ce8. Install CUDA-enabled PyTorch first (tested on torch 2.13.0+cu130, CUDA 13.0, driver 615.78.08, EPYC 7443P), then pip-install the pinned exllamav3 commit with TORCH_CUDA_ARCH_LIST=12.0a and --no-build-isolation (CUDA extension build ~5 min on 24 cores). Ready in ~2 min. Lab gates (live HTTP, T=0.8, thinking on): 197.9 tok/s single stream, 11,735 tok/s prefill on the 213K context gate. In-process benchmark (MTP k=2, median of 8 prompts x 384 tokens): decode C1 265.4 / C2 297.6 / C4 341.3 / C8 446.3 / C16 520.9 tok/s aggregate; prefill 2K 7,476 / 8K 12,238 / 32K 13,341 / 64K 13,427 / 120K 13,024 tok/s; needles at 122K and 250K pass. Quality vs BF16 source on a sealed 12,800-position panel: KLD 0.0237, top-1 95.09%. MTP k=2 beats k=3 (+9%) and k=1; a sparse draft head and a pruned draft vocabulary were both slower. Text only: the vision tower is in the weights but this server does not take images.",
+  "source": "https://github.com/sybil-solutions/exllamav3/tree/ecab0d737981d6c10adabde9a2f881a58d4ce81e"
+}
