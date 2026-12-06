@@ -28,7 +28,7 @@ The speed gate's story (temperature 0.8, thinking on) accepted 28.5% of MTP draf
 
 ## Benchmark
 
-Built from source at the same commit (`-DGGML_METAL=ON`, Release), `evidence/tools/serve.sh`: the same model, table, MTP and `--cache-ram 0`, at `-c 65536` (and `-c 262144` for 128K/256K). `ctxbench`: a needle in filler text, temperature 0, thinking off, `presence_penalty` 0, 512 generated tokens, medians of 3 (64K MTP, 128K and 256K: 1 run). Every needle answer was correct. Full table: `evidence/ctxbench-summary.txt`.
+Built from source at the same commit (`-DGGML_METAL=ON`, Release), `evidence/tools/serve.sh`: the same model, table and `--cache-ram 0`, with and without MTP 3, at `-c 65536` (and `-c 262144` for 128K/256K). `ctxbench`: a needle in filler text, temperature 0, thinking off, `presence_penalty` 0, 512 generated tokens, medians of 3 (64K MTP, 128K and 256K: 1 run). Every needle answer was correct. Full table: `evidence/ctxbench-summary.txt`.
 
 | Setup | Decode tok/s (short / 8K / 25K / 64K) | Prefill tok/s (8K / 25K / 64K) | TTFT 8K / 25K | MTP acceptance |
 |---|---|---|---|---|
