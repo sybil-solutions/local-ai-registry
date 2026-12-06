@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF@f0da1097633dd7c2f5733e4077cff861be122245",
+  "engine": "maya-ik2-inkling-2-mini-gsq-iq3s-576k-rtx-3090-24gb@febf2c9630ba",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-06",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "launch_sha256": "c621a473f98bbd89066f8dfe0b7500a56ae76236c75bca152df6b2c1cebdae25",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 144.7,
+  "prefill": 1174,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "IK2_DRAFT_CTX=16384",
+   "IK2_DRAFT_WIDTH=8"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 495,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_0c7fb23170d54aa28bf7e001",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris is overcast at 17°C. Code: b5e9f325",
+   "code": "b5e9f325",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 492
+  },
+  "context": {
+   "prompt_tokens": 416830,
+   "seconds": 355.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 15.8,
+   "tokens_in_window": 2292,
+   "tokens_total": 2292,
+   "seconds_total": 17.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1174,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "1d2c91ed1ebc5b28156369e704c43e5ede9a1552880443f1c965c157733c6141"
+}
