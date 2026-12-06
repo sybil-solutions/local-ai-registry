@@ -1,0 +1,68 @@
+{
+  "id": "maya-ik2-inkling-2-mini-gsq-iq3s-576k-rtx-3090-24gb",
+  "kind": "host",
+  "engine": "maya-ik2",
+  "about": "Inkling-2-Mini (26B looped MoE, thinking) at a 589,824-token (576K) context on one RTX 3090 24GB with 100% of weights and FP8 KV cache resident in VRAM: maya-ik2 v1.1.84 (alesha-pro/maya-inkling-mini @ 262540e4, sm_86, upstream release without local patches). Weights: ISTA-DASLab GSQ-RCO IQ3_S (11.43 GB, 99.2% base task recovery / 0.8% loss) paired with Unsloth's DSpark Q8_0 drafter (384 MB, 16K draft context, width 8), IK2_REPACK_DENSE=1, IK2_GATE_BF16=1, IK2_BATCH_PREFILL=1, and 8 GB host session cache. Loads in ~2 s with 1.2 GiB VRAM free at 576K. One slot.",
+  "command": [
+    ".venv/bin/python",
+    "serve/server.py",
+    "--engine",
+    "maya",
+    "--config",
+    "ik2-gsq-iq3s-576k.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18301",
+    "--fit-max-tokens"
+  ],
+  "install": "git clone https://github.com/alesha-pro/maya-inkling-mini && git -C maya-inkling-mini checkout 262540e42ddc3523ee8b0e1cb94fa3cd9d879210 && cmake -S maya-inkling-mini -B maya-inkling-mini/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DMAYA_ENABLE_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=86 -DMAYA_NATIVE_EXPERTS=OFF -DMAYA_BUILD_TESTS=OFF && cmake --build maya-inkling-mini/build -j --target maya-ik2 (our CUDA 13.3.1 sm_86 build: build/maya-ik2 sha256 5b3fabe0a9561c3602b0753a339b0810b427d9467c967e7e49f5d2557a7374b4); extract the tokenizer to ik2/tokenizer; download Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf and dspark-Inkling-2-Mini-Q8_0.gguf; write ik2-gsq-iq3s-576k.json and serve via serve/server.py.",
+  "env": {
+    "IK2_KV": "fp8",
+    "IK2_GATE_TILE": "64",
+    "IK2_GATE_BF16": "1",
+    "IK2_Q8_UNROLL": "1",
+    "IK2_BATCH_PREFILL": "1",
+    "IK2_REPACK_DENSE": "1",
+    "IK2_DRAFT_CTX": "16384",
+    "IK2_DRAFT_WIDTH": "8",
+    "IK2_FIT_RESERVE_MIB": "128",
+    "IK2_FIT_MARGIN_MIB": "0",
+    "IK2_SESSION_CACHE_GB": "8"
+  },
+  "port": 18301,
+  "config": {
+    "at": "ik2-gsq-iq3s-576k.json",
+    "text": "{\n  \"exe\": \"@ROOT@/build/maya-ik2\",\n  \"cwd\": \"@ROOT@\",\n  \"args\": [\n    \"--model\", \"@DATA@/Inkling-2-Mini-GSQ-RCO-GGUF-f0da1097/Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf\",\n    \"--max-context\", \"589824\",\n    \"--draft\", \"@DATA@/Inkling-2-Mini-GGUF-ae9327c5/dspark-Inkling-2-Mini-Q8_0.gguf\"\n  ],\n  \"env\": {\n    \"IK2_KV\": \"fp8\",\n    \"IK2_GATE_TILE\": \"64\",\n    \"IK2_GATE_BF16\": \"1\",\n    \"IK2_Q8_UNROLL\": \"1\",\n    \"IK2_BATCH_PREFILL\": \"1\",\n    \"IK2_REPACK_DENSE\": \"1\",\n    \"IK2_DRAFT_CTX\": \"16384\",\n    \"IK2_DRAFT_WIDTH\": \"8\",\n    \"IK2_FIT_RESERVE_MIB\": \"128\",\n    \"IK2_FIT_MARGIN_MIB\": \"0\",\n    \"IK2_SESSION_CACHE_GB\": \"8\"\n  },\n  \"tokenizer\": \"@ROOT@/ik2/tokenizer\",\n  \"model_name\": \"inkling-2-mini\"\n}\n"
+  },
+  "weights": [
+    {
+      "repo": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "revision": "f0da1097633dd7c2f5733e4077cff861be122245",
+      "at": "models/Inkling-2-Mini-GSQ-RCO-GGUF-f0da1097",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf"
+      ]
+    },
+    {
+      "repo": "unsloth/Inkling-2-Mini-GGUF",
+      "revision": "ae9327c5fbc7333116ba32eee78bb5d2bbefae4f",
+      "at": "models/Inkling-2-Mini-GGUF-ae9327c5",
+      "layout": "dir",
+      "files": [
+        "dspark-Inkling-2-Mini-Q8_0.gguf"
+      ]
+    }
+  ],
+  "ctx": 589824,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/alesha-pro/maya-inkling-mini/tree/262540e42ddc3523ee8b0e1cb94fa3cd9d879210",
+  "needs": {
+    "host_ram_gb": 10,
+    "disk_gb": 13
+  },
+  "setup": "NEEDS: one 24 GB NVIDIA GPU (sm_86 build, headless or light desktop; 22.93 GiB VRAM used with 1.22 GiB free at 589,824 FP8 KV), 10 GB free system RAM (~1.4 GiB at load plus up to 8 GB for IK2_SESSION_CACHE_GB), and ~13 GB disk (11.43 GB GSQ-RCO IQ3_S GGUF + 384 MB DSpark Q8_0 drafter). Measured on an RTX 3090 (stock 420 W VBIOS, PCIe 4.0 x16, headless, Ryzen 9 9950X3D, 32 GB DDR5): loads in ~2 s, 100% of experts and 576K FP8 KV resident on GPU. One slot."
+}
