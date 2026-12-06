@@ -1,0 +1,39 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "Red",
+        "reasoning_content": "The user wants a single-word answer for the color of the image. The image is a solid block of red. The instruction says reply with one word. So the answer is \"Red\". I need to provide just that word."
+      }
+    }
+  ],
+  "created": 1796525680,
+  "model": "qwen4-35b-a3b",
+  "system_fingerprint": "b12883-00eae3d3f",
+  "object": "chat.completion",
+  "usage": {
+    "completion_tokens": 49,
+    "prompt_tokens": 45,
+    "total_tokens": 94,
+    "prompt_tokens_details": {
+      "cached_tokens": 13
+    }
+  },
+  "id": "chatcmpl-srDojx7lWIxwtGZ9mS1pQVTdoETAF3wv",
+  "timings": {
+    "cache_n": 13,
+    "prompt_n": 32,
+    "prompt_ms": 423.756,
+    "prompt_per_token_ms": 13.242375,
+    "prompt_per_second": 75.51515494765856,
+    "predicted_n": 49,
+    "predicted_ms": 1095.25,
+    "predicted_per_token_ms": 22.817708333333332,
+    "predicted_per_second": 43.82561059118923,
+    "draft_n": 25,
+    "draft_n_accepted": 23
+  }
+}
