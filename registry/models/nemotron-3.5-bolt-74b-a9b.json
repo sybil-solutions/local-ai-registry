@@ -1,0 +1,11 @@
+{
+  "family": "nemotron",
+  "name": "Nemotron 3.5 Bolt 74B-A9B",
+  "released": "2026-10-15",
+  "reasoning": true,
+  "vision": true,
+  "about": "NVIDIA's hybrid Mamba-Transformer MoE (74B total, about 9B active), compressed from Nemotron 3.5 Super VL and quantization-aware distilled to a 24 GB checkpoint (IQ2_XXS experts, NVFP4 Mamba layers, Q8_0 attention), with an image projector.",
+  "good_for": "Local agents, chat, reasoning, tool calls and images on one 32 GB GPU",
+  "logo": "hf",
+  "hf": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF"
+}

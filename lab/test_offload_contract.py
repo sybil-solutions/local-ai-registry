@@ -18,7 +18,6 @@ class OffloadContractTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         (self.root / 'dist').mkdir(); (self.root / 'registry').mkdir()
-        (self.root / 'registry/models.json').write_text('{}', encoding="utf-8")
         self.profile = {'image': 'ghcr.io/example/engine@sha256:' + 'a'*64, 'ids': {'test': 'fixture'},
             'args': [], 'port': 8000, 'ctx': 8192, 'weights': [{'repo': 'test/raw', 'revision': 'b'*40, 'at': '/models/raw'}],
             'plugin': {'name': 'Fixture', 'family': 'test', 'format': 'EXL3', 'engine': 'vllm', 'servedName': 'fixture',
@@ -86,6 +85,7 @@ class OffloadContractTest(unittest.TestCase):
                      patch.object(lab, 'profile', return_value=profile), \
                      patch.object(lab, 'render', return_value=launch), \
                      patch.object(lab, 'gates', return_value=(True, proof, evidence)), \
+                     patch.object(lab.model_files, 'hub_tree', side_effect=OSError('no network in tests')), \
                      contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                     self.assertEqual(lab.cmd_try(args), 0)
                     self.assertEqual(lab.cmd_check(None), 0)

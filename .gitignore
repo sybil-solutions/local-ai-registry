@@ -1,8 +1,9 @@
 __pycache__/
 *.pyc
 .DS_Store
-lab/runs/*
-!lab/runs/.gitkeep
+# a passing run's record is committed with its recipe; failed runs and container logs stay on the machine
+lab/runs/failed/
+lab/runs/*.log
 
 /site/node_modules
 *.tsbuildinfo

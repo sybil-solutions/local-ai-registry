@@ -11,8 +11,9 @@ registry/                      the source of truth, tiny
   launches/<name>.json                a launch frozen exactly as it was validated (one recipe each, until a lab run replaces it)
   recipes/<vendor>/<card>/<model>.<engine>.<context>k[.<n>x].json   (n = cards in the setup)
                                       one recipe (~400 bytes): weights, engine, settings, proof
-  models.json                         each model: family, release date, what it is for
-lab/            run, check and publish recipes (lab.py try | convert | render | check); digest.py: the Monday report
+  models/<id>.json                    a model: family, release date, what it is for (families.json: their order)
+  builds/<org>/<repo>@<rev>.json      a build (pinned weights): format and size
+lab/            run, check and publish recipes (lab.py try | convert | render | build | files | check); digest.py: the Monday report
 dist/           catalog.json: everything above, rendered: each GPU setup's models best first, each with its default recipe, and at most 3 picks
 site/           local.sybilsolutions.ai and its API (static, on Cloudflare Pages)
 sdk/            js/ and python/: pick a recipe for a GPU, print the command
@@ -155,13 +156,15 @@ Recipes are never written by hand. Run one:
 python3 lab/lab.py try <repo>@<commit> --model <id> --engine tabbyapi-exl3 --card <card> --set ctx=65536 --set draft=mtp
 ```
 
-`try` rents the card on Vast (or RunPod, or `--on endpoint --endpoint <url>` for your own machine), runs the six checks, writes the recipe only if all pass, and destroys the machine. `lab/campaign.py <plan>` runs many at once. `lab.py convert <card>` re-runs a `legacy` recipe the same way. Then `make` and open a pull request; CI runs `make check`.
+`try` rents the card on Vast (or RunPod, or `--on endpoint --endpoint <url>` for your own machine), runs the six checks, writes the recipe only if all pass, and destroys the machine. `lab/campaign.py <plan>` runs many at once. `lab.py convert <card>` re-runs a `legacy` recipe the same way.
+
+A passing run writes the recipe, its run record in `lab/runs/` and the weights' build record, and prints the files to commit. Run `make check` and open a pull request with those files. Leave `dist/` and `plugin/` alone: they are built on main, so pull requests do not conflict in them. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps, a model file to copy, and the fix for each message `lab.py check` prints.
 
 ### Bounties
 
 Cards and models without a tested recipe carry a **$50 bounty**: [open bounties](https://github.com/sybil-solutions/local-ai-registry/issues?q=is%3Aissue+is%3Aopen+label%3Abounty).
 Claim one with `/attempt`, run it with the [recipe kit](https://github.com/sybil-solutions/local-ai-recipe-kit), and open one PR with the recipe `lab.py try --on endpoint` wrote and the kit's submission file under [`data/sources/recipe-kit/<card id>/`](data/sources/recipe-kit/README.md).
-The rules are in [BOUNTIES.md](https://github.com/sybil-solutions/.github/blob/main/BOUNTIES.md); every PR follows [CONTRIBUTING](https://github.com/sybil-solutions/.github/blob/main/CONTRIBUTING.md).
+The rules are in [BOUNTIES.md](https://github.com/sybil-solutions/.github/blob/main/BOUNTIES.md); every PR follows [CONTRIBUTING](https://github.com/sybil-solutions/.github/blob/main/CONTRIBUTING.md), and a recipe PR the steps in [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Using it
 

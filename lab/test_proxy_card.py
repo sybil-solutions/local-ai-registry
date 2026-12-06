@@ -73,6 +73,7 @@ class ProxyCardTests(unittest.TestCase):
         evidence = {"ok": {gate: True for gate in lab.GATES}}
         with patch.object(lab, "rented", return_value=("http://127.0.0.1:1", {"on": "vast", "gpu": "RTX 4060"}, lambda: None)), \
                 patch.object(lab, "gates", return_value=(True, proof, evidence)), \
+                patch.object(lab.model_files, "hub_tree", side_effect=OSError("no network in tests")), \
                 contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
             self.assertEqual(lab.cmd_try(args), 0)
         return json.loads(lab.recipe_path(recipe("rtx-3070-ti-8gb"), lab.render(recipe("rtx-3070-ti-8gb"))).read_text(encoding="utf-8"))

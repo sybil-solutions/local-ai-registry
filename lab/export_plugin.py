@@ -8,6 +8,7 @@ import json, re, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab
+import models as model_files
 
 ROOT = lab.ROOT
 GATEWAY = "ghcr.io/sybil-solutions/gateway@sha256:110e8b11dc147e245e7c4cc2b24c85bd77e723f225227e85e4f20cc8fe3b7dce"  # org-v6: one attested index over linux/amd64 + linux/arm64
@@ -89,7 +90,7 @@ def entry(key, r, meta):
 
 def derived(key, r, meta, p, L, caps):
     """A frozen launch without a plugin block, described from what the lab accepted: the launch as it ran, and the
-    model and build it names in registry/models.json. Weights keep their layout (a folder, or a Hugging Face cache)."""
+    model and build it names in registry/models/ and registry/builds/. Weights keep their layout (a folder, or a Hugging Face cache)."""
     m, b = meta["models"][r["model"]], meta["builds"][r["weights"]]
     ws = L["weights"] if isinstance(L["weights"], list) else [L["weights"]]
     weights = []
@@ -116,7 +117,7 @@ def derived(key, r, meta, p, L, caps):
 
 
 def aa(r, meta):
-    """The model's Artificial Analysis Intelligence Index (registry/models.json, lab/aa.py), a build of another model
+    """The model's Artificial Analysis Intelligence Index (registry/models/, lab/aa.py), a build of another model
     taking its base's: {"aa": 41.8}, or nothing when AA does not list it."""
     models = meta.get("models") or {}
     m, seen = models.get(r.get("model")) or {}, 0
@@ -140,11 +141,11 @@ def mounts_ok(e):
 
 def describable(r, meta=None):
     """The plugin can describe a recipe whose launch has a plugin block or template defaults, or whose model and build
-    registry/models.json knows (and whose image is pinned by digest)."""
+    the registry knows (registry/models/, registry/builds/; and whose image is pinned by digest)."""
     p = lab.profile(r["engine"])
     if "defaults" in p or "plugin" in p:
         return True
-    meta = meta if meta is not None else json.loads((ROOT / "registry" / "models.json").read_text(encoding="utf-8"))
+    meta = meta if meta is not None else model_files.load(ROOT / "registry")
     L = r.get("launch") or lab.render(r)
     return (r.get("model") in meta["models"] and r.get("weights") in meta["builds"] and "@sha256:" in (p.get("image") or "")
             and bool(L["weights"]))
@@ -174,9 +175,10 @@ def eligible(r, version, vram_gb=None, meta=None):  # vram_gb: one card's memory
     return True
 
 
-def build(version=2):
-    cat = json.loads((ROOT / "dist" / "catalog.json").read_text(encoding="utf-8"))
-    meta = json.loads((ROOT / "registry" / "models.json").read_text(encoding="utf-8"))
+def build(version=2, cat=None):
+    """The plugin's recipes from a catalog: the one given, or dist/catalog.json."""
+    cat = cat or json.loads((ROOT / "dist" / "catalog.json").read_text(encoding="utf-8"))
+    meta = model_files.load(ROOT / "registry")
     entries = {}
 
     def get_entry(k):

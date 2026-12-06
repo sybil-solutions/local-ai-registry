@@ -57,6 +57,7 @@ class BuildPinTest(unittest.TestCase):
             evidence = {'ok': {g: True for g in lab.GATES}}
             with patch.object(lab, 'ROOT', root), patch.object(lab, 'RECIPES', root / 'recipes'), patch.object(lab, 'RUNS', root / 'runs'), \
                     patch.object(lab, 'LAUNCHES', root / 'launches'), patch.object(lab, 'gates', return_value=(True, proof, evidence)), \
+                    patch.object(lab, 'model_problem', return_value=None), patch.object(lab, 'write_build', return_value=None), \
                     contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(lab.cmd_try(args), 0)
             [out] = list((root / 'recipes').rglob('*.json'))

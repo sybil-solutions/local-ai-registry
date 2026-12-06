@@ -12,6 +12,7 @@ import datetime as dt, hashlib, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab
+import models as model_files
 
 ROOT = lab.ROOT
 OUT = ROOT / "dist" / "catalog.json"
@@ -47,8 +48,8 @@ def owner_pick(prefer, recipe, stem, old):
 #  3. GGUF only where nothing else runs: a model with another format here before one with GGUF alone
 #  4. runs on any machine with the card
 #  5. a current model before one of an older generation (released more than max_age_days before the newest model
-#     in registry/models.json); nothing is left out for its age
-#  6. family order in registry/models.json, then the newest model, then the default's decode speed
+#     in registry/models/); nothing is left out for its age
+#  6. family order in registry/families.json, then the newest model, then the default's decode speed
 MIN_CTX = 64000
 
 
@@ -59,7 +60,7 @@ def proof_rank(r):
 
 
 def build():
-    meta = json.loads((ROOT / "registry" / "models.json").read_text(encoding="utf-8"))
+    meta = model_files.load(lab.REG)
     fam = {f: i for i, f in enumerate(meta["families"])}
     released = {k: dt.date.fromisoformat(m["released"]) for k, m in meta["models"].items() if m.get("released")}
     newest = max(released.values())  # the registry's own clock: no build depends on the day it runs

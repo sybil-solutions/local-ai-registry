@@ -1,0 +1,11 @@
+{
+  "family": "qwen",
+  "name": "Swift-1.5-Qwen3.8-27B",
+  "released": "2026-09-16",
+  "reasoning": true,
+  "vision": false,
+  "about": "UkisAI's post-training of Qwen3.8-27B for long-horizon agentic and coding work: it spends 58.5% fewer thinking tokens than Swift 1.0 while scoring slightly higher. The GSQ-RCO quants reuse ISTA-DASLab's published per-tensor allocation, refined with a Swift importance matrix, so IQ3_S lands at a KLD of 0.0417.",
+  "good_for": "Agentic coding at 128K on a 16 GB card",
+  "logo": "qwen",
+  "hf": "ukisai/Swift-1.5-Qwen3.8-27b"
+}
