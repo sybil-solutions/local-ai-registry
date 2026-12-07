@@ -1,0 +1,27 @@
+diff --git i/engine/cmake/strata_geometry.cmake w/engine/cmake/strata_geometry.cmake
+index 85388b7..5ddaf5b 100644
+--- i/engine/cmake/strata_geometry.cmake
++++ w/engine/cmake/strata_geometry.cmake
+@@ -46,7 +46,7 @@ endif()
+ # every other build compiles the text it had before (STRATA_Q4_OPT undefined).  STRATA_Q4_OPT=0 in the environment switches them off at run time.
+ # The CUDA build only (-DSTRATA_ENABLE_CUDA=ON): a HIP q4_lite build (measured on no AMD card) and a Metal / SYCL / CPU-only q4_lite build compile the text they had (the fused router kernel
+ # native_router_topk_logits exists in kernels/cuda/native_router.cu only: a Metal q4_lite build with the macro on failed to link, found by the final pass on 507f1b34b2).
+-if(NOT STRATA_GEOMETRY_FILE AND STRATA_GEOMETRY STREQUAL "q4_lite" AND STRATA_ENABLE_CUDA AND NOT STRATA_ENABLE_HIP)
++if(NOT STRATA_GEOMETRY_FILE AND STRATA_GEOMETRY STREQUAL "q4_lite" AND (STRATA_ENABLE_CUDA OR STRATA_ENABLE_HIP))  # LOCAL PATCH: allow the Qwen4 speed-ups on the HIP build too
+   add_compile_definitions(STRATA_Q4_OPT=1)
+ endif()
+ 
+@@ -57,8 +57,11 @@ if(_strata_geo_header)
+        "// written by cmake/strata_geometry.cmake: the shape this build is compiled for\n#pragma once\n#include \"${_strata_geo_header}\"\n")
+   configure_file("${_strata_geo_out}/strata/core/geometry_selected.hpp.tmp" "${_strata_geo_out}/strata/core/geometry_selected.hpp" COPYONLY)
+   include_directories(BEFORE "${_strata_geo_out}")
+-  # --kv fp8 (include/strata/kernels/kv_fp8.hpp) is compiled into the non-default geometries only: the Flash-Next kernels stay the text they were
+-  add_compile_definitions(STRATA_KV_FP8=1)
++  # LOCAL PATCH: --kv fp8 is known to cost 12-30 % decode on gfx1100 (issue #8089); allow switching it off.
++  option(STRATA_KV_FP8_BUILD "compile --kv fp8 support (issue #8089: costs decode on RDNA3)" ON)
++  if(STRATA_KV_FP8_BUILD)
++    add_compile_definitions(STRATA_KV_FP8=1)
++  endif()
+   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_strata_geo_header}")
+   message(STATUS "strata: compiled geometry ${_strata_geo_label} (${_strata_geo_header})")
+ else()
