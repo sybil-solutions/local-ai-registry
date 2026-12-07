@@ -1,0 +1,21 @@
+WARNING: ROCm-SMI is fully deprecated as of ROCm 10.1 (https://rocm.blogs.amd.com/ecosystems-and-partners/rocm-10.1-blog/README.html). Please switch to AMD-SMI (https://github.com/ROCm/amdsmi).
+
+
+============================ ROCm System Management Interface ============================
+====================================== Temperature =======================================
+GPU[0]		: Temperature (Sensor edge) (C): 45.0
+GPU[0]		: Temperature (Sensor junction) (C): 45.0
+GPU[0]		: Temperature (Sensor memory) (C): 48.0
+GPU[1]		: Temperature (Sensor edge) (C): 53.0
+GPU[1]		: Temperature (Sensor junction) (C): 55.0
+GPU[1]		: Temperature (Sensor memory) (C): 55.0
+==========================================================================================
+=================================== Power Consumption ====================================
+GPU[0]		: Average Graphics Package Power (W): 10.0
+GPU[1]		: Current Socket Graphics Package Power (W): 24.0
+==========================================================================================
+=================================== % time GPU is busy ===================================
+GPU[0]		: GPU use (%): 1
+GPU[1]		: GPU use (%): 0
+==========================================================================================
+================================== End of ROCm SMI Log ===================================

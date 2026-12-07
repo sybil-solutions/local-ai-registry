@@ -1,0 +1,32 @@
+=== configure ===
+-- strata: looped-core adapter compiled in (STRATA_WITH_LOOP)
+-- strata: compiled geometry q4_lite (/work/build/src/engine/include/strata/core/geometries/q4_lite.hpp)
+-- Strata: verify / batch windows hold up to 8 rows
+-- HIP: Using hipcc from relative path: /opt/rocm/bin/hipcc
+-- HIP_PLATFORM using hip_HIPCONFIG_EXECUTABLE: amd
+-- HIP: Using hipcc from relative path: /opt/rocm/bin/hipcc
+-- Strata: HIP (gfx906 compat) enabled, arch gfx906
+-- strata: pack/full/experts.bin absent - the expert arena load test is NOT registered
+-- STRATA tests: no python3 with numpy was found (the configured interpreter and .venv were probed) - the iq_parity fixtures and its test are not registered; the fixtures need python3 with numpy and the repository's vendored gguf-py
+-- Strata: no ggml in this build (own CPU pool, no MMQ, tests off)
+-- Strata: Strata's own prompt kernels and the FP16 path
+-- strata tests: OFF (STRATA_BUILD_TESTS=OFF)
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /work/build-q4lite-906
+=== build ===
+      |          ^
+/work/build/src/engine/src/kernels/cuda/iq_kernels.cu:7437:23: note: in instantiation of function template specialization 'strata::kernels::(anonymous namespace)::launch_down<149>' requested here
+ 7437 |         STRATA_D_FMTS(STRATA_DOWN)
+      |                       ^
+/work/build/src/engine/src/kernels/cuda/iq_kernels.cu:935:145: note: expanded from macro 'STRATA_D_FMTS'
+  935 | #define STRATA_D_FMTS(X) X(18) X(20) X(21) X(23) X(42) X(7) X(6) X(10) X(11) X(12) X(2) X(3) X(8) X(13) X(14) X(40) X(144) X(146) X(147) X(148) X(149)
+      |                                                                                                                                                 ^
+/work/build/src/engine/src/kernels/cuda/iq_kernels.cu:7436:32: note: expanded from macro 'STRATA_DOWN'
+ 7436 | #define STRATA_DOWN(T) case T: launch_down<T>(gd, s, grp_ptr, grp_start, n_groups, ent_dst, hq, L, out); break;
+      |                                ^
+128 warnings generated when compiling for host.
+[141/144] Linking HIP static library libstrata_kernels.a
+[142/144] Linking HIP static library libstrata_engine.a
+[143/144] Linking HIP static library libstrata_prefill.a
+[144/144] Linking HIP executable strata

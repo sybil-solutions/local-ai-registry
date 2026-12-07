@@ -1,0 +1,74 @@
+diff --git i/engine/cmake/strata_geometry.cmake w/engine/cmake/strata_geometry.cmake
+index 85388b7..0e365d5 100644
+--- i/engine/cmake/strata_geometry.cmake
++++ w/engine/cmake/strata_geometry.cmake
+@@ -58,7 +58,12 @@ if(_strata_geo_header)
+   configure_file("${_strata_geo_out}/strata/core/geometry_selected.hpp.tmp" "${_strata_geo_out}/strata/core/geometry_selected.hpp" COPYONLY)
+   include_directories(BEFORE "${_strata_geo_out}")
+   # --kv fp8 (include/strata/kernels/kv_fp8.hpp) is compiled into the non-default geometries only: the Flash-Next kernels stay the text they were
+-  add_compile_definitions(STRATA_KV_FP8=1)
++  # STRATA_NO_KV_FP8=ON builds the q4_lite shape without the fp8 K/V code: issue #8089 measures ~25% decode
++  # and ~690 MiB VRAM for it on gfx1100 even with --kv int8 (the fp8 pool path is compiled but not run).
++  option(STRATA_NO_KV_FP8 "compile the non-default geometries without the fp8 K/V path (#8089)" OFF)
++  if(NOT STRATA_NO_KV_FP8)
++    add_compile_definitions(STRATA_KV_FP8=1)
++  endif()
+   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_strata_geo_header}")
+   message(STATUS "strata: compiled geometry ${_strata_geo_label} (${_strata_geo_header})")
+ else()
+diff --git i/engine/include/strata/platform/hip_compat/strata_hip.h w/engine/include/strata/platform/hip_compat/strata_hip.h
+index ee9b225..97efbad 100644
+--- i/engine/include/strata/platform/hip_compat/strata_hip.h
++++ w/engine/include/strata/platform/hip_compat/strata_hip.h
+@@ -23,10 +23,16 @@
+ 
+ #define STRATA_HIP_GFX906 1
+ 
++// `__forceinline__` is an nvcc keyword; this ROCm's clang does not define it for HIP (older HIP headers did).
++#ifndef __forceinline__
++#define __forceinline__ __inline__ __attribute__((always_inline))
++#endif
++
+ // ---- runtime: types and constants ------------------------------------------------------------------------
+ #define cudaError_t hipError_t
+ #define cudaSuccess hipSuccess
+ #define cudaErrorNotReady hipErrorNotReady
++#define cudaErrorInvalidValue hipErrorInvalidValue
+ #define cudaErrorMemoryAllocation hipErrorOutOfMemory
+ #define cudaErrorStreamCaptureUnsupported hipErrorStreamCaptureUnsupported
+ #define cudaErrorPeerAccessAlreadyEnabled hipErrorPeerAccessAlreadyEnabled
+diff --git i/engine/src/core/peer_experts.cpp w/engine/src/core/peer_experts.cpp
+index 67a9061..4fd9295 100644
+--- i/engine/src/core/peer_experts.cpp
++++ w/engine/src/core/peer_experts.cpp
+@@ -62,7 +62,7 @@ struct On {
+ /// or stall at ~98 ms per copy. Skipping P2P upfront avoids poisoning the device and uses fast portable host staging.
+ bool p2p_topology_safe(int dev0, int dev1) {
+     if (const char* np = std::getenv("STRATA_PEER_NO_P2P"); np != nullptr && np[0] != '\0' && std::atoi(np) == 0) return true;
+-#if !defined(STRATA_USE_HIP)
++#if !defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906)
+     int atomic_ok = 0;
+     if (cudaDeviceGetP2PAttribute(&atomic_ok, cudaDevP2PAttrNativeAtomicSupported, dev0, dev1) == cudaSuccess && atomic_ok) {
+         return true;   // NVLink or true hardware P2P switch with native atomics
+diff --git i/engine/src/inkling2/CMakeLists.txt w/engine/src/inkling2/CMakeLists.txt
+index 2bf7b70..356b2ac 100644
+--- i/engine/src/inkling2/CMakeLists.txt
++++ w/engine/src/inkling2/CMakeLists.txt
+@@ -192,7 +192,7 @@ if(STRATA_BUILD_TESTS)
+ endif()
+ 
+ # Optional GPU backend plug-ins (automatically wired when backend lane lands its subfolder!)
+-if(STRATA_ENABLE_CUDA)
++if(STRATA_ENABLE_CUDA AND NOT STRATA_HIP_GFX906)
+   if(MSVC AND NOT DEFINED CMAKE_CUDA_RUNTIME_LIBRARY)
+     set(CMAKE_CUDA_RUNTIME_LIBRARY Shared)
+   endif()
+@@ -236,7 +236,7 @@ if(STRATA_ENABLE_CUDA)
+   target_link_libraries(strata-inkling PRIVATE strata_inkling_ep_cuda)
+   target_compile_definitions(strata-inkling PRIVATE INKLING_ENABLE_EP_CUDA=1)
+ endif()
+-if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cuda/CMakeLists.txt" AND STRATA_ENABLE_CUDA)
++if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/cuda/CMakeLists.txt" AND STRATA_ENABLE_CUDA AND NOT STRATA_HIP_GFX906)
+   add_subdirectory(cuda)
+ endif()
+ if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/hip/CMakeLists.txt" AND STRATA_ENABLE_HIP)

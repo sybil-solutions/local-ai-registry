@@ -1,0 +1,29 @@
+{
+ "exe": "<data>/build-q4lite-gfx906v3/strata-q4-lite",
+ "args": [
+  "--model",
+  "<data>/Ultra/Qwen4-35B-A3B-Ultra.strata",
+  "--ple-gguf",
+  "<data>/Ultra/Qwen4-35B-A3B-PLE-Q8_0.gguf",
+  "--max-ctx",
+  "32768",
+  "--kv",
+  "int8"
+ ],
+ "qwen4_mtp": "<data>/Ultra/Qwen4-35B-A3B-MTP.strata",
+ "qwen4_mtp_mode": "off",
+ "cwd": "<data>",
+ "tokenizer": "<data>/packs/pack-Q8_0/tokenizer",
+ "model_name": "qwen4-35b-a3b-ultra",
+ "arch": "qwen4exp_q4_lite",
+ "backend": "hip",
+ "gpu": [
+  1
+ ],
+ "env": {
+  "LD_LIBRARY_PATH": "<home>/rocm-gfx906/lib:<home>/rocm-gfx906/lib/rocblas/library",
+  "ROCBLAS_TENSILE_LIBPATH": "<home>/rocm-gfx906/lib/rocblas/library"
+ },
+ "log": "<data>/logs/ultra-ab-nomtp.log",
+ "port": 8082
+}

@@ -1,0 +1,366 @@
+===== baseline 02:35:55 =====
+02:37:07 c1 median 51.11 [50.07, 49.8, 51.1, 51.11, 51.54, 51.25]
+02:37:26 prefill ~4096 146.8 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-baseline",
+ "time": "2026-12-06T02:36:03",
+ "ttft_short_ms": 298.1,
+ "c1_decode": 51.11,
+ "c1_all": [
+  50.07,
+  49.8,
+  51.1,
+  51.11,
+  51.54,
+  51.25
+ ],
+ "prefill_4096": 146.8,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== nomtp 02:37:26 =====
+02:38:38 c1 median 51.34 [51.4, 51.32, 51.35, 51.2, 51.53, 51.19]
+02:38:56 prefill ~4096 148.9 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-nomtp",
+ "time": "2026-12-06T02:37:35",
+ "ttft_short_ms": 289.4,
+ "c1_decode": 51.34,
+ "c1_all": [
+  51.4,
+  51.32,
+  51.35,
+  51.2,
+  51.53,
+  51.19
+ ],
+ "prefill_4096": 148.9,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== fused 02:38:57 =====
+02:40:25 c1 median 39.52 [39.54, 39.5, 40.66, 39.46, 39.12, 40.01]
+02:40:45 prefill ~4096 146.4 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-fused",
+ "time": "2026-12-06T02:39:05",
+ "ttft_short_ms": 289.2,
+ "c1_decode": 39.52,
+ "c1_all": [
+  39.54,
+  39.5,
+  40.66,
+  39.46,
+  39.12,
+  40.01
+ ],
+ "prefill_4096": 146.4,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== graph 02:40:45 =====
+02:41:47 c1 median 60.55 [70.42, 64.2, 49.92, 56.9, 69.92, 54.77]
+02:42:07 prefill ~4096 146.6 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-graph",
+ "time": "2026-12-06T02:40:53",
+ "ttft_short_ms": 288.7,
+ "c1_decode": 60.55,
+ "c1_all": [
+  70.42,
+  64.2,
+  49.92,
+  56.9,
+  69.92,
+  54.77
+ ],
+ "prefill_4096": 146.6,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== fused-graph 02:42:07 =====
+02:43:09 c1 median 60.64 [70.54, 64.32, 50.05, 56.97, 70.0, 54.88]
+02:43:29 prefill ~4096 146.6 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-fused-graph",
+ "time": "2026-12-06T02:42:15",
+ "ttft_short_ms": 288.8,
+ "c1_decode": 60.64,
+ "c1_all": [
+  70.54,
+  64.32,
+  50.05,
+  56.97,
+  70.0,
+  54.88
+ ],
+ "prefill_4096": 146.6,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== spec1 02:43:29 =====
+02:44:40 c1 median 51.49 [51.6, 51.44, 51.58, 51.38, 51.54, 51.4]
+02:44:59 prefill ~4096 146.7 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-spec1",
+ "time": "2026-12-06T02:43:37",
+ "ttft_short_ms": 289.2,
+ "c1_decode": 51.49,
+ "c1_all": [
+  51.6,
+  51.44,
+  51.58,
+  51.38,
+  51.54,
+  51.4
+ ],
+ "prefill_4096": 146.7,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== spec3 02:44:59 =====
+02:46:10 c1 median 51.39 [51.49, 51.38, 51.39, 51.22, 51.45, 51.21]
+02:46:30 prefill ~4096 146.6 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-spec3",
+ "time": "2026-12-06T02:45:07",
+ "ttft_short_ms": 288.8,
+ "c1_decode": 51.39,
+ "c1_all": [
+  51.49,
+  51.38,
+  51.39,
+  51.22,
+  51.45,
+  51.21
+ ],
+ "prefill_4096": 146.6,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== chunk2048 02:46:30 =====
+02:47:41 c1 median 51.1 [51.3, 51.09, 51.11, 51.08, 51.33, 51.0]
+02:48:00 prefill ~4096 146.4 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-chunk2048",
+ "time": "2026-12-06T02:46:38",
+ "ttft_short_ms": 288.9,
+ "c1_decode": 51.1,
+ "c1_all": [
+  51.3,
+  51.09,
+  51.11,
+  51.08,
+  51.33,
+  51.0
+ ],
+ "prefill_4096": 146.4,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== chunk4096 02:48:00 =====
+chunk4096 START_FAIL
+  MTP init: cudaMalloc (MTP scratch + KV): out of memory
+  model Qwen4-35B-A3B-Ultra tier ultra format strata_v1.2 geometry q4_lite, 894 trunk tensors
+  PLE table Q8_0: 160003086 rows
+  experts: 10240 in VRAM (23.27 GiB), 0 in pinned host memory (0.00 GiB), ranked by STRP profile; card free before 25.77 GiB
+  q4lite: trunk 2.77 GiB, experts 23.27 GiB, 40 layers, load 3.6 s, packed S8 copies 1.44 GiB
+===== k8v4 02:53:04 =====
+02:54:16 c1 median 50.57 [50.2, 49.72, 50.08, 50.94, 51.22, 51.01]
+02:54:35 prefill ~4096 147.1 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-k8v4",
+ "time": "2026-12-06T02:53:12",
+ "ttft_short_ms": 295.0,
+ "c1_decode": 50.57,
+ "c1_all": [
+  50.2,
+  49.72,
+  50.08,
+  50.94,
+  51.22,
+  51.01
+ ],
+ "prefill_4096": 147.1,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== q4 02:54:35 =====
+02:55:47 c1 median 50.9 [50.99, 50.87, 50.71, 50.93, 51.19, 50.78]
+02:56:06 prefill ~4096 146.8 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-q4",
+ "time": "2026-12-06T02:54:43",
+ "ttft_short_ms": 289.8,
+ "c1_decode": 50.9,
+ "c1_all": [
+  50.99,
+  50.87,
+  50.71,
+  50.93,
+  51.19,
+  50.78
+ ],
+ "prefill_4096": 146.8,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== onestream 02:56:06 =====
+02:57:15 c1 median 53.73 [53.81, 53.7, 53.8, 53.43, 53.77, 53.34]
+02:57:35 prefill ~4096 143.1 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-onestream",
+ "time": "2026-12-06T02:56:15",
+ "ttft_short_ms": 299.9,
+ "c1_decode": 53.73,
+ "c1_all": [
+  53.81,
+  53.7,
+  53.8,
+  53.43,
+  53.77,
+  53.34
+ ],
+ "prefill_4096": 143.1,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== baseline2 02:57:35 =====
+02:58:46 c1 median 51.51 [51.63, 51.5, 51.52, 51.42, 51.64, 51.41]
+02:59:05 prefill ~4096 146.6 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-baseline2",
+ "time": "2026-12-06T02:57:43",
+ "ttft_short_ms": 289.1,
+ "c1_decode": 51.51,
+ "c1_all": [
+  51.63,
+  51.5,
+  51.52,
+  51.42,
+  51.64,
+  51.41
+ ],
+ "prefill_4096": 146.6,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== graph2 02:59:35 =====
+03:00:37 c1 median 60.57 [70.54, 64.24, 49.96, 56.91, 69.97, 54.81]
+03:00:56 prefill ~4096 146.7 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-graph2",
+ "time": "2026-12-06T02:59:43",
+ "ttft_short_ms": 288.5,
+ "c1_decode": 60.57,
+ "c1_all": [
+  70.54,
+  64.24,
+  49.96,
+  56.91,
+  69.97,
+  54.81
+ ],
+ "prefill_4096": 146.7,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== graph-onestream 03:00:56 =====
+03:02:00 c1 median 59.34 [69.12, 62.91, 49.01, 55.77, 68.54, 53.76]
+03:02:20 prefill ~4096 143.7 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-graph-onestream",
+ "time": "2026-12-06T03:01:05",
+ "ttft_short_ms": 295.1,
+ "c1_decode": 59.34,
+ "c1_all": [
+  69.12,
+  62.91,
+  49.01,
+  55.77,
+  68.54,
+  53.76
+ ],
+ "prefill_4096": 143.7,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== graph-nomtp 03:02:20 =====
+03:03:31 c1 median 51.78 [52.02, 51.83, 51.74, 51.67, 51.96, 51.72]
+03:03:49 prefill ~4096 149.0 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-graph-nomtp",
+ "time": "2026-12-06T03:02:28",
+ "ttft_short_ms": 289.1,
+ "c1_decode": 51.78,
+ "c1_all": [
+  52.02,
+  51.83,
+  51.74,
+  51.67,
+  51.96,
+  51.72
+ ],
+ "prefill_4096": 149.0,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+===== onestream2 03:03:50 =====
+03:04:59 c1 median 53.49 [53.65, 53.51, 53.48, 53.36, 53.69, 53.26]
+03:05:18 prefill ~4096 143.6 tok/s over 2810 tokens
+{
+ "name": "ultra-ab-onestream2",
+ "time": "2026-12-06T03:03:58",
+ "ttft_short_ms": 295.9,
+ "c1_decode": 53.49,
+ "c1_all": [
+  53.65,
+  53.51,
+  53.48,
+  53.36,
+  53.69,
+  53.26
+ ],
+ "prefill_4096": 143.6,
+ "prefill_4096_tokens": 2810,
+ "ok": true,
+ "flags": []
+}
+03:06:49 c1 median 60.09 [68.93, 63.36, 49.95, 56.83, 69.93, 54.84]
+03:07:08 prefill ~4096 146.7 tok/s over 2810 tokens
+03:09:36 prefill ~32768 145.8 tok/s over 21544 tokens
+{
+ "name": "ultra-128k-graph",
+ "time": "2026-12-06T03:05:54",
+ "ttft_short_ms": 293.1,
+ "c1_decode": 60.09,
+ "c1_all": [
+  68.93,
+  63.36,
+  49.95,
+  56.83,
+  69.93,
+  54.84
+ ],
+ "prefill_4096": 146.7,
+ "prefill_4096_tokens": 2810,
+ "prefill_32768": 145.8,
+ "prefill_32768_tokens": 21544,
+ "ok": true,
+ "flags": []
+}

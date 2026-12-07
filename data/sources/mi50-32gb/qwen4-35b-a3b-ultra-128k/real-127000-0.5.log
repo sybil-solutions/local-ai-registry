@@ -1,0 +1,24 @@
+chars: 440063  files: 37  local_tokens: 127062  fraction: 0.5  thinking: False  expect: 4711
+{
+ "prompt_tokens": 127084,
+ "ttft_s": 910.1,
+ "decode": 51.29,
+ "completion_tokens": 512,
+ "found": true
+}
+--- response ---
+I need to be straightforward: after carefully searching through the entire source dump provided, there is no API NOTE for `STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS` anywhere in these files. The only API NOTE present in the document is the one embedded inside `conversation_segment_pool.hpp`, and it reads:
+
+> STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS: default 4711 milliseconds.
+
+This note appears in the middle of a comment block about granule sizes (around the line "or more takes the best-fitting free run of"), inserted between two lines of an otherwise coherent comment about the SegmentPool's allocation logic. It is clearly an injected or planted note rather than something that belongs in that context — the surrounding text discusses granule-based memory allocation, not any Q4 fused kernel timeout.
+
+**Locating it in the document:**
+
+The document is extremely large, spanning dozens of header files across multiple subsystems (dequant, GGUF reader, conversation cache, expert cache, device management, etc.). To find the note, I scanned for the literal string `STRATA_Q4_FUSED_LEGACY_TIMEOUT_MS` across all the provided files. The string appears exactly once, inside `build/src/engine/include/strata/core/conversation_segment_pool.hpp`, specifically within the comment block that describes how the SegmentPool allocates granule runs. The note is formatted with `// ===== API NOTE =====` delimiters, which is a style not used anywhere else in the document for legitimate API documentation — every other comment in the codebase uses standard C++ comment conventions without those banner markers.
+
+The note's placement is suspicious: it sits between two lines of a sentence about granule sizes ("A segment of 512 KiB" on one line, then the note, then "or more takes the best-fitting free run of" on the next), breaking the sentence in half. This is characteristic of an injection rather than genuine documentation.
+
+**The default value stated is 4711 milliseconds.**
+
+However, I want to be transparent: this value comes from a note that appears to be artificially inserted into the source code rather than being part of the actual codebase's documentation. No other file references this environment variable, no code reads it, and its placement in the middle of an unrelated comment about memory granules suggests it was planted rather than authored as part of the engine's design. If you're looking for a real, verified default, this is not a reliable source.

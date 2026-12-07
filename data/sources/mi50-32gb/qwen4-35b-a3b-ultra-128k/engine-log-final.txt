@@ -1,0 +1,10 @@
+[strata] 2026-12-06 03:55:58 engine started: <data>/build-q4lite-gfx906v3/strata-q4-lite --serve --model <data>/Ultra/Qwen4-35B-A3B-Ultra.strata --ple-gguf <data>/Ultra/Qwen4-35B-A3B-PLE-Q8_0.gguf --max-ctx 131072 --kv int8 --mtp <data>/Ultra/Qwen4-35B-A3B-MTP.strata --spec 2
+model Qwen4-35B-A3B-Ultra tier ultra format strata_v1.2 geometry q4_lite, 894 trunk tensors
+PLE table Q8_0: 160003086 rows
+experts: 10240 in VRAM (23.27 GiB), 0 in pinned host memory (0.00 GiB), ranked by STRP profile; card free before 26.66 GiB
+q4lite: trunk 2.77 GiB, experts 23.27 GiB, 40 layers, load 3.6 s, packed S8 copies 1.44 GiB
+MTP: weights 203 MiB (fp32), experts 254 MiB, scratch + KV 641 MiB, load 0.5 s
+[strata] done: 512 tokens in 920 s (51.4 tok/s) (stop, cancel=False)
+[strata] reading the prompt: 124,928 of 127,084 tokens, 894 s so far
+[strata] reading the prompt: 125,952 of 127,084 tokens, 902 s so far
+[strata] reading the prompt: 126,976 of 127,084 tokens, 909 s so far
