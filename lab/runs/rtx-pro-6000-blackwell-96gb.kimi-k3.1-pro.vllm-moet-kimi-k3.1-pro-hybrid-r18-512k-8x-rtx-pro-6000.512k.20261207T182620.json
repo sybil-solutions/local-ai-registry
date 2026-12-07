@@ -1,0 +1,85 @@
+{
+ "recipe": {
+  "model": "kimi-k3.1-pro",
+  "weights": "moonshotai/Kimi-K3.1-Pro@80aff651e9b2d2f5b9f70f92a0a7a77054418e16",
+  "engine": "vllm-moet-kimi-k3.1-pro-hybrid-r18-512k-8x-rtx-pro-6000@a8b80ceb5205",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (600 W)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-07",
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (600 W)",
+  "launch_sha256": "59af804b0e91d5be785db6d2a17ee95f415d38dd9ec1ce2af03412e5df189a0b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 44.3,
+  "prefill": 571,
+  "served": "moonshotai/Kimi-K3.1-Pro"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"dspark\",\"model\":\"/models/Kimi-K3.1-Pro-DSpark\",\"num_speculative_tokens\":7,\"draft_tensor_parallel_size\":8,\"rejection_sample_method\":\"block\",\"draft_sample_method\":\"probabilistic\",\"draft_decode_context_parallel_size\":1,\"num_speculative_tokens_per_batch_size\":[[1,1,7],[2,2,3],[3,8,0]]}",
+   "VLLM_MOET_K31_EXL3_SKIP_DRAFT=1",
+   "VLLM_MOET_K31_DRAFT_TRELLIS_KV=0",
+   "VLLM_MOET_K31_DRAFT_KV_BLOCK_SIZE=0",
+   "VLLM_MOET_K31_ADAPTIVE_MAX_SPEC_BATCH=2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 189,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-88e0f49f30d95bbb",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris is currently **17°C and overcast**.\n\nCode: `db19aa9c`",
+   "code": "db19aa9c",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 260
+  },
+  "context": {
+   "prompt_tokens": 351912,
+   "seconds": 616.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1330,
+   "tokens_total": 7264,
+   "seconds_total": 455.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 571,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
