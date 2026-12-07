@@ -445,3 +445,8 @@ Ein Tool-Gate-Versuch lieferte einmal leeren Content, 3/3 Wiederholungen + Lab-G
 Tuner mit --tokens 4096,8192,16384,32768 (50 Zeilen) vs. 24-Zeilen-Tabelle: Prefill @111K
 7.235-7.240 vs 7.235-7.240 tok/s (identisch), 32K 5.754-5.797 vs 5.778-5.818 (neutral),
 Decode 1,024/1,009 (Rauschen). => 24-Zeilen-Tabelle bleibt (einfacher, gleicher Effekt).
+
+## Finaler 5-Runden-Soak mit GEMM-Tabelle - 10:00-10:07
+5 x (Panel 6x512 + 125K-Needle + Deutsch-Panel): c1 149,7 / 150,6 / 155,7 / 158,3 / 158,5 tok/s;
+alle 5 Needles @96 % PASS (Prefill 7.120-7.145 tok/s, TTFT 17,6-17,7 s); Deutsch 150,2-159,7;
+Junction 62-72 C; 0 Fehler. Kein Drift, keine Gate-Fehler.
