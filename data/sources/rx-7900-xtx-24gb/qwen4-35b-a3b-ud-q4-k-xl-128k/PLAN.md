@@ -467,3 +467,10 @@ Junction 62-72 C; 0 Fehler. Kein Drift, keine Gate-Fehler.
 Fazit: 512K geht mit int8 ohne Qualitaetsverlust (Needle noch bei 99 % des Fensters exakt), 5,3-5,5K
 Prefill, 126 tok/s Decode am Ende, 149 tok/s kurz; Preis: Expert-Cache 8.300 -> 5.784 Slots, RAM 1 GB frei.
 q4_0 und k8v4 lohnen nicht (Prefill -20 %, Decode bei 500K unveraendert bzw. -5 %).
+
+## 512K mit --kv-grow (10:30-10:38) - beste 512K-Variante
+Start: expert cache **8.589 Slots** (statt 5.784 ohne kv-grow; KV waechst erst mit dem Kontext).
+- 500K-Prompt (498.927 T): Prefill 5.351 tok/s, TTFT 93,2 s, Decode danach 124 tok/s.
+- Needles @96 % (502.558 T) und @99 % (518.293 T): 3/3, Prefill 5.346 / 5.291 tok/s, TTFT 94,0 / 98,0 s.
+- Kurze Chats: c1 141-152 tok/s (2 Panels), Trefferrate 97-99 %, Prefill 32K 5.829-7.348 tok/s.
+=> Empfehlung: 512K = int8 + --kv-grow (configs/500k-int8-kvgrow.json); 128K-Profil bleibt Daily Driver.
