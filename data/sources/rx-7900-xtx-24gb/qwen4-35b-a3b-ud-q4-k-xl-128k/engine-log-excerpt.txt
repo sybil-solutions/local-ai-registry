@@ -1,0 +1,24 @@
+strata generate: loaded 19.92 GiB at 3.15 GiB/s
+strata generate: CPU pool: 11 workers by default (12 physical cores, 24 logical processors; bounded by every physical core but the host's)
+strata generate: expert cache auto: 17.00 GiB free, 512 MiB reserved (+105 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 8300 slots
+strata generate: expert cache 8300 slots, 16.14 GiB of VRAM; policy is
+strata generate: pre-filled 8300 of 8300 slots from the profile in 1.1 s (15584 MB/s); slot 0 verified
+strata generate: session is up (engine 0.1.75.2)
+strata mtp: draft head over 62102 tokens (99.5 MiB)
+strata serve: 594 MiB of VRAM free with everything loaded
+strata serve: decode expert cache hit rate: 99.4% (194699 hits / 195840 lookups)
+[strata] 2026-12-07 07:38:12 engine started: <build>/strata --serve --pack <data>/pack-q4kxl --native <data>/qwen4-trunk40-q4kxl.gguf --native-dense-gguf <data>/qwen4-trunk40-q4kxl.gguf --ple-gguf <data>/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf --expert-profile <data>/expert-profile.bin --expert-cache auto --prefill auto:32768 --max-context 131072 --kv int8 --mtp <data>/mtp/rt --spec 4 --spec-min-p 0.5 --vram-reserve-mib 512 --mtp-draft-vocab <data>/mtp/draft_vocab_latin.bin
+strata mtp: draft layer loaded (native Q8_0/Q8_0), 2071 MiB of VRAM (experts 816, dense 580), files read in 1.27 s (1100 MiB/s)
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 4136 ms (STRATA_PREFILL_WARM=0 skips)
+strata generate: loaded 19.92 GiB at 3.32 GiB/s
+strata generate: CPU pool: 11 workers by default (12 physical cores, 24 logical processors; bounded by every physical core but the host's)
+strata generate: expert cache auto: 17.00 GiB free, 512 MiB reserved (+105 MiB for the draft head, +256 MiB for what is allocated after the cache) -> 8300 slots
+strata generate: expert cache 8300 slots, 16.14 GiB of VRAM; policy is
+strata generate: pre-filled 8300 of 8300 slots from the profile in 1.1 s (15298 MB/s); slot 0 verified
+strata generate: session is up (engine 0.1.75.2)
+strata mtp: draft head over 62102 tokens (99.5 MiB)
+strata serve: 594 MiB of VRAM free with everything loaded
+strata serve: prompt 106264 tokens = 0 reused + 106264 read in 22241 ms (4777.8 tok/s), 27 generated in 173 ms (156.4 tok/s), drafts accepted 15 of 19, 4 checkpoints
+strata serve: decode expert cache hit rate: 98.5% (9768 hits / 9920 lookups)
+strata serve: prompt 37 tokens = 0 reused + 37 read in 168 ms (220.7 tok/s), 1338 generated in 9730 ms (137.5 tok/s), drafts accepted 553 of 869, 1 checkpoints
+strata serve: decode expert cache hit rate: 99.4% (526270 hits / 529280 lookups)

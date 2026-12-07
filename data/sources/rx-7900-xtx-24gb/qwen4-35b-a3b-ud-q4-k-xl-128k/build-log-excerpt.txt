@@ -1,0 +1,13 @@
+cmake configure:
+  Strata: HIP enabled, arch gfx1100
+  strata: compiled geometry q4_lite (include/strata/core/geometries/q4_lite.hpp)
+  Strata: no llama.cpp MMQ prompt kernels (HIP): Strata's own prompt kernels and the FP16 path
+  Strata: no ggml in this build (own CPU pool, no MMQ, tests off)
+
+build (make -j 20 strata):
+      |            ^~~~~~~
+/opt/rocm/include/hip/hip_runtime_api.h:410:3: note: »hipError_t« hier deklariert
+  410 | } hipError_t;
+      |   ^~~~~~~~~~
+[100%] Linking HIP executable strata
+[100%] Built target strata

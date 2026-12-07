@@ -1,0 +1,6 @@
+[lab 07:39:10] gates: {'load': True, 'chat': True, 'reasoning': True, 'tools': True, 'context': True, 'speed': True}  decode 137.4 tok/s, prefill 4723 tok/s; evidence lab/runs/rx-7900-xtx-24gb.qwen4-35b-a3b.strata-qwen4-35b-a3b-ud-q4-k-xl-128k-rx7900xtx.128k.20261207T063910.json
+[lab 07:39:10] PASSED: wrote registry/recipes/amd/rx-7900-xtx-24gb/qwen4-35b-a3b.strata.128k.json (508 bytes)
+# command: python3 lab/lab.py try unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c
+#   --model qwen4-35b-a3b --engine strata-qwen4-35b-a3b-ud-q4-k-xl-128k-rx7900xtx --card rx-7900-xtx-24gb
+#   --on endpoint --endpoint http://127.0.0.1:8081 --gpu 'AMD Radeon RX 7900 XTX 24GB'
+# 36.6 s total; the server was started from the exact launch config, stock power profile.

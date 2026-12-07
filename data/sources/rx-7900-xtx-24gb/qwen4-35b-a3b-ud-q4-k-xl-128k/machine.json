@@ -1,0 +1,33 @@
+{
+ "captured_at_local": "2026-12-07T07:50:00+01:00",
+ "machine": {
+  "cpu": "AMD Ryzen 9 7900X (12 cores / 24 threads)",
+  "ram_gb_total": 30.45,
+  "ram_gb_free_at_idle": 23.07,
+  "ram_gb_free_while_serving": 1.9,
+  "gpu": "AMD Radeon RX 7900 XTX 24 GB (gfx1100, Navi 31)",
+  "vram_gb": 24,
+  "vram_used_while_serving_gb": 25.47,
+  "display_gpu": "Radeon 610M iGPU (the XTX renders nothing)",
+  "storage": "local NVMe (weights read from it; the PLE table streams from it)"
+ },
+ "os": {
+  "distribution": "Omarchy (Arch-based)",
+  "kernel": "7.3.6-11-omarchy",
+  "arch": "x86_64"
+ },
+ "software": {
+  "rocm": "10.2.0",
+  "hip": "7.16.0",
+  "amd_clang": "24.0.0git",
+  "strata_control": "0.1.75.2",
+  "strata_engine": "0.1.75.2 source build (main @209be8e612f987e3f1ccb76f74e2dd16368106eb + 2 local patches)"
+ },
+ "power": {
+  "board_power_cap_w": 320,
+  "voltage_offset_mv": -20,
+  "max_memory_clock_mhz": 1300,
+  "note": "stock gaming profile for the lab proof; an optional -160 mV / MCLK 1350 LACT profile was measured separately (+8 % prefill, +1-4 % decode)"
+ },
+ "privacy": "Hostname, serial numbers and account names intentionally omitted."
+}
