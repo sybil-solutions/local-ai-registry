@@ -434,3 +434,9 @@ Gates mit Tabelle: Needle 50 / 85 / 96 % = 3/3 / 3/3 / 3/3 (Prefill 6.861 / 7.21
 TTFT 9,6 / 15,4 / **17,6** s); Lab-Gates 6/6 (Context 106.264 T in 15,4 s = 6.900 tok/s).
 Ein Tool-Gate-Versuch lieferte einmal leeren Content, 3/3 Wiederholungen + Lab-Gate bestanden
 => als Flake notiert.
+
+## Runde 22 (Resttests nach der GEMM-Tabelle) - 09:35-09:45
+- MCLK 1400 statt 1350: 0,963 / 1,000 (neutral) -> 1350 bleibt.
+- Fork-Engine (alesha-pro/Strata @6328e2f1) mit MTP: 0,983 / 1,195 (Control-Ausreisser 129) -> kein belastbarer Gewinn, verworfen.
+- Finales Panel mit Tabelle: c1 158,6 tok/s (8 Samples), Prefill 32K 5.508, Needle 96 % PASS
+  (125.687 T, Prefill 7.143 tok/s, TTFT 17,6 s). 3-Runden-Soak: Needles 3/3, Prefill 7.011-7.055, Deutsch 154,8.
