@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "thepiratelab/Qwen4-35B-A3B-EXL3-5.75-d7@86698e6197359bc10c2685119de82e9b4e35ffe1",
+  "engine": "vllm-moet-qwen4-35b-a3b-exl3-5.75-trellis-1024k-rtx-5090@a8b80ceb5205",
+  "set": {},
+  "card": "rtx-5090-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090 (600 W stock)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-07",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090 (600 W stock)",
+  "launch_sha256": "0d9eb10bcb8c60feb6282efaefe702442591e351380767ab43c36aa83ad4b0e1",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 310.8,
+  "prefill": 2681,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"index_share_for_mtp_iteration\":true}"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional paint/art primaries. In light, the primaries are red, green, blue; in printing, cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_21f699f595d84c1a97389f72",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `f382d368`\n\nA cool, gray day in Paris!",
+   "code": "f382d368",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 118
+  },
+  "context": {
+   "prompt_tokens": 884701,
+   "seconds": 330.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 10.3,
+   "tokens_in_window": 3211,
+   "tokens_total": 3211,
+   "seconds_total": 10.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2681,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
