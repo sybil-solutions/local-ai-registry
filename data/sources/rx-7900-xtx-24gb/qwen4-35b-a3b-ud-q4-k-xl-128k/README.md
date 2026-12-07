@@ -80,10 +80,10 @@ profile — **all six gates passed** in 36.6 s:
 | chat | primary colors, `finish_reason: stop` |
 | reasoning | thinking returned separately; train question answered **130** |
 | tools | `get_weather("Paris")`, reply quotes the injected code `95d01a4d` |
-| context | code `58213` recalled from a **106,264-token** prompt (81 % of the window), **22.5 s** ⇒ **4,723 tok/s** prefill |
+| context | code `58213` recalled from a **106,264-token** prompt (81 % of the window), **15.4 s** ⇒ **6,900 tok/s** prefill (22.5 s / 4,723 tok/s without the GEMM table) |
 | speed | 1,338 tokens in the first 9.7 s (answer ended by itself), **137.4 tok/s**, tokenizer-counted |
 
-Full evidence: `lab/full run` in `lab/runs/rx-7900-xtx-24gb.qwen4-35b-a3b.strata-qwen4-35b-a3b-ud-q4-k-xl-128k-rx7900xtx.128k.20261207T063910.json`;
+Full evidence: `lab/runs/rx-7900-xtx-24gb.qwen4-35b-a3b.strata-qwen4-35b-a3b-ud-q4-k-xl-128k-rx7900xtx.128k.20261207T082312.json` (the same recipe before the table: `...T063910.json`);
 transcript in `lab-try.log`.
 
 ## Hill-climb behind the recipe (the numbers the setup buys)
@@ -96,14 +96,14 @@ interleaved ratios count):
 |---|---:|---:|---|
 | decode, 1 user (panel median, 10 vs 14 runs) | 131.5 tok/s | **157.0 tok/s** | **+19 %** |
 | decode, 30 s gate (lab counts it at 137.4) | 126.4 tok/s | 144.6 tok/s | +14 % |
-| prefill 32K (cold unique prompt) | 3,558–3,635 tok/s | **4,778** (fresh) / 5,316–5,331 (warm) | +34 % |
-| prefill 79K / 111K / 126K | 3,789 / 3,624 / – | **5,078 / 5,200 / 5,226** | +43 % |
-| TTFT at a 126K prompt | – | **24.0 s** | – |
+| prefill 32K (cold unique prompt) | 3,558–3,635 tok/s | **5,575–5,929 tok/s** (with the Qwen4 table; 4,472–4,494 without) | +24…32 % |
+| prefill 111K / 126K (with the table) | 3,624 / – | **7,214–7,244 / 7,149 tok/s** (without the table: 5,269–5,274 at 111K) | **+37 %** |
+| TTFT at a 126K prompt | – | **17.6 s** (mit Tabelle; 24,0 ohne) | – |
 | needles at 50 / 85 / 96 % of the window | – | **3/3 · 3/3 · 3/3** exact | – |
 | German prompt panel (3 prompts) | – | 156.5–160.5 tok/s | – |
 | 25-min soak (5 rounds of panel + needles + German) | – | 153.8–161.5 tok/s, no errors, junction ≤ 87 °C | – |
 
-The gains came from, in order: the engine build (patches above), the pruned draft vocabulary
+The gains came from, in order: the engine build (patches above), a **Qwen4-shape hipBLASLt table** (see `hipblaslt/`: all 656 dense prompt GEMMs of a 32K prefill otherwise fall back to plain hipBLAS; with the table 0 fallbacks and **+37 % prefill at 111K**, TTFT 21.2 -> 15.4 s), the pruned draft vocabulary
 (+6.3…7.9 % decode in 5 pairs), `--prefill auto:32768` (+3.5…4 % long-prompt prefill),
 `STRATA_Q8_PACKED=0` (+1.5…2 %, +713 expert slots), and an optional −160 mV/MCLK 1350 LACT profile
 (+8 % prefill, +1…4 % decode — **not** part of the proof, which is stock). The 20 levers that did not
@@ -137,4 +137,4 @@ The lab notes below (`REPORT.md`, `PLAN.md`, `THEORY.md`) are kept in the origin
 `REPORT.md` (full hill-climb report), `PLAN.md` (every arm, in order), `THEORY.md` (byte/ceiling
 arithmetic), `arms.jsonl` (one JSON per arm), `ledger.jsonl` (bench runs), `engine-patch.diff`,
 `build-log-excerpt.txt`, `engine-log-excerpt.txt`, `config.json` + `config.sha256` (the launch config
-text), `machine.json`, `draft-vocab.md`, `soak-thermal.log`, `lab-try.log`.
+text), `machine.json`, `draft-vocab.md`, `soak-thermal.log`, `lab-try.log`, and `hipblaslt/` (the table, its shapes file, the before-fallback log and the tuner command).

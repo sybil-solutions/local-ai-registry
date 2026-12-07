@@ -414,3 +414,23 @@ kv-grow, QFUSE-Varianten, Env-Switches) im Rauschen. Verbleibende Gains nur übe
   `qwen4-engine-0.1.75.2-q4opt/strata`, LACT-Auto `LLM-Qwen4` (−160 mV, MCLK 1350).
 - **Plateau bestätigt** — 16 Runden, ~90 Läufe; die letzten 8 Hebel lagen alle im Rauschen (±2 %).
   Verbleibende Gains nur über Kernel-Arbeit (MoE-GEMV/Verify-Window), nicht über Konfiguration.
+
+
+## Runde 21 (hipBLASLt-Tuning-Tabelle fuer Qwen4-Shapes) - 09:00-09:25
+`STRATA_HIPBLASLT_VERBOSE=1` zeigte: alle dichten Prompt-GEMMs fallen auf plain hipBLAS zurueck
+(656 Fallbacks, 30 unique Shapes, 0 hipBLASLt-Launches). Mit `tune_hipblaslt` (12 Shapes x T-Buckets
+4096/8192, 17 s) wurde eine eigene gfx1100-100500-Tabelle erzeugt (24 Zeilen; jeder Kandidat
+correctness-gated rel-L2 <= 1e-4 / max-abs <= 1e-2). Danach: 0 Fallbacks.
+
+| Metrik (langer Prompt, 111.672 T) | ohne Tabelle | mit Tabelle | Delta |
+|---|---:|---:|---:|
+| Prefill (3 Paare) | 5.272 / 5.269 / 5.274 tok/s | **7.244 / 7.236 / 7.214** | **+37,4 / +37,3 / +36,8 %** |
+| TTFT | 21,2 s | **15,4 s** | -27 % |
+| Prefill 32K | 4.472-4.494 | 5.575-5.929 | +24...32 % |
+| Decode c1 (paarweise) | 155,8 / 150,1 / 147,1 | 152,0 / 153,2 / 152,5 | 0,962 / 0,995 / 1,001 (neutral) |
+| Needle 3/3 | ja | ja | - |
+
+Gates mit Tabelle: Needle 50 / 85 / 96 % = 3/3 / 3/3 / 3/3 (Prefill 6.861 / 7.214 / **7.149** tok/s,
+TTFT 9,6 / 15,4 / **17,6** s); Lab-Gates 6/6 (Context 106.264 T in 15,4 s = 6.900 tok/s).
+Ein Tool-Gate-Versuch lieferte einmal leeren Content, 3/3 Wiederholungen + Lab-Gate bestanden
+=> als Flake notiert.
