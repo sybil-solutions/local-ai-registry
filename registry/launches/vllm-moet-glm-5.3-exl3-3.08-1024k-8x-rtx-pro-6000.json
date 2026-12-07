@@ -1,0 +1,112 @@
+{
+  "id": "vllm-moet-glm-5.3-exl3-3.08-1024k-8x-rtx-pro-6000",
+  "engine": "vllm",
+  "about": "GLM-5.3 (753B MoE, EXL3 3.08 bpw routed experts + BF16 non-expert layers) on 8x RTX PRO 6000 Blackwell (96 GB, sm_120), TP4 x PP2 (41/37 split), native 1M (1,048,576) context (2,942,080 GPU KV tokens = 2.81x @ 1M + 400 GiB single-mmap CPU KV offload), MTP3 speculative decoding: kacper-daftcode/vLLM-Moet glm53-exl3-r1 (a8b80ceb5205: cubit SM120 direct SASS exl3-ws8-v3 prefill + exl3-m8-l2ef L2::evict_first decode cubins, deterministic libexl3_x4c_fast.so mixed K3/K4 gather, Exl3Arena 128 MiB slabs, replica-pair indexer split, TQ_FAIR slice scheduler). Built from Dockerfile.sm120-glm53; pre-built image also published at ghcr.io/kacper-daftcode/vllm-moet:glm53-exl3-r1.",
+  "image": null,
+  "build": {
+    "repo": "kacper-daftcode/vLLM-Moet",
+    "commit": "a8b80ceb5205853e53bf8069d57afac664a1ad7f",
+    "dockerfile": "Dockerfile.sm120-glm53"
+  },
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": [
+    "vllm",
+    "serve"
+  ],
+  "args": [
+    "--model",
+    "/models/base",
+    "--served-model-name",
+    "glm-5.3",
+    "--tensor-parallel-size",
+    "4",
+    "--pipeline-parallel-size",
+    "2",
+    "--decode-context-parallel-size",
+    "1",
+    "--quantization",
+    "modelopt_fp4",
+    "--kv-cache-dtype",
+    "nvfp4",
+    "--reasoning-parser",
+    "glm45",
+    "--tool-call-parser",
+    "glm47",
+    "--enable-auto-tool-choice",
+    "--trust-remote-code",
+    "--gpu-memory-utilization",
+    "0.90",
+    "--max-model-len",
+    "1048576",
+    "--max-num-seqs",
+    "32",
+    "--max-num-batched-tokens",
+    "4096",
+    "--async-scheduling",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3}",
+    "--long-prefill-token-threshold",
+    "128",
+    "--kv-transfer-config",
+    "{\"kv_connector\":\"OffloadingConnector\",\"kv_role\":\"kv_both\",\"kv_connector_extra_config\":{\"cpu_bytes_to_use\":429496729600}}",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000"
+  ],
+  "env": {
+    "VLLM_ENGINE_READY_TIMEOUT_S": "3600",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "NCCL_P2P_DISABLE": "0",
+    "NCCL_P2P_LEVEL": "SYS",
+    "VLLM_CUSTOM_AR_PCIE_MAX_SIZE": "0",
+    "VLLM_PP_LAYER_PARTITION": "41,37",
+    "VLLM_TQ_EXL3_MOE": "/models/exl3",
+    "VLLM_TQ_EXL3_TIER_DIR": "/opt/exl3",
+    "VLLM_MOE_W2_EXL3_REPO": "/opt/fd",
+    "VLLM_MOE_W2_EXL3_WAVE_WIDE_CUBIN_DIR": "/opt/exl3-cubins-override",
+    "VLLM_MOE_W2_EXL3_X4C_STRUCT": "x4cf",
+    "VLLM_TQ_EXL3_PREFILL": "x4c",
+    "VLLM_TQ_EXL3_X4C_CHUNK": "188",
+    "VLLM_TQ_EXL3_X4C_FAST_SO": "/opt/x4c-fast/libexl3_x4c_fast.so",
+    "VLLM_TQ_EXL3_MIXED_WIDE_PAR": "0",
+    "VLLM_TQ_EXL3_ACT_LIMIT": "0",
+    "VLLM_TQ_EXL3_DROP_CACHE": "0",
+    "VLLM_TQ_INDEXER_TP_SPLIT": "32768",
+    "VLLM_TQ_INDEXER_PREFILL_FACTOR": "2",
+    "VLLM_TQ_FAIR_PREFILL_SHARE": "0.35",
+    "VLLM_TQ_FAIR_PREFILL_CHUNK": "512",
+    "VLLM_TQ_FP8_CHANNEL": "1",
+    "VLLM_TQ_OFFLOAD_SINGLE_BUF": "1"
+  },
+  "shm": "32g",
+  "flags": [
+    "--ipc host"
+  ],
+  "weights": [
+    {
+      "repo": "thepiratelab/GLM-5.3-EXL3-3.08bpw",
+      "revision": "72fda81945b9f71812205742a3b591315afda53b",
+      "at": "/models",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 32,
+  "vision": false,
+  "cards": 8,
+  "needs": {
+    "host_ram_gb": 480,
+    "disk_gb": 360
+  },
+  "resources": {
+    "memlockUnlimited": true,
+    "ipcLock": true
+  },
+  "source": "https://github.com/kacper-daftcode/vLLM-Moet/tree/a8b80ceb5205853e53bf8069d57afac664a1ad7f",
+  "setup": "NEEDS: 8x RTX PRO 6000 Blackwell 96 GB (sm_120) with PCIe P2P enabled; host RAM: 480 GB free for the 400 GiB single-mmap CPU KV offload tier (set cpu_bytes_to_use=0 or run without --kv-transfer-config for 128 GB hosts, keeping 2,942,080 GPU KV tokens = 2.81x @ 1M in VRAM); disk: 360 GB for the unified HF pack (thepiratelab/GLM-5.3-EXL3-3.08bpw: base/ 35 GiB + exl3/ 278 GiB) + ~40 GB Docker image. IMAGE: built from kacper-daftcode/vLLM-Moet@a8b80ceb5205853e53bf8069d57afac664a1ad7f (Dockerfile.sm120-glm53; pre-built identical bits at ghcr.io/kacper-daftcode/vllm-moet:glm53-exl3-r1@sha256:fb29465b5b0c77a1a1f1daa81b49afc729d69c7c014ae62b33db5a39a8b86a8b). VRAM: ~83-87 GiB/GPU across TP4 x PP2 (2,942,080 GPU KV tokens = 2.81x @ 1M). For 4x RTX PRO 6000 (750K ctx, 839K GPU KV), use docker/sm120/run-glm53-exl3.sh with 4 cards: https://thepiratelab.com/recipes/glm53-exl3-8xpro6000",
+  "variant": "moet-exl3"
+}
