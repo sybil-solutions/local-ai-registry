@@ -1,0 +1,93 @@
+{
+  "id": "vllm-moet-qwen4-35b-a3b-exl3-5.75-trellis-1024k-rtx-pro-6000",
+  "engine": "vllm",
+  "about": "Qwen4-35B-A3B EXL3 5.75-d7 with 4-bit L=12 trellis-kv QSA (132 B/vec) on 1x RTX PRO 6000 Blackwell (96 GB, sm_120) at native 1M (1,048,576) context 100% in VRAM (2.59M GPU KV pool, 2.47x @ 1M), MTP3 speculative decoding, and vision: kacper-daftcode/vLLM-Moet qwen4-exl3-tkv-r1 (7d3593a9: cubit SM120 direct SASS L2::evict_first routed MoE + HMMA.16816 EXL3 dense K=7 + zero-reg LDG.E.NA.128 BF16 warp-GEMV + single-launch 36 KB fused-SMEM trellis-kv Viterbi store + lossless 38.15 GiB BF16 PLE mapped with 2 MiB GMMU host PTEs). Quality gate vs BF16 teacher: KL 0.01184 (beats official FP8 + QAT NVFP4 KV by -19%). Built from Dockerfile.sm120-qwen4; pre-built image also published at ghcr.io/kacper-daftcode/vllm-moet:qwen4-exl3-tkv-r1.",
+  "image": null,
+  "build": {
+    "repo": "kacper-daftcode/vLLM-Moet",
+    "commit": "7d3593a9b9951290a5a9ffda34c93b2cef1b26c3",
+    "dockerfile": "Dockerfile.sm120-qwen4"
+  },
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": [
+    "vllm",
+    "serve"
+  ],
+  "args": [
+    "/models/base",
+    "--served-model-name",
+    "qwen4-35b-a3b",
+    "--trust-remote-code",
+    "--quantization",
+    "exl3",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--enable-prefix-caching",
+    "--gpu-memory-utilization",
+    "0.95",
+    "--kv-cache-memory",
+    "16G",
+    "--max-model-len",
+    "1048576",
+    "--max-num-seqs",
+    "16",
+    "--max-num-batched-tokens",
+    "2048",
+    "--kv-cache-dtype",
+    "trellis",
+    "--attention-config.indexer_kv_dtype",
+    "fp8",
+    "--compilation-config",
+    "{\"max_cudagraph_capture_size\":32}",
+    "--disable-flashinfer-autotune",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen4",
+    "--reasoning-parser",
+    "qwen4",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"index_share_for_mtp_iteration\":true}",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000"
+  ],
+  "env": {
+    "VLLM_MOET_EXL3_CKPT": "/models/exl3",
+    "VLLM_MOET_EXL3_REPO": "/opt/exllamav3",
+    "VLLM_USE_RUST_FRONTEND": "1",
+    "VLLM_QWEN4_TRELLIS_CPU_RAM": "0",
+    "VLLM_MOET_HOST_2M_PTE": "uvm",
+    "VLLM_SPARSE_INDEXER_MAX_LOGITS_MB": "512",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "thepiratelab/Qwen4-35B-A3B-EXL3-5.75-d7",
+      "revision": "86698e6197359bc10c2685119de82e9b4e35ffe1",
+      "at": "/models",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 16,
+  "vision": true,
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 50,
+    "disk_gb": 68
+  },
+  "resources": {
+    "memlockUnlimited": true,
+    "ipcLock": true
+  },
+  "source": "https://github.com/kacper-daftcode/vLLM-Moet/tree/7d3593a9b9951290a5a9ffda34c93b2cef1b26c3",
+  "setup": "NEEDS: 1x RTX PRO 6000 Blackwell 96 GB (sm_120); host RAM: 50 GB free (measured 46.1 GB MemAvailable drop at ready with the 38.15 GiB lossless BF16 PLE n-gram table mapped via 2 MiB GMMU UVM host PTEs, 0 B swap); disk: 68 GB for the unified HF pack (base/ 38.2 GiB + exl3/ 25.9 GiB) + ~35 GB Docker image. IMAGE: built from kacper-daftcode/vLLM-Moet@7d3593a9b9951290a5a9ffda34c93b2cef1b26c3 (Dockerfile.sm120-qwen4; pre-built identical bits at ghcr.io/kacper-daftcode/vllm-moet:qwen4-exl3-tkv-r1@sha256:3d9a05f3d1c8d2badda56529030595f59670ca953be9c87149140d6046453e3a). VRAM: ~44.7 GiB total at ready (26.0 GiB weights + 16.0 GiB trellis-kv = 2,588,103 GPU KV tokens = 2.47x @ 1M). Startup: ~85 s cold including CuTe-DSL GDN warmup and CUDA graph capture. Also runs on 1x RTX 5090 32 GB (262K VRAM or 1M Cold-RAM UVA via VLLM_QWEN4_TRELLIS_CPU_RAM=1): https://thepiratelab.com/recipes/qwen4-35b-exl3-1x5090",
+  "variant": "moet-exl3-trellis"
+}
