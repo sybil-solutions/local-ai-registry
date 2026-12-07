@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "glm-5.3",
+  "weights": "thepiratelab/GLM-5.3-EXL3-3.08bpw@72fda81945b9f71812205742a3b591315afda53b",
+  "engine": "vllm-moet-glm-5.3-exl3-3.08-1024k-8x-rtx-pro-6000@a8b80ceb5205",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition (375 W)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-07",
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition (375 W)",
+  "launch_sha256": "1144dff251448631e6d70b02580635d82923e59d53c0b3bc6bee09e2fed75fba",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 113.2,
+  "prefill": 586,
+  "served": "glm-5.3"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"mtp\",\"num_speculative_tokens\":3}"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(Note: these are the traditional art primaries; in light-based systems like RGB, the primaries are red, green, blue.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 301,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-a986d087a0d67ece",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd the code from the response was: `f91cb713`",
+   "code": "f91cb713",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 2670
+  },
+  "context": {
+   "prompt_tokens": 751923,
+   "seconds": 1283.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 3396,
+   "tokens_total": 13010,
+   "seconds_total": 91.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 586,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
