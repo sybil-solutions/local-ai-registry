@@ -440,3 +440,8 @@ Ein Tool-Gate-Versuch lieferte einmal leeren Content, 3/3 Wiederholungen + Lab-G
 - Fork-Engine (alesha-pro/Strata @6328e2f1) mit MTP: 0,983 / 1,195 (Control-Ausreisser 129) -> kein belastbarer Gewinn, verworfen.
 - Finales Panel mit Tabelle: c1 158,6 tok/s (8 Samples), Prefill 32K 5.508, Needle 96 % PASS
   (125.687 T, Prefill 7.143 tok/s, TTFT 17,6 s). 3-Runden-Soak: Needles 3/3, Prefill 7.011-7.055, Deutsch 154,8.
+
+## Runde 23 (Tabelle mit T-Buckets 16K/32K) - 09:50-09:57
+Tuner mit --tokens 4096,8192,16384,32768 (50 Zeilen) vs. 24-Zeilen-Tabelle: Prefill @111K
+7.235-7.240 vs 7.235-7.240 tok/s (identisch), 32K 5.754-5.797 vs 5.778-5.818 (neutral),
+Decode 1,024/1,009 (Rauschen). => 24-Zeilen-Tabelle bleibt (einfacher, gleicher Effekt).
