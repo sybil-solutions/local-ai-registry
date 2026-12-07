@@ -1,0 +1,85 @@
+{
+ "recipe": {
+  "model": "deepseek-v4.1-flash",
+  "weights": "deepseek-ai/DeepSeek-V4.1-Flash-1017@1bae0e1088993b9b82de08f59de5be5a34e42170",
+  "engine": "vllm-moet-deepseek-v4.1-flash-1017-512k-tp4-r39@7d3593a9b995",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "4x RTX PRO 6000 Blackwell Server Edition (400 W)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-07",
+  "on": "owner",
+  "gpu": "4x RTX PRO 6000 Blackwell Server Edition (400 W)",
+  "launch_sha256": "b06dd0a92710b5a25b4d6bd30fe93ef53f2a1db11b334c326553c7eff5242202",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 263.0,
+  "prefill": 30073,
+  "served": "deepseek-ai/DeepSeek-V4.1-Flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"draft_sample_method\":\"probabilistic\",\"rejection_sample_method\":\"block\",\"enable_adaptive_verification\":false,\"moe_backend\":\"b12x\"}",
+   "VLLM_MOET_B12X_MOE_DRAFTER_SPLITK=1",
+   "VLLM_MOET_SWA_DRAFT_BATCHED=1",
+   "VLLM_MOET_DRAFTER_WKV_FUSED=1",
+   "VLLM_MOET_SWA_DRAFT_BUILD=1"
+  ],
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 176,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-a558cf2af7bb81db",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "b`\n\nThat code is the raw identifier returned by the weather service — it's an internal reference rather than something human-readable, so the temperature and sky description above are the useful part.",
+   "code": "a7afd2eb",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 78
+  },
+  "context": {
+   "prompt_tokens": 351853,
+   "seconds": 11.7,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 4.5,
+   "tokens_in_window": 1189,
+   "tokens_total": 1189,
+   "seconds_total": 4.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 30073,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
