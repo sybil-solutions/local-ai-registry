@@ -450,3 +450,20 @@ Decode 1,024/1,009 (Rauschen). => 24-Zeilen-Tabelle bleibt (einfacher, gleicher 
 5 x (Panel 6x512 + 125K-Needle + Deutsch-Panel): c1 149,7 / 150,6 / 155,7 / 158,3 / 158,5 tok/s;
 alle 5 Needles @96 % PASS (Prefill 7.120-7.145 tok/s, TTFT 17,6-17,7 s); Deutsch 150,2-159,7;
 Junction 62-72 C; 0 Fehler. Kein Drift, keine Gate-Fehler.
+
+## 512K-Kontext-Test (10:10-10:30) - nicht Teil des Rezepts, Machbarkeits-Evidenz
+`--max-context 524288` auf der finalen Config (GEMM-Tabelle an):
+
+| | 128K final | 512K int8 | 512K q4_0 | 512K k8v4 |
+|---|---:|---:|---:|---:|
+| Expert-Slots / Hit | 8.300 / 98-99 % | 5.784 / 96,6 % | 7.110 / 94,2 % | 6.387 / 90,3 % |
+| c1 (kurz) | 158,6 tok/s | 148,9 | 148,7 | 151,8 |
+| Prefill 500K | - | **5.358-5.371** | 4.302 | 4.227 |
+| TTFT 500K | - | **93,1 s** | 116,2 s | 118,0 s |
+| Decode nach 500K | - | **126 tok/s** | 126 | 120 |
+| Needle | - | 3/3 @85/96/99 % (bis 518.293 T) | 3/3 @499K | 3/3 @499K |
+| VRAM / RAM | 25,47 GB / 27,8 GB | 25,44 GB / ~29 GB | 25,44 GB | 25,44 GB |
+
+Fazit: 512K geht mit int8 ohne Qualitaetsverlust (Needle noch bei 99 % des Fensters exakt), 5,3-5,5K
+Prefill, 126 tok/s Decode am Ende, 149 tok/s kurz; Preis: Expert-Cache 8.300 -> 5.784 Slots, RAM 1 GB frei.
+q4_0 und k8v4 lohnen nicht (Prefill -20 %, Decode bei 500K unveraendert bzw. -5 %).
