@@ -1,0 +1,80 @@
+{
+ "recipe": {
+  "model": "deepseek-v4.1-flash",
+  "weights": "deepseek-ai/DeepSeek-V4.1-Flash-1017@1bae0e1088993b9b82de08f59de5be5a34e42170",
+  "engine": "vllm-moet-deepseek-v4.1-flash-hybrid-512k-4x-rtx-5090@a8b80ceb5205",
+  "set": {},
+  "card": "rtx-5090-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090 (400 W)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-07",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090 (400 W)",
+  "launch_sha256": "a4ef32dafcfacd66c689d7892227ec08fbd64f9d028c59b027ee80cc1f35598e",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 86.0,
+  "prefill": 3142,
+  "served": "deepseek-ai/DeepSeek-V4.1-Flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "SPEC_TOKENS=0"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 159,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-bb028b69819907da",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's what the weather tool returned for Paris:\n\n- **City:** Paris\n- **Temperature:** 17 °C\n- **Sky:** overcast\n- **Code:** `df1f20ed`\n\nSo it's currently overcast in Paris at around 17 °C.",
+   "code": "df1f20ed",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 120
+  },
+  "context": {
+   "prompt_tokens": 351853,
+   "seconds": 112.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 12.5,
+   "tokens_in_window": 1078,
+   "tokens_total": 1078,
+   "seconds_total": 13.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3142,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
