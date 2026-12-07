@@ -1,0 +1,82 @@
+{
+  "id": "vllm-moet-qwen3.8-flash-next-fp8-256k-4x-rtx-pro-6000",
+  "engine": "vllm",
+  "about": "Qwen3.8-Flash-Next-FP8 (official 177B-A6B FP8 checkpoint, vision + MTP3 speculative decoding) on 4x RTX PRO 6000 Blackwell (96 GB, sm_120), TP4, 256K context (2,280,427 GPU KV tokens = 8.70x @ 256K): kacper-daftcode/vLLM-Moet qwen38-20073 (7d3593a9: SM120 low-latency skinny BF16 GEMM, SM120 FP8 block-32x32 MoE GEMV for <= 320 pairs, GPU-resident PLE table, tuned Triton MoE configs for RTX PRO 6000 Blackwell SE). Built from Dockerfile.sm120-qwen38; pre-built image also published at ghcr.io/kacper-daftcode/vllm-moet:qwen38-20073.",
+  "image": null,
+  "build": {
+    "repo": "kacper-daftcode/vLLM-Moet",
+    "commit": "7d3593a9b9951290a5a9ffda34c93b2cef1b26c3",
+    "dockerfile": "Dockerfile.sm120-qwen38"
+  },
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": [
+    "vllm",
+    "serve"
+  ],
+  "args": [
+    "/models",
+    "--served-model-name",
+    "Qwen/Qwen3.8-Flash-Next-FP8",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--tensor-parallel-size",
+    "4",
+    "--max-model-len",
+    "262144",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--kv-cache-memory",
+    "34359738368",
+    "--max-num-seqs",
+    "32",
+    "--max-num-batched-tokens",
+    "8192",
+    "--enable-prefix-caching",
+    "--no-enable-flashinfer-autotune",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen3_xml",
+    "--reasoning-parser",
+    "qwen3",
+    "--media-io-kwargs",
+    "{\"video\": {\"num_frames\": -1}}",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3}"
+  ],
+  "env": {
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+    "VLLM_LOGGING_LEVEL": "INFO",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "NCCL_P2P_DISABLE": "0",
+    "NCCL_P2P_LEVEL": "SYS"
+  },
+  "shm": "32g",
+  "weights": [
+    {
+      "repo": "Qwen/Qwen3.8-Flash-Next-FP8",
+      "revision": "7fb48d708ca6cd8eeed8f4db0433be18af96984f",
+      "at": "/models",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 262144,
+  "seqs": 32,
+  "vision": true,
+  "cards": 4,
+  "needs": {
+    "host_ram_gb": 28,
+    "disk_gb": 195
+  },
+  "resources": {
+    "memlockUnlimited": true,
+    "ipcLock": true
+  },
+  "source": "https://github.com/kacper-daftcode/vLLM-Moet/tree/7d3593a9b9951290a5a9ffda34c93b2cef1b26c3",
+  "setup": "NEEDS: 4x RTX PRO 6000 Blackwell 96 GB (sm_120) with PCIe P2P enabled; host RAM: 28 GB free (measured ~22 GB MemAvailable drop at ready; all 173 GiB of FP8 weights + PLE + 32 GiB/GPU KV cache live in VRAM); disk: 195 GB for Qwen/Qwen3.8-Flash-Next-FP8 (185.6 GB) + ~29 GB Docker image. IMAGE: built from kacper-daftcode/vLLM-Moet@7d3593a9b9951290a5a9ffda34c93b2cef1b26c3 (Dockerfile.sm120-qwen38; pre-built identical bits at ghcr.io/kacper-daftcode/vllm-moet:qwen38-20073@sha256:98f02ed90cba6ad437b191707c39edde49a15bd1bfc84407cf72a5c203f98882). VRAM: ~83-85 GiB/GPU (FP8 weights + GPU-resident PLE + 32 GiB explicit KV = 2,280,427 GPU KV tokens = 8.70x @ 256K). Mount a persistent cache at /root/.cache (first start torch.compile takes ~4 min, subsequent starts ~2.5 min). Full guide: https://thepiratelab.com/recipes/qwen38-flash-4xpro6000",
+  "variant": "moet-qwen38"
+}
