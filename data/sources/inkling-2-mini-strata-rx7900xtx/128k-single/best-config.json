@@ -1,0 +1,11 @@
+{
+  "model": "inkling-2-mini-sq-20",
+  "family": "inkling-2-mini",
+  "engine": "inkling2 0.1.73 (release 0.2.25 5fc48465d8f7, linux-x86_64-hip-rx7900)",
+  "launch": "strata launch --model sq-20 --family inkling-2-mini --context 128k --vision gpu --parallel 1 --kv fp16 --tune skip --access local --port 8081",
+  "effective_engine_args": ["--native <Inkling-2-Mini-SQv2-20.strata>", "--max-context 131072", "--vision <Inkling-2-Mini-Vision-v2.strata>", "--vision-reader gpu", "--vram-experts-gb 14.66 (auto: alle 3072 Experten in VRAM)", "--kv fp16", "--parallel 1", "--draft dflash2 --draft-beam 1"],
+  "optional": {"mclk_1400": "+1,7 % Decode: lact_apply.py --max-memory-clock 1400 nach dem Start; LACT-Profil LLM steht auf 1300"},
+  "measured": {"c1_decode": 111.2, "prefill_4k": 2686, "prefill_32k": 2707, "long_125k_prefill": 1778, "long_125k_decode": 59.1, "needle_125k": "3/3", "c1_decode_mclk1400": 113.06},
+  "rejected": ["--turbo", "--turbo-max", "--kv fp8", "STRATA_HIP_MOE_I8=1", "draft_beam 4", "draft_adapt", "DFLASH2_GRAPH", "DFLASH2_RATIO 3/6", "prefill chunk 2k/4k/16k", "vision off"],
+  "notes": "Lossless: SQ-20 = bit-exakter Re-Encode des Original-Quantisats (KLD 0); KV FP16; Drafter verifiziert exakt. Keine Qualitäts-Trades aktiv."
+}
