@@ -86,9 +86,9 @@ class ImageTrustTest(unittest.TestCase):
     def test_llamacpp_release_tags_and_master_pass_but_other_refs_do_not(self):
         _, identity = self.identity("ghcr.io/ggml-org/llama.cpp@sha256:" + "a" * 64)
         base = "https://github.com/ggml-org/llama.cpp/.github/workflows/docker.yml@"
-        for ref in ["refs/heads/master", "refs/tags/b11146"]:
+        for ref in ["refs/heads/master", "refs/tags/b11146", "refs/tags/v1.1.1"]:
             self.assertTrue(identity.search(base + ref), ref)
-        for ref in ["refs/heads/main", "refs/heads/feature", "refs/tags/b11146-evil", "refs/tags/v1", "refs/heads/master/x"]:
+        for ref in ["refs/heads/main", "refs/heads/feature", "refs/tags/b11146-evil", "refs/tags/v1", "refs/tags/v1.", "refs/tags/v1.1.1-evil", "refs/heads/master/x"]:
             self.assertFalse(identity.search(base + ref), ref)
 
     def test_official_vllm_rocm_is_approved_by_image_name(self):
