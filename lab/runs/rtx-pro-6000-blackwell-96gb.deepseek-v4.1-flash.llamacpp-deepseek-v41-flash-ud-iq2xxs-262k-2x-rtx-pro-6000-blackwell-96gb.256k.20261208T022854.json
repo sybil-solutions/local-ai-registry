@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "deepseek-v4.1-flash",
+  "weights": "unsloth/DeepSeek-V4.1-Flash-1017-GGUF@dfcee0ec8d6b874c6663eca0fc55d90ab32534c8",
+  "engine": "llamacpp-deepseek-v41-flash-ud-iq2xxs-262k-2x-rtx-pro-6000-blackwell-96gb@c09e40ee7b30",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": null
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-08",
+  "on": "owner",
+  "gpu": null,
+  "launch_sha256": "586cdeb423a1ecb837258252b1ff3d888b2926c7cf1b3f5d10ce22e6f03e5a0f",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 79.3,
+  "prefill": 1164,
+  "served": "deepseek-v4.1-flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 154,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "2C5nYSqJQgrmC2JOFYmTpTssIY3vpNbV"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17 °C\n- **Sky:** Overcast\n- **Code:** `64881fe7`",
+   "code": "64881fe7",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 143
+  },
+  "context": {
+   "prompt_tokens": 175457,
+   "seconds": 150.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 16.9,
+   "tokens_in_window": 1339,
+   "tokens_total": 1339,
+   "seconds_total": 17.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1164,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
