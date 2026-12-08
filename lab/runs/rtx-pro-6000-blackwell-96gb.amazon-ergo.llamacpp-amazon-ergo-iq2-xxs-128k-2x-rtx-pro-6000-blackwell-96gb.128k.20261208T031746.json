@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "amazon-ergo",
+  "weights": "HumanjavaEnterprises/Ergo-upstream-GGUF@95535cadd4d5f52b56ac7439eace732f38bd2c7c",
+  "engine": "llamacpp-amazon-ergo-iq2-xxs-128k-2x-rtx-pro-6000-blackwell-96gb@507f90365d31",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": null
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-08",
+  "on": "owner",
+  "gpu": null,
+  "launch_sha256": "dbd7d70d639eb939ce51b9c313c959f74f0d1107301f7209ea90041313d7b06a",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 22.8,
+  "prefill": 189,
+  "served": "amazon-ergo"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 206,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "A6W5s59NR5xMdfbOKAKjFjdH70t92RLL"
+    }
+   ],
+   "reply": "It’s currently **17°C** with **overcast skies** in Paris.\n\nTool code: `b70af363`",
+   "code": "b70af363",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 556
+  },
+  "context": {
+   "prompt_tokens": 106290,
+   "seconds": 562.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 684,
+   "tokens_total": 13998,
+   "seconds_total": 641.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 189,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
