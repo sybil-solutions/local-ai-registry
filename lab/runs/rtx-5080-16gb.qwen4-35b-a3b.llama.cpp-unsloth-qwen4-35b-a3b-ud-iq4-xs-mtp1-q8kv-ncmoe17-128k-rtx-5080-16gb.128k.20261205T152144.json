@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@3ef64303abd0e81681d257437fc35d1ab0d49519",
+  "engine": "llama.cpp-unsloth-qwen4-35b-a3b-ud-iq4-xs-mtp1-q8kv-ncmoe17-128k-rtx-5080-16gb@37552c0243e3",
+  "set": {},
+  "card": "rtx-5080-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 5080"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "RTX 5080",
+  "launch_sha256": "53bc0ccf5562829555a2fc6eae7175008073166c92a7f7fc1517f24cc83d9bd7",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 72.1,
+  "prefill": 841,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. In light/additive mixing the primaries are red, green, blue; in printing they're cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 156,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "78OBm6W6eYmLZaxDl3d3f68GXWqcfFCn"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `733e0888`",
+   "code": "733e0888",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 40
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 126.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2163,
+   "tokens_total": 2185,
+   "seconds_total": 31.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 841,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

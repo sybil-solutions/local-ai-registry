@@ -2,7 +2,7 @@
   "id": "omlx-qwen4-35b-a3b-oq4e-mtp-256k",
   "kind": "host",
   "engine": "omlx",
-  "about": "Qwen4-35B-A3B (oQ4e 4-bit, native MTP head and vision tower) on oMLX 0.8.5 with Lightning MTP; the repo's tokenizer code (byte-identical to Qwen/Qwen4-35B-A3B's) runs under trust_remote_code",
+  "about": "Qwen4-35B-A3B (oQ4e 4-bit, native MTP head from Qwen's 2026-12-07 MTP weight update, and vision tower) on oMLX 0.8.5 with Lightning MTP; the repo's tokenizer code (byte-identical to Qwen/Qwen4-35B-A3B's) runs under trust_remote_code",
   "command": [
     "omlx",
     "serve",
@@ -26,7 +26,7 @@
   "weights": [
     {
       "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
-      "revision": "1818a053e7a73515b84be7661dd628c4db7e375f",
+      "revision": "b2ba2a33a33b9885ec2795ad418bcf54735499d1",
       "at": "models/mlx-community_Qwen4-35B-A3B-oQ4e-mtp",
       "layout": "dir",
       "files": null

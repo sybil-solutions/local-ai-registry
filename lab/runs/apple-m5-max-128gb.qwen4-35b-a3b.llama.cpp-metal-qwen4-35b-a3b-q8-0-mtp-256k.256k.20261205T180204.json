@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "ggml-org/Qwen4-35B-A3B-GGUF@d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e",
+  "engine": "llama.cpp-metal-qwen4-35b-a3b-q8-0-mtp-256k@86ac577edc5f",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)",
+  "launch_sha256": "73fb1767675732551c36aed8431f418a9c4af6498de940d186cd31343c91eb2d",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 73.7,
+  "prefill": 1348,
+  "served": "Qwen4-35B-A3B-GGUF"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment/color-wheel primaries. In light-based additive color, the primaries are red, green, blue.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "zXsGO24N6Gwjv6t9u2X1HnHZWCXankmR"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast ☁️\n- **Code:** `e99feae2`\n\nLooks like a gray, mild day in Paris!",
+   "code": "e99feae2",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 203
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 158.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2213,
+   "tokens_total": 2552,
+   "seconds_total": 33.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1348,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
