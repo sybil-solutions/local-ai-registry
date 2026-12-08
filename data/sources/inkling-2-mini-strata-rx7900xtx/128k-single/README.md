@@ -57,6 +57,18 @@ ROCm 10.x, kernel 7.2.15; LACT host profile applied by the process rule `strata-
 part of the launch. The launcher stays at 128K: a 256K prefill crash on gfx1100 is open upstream
 (Niko1221/Strata #6835).
 
+## Prefill chunk batching (explored, not adopted)
+
+The HIP prefill runs 512-row steps by default; the engine's MoE kernels then see only ~32 rows per expert
+(128 experts, top-8) and run at ~17 % of the measured FP16 peak. `--chunk` raises the prefill batch:
+prefill 4K/32K went 2,686/2,707 -> 3,712/3,524 (chunk 2048) and 3,957/3,661 tok/s (chunk 4096), a cold
+125K prompt 1,778 -> 2,094 tok/s (+18 %), decode unchanged. It is **not** bit-exact at long context: the
+10-prompt panel and the 66K/111K/125K/128K needles stay identical, but a long greedy generation that counts
+matches at 94.8K gives "200" (correct) at chunk 512 and "100" at chunk 1024/4096, and chunk 4096 was not
+reproducible across runs. Under this recipe's no-quality-change rule the launch keeps the default 512;
+`moe-kernel-notes.md` has the full profile, the numbers and the tried-and-rejected kernel variant
+(`moe-kernel-smallm-attempt.diff`). Chunk 6144 returned a corrupt answer and 8192 hit a scratch OOM at 125K.
+
 ## Files
 
 `PLAN.md` (every experiment, arms and verdicts), `THEORY.md` (ceilings from measured hardware),
