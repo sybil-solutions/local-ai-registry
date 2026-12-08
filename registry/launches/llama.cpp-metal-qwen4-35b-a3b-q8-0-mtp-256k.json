@@ -2,13 +2,13 @@
   "id": "llama.cpp-metal-qwen4-35b-a3b-q8-0-mtp-256k",
   "kind": "host",
   "engine": "llama.cpp",
-  "about": "Qwen4-35B-A3B (GGUF \u00b7 Q8_0, text only, q8_0 KV) with ggml-org's Q8_0 MTP sidecar as the draft (3 tokens) on official llama.cpp b12973 Metal, all layers on the GPU (the 20B n-gram table stays on disk under the default lazy mode), 262,144-token context, one sequence",
+  "about": "Qwen4-35B-A3B (GGUF \u00b7 Q8_0, text only, q8_0 KV) with ggml-org's Q8_0 MTP sidecar, re-converted from Qwen's 2026-12-07 MTP weight update, as the draft (2 tokens) on official llama.cpp b12973 Metal, all layers on the GPU (the 20B n-gram table stays on disk under the default lazy mode), 262,144-token context, one sequence",
   "command": [
     "llama-b12973/llama-server",
     "-m",
-    "models/ggml-org-Qwen4-35B-A3B-GGUF-d41263c4/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
+    "models/ggml-org-Qwen4-35B-A3B-GGUF-a13293c9/Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
     "-md",
-    "models/ggml-org-Qwen4-35B-A3B-GGUF-d41263c4/mtp-Qwen4-35B-A3B-Q8_0.gguf",
+    "models/ggml-org-Qwen4-35B-A3B-GGUF-a13293c9/mtp-Qwen4-35B-A3B-Q8_0.gguf",
     "-c",
     "262144",
     "-np",
@@ -32,7 +32,7 @@
     "--spec-type",
     "draft-mtp",
     "--spec-draft-n-max",
-    "3",
+    "2",
     "--reasoning-format",
     "deepseek",
     "--alias",
@@ -49,8 +49,8 @@
   "weights": [
     {
       "repo": "ggml-org/Qwen4-35B-A3B-GGUF",
-      "revision": "d41263c4956a3c8eaec6b6f3b7139b0f82fb7f2e",
-      "at": "models/ggml-org-Qwen4-35B-A3B-GGUF-d41263c4",
+      "revision": "a13293c9b6e09d4a3d767b3f5cad8e0b8491eb11",
+      "at": "models/ggml-org-Qwen4-35B-A3B-GGUF-a13293c9",
       "layout": "dir",
       "files": [
         "Qwen4-35B-A3B-Q8_0-00001-of-00003.gguf",
