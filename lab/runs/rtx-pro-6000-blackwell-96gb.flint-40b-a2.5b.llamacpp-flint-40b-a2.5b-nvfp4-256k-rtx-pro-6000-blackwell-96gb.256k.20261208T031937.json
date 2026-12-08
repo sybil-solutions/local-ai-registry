@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "flint-40b-a2.5b",
+  "weights": "RecursiveSI/flint-nvfp4-gguf@6ec43e19b565fc8d560e2d04985d7724f20673bf",
+  "engine": "llamacpp-flint-40b-a2.5b-nvfp4-256k-rtx-pro-6000-blackwell-96gb@e3762e5468fe",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": null
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-08",
+  "on": "owner",
+  "gpu": null,
+  "launch_sha256": "85131d96243078604641c32092e38c39b638bb97ebcaaae556309be315f9b7fe",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 250.5,
+  "prefill": 4691,
+  "served": "flint-40b-a2.5b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 477,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "wu1szqVw8EiOoSwvVHF5eddbPdL4bohN"
+    }
+   ],
+   "reply": "The current weather in Paris is:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nHere is the code the tool returned:\n\n```\n{\"city\": \"Paris\", \"temp_c\": 17, \"sky\": \"overcast\", \"code\": \"299c739c\"}\n```",
+   "code": "299c739c",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 133
+  },
+  "context": {
+   "prompt_tokens": 175429,
+   "seconds": 37.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 4.6,
+   "tokens_in_window": 1165,
+   "tokens_total": 1165,
+   "seconds_total": 5.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4691,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
