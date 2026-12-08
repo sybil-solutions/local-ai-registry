@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "oracomputing/Inkling-2-Mini-Ora-GGUF@bb3f8842fbaa865e000796de404d737b604b2728",
+  "engine": "llama.cpp-vulkan-inkling-2-mini-ora-24bpw-256k-f16kv-radeon-ai-pro-r9700-32gb@ad33cc91a3d9",
+  "set": {},
+  "card": "radeon-ai-pro-r9700-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon AI PRO R9700"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "AMD Radeon AI PRO R9700",
+  "launch_sha256": "7975f98f64ef0a73e94777dd0eb2eca3668493dfcfe08e55cd6741333dd1f6c0",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 58.1,
+  "prefill": 1214,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "ngram-mod"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 339,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "IPpp4EAQIPDg9KQsAYs4IJqRDrKIjoFK"
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: efd7cc17",
+   "code": "efd7cc17",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 616
+  },
+  "context": {
+   "prompt_tokens": 184730,
+   "seconds": 152.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 17.1,
+   "tokens_in_window": 994,
+   "tokens_total": 994,
+   "seconds_total": 17.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1214,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

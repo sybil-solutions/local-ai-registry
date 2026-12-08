@@ -9,7 +9,7 @@ import subprocess
 # release tag, and its nightly images from master; both are the upstream docker.yml on the upstream repo.
 BUILDERS = {
     "ghcr.io/0xsero/exl3xpu": ("0xSero/exl3xpu", "release-image.yml", "refs/heads/main"),
-    "ghcr.io/ggml-org/llama.cpp": ("ggml-org/llama.cpp", "docker.yml", "refs/(?:heads/master|tags/b[0-9]+)"),
+    "ghcr.io/ggml-org/llama.cpp": ("ggml-org/llama.cpp", "docker.yml", r"refs/(?:heads/master|tags/(?:b[0-9]+|v[0-9]+\.[0-9]+\.[0-9]+))"),
     **{f"ghcr.io/0xsero/{name}": ("0xSero/local-ai-images", "release-image.yml", "refs/heads/main")
        for name in ("deepseek-v4.1-flash-spark", "dsv41-flash-offload", "gateway", "glm53-flash-offload", "sglang-exl3", "sglang-exl3-flashnext", "sglang-exl3-xpu-flashnext", "step-5-preview-spark", "tabbyapi-exl3")},
 }
