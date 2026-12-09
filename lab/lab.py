@@ -45,6 +45,12 @@ SPEC = re.compile(r"(speculative|dspark|spec[_-]|draft|mtp)", re.I)  # matched a
 KV_FLOOR_TOKENS = 131072
 KV_FLOOR_ABOVE_VRAM_GB = 8
 KV_FLOOR_EXEMPT = "kv-floor-exempt.json"  # next to recipes/
+# A proof binds what it accepted. `try` writes launch_sha256 (see launch_hash) and the evidence hash (`log`), and
+# `check` recomputes both, so editing a recipe's ctx, seqs, weights or engine args after the run is caught. A proof from
+# before launch_sha256 existed binds the recipe's own fields through registry/PROOF_BIND: `baseline` holds those fields
+# as shipped, and `unbound` holds the recipes whose launch moved after a real proof, each with its reason. Both lists
+# are closed: a lab rerun rebinds the recipe and the entry comes out.
+PROOF_BIND = "proof-bind.json"  # next to recipes/
 
 
 def log(msg):
@@ -215,6 +221,17 @@ def kv_floor_exempt():
     """Recipe paths (relative to recipes/) accepted before the KV floor, kept as evidence and out of the plugin."""
     f = RECIPES.parent / KV_FLOOR_EXEMPT
     return set(json.loads(f.read_text(encoding="utf-8"))["recipes"]) if f.exists() else set()
+
+
+def proof_bind():
+    """`baseline` and `unbound` from registry/PROOF_BIND, both keyed by a recipe path relative to recipes/:
+    baseline maps a recipe older than launch_sha256 to the hash of its own fields as shipped, unbound maps a recipe
+    whose launch moved after a real proof to the reason."""
+    f = RECIPES.parent / PROOF_BIND
+    if not f.exists():
+        return {}, {}
+    d = json.loads(f.read_text(encoding="utf-8"))
+    return dict(d.get("baseline") or {}), dict(d.get("unbound") or {})
 
 
 # ----------------------------------------------------------------------------- the server under test
@@ -824,12 +841,57 @@ def check_needs(n):
     assert n.get("cpus", 1) > 0, "needs.cpus counts CPU threads the engine pins work to"
 
 
+def recipe_hash(r):
+    """The recipe as accepted: its own fields, not its rendered launch. A proof written before launch_sha256 binds this,
+    so a change to ctx, seqs, weights, engine pin or card is caught without tying the file to the shape of a launch."""
+    return hashlib.sha256(json.dumps({k: r[k] for k in ("model", "weights", "engine", "set", "card")},
+                                     sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def lab_proof(p):
+    """True for a proof our own gates produced: not one a publisher reported, not a withdrawal, not a legacy
+    load-and-chat acceptance. Only those are held to the tps floor, the evidence hash and the binding."""
+    return not (p.get("legacy") or p.get("reported") or p.get("withdrawn"))
+
+
+def check_proof(p, r, launch, rel, baseline, unbound):
+    """The proof must describe a run this recipe could have had: all six gates, the decode floor the README states, the
+    hash of the run evidence, and a binding to what was accepted -- the launch it ran (launch_sha256) or, for a proof
+    older than that hash, the recipe's own fields as listed in `baseline`. `unbound` holds the recipes whose launch
+    moved after a real proof (registry/PROOF_BIND); for them only the launch hash is left out."""
+    need = set() if (p.get("reported") or p.get("withdrawn")) else {"load", "chat"} if p.get("legacy") else set(GATES)
+    assert need <= set(p["gates"].split()), "latest proof lacks a gate"
+    if not lab_proof(p):
+        return
+    assert isinstance(p.get("log"), str) and re.fullmatch(r"sha256:[0-9a-f]{8,}", p["log"]), \
+        "a lab proof keeps the hash of its run evidence (log: sha256:...)"
+    tps = p.get("tps")
+    assert isinstance(tps, (int, float)) and not isinstance(tps, bool), "a lab proof states the decode rate it measured (tps)"
+    assert tps >= MIN_TPS, f"the proof's {tps:g} tok/s is below the {MIN_TPS:g} tok/s floor: rerun the recipe"
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", p.get("at") or ""), "a lab proof states the day it ran (at: YYYY-MM-DD)"
+    sha = p.get("launch_sha256")
+    if sha is not None:
+        if rel not in unbound:
+            assert sha == launch_hash(launch), "the launch changed since the proof; rerun the recipe"
+        return
+    if rel in baseline:  # written before launch_sha256: bound to the recipe itself
+        assert baseline[rel] == recipe_hash(r), "the recipe changed since its proof; rerun the recipe"
+        return
+    raise AssertionError(f"a lab proof binds what it accepted: rerun the recipe to write launch_sha256 "
+                         f"(a proof older than that hash must be listed in registry/{PROOF_BIND} as baseline)")
+
+
 def cmd_check(_):
     bad = []
     exempt = kv_floor_exempt()
     gone = sorted(x for x in exempt if not (RECIPES / x).exists())
     if gone:
         bad.append(f"registry/{KV_FLOOR_EXEMPT}: lists recipes that do not exist: {', '.join(gone)}")
+    baseline, unbound = proof_bind()
+    for key, listed in (("baseline", baseline), ("unbound", unbound)):
+        gone = sorted(x for x in listed if not (RECIPES / x).exists())
+        if gone:
+            bad.append(f"registry/{PROOF_BIND} ({key}): lists recipes that do not exist: {', '.join(gone)}")
     for f in sorted(RECIPES.rglob("*.json")):
         name = f.relative_to(ROOT)
         try:
@@ -846,6 +908,7 @@ def cmd_check(_):
             assert f.parent.name == r["card"] and f.parent.parent.name == c["vendor"], "path is not recipes/<vendor>/<card>/"
             launch = render(r)
             assert f == recipe_path(r, launch), f"file name should be {recipe_path(r, launch).name}"
+            rel = f.relative_to(RECIPES).as_posix()
             if launch.get("kind") == "host":  # the SDK's host steps start one program on one machine
                 assert type(launch["cards"]) is int and launch["cards"] >= 1, "host cards must be a whole number of cards"
                 assert launch.get("machines", 1) == 1, "multi-machine host launches are not supported by the current SDK; use a container launch"
@@ -868,17 +931,23 @@ def cmd_check(_):
                 twin = card(sibling)
                 assert twin["vram_gb"] == c["vram_gb"], (f"proxy {sibling} has {twin['vram_gb']} GB and {r['card']} has "
                                                         f"{c['vram_gb']} GB: a sibling proxy must have the same memory")
-            need = set() if p.get("reported") or p.get("withdrawn") else {"load", "chat"} if p.get("legacy") else set(GATES)
+            check_proof(p, r, launch, rel, baseline, unbound)
             assert not r["proof"][0].get("reported") or r["proof"][0].get("src"), "a reported proof names its source"
-            assert need <= set(r["proof"][0]["gates"].split()), "latest proof lacks a gate"
             assert f.stat().st_size <= MAX_RECIPE_BYTES, f"{f.stat().st_size} bytes"
-            rel = f.relative_to(RECIPES).as_posix()
             low = not p.get("withdrawn") and below_kv_floor(r, launch)
             if rel in exempt:
                 assert low, f"listed in {KV_FLOOR_EXEMPT} but not below the KV floor; remove it from the list"
             else:
                 assert not low, (f"{kv_tokens(r, launch)} KV tokens on {setup_vram_gb(r, launch):g} GB: below the "
                                  f"{KV_FLOOR_TOKENS}-token floor for setups over {KV_FLOOR_ABOVE_VRAM_GB} GB")
+            if rel in unbound:  # the list only holds proofs that cannot bind; a rebind must come out of it
+                q = r["proof"][0]
+                assert lab_proof(q) and q.get("launch_sha256") and q["launch_sha256"] != launch_hash(launch), \
+                    f"listed in {PROOF_BIND} as unbound but its proof binds the launch; remove it from the list"
+            if rel in baseline:  # so is the baseline: a proof that carries its own hash no longer needs one
+                q = r["proof"][0]
+                assert lab_proof(q) and not q.get("launch_sha256"), \
+                    f"listed in {PROOF_BIND} as baseline but its proof carries launch_sha256; remove it from the list"
         except (AssertionError, KeyError, ValueError, SystemExit, FileNotFoundError,
                 IndexError, TypeError, AttributeError) as e:
             bad.append(f"{name}: {e}")

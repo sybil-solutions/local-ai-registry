@@ -7,10 +7,8 @@
   "port": 8080,
   "entrypoint": "/app/llama-server",
   "args": [
-    "--hf-repo",
-    "quaedra/Welp-35B-A3B-GGUF",
-    "--hf-file",
-    "Welp-35B-A3B.gguf",
+    "-m",
+    "/root/.cache/huggingface/hub/models--quaedra--Welp-35B-A3B-GGUF/snapshots/3e4a3adbda8df07d2889978170d9955c2e59fb7a/Welp-35B-A3B.gguf",
     "--n-gpu-layers",
     "99",
     "--flash-attn",
@@ -31,16 +29,17 @@
     "--port",
     "8080"
   ],
-  "env": {
-    "LLAMA_CACHE": "/root/.cache/huggingface"
-  },
+  "env": {},
   "shm": "16g",
   "weights": [
     {
       "repo": "quaedra/Welp-35B-A3B-GGUF",
       "revision": "3e4a3adbda8df07d2889978170d9955c2e59fb7a",
       "at": "/root/.cache/huggingface",
-      "layout": "hub"
+      "layout": "hub",
+      "files": [
+        "Welp-35B-A3B.gguf"
+      ]
     }
   ],
   "config": null,

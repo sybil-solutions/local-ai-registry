@@ -58,4 +58,11 @@ profile's paths, write the launcher, raise `iogpu.wired_limit_mb` to the card's 
 
 - Every recipe is at its path, with weights pinned to a commit and a profile pinned to an image digest (or, for a host profile, the digest of its launch).
 - Every recipe's latest proof passed all six gates, or is marked `legacy`, or is `reported` with its source.
+- A lab proof states the decode rate it measured, at or above the 15 tok/s floor, and keeps the hash of its run evidence (`log`).
+- A lab proof binds what it accepted: `lab.py check` recomputes the launch hash (`launch_sha256`), and a proof written before that hash existed binds the recipe's own fields (model, weights, engine, settings, card) through `registry/proof-bind.json`. That file also lists, with its reason, each recipe whose launch moved after a real proof. A lab rerun rebinds the recipe, and the entry must then come out of the file.
 - `dist/catalog.json` and `plugin/v2/recipes.json` are current.
+
+`lab/pin_health.py` asks the Hub and ghcr.io whether every pinned revision and image digest still resolves, and names
+the files behind a pin that does not. It needs the network, so it is not part of `make check`; `.github/workflows/pin-health.yml`
+runs it weekly and reports into one issue. A moved repository is listed apart from a lost revision: the pin still
+resolves, but the name should be updated before the redirect stops working.

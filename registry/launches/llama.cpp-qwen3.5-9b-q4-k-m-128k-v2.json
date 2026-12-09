@@ -7,8 +7,8 @@
   "port": 8080,
   "entrypoint": "/app/llama-server",
   "args": [
-    "-hf",
-    "unsloth/Qwen3.5-9B-GGUF",
+    "-m",
+    "/root/.cache/huggingface/hub/models--unsloth--Qwen3.5-9B-GGUF/snapshots/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf",
     "--n-gpu-layers",
     "999",
     "--host",
@@ -18,16 +18,17 @@
     "-c",
     "131072"
   ],
-  "env": {
-    "LLAMA_CACHE": "/root/.cache/huggingface"
-  },
+  "env": {},
   "shm": "16g",
   "weights": [
     {
       "repo": "unsloth/Qwen3.5-9B-GGUF",
       "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
       "at": "/root/.cache/huggingface",
-      "layout": "hub"
+      "layout": "hub",
+      "files": [
+        "Qwen3.5-9B-Q4_K_M.gguf"
+      ]
     }
   ],
   "config": null,

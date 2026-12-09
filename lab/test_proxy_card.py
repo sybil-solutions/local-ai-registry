@@ -17,7 +17,7 @@ ENGINE = "tabbyapi-exl3@0f83e6198dc3"
 
 def recipe(card_id, proxy=None):
     proof = {"at": "2026-10-20", "on": "vast", "gpu": "RTX 4060", "gates": "load chat reasoning tools context speed",
-             "tps": 60.0, "prefill": 900, "served": "Qwen3.5-9B-exl3-22ef1303"}
+             "tps": 60.0, "prefill": 900, "served": "Qwen3.5-9B-exl3-22ef1303", "log": "sha256:0123456789abcdef"}
     if proxy:
         proof["proxy"] = proxy
     return {"model": "qwen3.5-9b", "weights": WEIGHTS, "engine": ENGINE, "set": {}, "card": card_id, "proof": [proof]}
@@ -37,6 +37,7 @@ class ProxyCardTests(unittest.TestCase):
     def write(self, r):
         out = lab.recipe_path(r, lab.render(r))
         out.parent.mkdir(parents=True, exist_ok=True)
+        r = {**r, "proof": [{**r["proof"][0], "launch_sha256": lab.launch_hash(lab.render(r))}]}  # a lab proof binds its launch
         out.write_text(json.dumps(r, separators=(",", ":")) + "\n", encoding="utf-8")
         return out
 
@@ -81,6 +82,12 @@ class ProxyCardTests(unittest.TestCase):
         proof = self.try_on(self.args())["proof"][0]
         self.assertIn("not memory-capped", proof["proxy"])
         self.assertNotIn("memory capped", proof["proxy"])
+
+    def test_check_accepts_the_recipe_the_lab_wrote(self):
+        # #334: `try` writes the binding and `check` recomputes it, so the two must agree
+        self.try_on(self.args())
+        with contextlib.redirect_stdout(io.StringIO()) as printed:
+            self.assertEqual(lab.cmd_check(None), 0, printed.getvalue())
 
     def test_rented_proxy_refuses_a_card_with_more_memory(self):
         with patch.object(lab, "rented", side_effect=AssertionError("the run must not start")):
