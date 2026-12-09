@@ -1,0 +1,89 @@
+{
+  "id": "llama.cpp-vulkan-lfm3-1.7b-qad-q4-0-256k-arc-140v",
+  "engine": "llama.cpp",
+  "about": "LFM3-1.7B QAD-Q4_0 at its full 262,144 context on the Intel Arc 140V iGPU (Lunar Lake, 32 GB LPDDR5X shared) with llama.cpp Vulkan (official server-vulkan image, b12973; LFM3 needs b11960 or newer), all layers on the GPU, f16 KV, one slot, Liquid's general sampling. llama bench on AC, balanced: Vulkan 73.0 tok/s decode and 2,427 tok/s prefill (pp2048) against SYCL b12767 at 67.8 and 1,210. q8_0 KV decoded slower at short context (59.0 vs 69.9) and no better at 32K depth. --fit off: auto-fit sees only the free part of shared memory.",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:625192eab33973e92002f7c3ac45b6b0887d250f18cba1541664802330087ad9",
+  "backend": "intel-xpu",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "--model",
+    "/models/LFM3-1.7B-QAD-Q4_0.gguf",
+    "--alias",
+    "LFM3-1.7B",
+    "--n-gpu-layers",
+    "999",
+    "--fit",
+    "off",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "262144",
+    "--flash-attn",
+    "on",
+    "--parallel",
+    "1",
+    "--jinja",
+    "--cache-ram",
+    "0",
+    "--metrics",
+    "--temp",
+    "0.1",
+    "--top-k",
+    "50",
+    "--repeat-penalty",
+    "1.1"
+  ],
+  "env": {},
+  "shm": "1g",
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM3-1.7B-GGUF",
+      "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "at": "/models",
+      "layout": "dir",
+      "files": "LFM3-1.7B-QAD-Q4_0.gguf"
+    }
+  ],
+  "config": null,
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "plugin": {
+    "name": "LFM3 1.7B",
+    "family": "lfm",
+    "format": "GGUF · QAD-Q4_0",
+    "engine": "llama.cpp",
+    "servedName": "LFM3-1.7B",
+    "sizeGb": 1.05,
+    "minDriver": "",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": false,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 262144,
+      "kvTokens": 262144
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "LFM3-1.7B-QAD-Q4_0.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 1.05
+      }
+    ],
+    "asset": null
+  },
+  "ids": {
+    "intel-arc-140v-32gb": "lfm3-1.7b-qad-q4-0-256k-arc140v-llamacpp-vulkan"
+  }
+}
