@@ -1,0 +1,35 @@
+diff --git i/engine/src/inkling2/ink_serve.h w/engine/src/inkling2/ink_serve.h
+index ddd7ade..4be8ff4 100644
+--- i/engine/src/inkling2/ink_serve.h
++++ w/engine/src/inkling2/ink_serve.h
+@@ -561,6 +561,8 @@ inline int run_serve_loop(const ServeConfig& cfg, InkModelFile& mf, InkBackend&
+     bool cand_ok = !(std::getenv("STRATA_INK_NO_CAND") && std::getenv("STRATA_INK_NO_CAND")[0] == '1');
+     if (const char* e = std::getenv("STRATA_INK_PREFILL_CAP"); e && *e) prefill_cap = std::max(0, std::atoi(e));
+     else prefill_cap = backend.preferred_prefill_cap_with_decoders();   // 0 on every backend except one that opts in (HIP R9700 / Strix fast mode)
++    // STRATA_INK_PREFILL_LAST512=1 (opt-in): with --chunk > 512, keep the prefill-tail sizes of the 512 schedule (see the loop below).
++    const bool prefill_last512 = (std::getenv("STRATA_INK_PREFILL_LAST512") && std::getenv("STRATA_INK_PREFILL_LAST512")[0] == '1');
+     // STRATA_INK_PREFILL_MIN_SLOT=N: with many prompts queued at once, read at least N prompt tokens of a slot per step (oldest first) instead of
+     // splitting the step's budget over all of them (default: the backend's own number, 0 on every backend except CUDA; 0 = the old split).
+     int min_slot_chunk = backend.min_prefill_tokens_per_slot();
+@@ -1544,6 +1546,21 @@ inline int run_serve_loop(const ServeConfig& cfg, InkModelFile& mf, InkBackend&
+                         if (rq.shared_pending && rq.prefill_pos < rq.pin) {
+                             take = std::min(take, rq.pin - rq.prefill_pos);
+                         }
++                        // STRATA_INK_PREFILL_LAST512=1: with a prefill chunk over 512, keep every step before the tail a multiple of 512
++                        // and leave exactly the same trailing size the 512-chunk schedule would have (len % 512, or 512). The 512 path
++                        // splits that tail into (tail - 1) + 1 tokens around the prompt-end checkpoint; both step sizes then hit the same
++                        // kernels and produce the same per-row results as chunk 512, while the 512-multiple steps were measured to be
++                        // bit-identical across batch sizes. Answers stay identical to the 512 recipe; only the tail is read in smaller steps.
++                        if (prefill_last512 && pf_slots.size() == 1 && per_slot >= 512 && token_budget >= 512) {
++                            const int r = rq.prompt_len % 512;
++                            const int trail = (r == 0) ? 512 : r;
++                            const int rem_now = rq.prompt_len - rq.prefill_pos;
++                            if (rem_now > trail) {
++                                int cap = std::min(per_slot, rem_now - trail);
++                                cap -= cap % 512;
++                                if (cap >= 512 && cap < take) take = cap;
++                            }
++                        }
+                         const int img_base = static_cast<int>(merged_img_embeds.size()) / c.hidden;
+                         if (!rq.img_embeds.empty()) {
+                             merged_img_embeds.insert(merged_img_embeds.end(), rq.img_embeds.begin(), rq.img_embeds.end());

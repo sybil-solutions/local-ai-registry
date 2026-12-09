@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "strata-engine/Inkling-2-Mini-Strata@5623ceb47d7a01db827460ce1c23e7818a75661b",
+  "engine": "strata-inkling-2-mini-sq-20-128k-last512-rx-7900-xtx@d1cecd561a6f",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-09",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB",
+  "launch_sha256": "9fb35295773d946ee41a571b6df3945907b69c56b17ca24f045a013cad8987b0",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 89.0,
+  "prefill": 2332,
+  "served": "inkling-2-mini-sq-20"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 251,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_7eeed925f84b4b6a8e2d5314",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris is 17°C and overcast. Code: 46d6b7ae",
+   "code": "46d6b7ae",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 264
+  },
+  "context": {
+   "prompt_tokens": 91890,
+   "seconds": 39.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 12.4,
+   "tokens_in_window": 1107,
+   "tokens_total": 1107,
+   "seconds_total": 12.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2332,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "1eebd0599bc5ea969c83f92525cd637531d8802f649f8f3f9dfc7c85ac44dc65"
+}
