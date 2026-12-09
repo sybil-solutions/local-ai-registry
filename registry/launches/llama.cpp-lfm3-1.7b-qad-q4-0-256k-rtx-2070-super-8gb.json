@@ -1,0 +1,67 @@
+{
+  "id": "llama.cpp-lfm3-1.7b-qad-q4-0-256k-rtx-2070-super-8gb",
+  "engine": "llama.cpp",
+  "about": "LFM3-1.7B QAD-Q4_0 at its full 262,144 context with a q8_0 KV cache on one 8 GB RTX 2070 SUPER (Turing, sm_75): upstream llama.cpp build 12211 (LFM3 needs b11960 or newer), all on the GPU, ubatch 1024, flash attention on. The card showed 4,720 of 8,192 MiB in use while serving. A KDE desktop held 883 MiB. Three lab runs passed all six gates. Decode read 145 to 175 tok/s over the first 30 s (4,360 to 5,259 tokens) and prefill 2,470 to 2,842 tok/s: the 184,722-token prompt answered in 65 to 75 s. The recipe's proof keeps the exact figures of its own run. A separate short bench read 163 tok/s over three 256-token runs and 7,760 tok/s on a 7,621-token prompt. QAD-Q4_0 is the fastest of the Q4 files the project ships, and it is the file this launch pins.",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:f28803153f5ce48a6c8deaef694f58fca09b5dd79baca75fced670ec23b7bd71",
+  "backend": "nvidia",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "--model",
+    "/models/LFM3-1.7B-QAD-Q4_0.gguf",
+    "--alias",
+    "LFM3-1.7B",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--n-gpu-layers",
+    "999",
+    "--fit",
+    "off",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "262144",
+    "--flash-attn",
+    "on",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--jinja",
+    "--cache-ram",
+    "0",
+    "--metrics",
+    "--temp",
+    "0.1",
+    "--top-k",
+    "50",
+    "--repeat-penalty",
+    "1.1"
+  ],
+  "env": {},
+  "shm": "1g",
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM3-1.7B-GGUF",
+      "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "at": "/models",
+      "layout": "dir",
+      "files": [
+        "LFM3-1.7B-QAD-Q4_0.gguf"
+      ]
+    }
+  ],
+  "config": null,
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 2,
+    "disk_gb": 1.05
+  }
+}
