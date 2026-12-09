@@ -1,0 +1,477 @@
+{
+ "schema": "local-ai-recipe-kit/submission/v1",
+ "submitted": "2026-12-08",
+ "handle": "coldMEW",
+ "target": "qwen3.6-35b-a3b-rx-7900-xtx-24gb-256k",
+ "launch": {
+  "id": "llama.cpp-qwen3.6-35b-a3b-iq4-xs-mtp-vulkan-256k-rx-7900-xtx",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "Qwen3.6 35B-A3B (35B mixture of experts, 3B active, 256 experts, hybrid attention with one full-attention layer in four) UD-IQ4_XS from Unsloth at its full 262,144-token window, the entire model and the whole q8_0 KV cache on one RX 7900 XTX: no --n-gpu-layers limit, no expert or KV offload to system RAM. llama.cpp b12905, Vulkan, one slot, built-in MTP head for speculative decoding at depth 3, Qwen's recommended sampling.",
+  "command": [
+   "llama-b12905/llama-server.exe",
+   "-m",
+   "models/unsloth-Qwen3.6-35B-A3B-MTP-GGUF-5bc3e238/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
+   "--alias",
+   "qwen3.6-35b-a3b",
+   "-ngl",
+   "999",
+   "-fa",
+   "on",
+   "-c",
+   "262144",
+   "-ctk",
+   "q8_0",
+   "-ctv",
+   "q8_0",
+   "-np",
+   "1",
+   "-b",
+   "2048",
+   "-ub",
+   "1024",
+   "--jinja",
+   "--cache-ram",
+   "0",
+   "--temp",
+   "0.6",
+   "--top-p",
+   "0.95",
+   "--top-k",
+   "20",
+   "--min-p",
+   "0.0",
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3",
+   "--host",
+   "127.0.0.1",
+   "--port",
+   "8098"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b12905/llama-b12905-bin-win-vulkan-x64.zip#sha256=7b3be3d3759a36d9900a42b2911db20594f6b3e062c39589725435145ae48d80",
+  "env": {},
+  "port": 8098,
+  "weights": [
+   {
+    "repo": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+    "revision": "5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",
+    "at": "models/unsloth-Qwen3.6-35B-A3B-MTP-GGUF-5bc3e238",
+    "layout": "dir",
+    "files": [
+     "Qwen3.6-35B-A3B-UD-IQ4_XS.gguf"
+    ]
+   }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "amd-vulkan",
+  "setup": "Windows 11 x86-64 on a desktop with one Radeon RX 7900 XTX 24 GB (gfx1100). No Docker, no WSL and no system ROCm: the AMD Vulkan driver is the only stack involved. Unzip the llama.cpp Windows Vulkan build into the work directory as llama-b12905/, download the GGUF into models/unsloth-Qwen3.6-35B-A3B-MTP-GGUF-5bc3e238/ and run the command from that work directory. The command has no --device flag on purpose: llama.cpp's Vulkan backend then runs on the discrete GPU and leaves an integrated GPU unused, whatever order Vulkan lists the GPUs in.",
+  "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12905"
+ },
+ "probe": {
+  "host": {
+   "kernel": "Microsoft Windows 11 Pro 10.0.26300 build 26300",
+   "cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+   "cpus": 16,
+   "cores": 8,
+   "avx512": null
+  },
+  "ram": {
+   "total_gb": 31.22,
+   "available_gb": 25.34,
+   "swap_total_gb": 0.03,
+   "swap_used_gb": 0.0,
+   "modules": [
+    {
+     "capacity_gb": 17.18,
+     "speed_mt_s": 4800,
+     "part": "UD5-5200"
+    },
+    {
+     "capacity_gb": 17.18,
+     "speed_mt_s": 4800,
+     "part": "UD5-5200"
+    }
+   ]
+  },
+  "storage": {
+   "path": "<models dir>",
+   "free_gb": 764.19,
+   "total_gb": 1139.43,
+   "device": "C:",
+   "fstype": "ntfs",
+   "physical_disks": [],
+   "all_nvme": null
+  },
+  "gpus": [
+   {
+    "vendor": "amd",
+    "index": 0,
+    "name": "AMD Radeon RX 7900 XTX",
+    "driver": "32.0.32015.7029",
+    "vram_gb": 24,
+    "vram_mib": 24560,
+    "unified_memory": false,
+    "engine_reported_name": "AMD Radeon RX 7900 XTX"
+   },
+   {
+    "vendor": "amd",
+    "index": 1,
+    "name": "AMD Radeon(TM) Graphics",
+    "driver": "32.0.21045.16010",
+    "vram_gb": 0,
+    "vram_mib": 512,
+    "unified_memory": false,
+    "engine_reported_name": "AMD Radeon(TM) Graphics"
+   }
+  ],
+  "physical_disks": [
+   {
+    "model": "KINGSTON SNV2S2000G",
+    "size_gb": 2000.4,
+    "interface": "SCSI",
+    "media": "Fixed hard disk media"
+   }
+  ]
+ },
+ "quality": {
+  "panel": {
+   "top1_agreement": null,
+   "mean_kl_top20": null,
+   "positions": null
+  },
+  "needle": {
+   "prompt_tokens": 260137,
+   "depth": 0.8,
+   "code": "6588-4162",
+   "answer": "6588-4162",
+   "pass": true,
+   "seconds": 347.0
+  }
+ },
+ "speed": {
+  "status": "DONE",
+  "config": "llama.cpp b12905 win-x64 Vulkan (no --device); unsloth/Qwen3.6-35B-A3B-MTP-GGUF@5bc3e238 UD-IQ4_XS; -c 262144 -ctk/-ctv q8_0 -fa on -np 1 -b 2048 -ub 1024 MTP n=3",
+  "prefill": {
+   "8192": {
+    "median": 3833.2,
+    "min": 3793.9,
+    "max": 3865.5,
+    "n": 3,
+    "all": [
+     3833.2,
+     3793.9,
+     3865.5
+    ]
+   },
+   "16384": {
+    "median": 3488.9,
+    "min": 3469.8,
+    "max": 3502.5,
+    "n": 3,
+    "all": [
+     3469.8,
+     3502.5,
+     3488.9
+    ]
+   },
+   "32768": {
+    "median": 2847.7,
+    "min": 2816.6,
+    "max": 2857.0,
+    "n": 3,
+    "all": [
+     2816.6,
+     2857.0,
+     2847.7
+    ]
+   },
+   "65536": {
+    "median": 2042.5,
+    "min": 1999.4,
+    "max": 2043.5,
+    "n": 3,
+    "all": [
+     1999.4,
+     2043.5,
+     2042.5
+    ]
+   }
+  },
+  "decode": {
+   "C1": {
+    "aggregate": {
+     "median": 190.51,
+     "min": 187.23,
+     "max": 193.79,
+     "n": 2,
+     "all": [
+      187.23,
+      193.79
+     ]
+    },
+    "per_stream_mean": {
+     "median": 190.41,
+     "min": 187.13,
+     "max": 193.69,
+     "n": 2,
+     "all": [
+      187.13,
+      193.69
+     ]
+    },
+    "gpu_power_w_mean": null,
+    "rounds": [
+     {
+      "aggregate": 187.23,
+      "tokens": 1877,
+      "ttft_max": 0.17,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 193.79,
+      "tokens": 1960,
+      "ttft_max": 0.12,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   },
+   "C2": {
+    "aggregate": {
+     "median": 192.82999999999998,
+     "min": 188.76,
+     "max": 196.9,
+     "n": 2,
+     "all": [
+      188.76,
+      196.9
+     ]
+    },
+    "per_stream_mean": {
+     "median": 194.02499999999998,
+     "min": 189.64,
+     "max": 198.41,
+     "n": 2,
+     "all": [
+      189.64,
+      198.41
+     ]
+    },
+    "gpu_power_w_mean": null,
+    "rounds": [
+     {
+      "aggregate": 188.76,
+      "tokens": 3105,
+      "ttft_max": 7.55,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 196.9,
+      "tokens": 3673,
+      "ttft_max": 8.71,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   },
+   "C3": {
+    "aggregate": {
+     "median": 190.365,
+     "min": 186.51,
+     "max": 194.22,
+     "n": 2,
+     "all": [
+      186.51,
+      194.22
+     ]
+    },
+    "per_stream_mean": {
+     "median": 191.75,
+     "min": 188.11,
+     "max": 195.39,
+     "n": 2,
+     "all": [
+      188.11,
+      195.39
+     ]
+    },
+    "gpu_power_w_mean": null,
+    "rounds": [
+     {
+      "aggregate": 186.51,
+      "tokens": 5127,
+      "ttft_max": 16.25,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 194.22,
+      "tokens": 4562,
+      "ttft_max": 17.09,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   },
+   "C4": {
+    "aggregate": {
+     "median": 192.63,
+     "min": 192.23,
+     "max": 193.03,
+     "n": 2,
+     "all": [
+      193.03,
+      192.23
+     ]
+    },
+    "per_stream_mean": {
+     "median": 193.175,
+     "min": 192.07,
+     "max": 194.28,
+     "n": 2,
+     "all": [
+      192.07,
+      194.28
+     ]
+    },
+    "gpu_power_w_mean": null,
+    "rounds": [
+     {
+      "aggregate": 193.03,
+      "tokens": 6783,
+      "ttft_max": 23.65,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 192.23,
+      "tokens": 6786,
+      "ttft_max": 28.09,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   },
+   "C1@32k": {
+    "aggregate": {
+     "median": 176.775,
+     "min": 165.75,
+     "max": 187.8,
+     "n": 2,
+     "all": [
+      187.8,
+      165.75
+     ]
+    },
+    "per_stream_mean": null,
+    "gpu_power_w_mean": null,
+    "rounds": [
+     {
+      "aggregate": 187.8,
+      "tokens": 2463,
+      "ttft_max": 11.64,
+      "finish": [
+       "stop"
+      ]
+     },
+     {
+      "aggregate": 165.75,
+      "tokens": 1889,
+      "ttft_max": 0.63,
+      "finish": [
+       "stop"
+      ]
+     }
+    ]
+   }
+  },
+  "prompt_sha256": [
+   "aa2cf8cac72e91464822cd1fc12b3b22e72f157020147c0dabc3cc6ca6e1b704",
+   "e2fcd11f98a001ce25d2120d27e49cdd0936250caacf6d9980661500a1ffa4a0",
+   "aa2cf8cac72e91464822cd1fc12b3b22e72f157020147c0dabc3cc6ca6e1b704",
+   "e78599d011381a311c88462b7fb27aa79774665dd811d7b01a56f427f5c10a71",
+   "e2fcd11f98a001ce25d2120d27e49cdd0936250caacf6d9980661500a1ffa4a0",
+   "b28bcce6786117a21db0d565f23afb5030c2710264fee1c9c22cf4a833a8f8ea",
+   "aa2cf8cac72e91464822cd1fc12b3b22e72f157020147c0dabc3cc6ca6e1b704",
+   "e78599d011381a311c88462b7fb27aa79774665dd811d7b01a56f427f5c10a71",
+   "0113c2c6c438d6754de1ea842f0239a0f9acd246e299e95e2c82b36b349b8ffa",
+   "e2fcd11f98a001ce25d2120d27e49cdd0936250caacf6d9980661500a1ffa4a0",
+   "b28bcce6786117a21db0d565f23afb5030c2710264fee1c9c22cf4a833a8f8ea",
+   "8799010fe0b6b768b2dc652a965955193e9087c5d8c4917ccda03c44891d76ac",
+   "aa2cf8cac72e91464822cd1fc12b3b22e72f157020147c0dabc3cc6ca6e1b704",
+   "e78599d011381a311c88462b7fb27aa79774665dd811d7b01a56f427f5c10a71",
+   "0113c2c6c438d6754de1ea842f0239a0f9acd246e299e95e2c82b36b349b8ffa",
+   "c9e4332b052224eb2f8734ce25b97786038a331a261eeca6b610fb812b18fb4f",
+   "e2fcd11f98a001ce25d2120d27e49cdd0936250caacf6d9980661500a1ffa4a0",
+   "b28bcce6786117a21db0d565f23afb5030c2710264fee1c9c22cf4a833a8f8ea",
+   "8799010fe0b6b768b2dc652a965955193e9087c5d8c4917ccda03c44891d76ac",
+   "82132820e132331a7c885b27d378875ec45ad44021d657702e01e0350c5519fd",
+   "5e5e7abef9394f08bef03193dd0e4aaec07671e48bc7e6ce5550d3327afc4a95",
+   "a17ce1d5ee0d4aa31691b5e6f483ef6fbf339bf35275b92cc530ae75f96b4ea8"
+  ],
+  "server_args": {
+   "max_running_requests": 1,
+   "max_total_num_tokens": null,
+   "chunked_prefill_size": null,
+   "kv_cache_dtype": null,
+   "context_length": 262144,
+   "mem_fraction_static": null,
+   "max_mamba_cache_size": null
+  },
+  "gates": {
+   "prefill_8192": {
+    "value": 3833.2,
+    "best_known": null,
+    "pass": true
+   },
+   "prefill_16384": {
+    "value": 3488.9,
+    "best_known": null,
+    "pass": true
+   },
+   "prefill_32768": {
+    "value": 2847.7,
+    "best_known": null,
+    "pass": true
+   },
+   "prefill_65536": {
+    "value": 2042.5,
+    "best_known": null,
+    "pass": true
+   },
+   "decode_C1": {
+    "value": 190.51,
+    "best_known": null,
+    "pass": true
+   },
+   "decode_C4": {
+    "value": 192.63,
+    "best_known": null,
+    "pass": true
+   }
+  }
+ },
+ "needs_measured": {
+  "samples": 87,
+  "mem_available_start_gb": 25.56,
+  "mem_available_min_gb": 6.9,
+  "host_ram_drop_peak_gb": 18.66,
+  "swap_used_max_gb": 0.39,
+  "gpu_used_peak_mib": 22642.0
+ },
+ "notes": "Native Windows 11 host install (registry launch llama.cpp-qwen3.6-35b-a3b-iq4-xs-mtp-vulkan-256k-rx-7900-xtx), llama.cpp b12905 Windows Vulkan build, no Docker. Speed from the kit's tools/sweep.py @ ef9782c through the kit's llama.cpp adapter tools/llamacpp_sglang_shim.py (recipe-kit PR #35). Needle from the kit's tools/needle.py, unmodified, against the engine port. Probe and memwatch are the Windows ports of probe.py and memwatch.sh (Windows performance counters). No reference panel exists for qwen3.6-35b-a3b, so the panel fields are null; quality comes from the six lab gates and the needle. The launch serves one slot (-np 1), so decode C2-C4 queue and are not a concurrency result."
+}

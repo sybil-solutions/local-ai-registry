@@ -9,8 +9,6 @@
     "models/unsloth-Qwen3.6-35B-A3B-MTP-GGUF-5bc3e238/Qwen3.6-35B-A3B-UD-IQ4_XS.gguf",
     "--alias",
     "qwen3.6-35b-a3b",
-    "--device",
-    "Vulkan0",
     "-ngl",
     "999",
     "-fa",
@@ -65,6 +63,6 @@
   "seqs": 1,
   "vision": false,
   "backend": "amd-vulkan",
-  "setup": "Windows 11 x86-64 on a desktop with one Radeon RX 7900 XTX 24 GB (gfx1100). No Docker, no WSL and no system ROCm: the AMD Vulkan driver is the only stack involved. Unzip the llama.cpp Windows Vulkan build into the work directory as llama-b12905/, download the GGUF into models/unsloth-Qwen3.6-35B-A3B-MTP-GGUF-5bc3e238/ and run the command from that work directory. Vulkan0 is the RX 7900 XTX as reported by llama-server --list-devices; select it explicitly on a machine that also has an integrated GPU.",
+  "setup": "Windows 11 x86-64 on a desktop with one Radeon RX 7900 XTX 24 GB (gfx1100). No Docker, no WSL and no system ROCm: the AMD Vulkan driver is the only stack involved. Unzip the llama.cpp Windows Vulkan build into the work directory as llama-b12905/, download the GGUF into models/unsloth-Qwen3.6-35B-A3B-MTP-GGUF-5bc3e238/ and run the command from that work directory. The command has no --device flag on purpose: llama.cpp's Vulkan backend then runs on the discrete GPU and leaves an integrated GPU unused, whatever order Vulkan lists the GPUs in.",
   "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b12905"
 }
