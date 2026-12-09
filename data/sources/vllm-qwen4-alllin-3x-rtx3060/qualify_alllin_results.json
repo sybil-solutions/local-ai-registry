@@ -1,0 +1,94 @@
+{
+  "needle_32k": {
+    "prompt_tokens": 32110,
+    "dt_s": 6.88,
+    "prefill_tok_s": 4665.4,
+    "hits": "3/3",
+    "pass": true
+  },
+  "needle_58k": {
+    "prompt_tokens": 58145,
+    "dt_s": 12.19,
+    "prefill_tok_s": 4770.4,
+    "hits": "3/3",
+    "pass": true
+  },
+  "prefix_cache": {
+    "turn1_s": 3.68,
+    "turn2_s": 0.54,
+    "speedup_x": 6.88,
+    "pass": true
+  },
+  "tool_roundtrip": {
+    "calls": [
+      {
+        "id": "call_53010c80cde54548889ff0f8",
+        "type": "function",
+        "function": {
+          "name": "get_gpu_temp",
+          "arguments": "{\"gpu_id\": 1}"
+        }
+      }
+    ],
+    "pass": true
+  },
+  "quality_battery": {
+    "score": "8/8",
+    "pass": true,
+    "details": [
+      {
+        "q": "math1",
+        "ok": true,
+        "ans": "402",
+        "has_reasoning": true
+      },
+      {
+        "q": "math2",
+        "ok": true,
+        "ans": "105",
+        "has_reasoning": true
+      },
+      {
+        "q": "algebra",
+        "ok": true,
+        "ans": "9",
+        "has_reasoning": true
+      },
+      {
+        "q": "word_prob",
+        "ok": true,
+        "ans": "42",
+        "has_reasoning": true
+      },
+      {
+        "q": "logic",
+        "ok": true,
+        "ans": "NO",
+        "has_reasoning": false
+      },
+      {
+        "q": "code_bug",
+        "ok": true,
+        "ans": "**4**\n\nHere's why: `b = a` makes `b` reference the *same* li",
+        "has_reasoning": false
+      },
+      {
+        "q": "bits",
+        "ok": true,
+        "ans": "44",
+        "has_reasoning": true
+      },
+      {
+        "q": "json_out",
+        "ok": true,
+        "ans": "```json\n{\"sum\": 27, \"product\": 180}\n```",
+        "has_reasoning": false
+      }
+    ]
+  },
+  "c2_concurrency": {
+    "c2_agg_tok_s": 223.0,
+    "c2_per_user_tok_s": 112.21,
+    "pass": true
+  }
+}
