@@ -81,16 +81,21 @@ systemctl --user restart hermes-gateway.service
 
 **Important:** Hermes must send the served id (`LFM3-1.7B-EXL3-8bpw` / `Inkling-2-Mini-EXL3-3.6bpw`) or an alias that maps to it. A proxy that only knows short names `lfm3-exl3` / `inkling-exl3` will not swap correctly unless those strings match what Hermes puts in `model`.
 
-### 3. GPU visibility when Strata is on
+### 3. GPU visibility when Strata is on (Tabby stays on GPU when Strata is off)
 
-On TheBeast, `~/.config/ollama/compute-mode.env` is loaded by both `ollama.service` and `hermes-local-llm` (Strata). In CPU mode it sets `OLLAMA_NUM_GPU=0` and empty `CUDA_VISIBLE_DEVICES`, which hides the GPU from local LLMs even after Strata starts.
+On TheBeast, `~/.config/ollama/compute-mode.env` is loaded by both `ollama.service` and `hermes-local-llm` (Strata). In CPU mode it sets `OLLAMA_NUM_GPU=0` and empty `CUDA_VISIBLE_DEVICES`, which hides the GPU from **Ollama/Strata** only.
 
 The Strata desktop toggle was wired so that:
 
 - **ON** → switch that env to the GPU profile, restart Ollama, then start Strata.
 - **OFF** → stop Strata, then switch Ollama back to CPU-only.
 
-EXL3/Tabby does not use that env file; it needs a free GPU (stop Strata or leave enough headroom before loading Inkling ~15 GB).
+**TabbyAPI / EXL3 always uses the GPU**, even when that toggle is OFF. The start path forces it:
+
+- `~/exl3-rtx5080/exl3-env.sh` exports `CUDA_VISIBLE_DEVICES=0` (override with `EXL3_CUDA_VISIBLE_DEVICES`) and does **not** source `compute-mode.env`.
+- `exl3-proxy.service` sets the same env for the auto-swap proxy and its children.
+
+You still need free VRAM (stop Strata / leave headroom before loading Inkling ~15 GB).
 
 ### 4. Optional auto-swap proxy (Hermes sees both models)
 
