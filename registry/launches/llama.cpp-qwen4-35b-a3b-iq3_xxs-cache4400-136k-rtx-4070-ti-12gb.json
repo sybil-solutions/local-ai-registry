@@ -1,0 +1,50 @@
+{
+  "id": "llama.cpp-qwen4-35b-a3b-iq3_xxs-cache4400-136k-rtx-4070-ti-12gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS on one 12 GB RTX 4070 Ti: 128K input plus 8K output, 40 MoE layers in host RAM, 4400 MiB GPU expert cache, no MTP, vision projector on CPU, PLE table memory-mapped from NVMe. Stock llama.cpp b13071, CUDA 13.5.",
+  "install": "mkdir -p llama.cpp-b13071 && curl -fL -o /tmp/llama-b13071.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13071/llama-b13071-bin-ubuntu-cuda-13.5-x64.tar.gz && curl -fL -o /tmp/cudart-b13071.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13071/cudart-llama-b13071-bin-ubuntu-cuda-13.5-x64.tar.gz && printf '%s  %s\\n' d60bf3226a9973f8bf0828b4b65f605899398bddbeb5d6f3954632e7242f97c7 /tmp/llama-b13071.tar.gz | sha256sum -c - && printf '%s  %s\\n' 9e6d8aa7e4aa128dddf77e6f3b7e4a752d40a71986616180fccdbcb93a370bd9 /tmp/cudart-b13071.tar.gz | sha256sum -c - && tar -xzf /tmp/llama-b13071.tar.gz -C llama.cpp-b13071 --strip-components=1 && tar -xzf /tmp/cudart-b13071.tar.gz -C llama.cpp-b13071 --strip-components=1",
+  "command": [
+    "llama.cpp-b13071/llama-server",
+    "-m", "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "--ple", "models/ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+    "--mmproj", "models/mmproj-Qwen4-35B-A3B-BF16.gguf", "--no-mmproj-offload",
+    "--load-mode", "mmap", "--lazy-mode", "on", "--cache-ram", "2048",
+    "-ot", "per_layer_token_embd=CPU",
+    "-ngl", "99", "--n-cpu-moe", "40", "-c", "139264", "-fa", "on", "--jinja",
+    "-np", "1", "--cache-type-k", "q4_0", "--cache-type-v", "q4_0",
+    "-b", "2048", "-ub", "1024", "--fit", "off",
+    "--moe-cache-mib", "4400",
+    "--temp", "1.0", "--top-p", "0.95", "--top-k", "20", "--min-p", "0.0",
+    "--presence-penalty", "0.0", "--repeat-penalty", "1.0", "--reasoning", "on",
+    "--host", "127.0.0.1", "--port", "8080"
+  ],
+  "env": {
+    "LD_LIBRARY_PATH": "llama.cpp-b13071"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "revision": "5ad37d0645bfce69cab202c1077fad1243e25bed",
+      "at": "models",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "ngram/Qwen4-35B-A3B-ngram-BF16.gguf",
+        "mmproj-Qwen4-35B-A3B-BF16.gguf"
+      ]
+    }
+  ],
+  "ctx": 139264,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "needs": {
+    "host_ram_gb": 20,
+    "disk_gb": 58,
+    "fast_storage": "nvme"
+  },
+  "setup": "Linux x86-64, NVIDIA driver 620.85+, CUDA 13.5 runtime (cudart tarball included with b13071), 32 GB host RAM. Weights and the 41 GB PLE table are memory-mapped from NVMe; the vision projector stays on CPU.",
+  "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+}
