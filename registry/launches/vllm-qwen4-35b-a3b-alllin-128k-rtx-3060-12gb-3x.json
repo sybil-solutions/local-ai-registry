@@ -1,0 +1,61 @@
+{
+  "id": "vllm-qwen4-35b-a3b-alllin-128k-rtx-3060-12gb-3x",
+  "kind": "host",
+  "engine": "vllm",
+  "about": "Qwen4-35B-A3B served across three RTX 3060 12 GB cards (PP=3, 14/14/12) with 128K single-user context, FP8 QSA KV (1.5 GB pool, 184.9K KV tokens), MTP depth 3 with index sharing, and the 20.5 GB FP8 Engram table in pinned THP host RAM. On first start, the launcher keeps Avesed's 10,240 AWQ INT4 g32 routed experts and FP8 Engram shards untouched while MSE-quantizing dense GDN/shared/MTP experts to INT4 g32 and QSA attention + lm_head to INT8 g128 (~26 s on GPU 0).",
+  "command": [
+    "python3",
+    "serve_qwen4_alllin.py",
+    "--src",
+    "models/Qwen4-35B-A3B-INT4-W4A16-88422176",
+    "--dst",
+    "models/Qwen4-35B-A3B-W4A16-AllLin",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--served-model-name",
+    "qwen4-35b-a3b"
+  ],
+  "install": "Requires Linux x86_64 with 3x NVIDIA RTX 3060 12 GB (sm_86, driver 580+/620+), Python 3.12+, CUDA PyTorch 2.14.0, and the pinned vLLM nightly wheel (commit 650396c3f6a5680ebe20f9eee1a154050ea76f19) with native Qwen4MoeForConditionalGeneration and qwen4 tool/reasoning parsers.",
+  "pip": [
+    "vllm @ https://wheels.vllm.ai/650396c3f6a5680ebe20f9eee1a154050ea76f19/vllm-0.35.0rc1.dev589%2Bg650396c3f-cp38-abi3-manylinux_2_28_x86_64.whl",
+    "torch==2.14.0",
+    "compressed-tensors==0.20.1",
+    "safetensors==0.9.0rc1",
+    "transformers==5.25.1"
+  ],
+  "env": {
+    "CUDA_VISIBLE_DEVICES": "0,2,1",
+    "VLLM_PP_LAYER_PARTITION": "14,14,12",
+    "NCCL_P2P_LEVEL": "SYS",
+    "VLLM_NO_USAGE_STATS": "1",
+    "VLLM_USE_RUST_FRONTEND": "1",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 8000,
+  "weights": [
+    {
+      "repo": "Avesed/Qwen4-35B-A3B-INT4-W4A16",
+      "revision": "884221765326a0002c6137dab4b945c0fe9fc539",
+      "at": "models/Qwen4-35B-A3B-INT4-W4A16-88422176",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "serve_qwen4_alllin.py",
+    "file": "vllm-qwen4-35b-a3b-alllin-128k-rtx-3060-12gb-3x.py"
+  },
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "cards": 3,
+  "needs": {
+    "host_ram_gb": 27.0,
+    "disk_gb": 72.0
+  },
+  "setup": "Needs three RTX 3060 12 GB cards in one machine, at least 27 GB free host RAM (for the 20.5 GB FP8 Engram table in pinned THP RAM plus worker overhead), and 72 GB disk (46.9 GB pinned source + 22.9 GB prepared all-linear shards; Engram shards are symlinked). On asymmetric desktop setups, CUDA_VISIBLE_DEVICES places the display GPU on the lightest middle pipeline stage (PP1, 6.59 GiB weights) leaving >2 GiB VRAM free for the compositor."
+}

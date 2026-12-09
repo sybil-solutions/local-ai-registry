@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "Avesed/Qwen4-35B-A3B-INT4-W4A16@884221765326a0002c6137dab4b945c0fe9fc539",
+  "engine": "vllm-qwen4-35b-a3b-alllin-128k-rtx-3060-12gb-3x@ad368bfadde7",
+  "set": {},
+  "card": "rtx-3060-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "3x GeForce RTX 3060"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-09",
+  "on": "owner",
+  "gpu": "3x GeForce RTX 3060",
+  "launch_sha256": "ec2e31acda83c75c03d3d4ea6983fdf88369dd205406ffdb9cd8d8045d01aac4",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 85.7,
+  "prefill": 4503,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue\n\n(These are the traditional subtractive primaries used in art and pigments. In light/additive color, the primaries are red, green, and blue.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_32c32933f453438690d284ff",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `f6180e28`\n\nLooks like a gray day in Paris! Anything else you'd like to check?",
+   "code": "f6180e28",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 101
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 23.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 15.1,
+   "tokens_in_window": 1295,
+   "tokens_total": 1295,
+   "seconds_total": 15.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4503,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "4257dbd1ad8fadedf74826037daa2a8a53fc177d62b422b2a63c8357fd5e02b3"
+}
