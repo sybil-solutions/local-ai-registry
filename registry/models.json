@@ -134,8 +134,8 @@
       "released": "2026-02-26",
       "reasoning": true,
       "vision": true,
-      "about": "Alibaba's 9B model from February 2026: small enough for an 8 GB card, with a 64K–128K window. It thinks, calls tools and stays quick on modest hardware.",
-      "good_for": "Fast answers and light agent work on 8–12 GB cards",
+      "about": "Alibaba's 9B model from February 2026: small enough for an 8 GB card, with a 64K\u2013128K window. It thinks, calls tools and stays quick on modest hardware.",
+      "good_for": "Fast answers and light agent work on 8\u201312 GB cards",
       "logo": "qwen",
       "hf": "Qwen/Qwen3.5-9B",
       "aa": {
@@ -170,7 +170,7 @@
       "reasoning": true,
       "vision": true,
       "about": "Google's Gemma 4 mixture-of-experts model: 26B total, 4B active, so it runs fast while seeing images and thinking.",
-      "good_for": "Fast multimodal work on 16–24 GB cards",
+      "good_for": "Fast multimodal work on 16\u201324 GB cards",
       "logo": "hf",
       "aa": {
         "index": 16.7,
@@ -637,7 +637,7 @@
       "reasoning": true,
       "vision": false,
       "about": "Z.ai's full GLM-5.3, the large sibling of GLM-5.3-Flash: frontier-class reasoning and agent work for a four-card workstation.",
-      "good_for": "The strongest open model on 4 × RTX PRO 6000",
+      "good_for": "The strongest open model on 4 \u00d7 RTX PRO 6000",
       "logo": "zai",
       "hf": "zai-org/GLM-5.3",
       "aa": {
@@ -1011,616 +1011,620 @@
     }
   },
   "builds": {
-    "unsloth/LFM2.5-24B-A2B-GGUF@aacc77834f6aa568c93b4dbd6d295059736be98c": {
-      "format": "GGUF · UD-IQ3_XXS",
-      "size_gb": 8.95932848
+    "0xSero/DeepSeek-V4.1-Flash-Spark@08ac8b3defc9a239ba0baf51059687c689406519": {
+      "format": "EXL3 \u00b7 mixed 2/3/5-bit routed experts, native base for the rest",
+      "size_gb": 461.9
     },
-    "ConwayResearch/Underdog-Saluki-27B-1.0@1336c0b5d74dfe6ad7f793577092f5effd9f97c6": {
-      "format": "GGUF · IQ2-mix",
-      "size_gb": 7.898369152
+    "0xSero/deepseek-v4-flash-0731-spark@22f28d32b9b29b4352eaa380ff8c2c170b2847ab": {
+      "format": "EXL3 \u00b7 3.0 bpw REAP-K216",
+      "size_gb": 99.5
     },
-    "TheMelonGod/Qwen3.5-9B-exl3@22ef1303062e0f6d0b282440f8c1f685947f4938": {
-      "format": "EXL3 · 3 bpw, 6-bit head",
-      "size_gb": 6.47
-    },
-    "TheMelonGod/Qwen3.5-9B-exl3@e98453aa143a24fab9eb14b718daed02e2fa6eef": {
-      "format": "EXL3 · 4 bpw, 6-bit head",
-      "size_gb": 6.83
-    },
-    "turboderp/Inkling-2-Mini-exl3@91947fcbe5fc5a5486ca85f23979d39808a4d58f": {
-      "format": "EXL3 · SC 3.60bpw",
-      "size_gb": 12.68
-    },
-    "turboderp/Qwen3.8-27B-exl3@60d005a257b39ecb25e4ba23c1dd29df877d5c69": {
-      "format": "EXL3 · SC 6.00bpw H6 V6",
-      "size_gb": 22.62
-    },
-    "turboderp/gemma-4-12B-it-exl3@e8d17ffbe696accdba72a47dac858d7e880d709e": {
-      "format": "EXL3 · 4 bpw",
-      "size_gb": 8.37
-    },
-    "turboderp/gemma-4-12B-it-exl3@38309570753c5fde71a818feb513b1e09a81fc18": {
-      "format": "EXL3 · 3 bpw",
-      "size_gb": 7.0
-    },
-    "turboderp/gemma-4-26B-A4B-it-exl3@fcd233b05c0b89563035be29e26d681fbf2bcc1d": {
-      "format": "EXL3 · 3.1 bpw",
-      "size_gb": 13.65
-    },
-    "turboderp/Qwen3.8-Flash-Next-exl3@65c895314393431c09050b2e04e250836b3a6eb4": {
-      "format": "EXL3 · 2.05 bpw",
-      "size_gb": 62.82
-    },
-    "turboderp/Qwen3.8-27B-exl3@25019f1663e0e0bcfc363609f1dbabd5604b04e4": {
-      "format": "EXL3 · SC 2.2 bpw",
-      "size_gb": 10.32
-    },
-    "TheMelonGod/Qwen3.5-9B-exl3@7fbc2095db50b0d56f7f07ac84903f98f883d3b9": {
-      "format": "EXL3 · 6 bpw, 6-bit head",
-      "size_gb": 9.06
-    },
-    "TheMelonGod/Qwen3.5-9B-exl3@d6da14ea3d914a7571f8880775749404087c72bd": {
-      "format": "EXL3 · 8 bpw, 8-bit head",
-      "size_gb": 11.04
-    },
-    "turboderp/gemma-4-26B-A4B-it-exl3@241bce8ff2259445258144a660678c47030867cf": {
-      "format": "EXL3 · 5.1 bpw",
-      "size_gb": 20.3
-    },
-    "turboderp/gemma-4-26B-A4B-it-exl3@75510f9febfdea0fa22546a2725581cba6984fbb": {
-      "format": "EXL3 · 6.1 bpw",
-      "size_gb": 23.62
-    },
-    "nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80": {
-      "format": "NVFP4",
-      "size_gb": 21.9
-    },
-    "nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5": {
-      "format": "NVFP4",
-      "size_gb": 23.5
+    "AtomicChat/Inkling-2-Mini-Uncensored-GGUF@40886ab636cabb4decf4998224f790b462ab048e": {
+      "format": "GGUF \u00b7 AD-Q4_K (experts in RAM)",
+      "size_gb": 16.526
     },
     "AxionML/Qwen3.5-9B-NVFP4@97aef92393f126bf649f310cd40861be8dad3279": {
       "format": "NVFP4",
       "size_gb": 9.4
     },
-    "Qwen/Qwen3.6-35B-A3B-FP8@95a723d08a9490559dae23d0cff1d9466213d989": {
-      "format": "FP8",
-      "size_gb": 37.5
+    "ConwayResearch/Underdog-Saluki-27B-1.0@1336c0b5d74dfe6ad7f793577092f5effd9f97c6": {
+      "format": "GGUF \u00b7 IQ2-mix",
+      "size_gb": 7.898369152
     },
-    "Qwen/Qwen3.8-27B-FP8@017b9c7af6b5689d5dd426a76e0bc077eb5ca20a": {
-      "format": "FP8",
-      "size_gb": 30.9
-    },
-    "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF@d74895bbe5db4bec1e0024e7cc87d59c02d7631a": {
-      "format": "GGUF · IQ3_S + MTP",
-      "size_gb": 12.12
-    },
-    "mlx-community/Qwen3.8-27B-4bit@10c35caafbb80f7dc6a7a432cdd11af10a6d4818": {
-      "format": "MLX · 4-bit (g64), MTP drafter",
-      "size_gb": 16.08
-    },
-    "leonsarmiento/Qwen3.8-27B-3bit-mlx@5fc234d9e6080b8388a11286380e801b7c9f535c": {
-      "format": "MLX · 3-bit (g64), 8-bit vision, MTP drafter",
-      "size_gb": 12.73
-    },
-    "ggml-org/Qwen3.8-27B-GGUF@0669b98607d47046c7c2b3f801011d54a08cfccf": {
-      "format": "GGUF Q4_K_M",
-      "size_gb": 18.974
-    },
-    "turboderp/Qwen3.8-27B-exl3@113cf7ab958054860e43fb7f3063b1af19171095": {
-      "format": "EXL3 · 4 bpw",
-      "size_gb": 15.73
-    },
-    "Qwen/Qwen3.6-35B-A3B@995ad96eacd98c81ed38be0c5b274b04031597b0": {
-      "format": "safetensors · NVFP4",
-      "size_gb": 71.9
-    },
-    "ornith-ai/Ornith-1.5-35B-A3B@10fbf86fed7ecee4a061f8b499a618f46001cac1": {
-      "format": "nvfp4",
-      "size_gb": 71.9
-    },
-    "LiquidAI/LFM2.5-2.6B@a334ee78cd38458bb71eda24109ac42dcec1309d": {
-      "format": "safetensors · BF16",
-      "size_gb": 5.024
-    },
-    "unsloth/Qwen3.5-9B-GGUF@3885219b6810b007914f3a7950a8d1b469d598a5": {
-      "format": "GGUF · Q4_K_M",
-      "size_gb": 5.68
-    },
-    "unsloth/Qwen3.8-27B-GGUF@4ca720788d1e01f1bff70c033e0d0028fd02e502": {
-      "format": "GGUF · UD-Q2_K_XL",
-      "size_gb": 9.83
-    },
-    "unsloth/Qwen3.6-27B-MTP-GGUF@5cb35eb3dcbf52dbce5f87dbc64df6aaffadcace": {
-      "format": "GGUF · IQ4_XS + MTP",
-      "size_gb": 15.71
-    },
-    "unsloth/Qwen3.6-35B-A3B-GGUF@a483e9e6cbd595906af30beda3187c2663a1118c": {
-      "format": "GGUF · UD-IQ3_S",
-      "size_gb": 13.677
-    },
-    "ornith-ai/Ornith-1.5-35B-A3B-GGUF@12393612fd4f730ff5aadc23e9b8f9648aa49ceb": {
-      "format": "Q6_K",
-      "size_gb": 29.209
-    },
-    "unsloth/gemma-4-26B-A4B-it-GGUF@c099eb48e663fd284577b04978a94ffccb261841": {
-      "format": "Q3_K_XL",
-      "size_gb": 12.907
-    },
-    "orcarouter/Qwen3.8-27B-Uncensored-GGUF@a855f377abf5cbda99a278414466743f427e97c8": {
-      "format": "Q6_K",
-      "size_gb": 22.431
-    },
-    "unsloth/Qwen3.6-35B-A3B-MTP-GGUF@5bc3e238d916f48a861bac2f8a1990a0e9b7e98d": {
-      "format": "Q4_K_M",
-      "size_gb": 22.663
+    "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF@4d47954f2ef8277567a20508dd3f88def5404455": {
+      "format": "GGUF \u00b7 Q6_K, BF16 head",
+      "size_gb": 8.759
     },
     "FastFlowLM/Qwen3.5-9B-NPU2@eb89ce72f46131fd55d62ecfec42fd653fa20c86": {
-      "format": "NPU2 · Q4NX",
+      "format": "NPU2 \u00b7 Q4NX",
       "size_gb": 8.67
     },
-    "ornith-ai/Ornith-1.5-35B-A3B-NVFP4@0f0b1b59b879ccde1353e6ebd0fb10c204d4c544": {
-      "format": "ModelOpt · NVFP4",
-      "size_gb": 21.8
+    "Honkware/Nanbeige4.3-33B-exl3-4.0bpw@164ca0ee2b4a2aedb3d43c903cdff53f9688120c": {
+      "format": "EXL3 \u00b7 4 bpw, 6-bit head",
+      "size_gb": 17.41
     },
-    "RedHatAI/Muse-Glimmer-30B-NVFP4@e83ead547c81973aaa09c0072c0dbc916e0d8190": {
-      "format": "NVFP4",
-      "size_gb": 23.38
-    },
-    "turboderp/Qwen3.8-27B-exl3@f33f26d929e2b20ef21361145d582f5239e3831f": {
-      "format": "EXL3 · SC 5.00bpw H6 V6",
-      "size_gb": 18.24
-    },
-    "unsloth/gemma-4-12b-it-NVFP4@b1f649734b34aa5575b03d186abd1b9be3d0d5c4": {
-      "format": "ModelOpt · NVFP4",
-      "size_gb": 8.7
-    },
-    "RadixArk/Qwen3.8-27B-NVFP4@319f741cce68d7914884900c138a1fbb70a42f30": {
-      "format": "ModelOpt · NVFP4",
-      "size_gb": 20.4
-    },
-    "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4@bee7596271d1495f6992ae224aefde4410e816b8": {
-      "format": "NVFP4",
-      "size_gb": 21.56
-    },
-    "turboderp/Qwen3.8-27B-exl3@d23340a1fdb479f3c2878136dcede06cf57ea31a": {
-      "format": "EXL3 · bpw set by the launch"
-    },
-    "ornith-ai/Ornith-1.5-9B@489cb97981b8654bcfcf30ce1f94ed1b62e07b53": {
-      "format": "BF16",
-      "size_gb": 17.99
-    },
-    "Twu31/Qwen3.6-35B-A3B-GPTQ-INT4-W4A16-LowLatency@d14fd7339b09364ea2aabc542ea20f7dccd97ca1": {
-      "format": "GPTQ · INT4 W4A16",
-      "size_gb": 20
-    },
-    "cyankiwi/Qwen3.8-27B-AWQ-INT4@63768c10df38c0395e12ef49edac1bd539eaeeea": {
-      "format": "AWQ · INT4 W4A16",
-      "size_gb": 20
-    },
-    "turboderp/Qwen3.8-27B-exl3@6fe61ad620abfe97c5b49f9722c2bceeea4ccc28": {
-      "format": "EXL3 · 3 bpw",
-      "size_gb": 13.84
-    },
-    "ultimatechris/Ornith-1.5-35B-A3B-EXL3-4bpw@875ac67dae8e793770396908c575c507f4cd5f75": {
-      "format": "EXL3 · 4 bpw",
-      "size_gb": 18.47
-    },
-    "Mia-AiLab/Qwen3.8-27B-EXL3-3.5bpw@19441ac874c4018295da848e250f23511361cda4": {
-      "format": "EXL3 · 3.5 bpw",
-      "size_gb": 15.34
-    },
-    "yeasah/Qwen3.6-35B-A3B-exl3@73da68ef827084d72c59936b4c2088c6580f4e2b": {
-      "format": "EXL3 · 3.00 bpw, head 5 bits",
-      "size_gb": 15.92
-    },
-    "turboderp/Qwen3.8-27B-exl3@4acd9ad5af224ec9e8815a54d71a033f378a7e9d": {
-      "format": "EXL3 · SC 4.00bpw H5",
-      "size_gb": 15.59
-    },
-    "google/gemma-4-E4B-it-qat-q4_0-gguf@4b4a2c1d584be7264f87aac328a1bc739ce81b6c": {
-      "format": "Q4_K_XL",
-      "size_gb": 5.15
-    },
-    "LiquidAI/LFM2.5-2.6B-GGUF@84022ce711b28455e8c4fc364ce68c00cf995875": {
-      "format": "GGUF · QAD-Q4_0",
-      "size_gb": 1.59
-    },
-    "plavno/LFM2.5-2.6B-AutoRound-W4A16@2244dd328189f0b58d9b938b576937ad7d216b7f": {
-      "format": "AutoRound · INT4 W4A16 (g128, sym, GPTQ-packed)",
-      "size_gb": 1.79
-    },
-    "google/gemma-4-12B-it-qat-q4_0-gguf@29d097773436b69ff9feafd636ab4cf873786537": {
-      "format": "GGUF · Q4_0",
-      "size_gb": 6.98
-    },
-    "LiquidAI/LFM2.5-8B-A1B-GGUF@49c14831707011e64d70b2ebd8462ba08d608434": {
-      "format": "GGUF · Q4_K_M",
-      "size_gb": 5.16
-    },
-    "turboderp/Qwen3.8-27B-exl3@004a887127d8304ca2d5475d3a3c41f1761fdd27": {
-      "format": "EXL3 · SC 3.00bpw H4 V4",
-      "size_gb": 12.12
-    },
-    "Mia-AiLab/Qwen3.8-27B-EXL3-2.0bpw@b4925724092da59826c02d25a7201fb272bf4f34": {
-      "format": "EXL3 · 2.0 bpw",
-      "size_gb": 9.68
-    },
-    "deepseek-ai/DeepSeek-V4.1-Flash@fb2764a5cf321eaa5070ca8f9e892818f477c16d": {
-      "format": "safetensors · FP8",
-      "size_gb": 510.313
-    },
-    "unsloth/Qwen3.8-27B-NVFP4@f0b7c9e722f5565102fff8481c99e4d86ae099c7": {
-      "format": "NVFP4",
-      "size_gb": 23.42
-    },
-    "davidsyoung/GLM-5.3-EXL3-TR3-3.0bpw@ffb7770ea91f088eaf7eeef90ca2ed6b26dc70fe": {
-      "format": "EXL3 Trellis TR3 · 3.0 bpw",
-      "size_gb": 316.42026932
-    },
-    "local-inference-lab/GLM-5.3-Flash-NVFP4@46aaae8a82032f77100f2f03e9cc11b391df3b4d": {
-      "format": "NVFP4 · NVFP4 experts / BF16 sensitive target weights",
-      "size_gb": 199.387195646
-    },
-    "poolside/Laguna-S-2.1-NVFP4@826aacdf6d8b2699d4e367def6f17c83b06044c2": {
-      "format": "NVFP4",
-      "size_gb": 99.697
-    },
-    "brandonmusic/GLM-5.2-EXL3-TR3-3.0bpw@677eaa98b41b9f06abaad03953659c2872c22ce3": {
-      "format": "EXL3 Trellis TR3 · 3.0 bpw",
-      "size_gb": 294.8
-    },
-    "RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead@009632fef96dd349150baa780c984e62e70e91fe": {
-      "format": "safetensors · NVFP4",
-      "size_gb": 23.749
-    },
-    "kodelow/Hy3-NVFP4-W4A16@4f7e1f02f32f4662bdc47f1237f34995088867a9": {
-      "format": "NVFP4",
-      "size_gb": 180.84
-    },
-    "lukealonso/MiMo-V2.5-NVFP4@a147dd04d6cf861e43b2d783dcde23b53ab7ee68": {
-      "format": "NVFP4",
-      "size_gb": 183.5
-    },
-    "jarrelscy/GLM-5.2-NVFP4-AQLM-hybrid@2d2ee496fbbe81222789bc8828a770241d2ffa2b": {
-      "format": "NVFP4",
-      "size_gb": 291.56
-    },
-    "stepfun-ai/Step-3.7-Flash-NVFP4@4275532ffd9a9496ff36b7a2dc4a9db1048da438": {
-      "format": "ModelOpt · NVFP4",
-      "size_gb": 129.242
-    },
-    "deepseek-ai/DeepSeek-V4-Flash@60d8d70770c6776ff598c94bb586a859a38244f1": {
-      "format": "IQ3_XXS",
-      "size_gb": 159.62
-    },
-    "thinkingmachines/Inkling-Small-NVFP4@b6a99534467840620d411e4cd4ad5819b2610d9c": {
-      "format": "ModelOpt · NVFP4",
-      "size_gb": 170.73
-    },
-    "nvidia/NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-NVFP4@1d370e47fbc56d1019a471c2339663cdbbb5236f": {
-      "format": "NVFP4",
-      "size_gb": 53.504
-    },
-    "jarrelscy/GLM-5.2-NVFP4-AQLM-hybrid@53e0082eedebd806b63e19779c47905937d768ca": {
-      "format": "hybrid ModelOpt+AQLM · NVFP4 hot experts + AQLM 2-bit cold experts",
-      "size_gb": 272
-    },
-    "0xSero/deepseek-v4-flash-0731-spark@22f28d32b9b29b4352eaa380ff8c2c170b2847ab": {
-      "format": "EXL3 · 3.0 bpw REAP-K216",
-      "size_gb": 99.5
-    },
-    "nvidia/Gemma-4-31B-IT-NVFP4@4135a98a9b728a548947683219633b25682223ac": {
-      "format": "ModelOpt · NVFP4",
-      "size_gb": 32.633
-    },
-    "nvidia/Qwen3.8-Flash-Next-NVFP4@fc694b54fb0174e0913e6adf86691ef85a4ead47": {
-      "format": "NVFP4",
-      "size_gb": 132.735
-    },
-    "nvidia/Qwen3.6-27B-NVFP4@0893e1606ff3d5f97a441f405d5fc541a6bdf404": {
-      "format": "safetensors · NVFP4 modelopt-mixed W4A16+FP8",
-      "size_gb": 21.922
-    },
-    "unsloth/Qwen3.6-35B-A3B-NVFP4@739af1e7aac320af1682ed1e0cce369af4c5265d": {
-      "format": "ModelOpt · NVFP4",
-      "size_gb": 26.49
-    },
-    "ornith-ai/Ornith-1.5-35B-A3B-NVFP4@94e431d9cc47fa1986a7a1a4e9a80f7f118b03aa": {
-      "format": "NVFP4",
-      "size_gb": 23.42
-    },
-    "nvidia/Gemma-4-26B-A4B-NVFP4@a19cfe00be84568a6867111c9a68c9c44fdcffe6": {
-      "format": "safetensors · NVFP4",
-      "size_gb": 18.788
-    },
-    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp@86f746b36186f0e567729a5c06a8c918caba82a9": {
-      "format": "safetensors · FP8",
-      "size_gb": 167.82
-    },
-    "inclusionAI/Ling-3.0-flash-int4@7a27e9eb8179b2c2eb71eb214f0dab14ec6a63f2": {
-      "format": "INT4",
-      "size_gb": 77.01
-    },
-    "mistralai/Leanstral-1.5-119B-A6B@81592da95d94ab0439bfce16df1d55b402e598b6": {
-      "format": "safetensors · FP8",
-      "size_gb": 120.93
-    },
-    "XiaomiMiMo/MiMo-V2.6-Flash-RL@3b38d063180c3e4aed9691fdc735f3d10b266ee4": {
-      "format": "safetensors · FP8",
-      "size_gb": 177.74
+    "Jundot/Qwen3.8-27B-oQ4e-mtp@04dc5509edd8670fc78cc8c2f74bf9b77b1f2acc": {
+      "format": "MLX \u00b7 oQ4e 4-bit, native MTP, vision",
+      "size_gb": 16.97
     },
     "LibertAIDAI/GLM-5.3-Flash-NVFP4@9e0d74e3cef17f634e84fb8e2223707e02616290": {
-      "format": "ModelOpt · NVFP4",
+      "format": "ModelOpt \u00b7 NVFP4",
       "size_gb": 182
-    },
-    "deepseek-ai/DeepSeek-V4-Flash-0731@7872f01b1d1fe23eabc4c98b48bffcef5a386062": {
-      "format": "safetensors · FP8",
-      "size_gb": 166.887
     },
     "LibertAIDAI/GLM-5.3-Flash-NVFP4@caca4e6a4ebbd66f159d3d2fc256683fd6e27177": {
       "format": "NVFP4",
       "size_gb": 194.67
     },
-    "Mia-AiLab/DeepSeek-V4.1-Flash-EXL3-2.9bpw@64ba41b6c916a587db06eae2e19b7845f7be6e6b": {
-      "format": "EXL3 · 2.9 bpw",
-      "size_gb": 210.6
+    "LiquidAI/LFM2.5-2.6B-GGUF@84022ce711b28455e8c4fc364ce68c00cf995875": {
+      "format": "GGUF \u00b7 QAD-Q4_0",
+      "size_gb": 1.59
     },
-    "Youssofal/Qwen3.8-27B-MTPLX-Bare-Speed@b59d7002368575f08a58ba0d26686b53a9c162d6": {
-      "format": "MLX · 4-bit, native MTP",
-      "size_gb": 16.29
-    },
-    "Vontra/GLM-5.3-Flash-MLX-4bit-MTP@76add2a341a1cd90ad0e86bb69839ea9c35827c6": {
-      "format": "MLX · 4-bit (g64), native MTP",
-      "size_gb": 181.71
-    },
-    "gcoli/Qwen3.8-27B-oQ4e-mtp@c41ed507f1b16320942a1e9ce340e71d2692dee2": {
-      "format": "MLX · oQ4e 4-bit, native MTP",
-      "size_gb": 16.98
-    },
-    "Jundot/Qwen3.8-27B-oQ4e-mtp@04dc5509edd8670fc78cc8c2f74bf9b77b1f2acc": {
-      "format": "MLX · oQ4e 4-bit, native MTP, vision",
-      "size_gb": 16.97
-    },
-    "turboderp/Qwen3.8-Flash-Next-exl3@69e33439ae950f17bcbe95c98f117d80f759ab6d": {
-      "format": "EXL3 · 3.05 bpw",
-      "size_gb": 85.14
-    },
-    "Mia-AiLab/DeepSeek-V4.1-Flash-EXL3-3.0bpw@c5534b90602b4090980a1c3ded1eb3b4d99a38d5": {
-      "format": "EXL3 · 3.0 bpw (experts in RAM, CPU tier)",
-      "size_gb": 219.3
-    },
-    "cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit@180b2d35e35e4e48f6245367f3b41036f7cdabd6": {
-      "format": "AWQ · INT4 W4A16 (g32, sym)",
-      "size_gb": 17.191
-    },
-    "cyankiwi/gemma-4-26B-A4B-it-AWQ-8bit@64cb43bd9e7b7e5966bfd557e5cb528ad0b1ec49": {
-      "format": "AWQ · INT8 W8A16 (g32, sym)",
-      "size_gb": 29.161
-    },
-    "cyankiwi/gemma-4-31B-it-AWQ-4bit@6f1b616c64bca2a05d67fdd6437c5500a8509327": {
-      "format": "AWQ · INT4 W4A16 (g32, asym)",
-      "size_gb": 20.904
-    },
-    "cyankiwi/gemma-4-31B-it-AWQ-8bit@34ca187d836de874b2c7e3edf48f439b9f583772": {
-      "format": "AWQ · INT8 W8A16 (g32, sym)",
-      "size_gb": 35.09
-    },
-    "cyankiwi/gemma-4-12B-it-AWQ-INT4@ad2d7e521f3eaee492973ab130025e610b216d2c": {
-      "format": "AWQ · INT4 W4A16 (g32, asym)",
-      "size_gb": 11.222
-    },
-    "cyankiwi/diffusiongemma-26B-A4B-it-AWQ-INT4@e213a1e67c930d0be6df55524dfc25760080f8b7": {
-      "format": "AWQ · INT4 W4A16 (g32, sym)",
-      "size_gb": 17.227
-    },
-    "cyankiwi/Qwen3.8-27B-AWQ-BF16-INT4@dc430725f831dd90d9271738b877879a46a82239": {
-      "format": "AWQ · INT4 W4A16 (g32, asym), BF16 linear attention",
-      "size_gb": 28.845
-    },
-    "cyankiwi/Qwen3.8-27B-AWQ-FP8@74e3640e4e29730a7ba57b7c96a62b7bdde13143": {
-      "format": "AWQ · FP8 W8A8 (per-channel, dynamic per-token)",
-      "size_gb": 31.275
-    },
-    "cyankiwi/Qwen3.8-Flash-Next-AWQ-INT4@d39638a0e740fccb3e24ae0ea5cab34c15371ae6": {
-      "format": "AWQ · INT4 W4A16 (g32, asym)",
-      "size_gb": 188.286
-    },
-    "cyankiwi/GLM-5.3-Flash-AWQ-INT4@f20f4fc479080ada4e19fbf4bf986e7f0c315700": {
-      "format": "AWQ · INT4 W4A16 (g32, asym)",
-      "size_gb": 197.191
-    },
-    "cyankiwi/GLM-5.3-AWQ-INT4@20f265b66eed1be007ac24d1814c1b47f8e21167": {
-      "format": "AWQ · INT4 W4A16 (g32, asym)",
-      "size_gb": 488.176
-    },
-    "google/diffusiongemma-26B-A4B-it@f7f5b7f5fa82ffc52addd066915886d497f5517b": {
-      "format": "safetensors · BF16",
-      "size_gb": 51.68
-    },
-    "0xSero/DeepSeek-V4.1-Flash-Spark@08ac8b3defc9a239ba0baf51059687c689406519": {
-      "format": "EXL3 · mixed 2/3/5-bit routed experts, native base for the rest",
-      "size_gb": 461.9
-    },
-    "mrq/Qwen3.8-27B-pi-exl3-3.00bpw@3412e8c5a6cafdc75924fd52e339dee72de88285": {
-      "format": "EXL3 · 3.00 bpw, head 6 bits, MTP 4 bits",
-      "size_gb": 13.84
-    },
-    "carloslfu/Qwen3.8-Flash-Next-MLX-4bit@e9d552f83de4665d243d5c9cf73201a1ca6c16d7": {
-      "format": "MLX · 4-bit (g64), native MTP",
-      "size_gb": 105.3
-    },
-    "prism-ml/Ternary-Bonsai-2-9B-gguf@5b2abb02362efbed46bbe204014b02837778b2c2": {
-      "format": "GGUF · Q2_0",
-      "size_gb": 2.556640128
-    },
-    "prism-ml/Ternary-Bonsai-2-27B-gguf@6ed5e12bf84b7a63069882c91dd9e9218647d17b": {
-      "format": "GGUF · PQ2_0",
-      "size_gb": 7.206168928
-    },
-    "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF@e0fecb69cb3e5e4c5e8a056fa2aec98c78e91246": {
-      "format": "GGUF · IQ2_XXS / NVFP4 / Q8_0 (NVIDIA 24 GB)",
-      "size_gb": 23.75
-    },
-    "RedHatAI/Qwen3.8-27B-INT4@bf08f3dbd9a324e53956920aad378a1f1b6dd24a": {
-      "format": "compressed-tensors · W4A16 INT4",
-      "size_gb": 19.47
-    },
-    "deepseek-ai/DeepSeek-V4.1-Flash-1017@1bae0e1088993b9b82de08f59de5be5a34e42170": {
-      "format": "safetensors · FP8 / MXFP4 experts",
-      "size_gb": 510.311
-    },
-    "primitive-ai/Nanbeige4.3-33B-NVFP4@5ddf8788ed1fa4bec0c0b6fc74ddb0bef7dc4212": {
-      "format": "compressed-tensors · NVFP4",
-      "size_gb": 22.07
-    },
-    "ibm-granite/granite-4.2-30b-nvfp4@bddf34bc6db17e5c4f586e49c1668c8e97610446": {
-      "format": "compressed-tensors · NVFP4",
-      "size_gb": 17.65
+    "LiquidAI/LFM2.5-2.6B@a334ee78cd38458bb71eda24109ac42dcec1309d": {
+      "format": "safetensors \u00b7 BF16",
+      "size_gb": 5.024
     },
     "LiquidAI/LFM2.5-24B-A2B-FP8@f54bf39547fd5b7955abb9fe8d1b151e31fbbddb": {
-      "format": "compressed-tensors · FP8 block",
+      "format": "compressed-tensors \u00b7 FP8 block",
       "size_gb": 24.75
     },
     "LiquidAI/LFM2.5-24B-A2B-GGUF@0912d33141f77e10705345a6732bfd83f0252fdc": {
-      "format": "GGUF · Q4_0 (QAD)",
+      "format": "GGUF \u00b7 Q4_0 (QAD)",
       "size_gb": 13.58
     },
+    "LiquidAI/LFM2.5-8B-A1B-GGUF@49c14831707011e64d70b2ebd8462ba08d608434": {
+      "format": "GGUF \u00b7 Q4_K_M",
+      "size_gb": 5.16
+    },
     "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2": {
-      "format": "GGUF · QAD-Q4_0",
+      "format": "GGUF \u00b7 QAD-Q4_0",
       "size_gb": 1.05
     },
-    "Honkware/Nanbeige4.3-33B-exl3-4.0bpw@164ca0ee2b4a2aedb3d43c903cdff53f9688120c": {
-      "format": "EXL3 · 4 bpw, 6-bit head",
-      "size_gb": 17.41
-    },
-    "turboderp/Qwen3.8-27B-exl3@86b95530f9d365d90dd24d01a997a8de0cdf6c55": {
-      "format": "EXL3 · SC 3.00bpw H4",
-      "size_gb": 12.55
-    },
     "LiquidAI/LFM3-VL-2B-GGUF@1add221a5ea6c047fcf1eaaf2d247939d7cf8849": {
-      "format": "GGUF · QAD-Q4_0, vision",
+      "format": "GGUF \u00b7 QAD-Q4_0, vision",
       "size_gb": 1.25
     },
-    "ibm-granite/granite-4.2-8b-GGUF@93f3f6a8938ee922b784cf4e5b4203cd3428df8f": {
-      "format": "GGUF · Q2_K, Q3_K_M, Q4_0",
-      "size_gb": 5.06
+    "Mia-AiLab/DeepSeek-V4.1-Flash-EXL3-2.9bpw@64ba41b6c916a587db06eae2e19b7845f7be6e6b": {
+      "format": "EXL3 \u00b7 2.9 bpw",
+      "size_gb": 210.6
     },
-    "ibm-granite/granite-4.2-3b-GGUF@c40945d71cd90f249a56985e8155551a9188dc30": {
-      "format": "GGUF · Q4_0",
-      "size_gb": 2.13
+    "Mia-AiLab/DeepSeek-V4.1-Flash-EXL3-3.0bpw@c5534b90602b4090980a1c3ded1eb3b4d99a38d5": {
+      "format": "EXL3 \u00b7 3.0 bpw (experts in RAM, CPU tier)",
+      "size_gb": 219.3
     },
-    "bartowski/Nanbeige_Nanbeige4.2-3B-GGUF@17562eefe9752007209148d5f7a6e275fc8d8077": {
-      "format": "GGUF · Q2_K, Q4_0",
-      "size_gb": 2.54
+    "Mia-AiLab/Qwen3.8-27B-EXL3-2.0bpw@b4925724092da59826c02d25a7201fb272bf4f34": {
+      "format": "EXL3 \u00b7 2.0 bpw",
+      "size_gb": 9.68
     },
-    "bartowski/Ornith-1.5-35B-A3B-GGUF@64b0493d34a5ca4c1b4ad67bb99b41d74b4f07d6": {
-      "format": "GGUF · Q2_K, Q4_0",
-      "size_gb": 20.42
+    "Mia-AiLab/Qwen3.8-27B-EXL3-3.5bpw@19441ac874c4018295da848e250f23511361cda4": {
+      "format": "EXL3 \u00b7 3.5 bpw",
+      "size_gb": 15.34
     },
-    "bartowski/Qwen_Qwen3.6-35B-A3B-GGUF@5c2410d71524f4f72b023ce8daf7a80528226d5f": {
-      "format": "GGUF · Q2_K, Q4_0",
-      "size_gb": 20.84
+    "Qwen/Qwen3.6-35B-A3B-FP8@95a723d08a9490559dae23d0cff1d9466213d989": {
+      "format": "FP8",
+      "size_gb": 37.5
     },
-    "bartowski/Ornith-1.5-9B-GGUF@1fc60d6805eaa18bbed4088391db9336eb9581c4": {
-      "format": "GGUF · Q4_0",
-      "size_gb": 5.48
+    "Qwen/Qwen3.6-35B-A3B@995ad96eacd98c81ed38be0c5b274b04031597b0": {
+      "format": "safetensors \u00b7 NVFP4",
+      "size_gb": 71.9
     },
-    "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF@8cd082170ed313484be1cf44f256a5caa2cfdad3": {
-      "format": "GGUF · Q4_0",
-      "size_gb": 18.9
+    "Qwen/Qwen3.8-27B-FP8@017b9c7af6b5689d5dd426a76e0bc077eb5ca20a": {
+      "format": "FP8",
+      "size_gb": 30.9
+    },
+    "RadixArk/Qwen3.8-27B-NVFP4-BF16-LMHead@009632fef96dd349150baa780c984e62e70e91fe": {
+      "format": "safetensors \u00b7 NVFP4",
+      "size_gb": 23.749
+    },
+    "RadixArk/Qwen3.8-27B-NVFP4@319f741cce68d7914884900c138a1fbb70a42f30": {
+      "format": "ModelOpt \u00b7 NVFP4",
+      "size_gb": 20.4
+    },
+    "RedHatAI/Muse-Glimmer-30B-NVFP4@e83ead547c81973aaa09c0072c0dbc916e0d8190": {
+      "format": "NVFP4",
+      "size_gb": 23.38
+    },
+    "RedHatAI/Qwen3.8-27B-INT4@bf08f3dbd9a324e53956920aad378a1f1b6dd24a": {
+      "format": "compressed-tensors \u00b7 W4A16 INT4",
+      "size_gb": 19.47
+    },
+    "TheMelonGod/Qwen3.5-9B-exl3@22ef1303062e0f6d0b282440f8c1f685947f4938": {
+      "format": "EXL3 \u00b7 3 bpw, 6-bit head",
+      "size_gb": 6.47
+    },
+    "TheMelonGod/Qwen3.5-9B-exl3@7fbc2095db50b0d56f7f07ac84903f98f883d3b9": {
+      "format": "EXL3 \u00b7 6 bpw, 6-bit head",
+      "size_gb": 9.06
+    },
+    "TheMelonGod/Qwen3.5-9B-exl3@d6da14ea3d914a7571f8880775749404087c72bd": {
+      "format": "EXL3 \u00b7 8 bpw, 8-bit head",
+      "size_gb": 11.04
+    },
+    "TheMelonGod/Qwen3.5-9B-exl3@e98453aa143a24fab9eb14b718daed02e2fa6eef": {
+      "format": "EXL3 \u00b7 4 bpw, 6-bit head",
+      "size_gb": 6.83
+    },
+    "Twu31/Qwen3.6-35B-A3B-GPTQ-INT4-W4A16-LowLatency@d14fd7339b09364ea2aabc542ea20f7dccd97ca1": {
+      "format": "GPTQ \u00b7 INT4 W4A16",
+      "size_gb": 20
+    },
+    "Vontra/GLM-5.3-Flash-MLX-4bit-MTP@76add2a341a1cd90ad0e86bb69839ea9c35827c6": {
+      "format": "MLX \u00b7 4-bit (g64), native MTP",
+      "size_gb": 181.71
+    },
+    "XiaomiMiMo/MiMo-V2.6-Flash-RL@3b38d063180c3e4aed9691fdc735f3d10b266ee4": {
+      "format": "safetensors \u00b7 FP8",
+      "size_gb": 177.74
+    },
+    "Youssofal/Qwen3.8-27B-MTPLX-Bare-Speed@b59d7002368575f08a58ba0d26686b53a9c162d6": {
+      "format": "MLX \u00b7 4-bit, native MTP",
+      "size_gb": 16.29
     },
     "bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF@0025df0d03fb385344394f4e5afd73ce47da0680": {
-      "format": "GGUF · Q2_K, Q4_0, vision",
+      "format": "GGUF \u00b7 Q2_K, Q4_0, vision",
       "size_gb": 11.04
     },
     "bartowski/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF@7a243bc11b80212594a71d2ecddde5798a43e265": {
-      "format": "GGUF · Q4_0",
+      "format": "GGUF \u00b7 Q4_0",
       "size_gb": 5.22
     },
-    "unsloth/gemma-4-12b-it-GGUF@fc034cfff751157913579611efad8462ac1be606": {
-      "format": "GGUF · IQ3_XXS",
-      "size_gb": 4.64
+    "bartowski/Nanbeige_Nanbeige4.2-3B-GGUF@17562eefe9752007209148d5f7a6e275fc8d8077": {
+      "format": "GGUF \u00b7 Q2_K, Q4_0",
+      "size_gb": 2.54
     },
-    "ultimatechris/Ornith-1.5-35B-A3B-EXL3-4bpw@6507c778b466b78eaaad0d7d552f98625bd97881": {
-      "format": "EXL3 · 4 bpw",
-      "size_gb": 19.76
+    "bartowski/Ornith-1.5-35B-A3B-GGUF@64b0493d34a5ca4c1b4ad67bb99b41d74b4f07d6": {
+      "format": "GGUF \u00b7 Q2_K, Q4_0",
+      "size_gb": 20.42
     },
-    "ggml-org/Flint-GGUF@b6763353f6f47bb4ae94f9f57d2d36906d2e4543": {
-      "format": "GGUF · Q4_K_M (experts in RAM)",
-      "size_gb": 23.388
+    "bartowski/Ornith-1.5-9B-GGUF@1fc60d6805eaa18bbed4088391db9336eb9581c4": {
+      "format": "GGUF \u00b7 Q4_0",
+      "size_gb": 5.48
     },
-    "mlx-community/Inkling-2-Mini-4bit@9856dc53edead71405f8348930937c3638ff21a2": {
-      "format": "MLX · 4-bit attention (g64), NVFP4/MXFP8 experts",
-      "size_gb": 17.31
+    "bartowski/Qwen_Qwen3.6-35B-A3B-GGUF@5c2410d71524f4f72b023ce8daf7a80528226d5f": {
+      "format": "GGUF \u00b7 Q2_K, Q4_0",
+      "size_gb": 20.84
     },
-    "turboderp/Hy4-flash-exl3@f4b66a88b4d8937fec21ad695f6baa405105ee12": {
-      "format": "EXL3 · SC 4.00bpw",
-      "size_gb": 148.2
+    "brandonmusic/GLM-5.2-EXL3-TR3-3.0bpw@677eaa98b41b9f06abaad03953659c2872c22ce3": {
+      "format": "EXL3 Trellis TR3 \u00b7 3.0 bpw",
+      "size_gb": 294.8
     },
-    "thinkingmachines/Inkling-2-Mini@ed40e7da625f594fc9c4990f5f66be24873c22d7": {
-      "format": "NVFP4/MXFP8 MoE · DSpark MTP",
-      "size_gb": 20.19
-    },
-    "ggml-org/Inkling-2-Mini-GGUF@db61c5b492a6a034d986328d28274af0a439aa6c": {
-      "format": "GGUF · IQ4_NL",
-      "size_gb": 17.63
-    },
-    "mlx-community/Inkling-2-Mini-oQ4e-mtp@3eea042751cd296b7266628a8342c1749242e1fe": {
-      "format": "MLX · oQ4e 4-bit (NVFP4 + affine 4/8-bit), native DSpark MTP",
-      "size_gb": 16.85
-    },
-    "thinkingmachines/Inkling-2-Mini@7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6": {
-      "format": "safetensors · NVFP4/MXFP8 experts, bf16 attention, MTP head",
-      "size_gb": 20.16
-    },
-    "DavidAU/Qwen3.5-9B-The-Defiant-Fable-Uncensored-Heretic-NEO-IMATRIX-MAX-MTP-GGUF@4d47954f2ef8277567a20508dd3f88def5404455": {
-      "format": "GGUF · Q6_K, BF16 head",
-      "size_gb": 8.759
-    },
-    "ggml-org/Inkling-2-Mini-GGUF@e8a2cecf0e78914f07cc27b9be711a9b2c7561d9": {
-      "format": "GGUF · IQ4_NL (experts in RAM)",
-      "size_gb": 17.628
-    },
-    "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB@1db54d5b12533ff1bcaa8e42cf4c667988a1f1be": {
-      "format": "GGUF · Q4_K_M",
-      "size_gb": 6.18
-    },
-    "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash@0949a2eb7152ec6fda1a91ff9302aecbcd464fbf": {
-      "format": "GGUF · BF16 (DFlash drafter)",
-      "size_gb": 0.737
-    },
-    "AtomicChat/Inkling-2-Mini-Uncensored-GGUF@40886ab636cabb4decf4998224f790b462ab048e": {
-      "format": "GGUF · AD-Q4_K (experts in RAM)",
-      "size_gb": 16.526
+    "carloslfu/Qwen3.8-Flash-Next-MLX-4bit@e9d552f83de4665d243d5c9cf73201a1ca6c16d7": {
+      "format": "MLX \u00b7 4-bit (g64), native MTP",
+      "size_gb": 105.3
     },
     "ccore/Qwen3.5-4B-3D-Coder@4b9f05f3a0382725b679c5e32a338b88acaf0064": {
-      "format": "GGUF · Q8_0",
+      "format": "GGUF \u00b7 Q8_0",
       "size_gb": 4.482
     },
-    "oracomputing/Inkling-2-Mini-Ora-GGUF@bb3f8842fbaa865e000796de404d737b604b2728": {
-      "format": "GGUF · 2.4 bpw (Ora)",
-      "size_gb": 7.76
+    "cyankiwi/GLM-5.3-AWQ-INT4@20f265b66eed1be007ac24d1814c1b47f8e21167": {
+      "format": "AWQ \u00b7 INT4 W4A16 (g32, asym)",
+      "size_gb": 488.176
     },
-    "sudoingx/Offrail-27B-Uncensored@3d9982fa0d342dffa8e95eb5b73e3275306c0579": {
-      "format": "GGUF · PTQ1_0 ternary + MTP",
-      "size_gb": 6.297658848
+    "cyankiwi/GLM-5.3-Flash-AWQ-INT4@f20f4fc479080ada4e19fbf4bf986e7f0c315700": {
+      "format": "AWQ \u00b7 INT4 W4A16 (g32, asym)",
+      "size_gb": 197.191
     },
-    "strata-engine/Inkling-2-Mini-Strata@5623ceb47d7a01db827460ce1c23e7818a75661b": {
-      "format": "strata · SQ-20 pack + vision shard",
-      "size_gb": 19.983212544
+    "cyankiwi/Qwen3.8-27B-AWQ-BF16-INT4@dc430725f831dd90d9271738b877879a46a82239": {
+      "format": "AWQ \u00b7 INT4 W4A16 (g32, asym), BF16 linear attention",
+      "size_gb": 28.845
     },
-    "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c": {
-      "format": "GGUF · UD-IQ1_S, UD-IQ3_XXS + Engram IQ4_NL",
-      "size_gb": 28.73
+    "cyankiwi/Qwen3.8-27B-AWQ-FP8@74e3640e4e29730a7ba57b7c96a62b7bdde13143": {
+      "format": "AWQ \u00b7 FP8 W8A8 (per-channel, dynamic per-token)",
+      "size_gb": 31.275
+    },
+    "cyankiwi/Qwen3.8-27B-AWQ-INT4@63768c10df38c0395e12ef49edac1bd539eaeeea": {
+      "format": "AWQ \u00b7 INT4 W4A16",
+      "size_gb": 20
+    },
+    "cyankiwi/Qwen3.8-Flash-Next-AWQ-INT4@d39638a0e740fccb3e24ae0ea5cab34c15371ae6": {
+      "format": "AWQ \u00b7 INT4 W4A16 (g32, asym)",
+      "size_gb": 188.286
+    },
+    "cyankiwi/diffusiongemma-26B-A4B-it-AWQ-INT4@e213a1e67c930d0be6df55524dfc25760080f8b7": {
+      "format": "AWQ \u00b7 INT4 W4A16 (g32, sym)",
+      "size_gb": 17.227
+    },
+    "cyankiwi/gemma-4-12B-it-AWQ-INT4@ad2d7e521f3eaee492973ab130025e610b216d2c": {
+      "format": "AWQ \u00b7 INT4 W4A16 (g32, asym)",
+      "size_gb": 11.222
+    },
+    "cyankiwi/gemma-4-26B-A4B-it-AWQ-4bit@180b2d35e35e4e48f6245367f3b41036f7cdabd6": {
+      "format": "AWQ \u00b7 INT4 W4A16 (g32, sym)",
+      "size_gb": 17.191
+    },
+    "cyankiwi/gemma-4-26B-A4B-it-AWQ-8bit@64cb43bd9e7b7e5966bfd557e5cb528ad0b1ec49": {
+      "format": "AWQ \u00b7 INT8 W8A16 (g32, sym)",
+      "size_gb": 29.161
+    },
+    "cyankiwi/gemma-4-31B-it-AWQ-4bit@6f1b616c64bca2a05d67fdd6437c5500a8509327": {
+      "format": "AWQ \u00b7 INT4 W4A16 (g32, asym)",
+      "size_gb": 20.904
+    },
+    "cyankiwi/gemma-4-31B-it-AWQ-8bit@34ca187d836de874b2c7e3edf48f439b9f583772": {
+      "format": "AWQ \u00b7 INT8 W8A16 (g32, sym)",
+      "size_gb": 35.09
+    },
+    "davidsyoung/GLM-5.3-EXL3-TR3-3.0bpw@ffb7770ea91f088eaf7eeef90ca2ed6b26dc70fe": {
+      "format": "EXL3 Trellis TR3 \u00b7 3.0 bpw",
+      "size_gb": 316.42026932
+    },
+    "deepseek-ai/DeepSeek-V4-Flash-0731@7872f01b1d1fe23eabc4c98b48bffcef5a386062": {
+      "format": "safetensors \u00b7 FP8",
+      "size_gb": 166.887
+    },
+    "deepseek-ai/DeepSeek-V4-Flash-Vision-Exp@86f746b36186f0e567729a5c06a8c918caba82a9": {
+      "format": "safetensors \u00b7 FP8",
+      "size_gb": 167.82
+    },
+    "deepseek-ai/DeepSeek-V4-Flash@60d8d70770c6776ff598c94bb586a859a38244f1": {
+      "format": "IQ3_XXS",
+      "size_gb": 159.62
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash-1017@1bae0e1088993b9b82de08f59de5be5a34e42170": {
+      "format": "safetensors \u00b7 FP8 / MXFP4 experts",
+      "size_gb": 510.311
+    },
+    "deepseek-ai/DeepSeek-V4.1-Flash@fb2764a5cf321eaa5070ca8f9e892818f477c16d": {
+      "format": "safetensors \u00b7 FP8",
+      "size_gb": 510.313
+    },
+    "gcoli/Qwen3.8-27B-oQ4e-mtp@c41ed507f1b16320942a1e9ce340e71d2692dee2": {
+      "format": "MLX \u00b7 oQ4e 4-bit, native MTP",
+      "size_gb": 16.98
+    },
+    "ggml-org/Flint-GGUF@b6763353f6f47bb4ae94f9f57d2d36906d2e4543": {
+      "format": "GGUF \u00b7 Q4_K_M (experts in RAM)",
+      "size_gb": 23.388
+    },
+    "ggml-org/Inkling-2-Mini-GGUF@db61c5b492a6a034d986328d28274af0a439aa6c": {
+      "format": "GGUF \u00b7 IQ4_NL",
+      "size_gb": 17.63
+    },
+    "ggml-org/Inkling-2-Mini-GGUF@e8a2cecf0e78914f07cc27b9be711a9b2c7561d9": {
+      "format": "GGUF \u00b7 IQ4_NL (experts in RAM)",
+      "size_gb": 17.628
+    },
+    "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF@8cd082170ed313484be1cf44f256a5caa2cfdad3": {
+      "format": "GGUF \u00b7 Q4_0",
+      "size_gb": 18.9
+    },
+    "ggml-org/Qwen3.8-27B-GGUF@0669b98607d47046c7c2b3f801011d54a08cfccf": {
+      "format": "GGUF Q4_K_M",
+      "size_gb": 18.974
     },
     "ggml-org/Qwen4-35B-A3B-GGUF@139730111990ae9f6dee8c4660d15a3b7a127c95": {
-      "format": "GGUF · Q4_K_M (n-gram table on NVMe)",
+      "format": "GGUF \u00b7 Q4_K_M (n-gram table on NVMe)",
       "size_gb": 36.01
     },
+    "google/diffusiongemma-26B-A4B-it@f7f5b7f5fa82ffc52addd066915886d497f5517b": {
+      "format": "safetensors \u00b7 BF16",
+      "size_gb": 51.68
+    },
+    "google/gemma-4-12B-it-qat-q4_0-gguf@29d097773436b69ff9feafd636ab4cf873786537": {
+      "format": "GGUF \u00b7 Q4_0",
+      "size_gb": 6.98
+    },
+    "google/gemma-4-E4B-it-qat-q4_0-gguf@4b4a2c1d584be7264f87aac328a1bc739ce81b6c": {
+      "format": "Q4_K_XL",
+      "size_gb": 5.15
+    },
+    "ibm-granite/granite-4.2-30b-nvfp4@bddf34bc6db17e5c4f586e49c1668c8e97610446": {
+      "format": "compressed-tensors \u00b7 NVFP4",
+      "size_gb": 17.65
+    },
+    "ibm-granite/granite-4.2-3b-GGUF@c40945d71cd90f249a56985e8155551a9188dc30": {
+      "format": "GGUF \u00b7 Q4_0",
+      "size_gb": 2.13
+    },
+    "ibm-granite/granite-4.2-8b-GGUF@93f3f6a8938ee922b784cf4e5b4203cd3428df8f": {
+      "format": "GGUF \u00b7 Q2_K, Q3_K_M, Q4_0",
+      "size_gb": 5.06
+    },
+    "inclusionAI/Ling-3.0-flash-int4@7a27e9eb8179b2c2eb71eb214f0dab14ec6a63f2": {
+      "format": "INT4",
+      "size_gb": 77.01
+    },
+    "jarrelscy/GLM-5.2-NVFP4-AQLM-hybrid@2d2ee496fbbe81222789bc8828a770241d2ffa2b": {
+      "format": "NVFP4",
+      "size_gb": 291.56
+    },
+    "jarrelscy/GLM-5.2-NVFP4-AQLM-hybrid@53e0082eedebd806b63e19779c47905937d768ca": {
+      "format": "hybrid ModelOpt+AQLM \u00b7 NVFP4 hot experts + AQLM 2-bit cold experts",
+      "size_gb": 272
+    },
+    "jesdga/Inkling-2-Mini-Basalt@c2afac3adb772e14d77b2ea2ac7068ad4460e932": {
+      "format": "Basalt \u00b7 NVFP4 (L0-19) + MXFP8 (L20-23) + DSpark + Vision",
+      "size_gb": 19.6
+    },
+    "kodelow/Hy3-NVFP4-W4A16@4f7e1f02f32f4662bdc47f1237f34995088867a9": {
+      "format": "NVFP4",
+      "size_gb": 180.84
+    },
+    "leonsarmiento/Qwen3.8-27B-3bit-mlx@5fc234d9e6080b8388a11286380e801b7c9f535c": {
+      "format": "MLX \u00b7 3-bit (g64), 8-bit vision, MTP drafter",
+      "size_gb": 12.73
+    },
+    "local-inference-lab/GLM-5.3-Flash-NVFP4@46aaae8a82032f77100f2f03e9cc11b391df3b4d": {
+      "format": "NVFP4 \u00b7 NVFP4 experts / BF16 sensitive target weights",
+      "size_gb": 199.387195646
+    },
+    "lukealonso/MiMo-V2.5-NVFP4@a147dd04d6cf861e43b2d783dcde23b53ab7ee68": {
+      "format": "NVFP4",
+      "size_gb": 183.5
+    },
+    "mistralai/Leanstral-1.5-119B-A6B@81592da95d94ab0439bfce16df1d55b402e598b6": {
+      "format": "safetensors \u00b7 FP8",
+      "size_gb": 120.93
+    },
+    "mlx-community/Inkling-2-Mini-4bit@9856dc53edead71405f8348930937c3638ff21a2": {
+      "format": "MLX \u00b7 4-bit attention (g64), NVFP4/MXFP8 experts",
+      "size_gb": 17.31
+    },
+    "mlx-community/Inkling-2-Mini-oQ4e-mtp@3eea042751cd296b7266628a8342c1749242e1fe": {
+      "format": "MLX \u00b7 oQ4e 4-bit (NVFP4 + affine 4/8-bit), native DSpark MTP",
+      "size_gb": 16.85
+    },
+    "mlx-community/Qwen3.8-27B-4bit@10c35caafbb80f7dc6a7a432cdd11af10a6d4818": {
+      "format": "MLX \u00b7 4-bit (g64), MTP drafter",
+      "size_gb": 16.08
+    },
+    "mrq/Qwen3.8-27B-pi-exl3-3.00bpw@3412e8c5a6cafdc75924fd52e339dee72de88285": {
+      "format": "EXL3 \u00b7 3.00 bpw, head 6 bits, MTP 4 bits",
+      "size_gb": 13.84
+    },
+    "nvidia/Gemma-4-26B-A4B-NVFP4@a19cfe00be84568a6867111c9a68c9c44fdcffe6": {
+      "format": "safetensors \u00b7 NVFP4",
+      "size_gb": 18.788
+    },
+    "nvidia/Gemma-4-31B-IT-NVFP4@4135a98a9b728a548947683219633b25682223ac": {
+      "format": "ModelOpt \u00b7 NVFP4",
+      "size_gb": 32.633
+    },
+    "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF@e0fecb69cb3e5e4c5e8a056fa2aec98c78e91246": {
+      "format": "GGUF \u00b7 IQ2_XXS / NVFP4 / Q8_0 (NVIDIA 24 GB)",
+      "size_gb": 23.75
+    },
+    "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB-DFlash@0949a2eb7152ec6fda1a91ff9302aecbcd464fbf": {
+      "format": "GGUF \u00b7 BF16 (DFlash drafter)",
+      "size_gb": 0.737
+    },
+    "nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB@1db54d5b12533ff1bcaa8e42cf4c667988a1f1be": {
+      "format": "GGUF \u00b7 Q4_K_M",
+      "size_gb": 6.18
+    },
+    "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4@bee7596271d1495f6992ae224aefde4410e816b8": {
+      "format": "NVFP4",
+      "size_gb": 21.56
+    },
+    "nvidia/NVIDIA-Nemotron-Labs-3-Puzzle-75B-A9B-NVFP4@1d370e47fbc56d1019a471c2339663cdbbb5236f": {
+      "format": "NVFP4",
+      "size_gb": 53.504
+    },
+    "nvidia/Qwen3.6-27B-NVFP4@0893e1606ff3d5f97a441f405d5fc541a6bdf404": {
+      "format": "safetensors \u00b7 NVFP4 modelopt-mixed W4A16+FP8",
+      "size_gb": 21.922
+    },
+    "nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5": {
+      "format": "NVFP4",
+      "size_gb": 23.5
+    },
+    "nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80": {
+      "format": "NVFP4",
+      "size_gb": 21.9
+    },
+    "nvidia/Qwen3.8-Flash-Next-NVFP4@fc694b54fb0174e0913e6adf86691ef85a4ead47": {
+      "format": "NVFP4",
+      "size_gb": 132.735
+    },
+    "oracomputing/Inkling-2-Mini-Ora-GGUF@bb3f8842fbaa865e000796de404d737b604b2728": {
+      "format": "GGUF \u00b7 2.4 bpw (Ora)",
+      "size_gb": 7.76
+    },
+    "orcarouter/Qwen3.8-27B-Uncensored-GGUF@a855f377abf5cbda99a278414466743f427e97c8": {
+      "format": "Q6_K",
+      "size_gb": 22.431
+    },
+    "ornith-ai/Ornith-1.5-35B-A3B-GGUF@12393612fd4f730ff5aadc23e9b8f9648aa49ceb": {
+      "format": "Q6_K",
+      "size_gb": 29.209
+    },
+    "ornith-ai/Ornith-1.5-35B-A3B-NVFP4@0f0b1b59b879ccde1353e6ebd0fb10c204d4c544": {
+      "format": "ModelOpt \u00b7 NVFP4",
+      "size_gb": 21.8
+    },
+    "ornith-ai/Ornith-1.5-35B-A3B-NVFP4@94e431d9cc47fa1986a7a1a4e9a80f7f118b03aa": {
+      "format": "NVFP4",
+      "size_gb": 23.42
+    },
+    "ornith-ai/Ornith-1.5-35B-A3B@10fbf86fed7ecee4a061f8b499a618f46001cac1": {
+      "format": "nvfp4",
+      "size_gb": 71.9
+    },
+    "ornith-ai/Ornith-1.5-9B@489cb97981b8654bcfcf30ce1f94ed1b62e07b53": {
+      "format": "BF16",
+      "size_gb": 17.99
+    },
+    "plavno/LFM2.5-2.6B-AutoRound-W4A16@2244dd328189f0b58d9b938b576937ad7d216b7f": {
+      "format": "AutoRound \u00b7 INT4 W4A16 (g128, sym, GPTQ-packed)",
+      "size_gb": 1.79
+    },
+    "poolside/Laguna-S-2.1-NVFP4@826aacdf6d8b2699d4e367def6f17c83b06044c2": {
+      "format": "NVFP4",
+      "size_gb": 99.697
+    },
+    "primitive-ai/Nanbeige4.3-33B-NVFP4@5ddf8788ed1fa4bec0c0b6fc74ddb0bef7dc4212": {
+      "format": "compressed-tensors \u00b7 NVFP4",
+      "size_gb": 22.07
+    },
+    "prism-ml/Ternary-Bonsai-2-27B-gguf@6ed5e12bf84b7a63069882c91dd9e9218647d17b": {
+      "format": "GGUF \u00b7 PQ2_0",
+      "size_gb": 7.206168928
+    },
+    "prism-ml/Ternary-Bonsai-2-9B-gguf@5b2abb02362efbed46bbe204014b02837778b2c2": {
+      "format": "GGUF \u00b7 Q2_0",
+      "size_gb": 2.556640128
+    },
+    "stepfun-ai/Step-3.7-Flash-NVFP4@4275532ffd9a9496ff36b7a2dc4a9db1048da438": {
+      "format": "ModelOpt \u00b7 NVFP4",
+      "size_gb": 129.242
+    },
+    "strata-engine/Inkling-2-Mini-Strata@5623ceb47d7a01db827460ce1c23e7818a75661b": {
+      "format": "strata \u00b7 SQ-20 pack + vision shard",
+      "size_gb": 19.983212544
+    },
+    "sudoingx/Offrail-27B-Uncensored@3d9982fa0d342dffa8e95eb5b73e3275306c0579": {
+      "format": "GGUF \u00b7 PTQ1_0 ternary + MTP",
+      "size_gb": 6.297658848
+    },
+    "thinkingmachines/Inkling-2-Mini@7a67ae2314b44ef05c87fd1d4d311c58aaeb18f6": {
+      "format": "safetensors \u00b7 NVFP4/MXFP8 experts, bf16 attention, MTP head",
+      "size_gb": 20.16
+    },
+    "thinkingmachines/Inkling-2-Mini@ed40e7da625f594fc9c4990f5f66be24873c22d7": {
+      "format": "NVFP4/MXFP8 MoE \u00b7 DSpark MTP",
+      "size_gb": 20.19
+    },
+    "thinkingmachines/Inkling-Small-NVFP4@b6a99534467840620d411e4cd4ad5819b2610d9c": {
+      "format": "ModelOpt \u00b7 NVFP4",
+      "size_gb": 170.73
+    },
+    "turboderp/Hy4-flash-exl3@f4b66a88b4d8937fec21ad695f6baa405105ee12": {
+      "format": "EXL3 \u00b7 SC 4.00bpw",
+      "size_gb": 148.2
+    },
+    "turboderp/Inkling-2-Mini-exl3@91947fcbe5fc5a5486ca85f23979d39808a4d58f": {
+      "format": "EXL3 \u00b7 SC 3.60bpw",
+      "size_gb": 12.68
+    },
+    "turboderp/Qwen3.8-27B-exl3@004a887127d8304ca2d5475d3a3c41f1761fdd27": {
+      "format": "EXL3 \u00b7 SC 3.00bpw H4 V4",
+      "size_gb": 12.12
+    },
+    "turboderp/Qwen3.8-27B-exl3@113cf7ab958054860e43fb7f3063b1af19171095": {
+      "format": "EXL3 \u00b7 4 bpw",
+      "size_gb": 15.73
+    },
+    "turboderp/Qwen3.8-27B-exl3@25019f1663e0e0bcfc363609f1dbabd5604b04e4": {
+      "format": "EXL3 \u00b7 SC 2.2 bpw",
+      "size_gb": 10.32
+    },
+    "turboderp/Qwen3.8-27B-exl3@4acd9ad5af224ec9e8815a54d71a033f378a7e9d": {
+      "format": "EXL3 \u00b7 SC 4.00bpw H5",
+      "size_gb": 15.59
+    },
+    "turboderp/Qwen3.8-27B-exl3@60d005a257b39ecb25e4ba23c1dd29df877d5c69": {
+      "format": "EXL3 \u00b7 SC 6.00bpw H6 V6",
+      "size_gb": 22.62
+    },
+    "turboderp/Qwen3.8-27B-exl3@6fe61ad620abfe97c5b49f9722c2bceeea4ccc28": {
+      "format": "EXL3 \u00b7 3 bpw",
+      "size_gb": 13.84
+    },
+    "turboderp/Qwen3.8-27B-exl3@86b95530f9d365d90dd24d01a997a8de0cdf6c55": {
+      "format": "EXL3 \u00b7 SC 3.00bpw H4",
+      "size_gb": 12.55
+    },
+    "turboderp/Qwen3.8-27B-exl3@d23340a1fdb479f3c2878136dcede06cf57ea31a": {
+      "format": "EXL3 \u00b7 bpw set by the launch"
+    },
+    "turboderp/Qwen3.8-27B-exl3@f33f26d929e2b20ef21361145d582f5239e3831f": {
+      "format": "EXL3 \u00b7 SC 5.00bpw H6 V6",
+      "size_gb": 18.24
+    },
+    "turboderp/Qwen3.8-Flash-Next-exl3@65c895314393431c09050b2e04e250836b3a6eb4": {
+      "format": "EXL3 \u00b7 2.05 bpw",
+      "size_gb": 62.82
+    },
+    "turboderp/Qwen3.8-Flash-Next-exl3@69e33439ae950f17bcbe95c98f117d80f759ab6d": {
+      "format": "EXL3 \u00b7 3.05 bpw",
+      "size_gb": 85.14
+    },
     "turboderp/Qwen4-35B-A3B-exl3@4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493": {
-      "format": "EXL3 · 3.65bpw H5 V6, 8-bit n-gram table and 3-bit MTP",
+      "format": "EXL3 \u00b7 3.65bpw H5 V6, 8-bit n-gram table and 3-bit MTP",
       "size_gb": 38.8
+    },
+    "turboderp/gemma-4-12B-it-exl3@38309570753c5fde71a818feb513b1e09a81fc18": {
+      "format": "EXL3 \u00b7 3 bpw",
+      "size_gb": 7.0
+    },
+    "turboderp/gemma-4-12B-it-exl3@e8d17ffbe696accdba72a47dac858d7e880d709e": {
+      "format": "EXL3 \u00b7 4 bpw",
+      "size_gb": 8.37
+    },
+    "turboderp/gemma-4-26B-A4B-it-exl3@241bce8ff2259445258144a660678c47030867cf": {
+      "format": "EXL3 \u00b7 5.1 bpw",
+      "size_gb": 20.3
+    },
+    "turboderp/gemma-4-26B-A4B-it-exl3@75510f9febfdea0fa22546a2725581cba6984fbb": {
+      "format": "EXL3 \u00b7 6.1 bpw",
+      "size_gb": 23.62
+    },
+    "turboderp/gemma-4-26B-A4B-it-exl3@fcd233b05c0b89563035be29e26d681fbf2bcc1d": {
+      "format": "EXL3 \u00b7 3.1 bpw",
+      "size_gb": 13.65
+    },
+    "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF@d74895bbe5db4bec1e0024e7cc87d59c02d7631a": {
+      "format": "GGUF \u00b7 IQ3_S + MTP",
+      "size_gb": 12.12
+    },
+    "ultimatechris/Ornith-1.5-35B-A3B-EXL3-4bpw@6507c778b466b78eaaad0d7d552f98625bd97881": {
+      "format": "EXL3 \u00b7 4 bpw",
+      "size_gb": 19.76
+    },
+    "ultimatechris/Ornith-1.5-35B-A3B-EXL3-4bpw@875ac67dae8e793770396908c575c507f4cd5f75": {
+      "format": "EXL3 \u00b7 4 bpw",
+      "size_gb": 18.47
+    },
+    "unsloth/LFM2.5-24B-A2B-GGUF@aacc77834f6aa568c93b4dbd6d295059736be98c": {
+      "format": "GGUF \u00b7 UD-IQ3_XXS",
+      "size_gb": 8.95932848
+    },
+    "unsloth/Qwen3.5-9B-GGUF@3885219b6810b007914f3a7950a8d1b469d598a5": {
+      "format": "GGUF \u00b7 Q4_K_M",
+      "size_gb": 5.68
+    },
+    "unsloth/Qwen3.6-27B-MTP-GGUF@5cb35eb3dcbf52dbce5f87dbc64df6aaffadcace": {
+      "format": "GGUF \u00b7 IQ4_XS + MTP",
+      "size_gb": 15.71
+    },
+    "unsloth/Qwen3.6-35B-A3B-GGUF@a483e9e6cbd595906af30beda3187c2663a1118c": {
+      "format": "GGUF \u00b7 UD-IQ3_S",
+      "size_gb": 13.677
+    },
+    "unsloth/Qwen3.6-35B-A3B-MTP-GGUF@5bc3e238d916f48a861bac2f8a1990a0e9b7e98d": {
+      "format": "Q4_K_M",
+      "size_gb": 22.663
+    },
+    "unsloth/Qwen3.6-35B-A3B-NVFP4@739af1e7aac320af1682ed1e0cce369af4c5265d": {
+      "format": "ModelOpt \u00b7 NVFP4",
+      "size_gb": 26.49
+    },
+    "unsloth/Qwen3.8-27B-GGUF@4ca720788d1e01f1bff70c033e0d0028fd02e502": {
+      "format": "GGUF \u00b7 UD-Q2_K_XL",
+      "size_gb": 9.83
+    },
+    "unsloth/Qwen3.8-27B-NVFP4@f0b7c9e722f5565102fff8481c99e4d86ae099c7": {
+      "format": "NVFP4",
+      "size_gb": 23.42
+    },
+    "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c": {
+      "format": "GGUF \u00b7 UD-IQ1_S, UD-IQ3_XXS + Engram IQ4_NL",
+      "size_gb": 28.73
+    },
+    "unsloth/gemma-4-12b-it-GGUF@fc034cfff751157913579611efad8462ac1be606": {
+      "format": "GGUF \u00b7 IQ3_XXS",
+      "size_gb": 4.64
+    },
+    "unsloth/gemma-4-12b-it-NVFP4@b1f649734b34aa5575b03d186abd1b9be3d0d5c4": {
+      "format": "ModelOpt \u00b7 NVFP4",
+      "size_gb": 8.7
+    },
+    "unsloth/gemma-4-26B-A4B-it-GGUF@c099eb48e663fd284577b04978a94ffccb261841": {
+      "format": "Q3_K_XL",
+      "size_gb": 12.907
+    },
+    "yeasah/Qwen3.6-35B-A3B-exl3@73da68ef827084d72c59936b4c2088c6580f4e2b": {
+      "format": "EXL3 \u00b7 3.00 bpw, head 5 bits",
+      "size_gb": 15.92
     }
   }
 }
