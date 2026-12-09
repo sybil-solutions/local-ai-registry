@@ -1,0 +1,66 @@
+{
+ "host": {
+  "kernel": "Microsoft Windows 11 Pro 10.0.26300 build 26300",
+  "cpu": "AMD Ryzen 7 7700X 8-Core Processor",
+  "cpus": 16,
+  "cores": 8,
+  "avx512": null
+ },
+ "ram": {
+  "total_gb": 31.22,
+  "available_gb": 22.06,
+  "swap_total_gb": 0.03,
+  "swap_used_gb": 0.0,
+  "modules": [
+   {
+    "capacity_gb": 17.18,
+    "speed_mt_s": 4800,
+    "part": "UD5-5200"
+   },
+   {
+    "capacity_gb": 17.18,
+    "speed_mt_s": 4800,
+    "part": "UD5-5200"
+   }
+  ]
+ },
+ "storage": {
+  "path": "<models dir>",
+  "free_gb": 894.37,
+  "total_gb": 1139.43,
+  "device": "C:",
+  "fstype": "ntfs",
+  "physical_disks": [],
+  "all_nvme": null
+ },
+ "gpus": [
+  {
+   "vendor": "amd",
+   "index": 0,
+   "name": "AMD Radeon RX 7900 XTX",
+   "driver": "32.0.32015.7029",
+   "vram_gb": 24,
+   "vram_mib": 24560,
+   "unified_memory": false,
+   "engine_reported_name": "AMD Radeon RX 7900 XTX"
+  },
+  {
+   "vendor": "amd",
+   "index": 1,
+   "name": "AMD Radeon(TM) Graphics",
+   "driver": "32.0.21045.16010",
+   "vram_gb": 0,
+   "vram_mib": 512,
+   "unified_memory": false,
+   "engine_reported_name": "AMD Radeon(TM) Graphics"
+  }
+ ],
+ "physical_disks": [
+  {
+   "model": "KINGSTON SNV2S2000G",
+   "size_gb": 2000.4,
+   "interface": "SCSI",
+   "media": "Fixed hard disk media"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+FAIL data/sources/qwen36-35b-a3b-rx7900xtx-vulkan/submission-256k.json
+  - unknown target qwen3.6-35b-a3b-rx-7900-xtx-24gb-256k (have ['qwen3.8-flash-next-offload'])
+  - launch.image must be pinned by digest (repo@sha256:<64 hex>)
+  - launch.args must be the exact argv list
+  - quality.panel needs top1_agreement and mean_kl_top20 (run tools/score_ref_panel.py)

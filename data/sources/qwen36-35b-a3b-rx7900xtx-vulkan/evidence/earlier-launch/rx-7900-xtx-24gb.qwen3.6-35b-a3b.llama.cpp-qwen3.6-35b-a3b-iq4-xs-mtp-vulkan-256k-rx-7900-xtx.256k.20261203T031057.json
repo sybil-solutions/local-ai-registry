@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen3.6-35b-a3b",
+  "weights": "unsloth/Qwen3.6-35B-A3B-MTP-GGUF@5bc3e238d916f48a861bac2f8a1990a0e9b7e98d",
+  "engine": "llama.cpp-qwen3.6-35b-a3b-iq4-xs-mtp-vulkan-256k-rx-7900-xtx@0f3e3f5f1812",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24 GB (Windows 11, Vulkan b12905)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-03",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24 GB (Windows 11, Vulkan b12905)",
+  "launch_sha256": "0b3a7120f5c44a7b632457ea116e57bb9a34776c09d9ba4ce86edbdf2f9e0b6e",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 195.4,
+  "prefill": 822,
+  "served": "qwen3.6-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 2236,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "YA4rfoP7Dri4fO26TQliTepzyXezd0xr"
+    }
+   ],
+   "reply": "The weather in Paris right now is 17°C and overcast.\n\nThe code provided by the tool is: `2b299b55`",
+   "code": "2b299b55",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 377
+  },
+  "context": {
+   "prompt_tokens": 213570,
+   "seconds": 259.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 10.7,
+   "tokens_in_window": 2085,
+   "tokens_total": 2085,
+   "seconds_total": 10.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 822,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
