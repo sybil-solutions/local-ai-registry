@@ -1,0 +1,60 @@
+{
+  "id": "llama.cpp-vulkan-lfm3-1.7b-q8-0-128k-apple-m1-pro-32gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "LFM3-1.7B (Q8_0, 100% GPU resident, q8_0 KV, 128K single slot) on llama.cpp Vulkan (Mesa 26.3.0-devel Borealis, Omarchy Linux M / Asahi aarch64)",
+  "command": [
+    "llama-server",
+    "-m",
+    "models/LiquidAI-LFM3-1.7B-GGUF-cd0c74c5/LFM3-1.7B-Q8_0.gguf",
+    "-c",
+    "131072",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-ngl",
+    "999",
+    "-b",
+    "2048",
+    "-ub",
+    "1024",
+    "--jinja",
+    "--temp",
+    "0.1",
+    "--top-k",
+    "50",
+    "--repeat-penalty",
+    "1.1",
+    "--alias",
+    "LFM3-1.7B",
+    "--metrics",
+    "--no-ui",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18090"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/tree/5535733e8e4027934e8ce8daeabafb479871a098",
+  "env": {},
+  "port": 18090,
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM3-1.7B-GGUF",
+      "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "at": "models/LiquidAI-LFM3-1.7B-GGUF-cd0c74c5",
+      "layout": "dir",
+      "files": [
+        "LFM3-1.7B-Q8_0.gguf"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "apple-vulkan"
+}

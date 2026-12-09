@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm3-1.7b",
+  "weights": "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "engine": "llama.cpp-vulkan-lfm3-1.7b-q8-0-128k-apple-m1-pro-32gb@1d49de474209",
+  "set": {},
+  "card": "apple-m1-pro-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M1 Pro (16-core GPU), 32 GB unified memory (Linux Borealis Vulkan 1.4.363)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-09",
+  "on": "owner",
+  "gpu": "Apple M1 Pro (16-core GPU), 32 GB unified memory (Linux Borealis Vulkan 1.4.363)",
+  "launch_sha256": "02dd6610b0bdf0a48de306c97ac48d60de240c0c3fcc0f1ec596cb39219a8c8a",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 56.2,
+  "prefill": 183,
+  "served": "LFM3-1.7B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 894,
+   "content": "\\boxed{130}"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "bTxHj8X7YQFza6Kmw8RoKdwlLvKQR9QZ"
+    }
+   ],
+   "reply": "The current weather in **Paris** is:\n- Temperature: 17°C\n- Sky condition: overcast\n\nThe code from the tool response is: **`a4e80449`**.",
+   "code": "a4e80449",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 565
+  },
+  "context": {
+   "prompt_tokens": 91882,
+   "seconds": 500.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1686,
+   "tokens_total": 18612,
+   "seconds_total": 409.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 183,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
