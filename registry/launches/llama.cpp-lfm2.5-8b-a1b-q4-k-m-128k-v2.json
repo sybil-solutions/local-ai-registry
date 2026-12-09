@@ -7,8 +7,8 @@
   "port": 8080,
   "entrypoint": "/app/llama-server",
   "args": [
-    "-hf",
-    "LiquidAI/LFM2.5-8B-A1B-GGUF",
+    "-m",
+    "/root/.cache/huggingface/hub/models--LiquidAI--LFM2.5-8B-A1B-GGUF/snapshots/49c14831707011e64d70b2ebd8462ba08d608434/LFM2.5-8B-A1B-Q4_K_M.gguf",
     "--n-gpu-layers",
     "999",
     "--host",
@@ -18,16 +18,17 @@
     "-c",
     "131072"
   ],
-  "env": {
-    "LLAMA_CACHE": "/root/.cache/huggingface"
-  },
+  "env": {},
   "shm": "16g",
   "weights": [
     {
       "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
       "revision": "49c14831707011e64d70b2ebd8462ba08d608434",
       "at": "/root/.cache/huggingface",
-      "layout": "hub"
+      "layout": "hub",
+      "files": [
+        "LFM2.5-8B-A1B-Q4_K_M.gguf"
+      ]
     }
   ],
   "config": null,

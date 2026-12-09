@@ -20,7 +20,8 @@
     "omlx @ https://github.com/jundot/omlx/releases/download/v0.7.0.dev4/omlx-0.7.0.dev4-cp313-cp313-macosx_15_0_universal2.whl"
   ],
   "env": {
-    "HF_HUB_OFFLINE": "1"
+    "HF_HUB_OFFLINE": "1",
+    "OMLX_HF_CACHE_ENABLED": "false"
   },
   "port": 8000,
   "weights": [

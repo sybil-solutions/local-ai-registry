@@ -22,7 +22,7 @@ single = lambda p: p.get('cards', 1) == 1 and p.get('machines', 1) == 1
 
 def recipe(engine='fixture@host'):
     return {'model': 'test-model', 'weights': 'test/raw@' + 'b'*40, 'engine': engine, 'set': {}, 'card': CARD,
-            'proof': [{'gates': GATES, 'tps': 20.0}]}
+            'proof': [{'at': '2026-09-20', 'gates': GATES, 'tps': 20.0, 'log': 'sha256:0123456789abcdef'}]}
 
 
 IMPORT = {'format': 'exl3', 'model_id': 'test-model', 'model': 'Test', 'hf_repo': 'test/raw', 'hf_revision': 'b'*40, 'engine': 'vllm',
