@@ -1,0 +1,83 @@
+{
+  "id": "dankattn-qwen4-35b-a3b-w8-256k",
+  "kind": "host",
+  "engine": "dankattn",
+  "about": "Qwen4-35B-A3B (DankAttn W8 pack, 8-bit weights, kv8 cache, SSD-resident n-gram table) on DankAttn v2026.12.08, a Metal 4 engine, with exact DFlash2 + MTP speculation; built from source at the release tag",
+  "command": [
+    "dankattn/.venv/bin/python",
+    "dankattn/server/dankattn_server.py",
+    "--pack",
+    "models/Qwen4-35B-A3B-DankAttn-w8-d479163a",
+    "--engine",
+    "dankattn/build/dankattn",
+    "--port",
+    "8000",
+    "--cap",
+    "262144",
+    "--model-id",
+    "qwen4-35b-a3b-dankattn-w8"
+  ],
+  "install": "git clone --branch v2026.12.08 https://github.com/Dankpaws/DankAttn dankattn (commit c63ef61df0c8f3dacdf1d0c576d069e84912b1ae), then in dankattn/: sh build.sh qwen4 (Xcode command line tools, Metal 4: macOS 26 on Apple silicon) and sh tools/setup_venv.sh (Python 3.13, the repo's requirements.lock, checked by server/selfcheck.py)",
+  "pip": [
+    "annotated-doc==0.0.7",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "attrs==26.1.0",
+    "click==8.5.1",
+    "fastapi==0.165.1",
+    "filelock==4.3.3",
+    "fsspec==2026.9.0",
+    "h11==0.16.0",
+    "hf-xet==1.8.0",
+    "httpcore2==2.18.0",
+    "httpx2==2.18.0",
+    "huggingface_hub==2.6.0",
+    "idna==3.21",
+    "Jinja2==3.1.6",
+    "jsonschema==4.26.0",
+    "jsonschema-specifications==2025.9.1",
+    "MarkupSafe==3.0.4",
+    "numpy==2.4.6",
+    "opentelemetry-api==1.45.3",
+    "packaging==26.4",
+    "pillow==13.0.0",
+    "pydantic==2.14.4",
+    "pydantic_core==2.50.5",
+    "PyYAML==6.0.4",
+    "referencing==0.37.0",
+    "rpds-py==2026.9.1",
+    "starlette==1.10.0",
+    "tokenizers==0.23.3",
+    "tqdm==4.70.1",
+    "truststore==0.10.5",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "uvicorn==0.55.0"
+  ],
+  "env": {
+    "DANKATTN_CAP": "262144",
+    "DANKATTN_KV8": "1",
+    "DANKATTN_LANES": "0",
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 8000,
+  "weights": [
+    {
+      "repo": "Dankpaws/Qwen4-35B-A3B-DankAttn-w8",
+      "revision": "d479163ab461dbcbee21737eca3b9e13fbbb8c20",
+      "at": "models/Qwen4-35B-A3B-DankAttn-w8-d479163a",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "needs": {
+    "host_ram_gb": 62,
+    "disk_gb": 51.06,
+    "fast_storage": "nvme"
+  },
+  "config": null,
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal"
+}

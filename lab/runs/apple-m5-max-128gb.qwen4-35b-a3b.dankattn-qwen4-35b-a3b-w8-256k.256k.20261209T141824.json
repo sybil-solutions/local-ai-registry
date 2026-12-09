@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "Dankpaws/Qwen4-35B-A3B-DankAttn-w8@d479163ab461dbcbee21737eca3b9e13fbbb8c20",
+  "engine": "dankattn-qwen4-35b-a3b-w8-256k@e5385bc33600",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-09",
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)",
+  "launch_sha256": "5ed5274a3df9c53342e84d1cb0baa976b5970a2cb235e069dfa92b70fb06ca7a",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 108.2,
+  "prefill": 3342,
+  "served": "qwen4-35b-a3b-dankattn-w8"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primaries for pigments/art. For light it's red, green, blue; for printing it's cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_d430a3b5ac20",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `1b9c8146`\n\nIt looks like a cool, cloudy day in Paris!",
+   "code": "1b9c8146",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 98
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 63.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 13.2,
+   "tokens_in_window": 1431,
+   "tokens_total": 1431,
+   "seconds_total": 13.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3342,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
