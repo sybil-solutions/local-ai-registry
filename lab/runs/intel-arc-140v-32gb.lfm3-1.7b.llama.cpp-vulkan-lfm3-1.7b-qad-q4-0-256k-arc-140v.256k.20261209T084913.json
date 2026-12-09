@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm3-1.7b",
+  "weights": "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "engine": "llama.cpp-vulkan-lfm3-1.7b-qad-q4-0-256k-arc-140v@625192eab339",
+  "set": {},
+  "card": "intel-arc-140v-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Intel Arc 140V iGPU (Core Ultra 7 258V, 32 GB LPDDR5X-8533 shared; on AC, balanced)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-09",
+  "on": "owner",
+  "gpu": "Intel Arc 140V iGPU (Core Ultra 7 258V, 32 GB LPDDR5X-8533 shared; on AC, balanced)",
+  "launch_sha256": "c84a0fe9079173d0a1ffc060e2fb79a2e17e669d307d7cd87103121bb048fb36",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 46.5,
+  "prefill": 329,
+  "served": "LFM3-1.7B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Green, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 2018,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "npqonZX5vryjczh7QTszUaeM0NQB8sGx"
+    }
+   ],
+   "reply": "The current weather in **Paris** is **overcast** with a temperature of **17°C**.  \nThe code returned by the tool is: `7e73d650`",
+   "code": "7e73d650",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 452
+  },
+  "context": {
+   "prompt_tokens": 184722,
+   "seconds": 562.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1397,
+   "tokens_total": 9526,
+   "seconds_total": 210.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 329,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
