@@ -1,0 +1,58 @@
+diff --git i/engine/src/inkling2/hip/ink_hip_backend.hip.cpp w/engine/src/inkling2/hip/ink_hip_backend.hip.cpp
+index e924c79..2db6e10 100644
+--- i/engine/src/inkling2/hip/ink_hip_backend.hip.cpp
++++ w/engine/src/inkling2/hip/ink_hip_backend.hip.cpp
+@@ -1205,7 +1205,9 @@ public:
+ 
+         if (const char* ev = std::getenv("STRATA_INK_EXACT_ROWS")) exact_verify_enabled_ = !(ev[0] == '0');
+         if (const char* ev = std::getenv("STRATA_INK_HASH"); ev && ev[0] == '1') {
+-            dbg_hash_on_ = alloc_gpu_buffer(d_dbg_hash_, static_cast<size_t>(kTreeMaxM) * kDbgSlots * 8, mem_info_.is_uma) == hipSuccess;
++            dbg_hash_on_ = alloc_gpu_buffer(d_dbg_hash_, static_cast<size_t>(kDbgHashMax) * kDbgSlots * 8, mem_info_.is_uma) == hipSuccess;
++            if (const char* ep = std::getenv("STRATA_INK_HASH_POS")) { std::string q = ep; size_t at = 0; while (at <= q.size()) { size_t e = q.find(',', at); if (e == std::string::npos) e = q.size(); if (e > at) dbg_hash_pos_.push_back(std::atoi(q.substr(at, e - at).c_str())); at = e + 1; } }
++            if (const char* es = std::getenv("STRATA_INK_HASH_SLOTS")) { const char* c = std::strchr(es, ':'); if (c) { dbg_hash_lo_ = std::atoi(es); dbg_hash_hi_ = std::atoi(c + 1); } }
+         }
+         // Initialize dynamic hipBLASLt Tensile runner (RDNA3/3.5/4; cleanly falls back on RDNA2 or missing DLL/SO)
+         (void)blaslt_.init(mem_info_.is_uma, mem_info_.gen);
+@@ -3558,6 +3560,11 @@ public:
+     }
+ 
+     bool forward_batch(const StepBatch& batch, float* logits_out, TapCapture* taps_out, std::string& err) override {
++        if (std::getenv("STRATA_INK_STEP_LOG")) {
++            const int nb = batch.n_tokens;
++            std::fprintf(stderr, "[STEP] B=%d pos0=%d posN=%d slot0=%d\n", nb, nb ? batch.pos[0] : -1,
++                         nb ? batch.pos[nb - 1] : -1, nb ? batch.slot_ids[0] : -1);
++        }
+         const int B_tot = batch.n_tokens;
+         if (B_tot <= 0) return true;
+         // A prompt checkpoint is only valid while nothing below its seq_len is written again.
+@@ -15265,19 +15272,27 @@ private:
+     bool dbg_hash_on_ = false;
+     GpuBuffer d_dbg_hash_;
+     static constexpr int kDbgSlots = 208;
++    static constexpr int kDbgHashMax = 4096;   // per-row hash rows (prefill diagnostics, not only tree verify)
++    std::vector<int> dbg_hash_pos_;   // STRATA_INK_HASH_POS: print only these absolute positions
++    int dbg_hash_lo_ = 0, dbg_hash_hi_ = 202;   // STRATA_INK_HASH_SLOTS=lo:hi
+     void dbg_hash(int slot, const float* ptr, int B, int dim) {
+-        if (!dbg_hash_on_ || B > kTreeMaxM || !d_dbg_hash_.dev_ptr) return;
++        if (!dbg_hash_on_ || B > kDbgHashMax || !d_dbg_hash_.dev_ptr) return;
+         k_dbg_hash_rows<<<B, 256, 0, stream_>>>(ptr, dim, reinterpret_cast<unsigned long long*>(d_dbg_hash_.dev_ptr), slot, kDbgSlots);
+     }
+     void dbg_hash_print(const char* tag, int B, const int32_t* pos, int anchor, const int32_t* dep, const int32_t* tok, const int32_t* par) {
+-        if (!dbg_hash_on_ || B > kTreeMaxM || !d_dbg_hash_.dev_ptr) return;
++        if (!dbg_hash_on_ || B > kDbgHashMax || !d_dbg_hash_.dev_ptr) return;
+         (void)hipStreamSynchronize(stream_);
+         std::vector<unsigned long long> h(static_cast<size_t>(B) * kDbgSlots);
+         (void)hipMemcpy(h.data(), d_dbg_hash_.dev_ptr, h.size() * 8, hipMemcpyDeviceToHost);
+         for (int b = 0; b < B; ++b) {
++            if (!dbg_hash_pos_.empty()) {
++                bool keep = false;
++                for (int q : dbg_hash_pos_) if (pos && pos[b] == q) { keep = true; break; }
++                if (!keep) continue;
++            }
+             std::fprintf(stderr, "[HASH] %s B=%d row=%d pos=%d dep=%d anchor=%d tok=%d par=%d", tag, B, b, pos ? pos[b] : -1, dep ? dep[b] : 0, anchor,
+                          tok ? tok[b] : -1, par ? par[b] : b - 1);
+-            for (int k = 0; k <= 202; ++k) std::fprintf(stderr, " %llx", h[static_cast<size_t>(b) * kDbgSlots + k]);
++            for (int k = dbg_hash_lo_; k <= dbg_hash_hi_ && k <= 202; ++k) std::fprintf(stderr, " %llx", h[static_cast<size_t>(b) * kDbgSlots + k]);
+             std::fputc('\n', stderr);
+         }
+     }

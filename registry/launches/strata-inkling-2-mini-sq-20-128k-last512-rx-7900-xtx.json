@@ -1,0 +1,55 @@
+{
+ "id": "strata-inkling-2-mini-sq-20-128k-last512-rx-7900-xtx",
+ "kind": "host",
+ "engine": "strata-inkling",
+ "about": "Inkling-2-Mini SQ-20 on one RX 7900 XTX (gfx1100) with the Inkling engine built from Strata source at commit 209be8e612f987e3f1ccb76f74e2dd16368106eb (inkling2 0.1.74) plus the prefill-last512 scheduling patch: one slot, 128K context, fp16 KV, DFlash 2 drafter, GPU vision, all 3,072 experts in VRAM, and a |--chunk 2048| prefill whose steps stay multiples of 512 while the final chunk keeps the 512-schedule tail, so every step hit the same kernels as the shipped chunk-512 path. Verified bit-identical to the chunk-512 recipe: per-row hashes over all 196 visit slots at seven prompt positions, a 10-prompt/needle panel, and a 94,763-token generation (content and reasoning) match; prefill 4K/32K/97.7K goes 2,680/2,701/1,963 -> 3,410/3,493/2,384 tok/s (+27/+29/+21.5 %) with decode unchanged at ~111 tok/s. Chunk 3072/4096 are not bit-identical (the tail MLP differs), so 2048 is the maximum exact chunk without the larger attention/MLP refactor.",
+ "command": [
+  "strata",
+  "serve",
+  "--profile",
+  "strata-inkling-2-mini-sq-20-128k-last512.json",
+  "--port",
+  "8081"
+ ],
+ "install": "Install Strata Terminal 0.2.28 (Control 0.1.75.2) from its signed release feed (the launcher and ROCm runtime come with it). Build the Inkling engine from Strata's main branch at commit 209be8e612f987e3f1ccb76f74e2dd16368106eb with the scheduling patch in this launch's evidence folder (data/sources/inkling-2-mini-strata-rx7900xtx/128k-last512/prefill-last512.patch, sha256 fca784858d81edfdd573db66b3ed944e8aa3dca739d2da3b45c8335e8d6c8c7b): cmake -S engine/src/inkling2 -B build-ink1100 -DSTRATA_ENABLE_HIP=ON -DSTRATA_HIP_ARCHS=gfx1100 -DCMAKE_BUILD_TYPE=Release -DSTRATA_HIP_CXX=/opt/rocm/bin/hipcc -DCMAKE_HIP_COMPILER=/opt/rocm/llvm/bin/clang++ ; cmake --build build-ink1100 -j 16 --target strata-inkling (about 5-10 min; links the system ROCm libraries). The patch only changes the prefill step schedule in engine/src/inkling2/ink_serve.h: every prefill step before the tail is a multiple of 512 and the final step keeps exactly the (prompt length mod 512, or 512) size of the chunk-512 schedule, so the tail hits the same small-batch kernels; started with STRATA_INK_PREFILL_LAST512=1 and --chunk 2048, it is bit-identical to --chunk 512 on this card and removes the long-context rounding difference that plain big chunks show.",
+ "setup": "Put the pinned packs in <data>/models/inkling-2-mini: Inkling-2-Mini-SQv2-20.strata (19,374,768,128 bytes, sha256 429671f8eb5b50e593856e6eb82ebb7da9d1f07e99b553438b196f72cc86a6d6), Inkling-2-Mini-Vision-v2.strata (636,551,168 bytes, sha256 34a176505276729b58744fc9ee40a5005bbff9a590d8e1f7dbe82baf33ef07d5) and the DFlash 2 drafter saved as dflash2.safetensors (551,600,700 bytes, sha256 cf7dbb08560dfd99544af0cdbab2915406fc571f516b19aff0fe113b9458d387 from strata-engine/Inkling-2-Mini-DFlash2 at 04ecd36faef74e696f0a7b6b3c119264442a6234). Export the tokenizer from the pack (strata-inkling --export-tokenizer <pack> <data>/packs/inkling-2-mini-sq-20/tokenizer), build the engine with the patch as in install, write the run config from this launch's config text, and run --inkling-opt/run-patched.sh or `strata serve --profile strata-inkling-2-mini-sq-20-128k-last512.json --port 8081`. The numbers use the LACT host profile of this PC (320 W, -160 mV, MCLK 1300, the process rule strata-inkling); stock-voltage numbers are lower. QA: chunk 3072/4096 with this patch are not bit-identical, use 2048 at most; a 256K prefill crash on gfx1100 is open upstream (Niko1221/Strata #6835), stay at 128K.",
+ "config": {
+  "at": "strata-inkling-2-mini-sq-20-128k-last512.json",
+  "text": "{\n \"exe\": \"<build>/strata-inkling\",\n \"args\": [\n  \"--native\",\n  \"<data>/models/inkling-2-mini/Inkling-2-Mini-SQv2-20.strata\",\n  \"--max-context\",\n  \"131072\",\n  \"--kv\",\n  \"fp16\",\n  \"--vision\",\n  \"<data>/models/inkling-2-mini/Inkling-2-Mini-Vision-v2.strata\",\n  \"--vision-reader\",\n  \"gpu\",\n  \"--vram-experts-gb\",\n  \"14.66\",\n  \"--chunk\",\n  \"2048\",\n  \"--draft\",\n  \"dflash2\",\n  \"--draft-beam\",\n  \"1\"\n ],\n \"cwd\": \"<data>\",\n \"tokenizer\": \"<data>/packs/inkling-2-mini-sq-20/tokenizer\",\n \"model_name\": \"inkling-2-mini-sq-20\",\n \"arch\": \"inkling2_loop\",\n \"drafting\": \"auto\",\n \"backend\": \"hip\",\n \"gpu\": 0,\n \"env\": {\n  \"STRATA_INK_PREFILL_LAST512\": \"1\"\n },\n \"log\": \"<data>/logs/inkling-2-mini-sq-20-128k-last512.log\",\n \"port\": 8081,\n \"parallel\": 1\n}"
+ },
+ "port": 8081,
+ "weights": [
+  {
+   "repo": "strata-engine/Inkling-2-Mini-Strata",
+   "revision": "5623ceb47d7a01db827460ce1c23e7818a75661b",
+   "at": "models/inkling-2-mini",
+   "layout": "dir",
+   "files": [
+    "Inkling-2-Mini-SQv2-20.strata",
+    "Inkling-2-Mini-Vision-v2.strata"
+   ]
+  },
+  {
+   "repo": "strata-engine/Inkling-2-Mini-DFlash2",
+   "revision": "04ecd36faef74e696f0a7b6b3c119264442a6234",
+   "at": "models/inkling-2-mini",
+   "layout": "dir",
+   "files": [
+    "dflash2.safetensors"
+   ]
+  }
+ ],
+ "ctx": 131072,
+ "seqs": 1,
+ "vision": true,
+ "backend": "amd-rocm",
+ "cards": 1,
+ "source": "https://github.com/Niko1221/Strata/tree/209be8e612f987e3f1ccb76f74e2dd16368106eb",
+ "variant": "last512",
+ "needs": {
+  "host_ram_gb": 8.0,
+  "disk_gb": 30.0,
+  "fast_storage": "nvme",
+  "cpus": 8
+ }
+}

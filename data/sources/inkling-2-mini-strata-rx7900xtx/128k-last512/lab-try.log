@@ -1,0 +1,7 @@
+$ python3 lab/lab.py try strata-engine/Inkling-2-Mini-Strata@5623ceb47d7a01db827460ce1c23e7818a75661b \
+    --model inkling-2-mini --engine strata-inkling-2-mini-sq-20-128k-last512-rx-7900-xtx \
+    --card rx-7900-xtx-24gb --on endpoint --endpoint http://127.0.0.1:8081 \
+    --gpu "AMD Radeon RX 7900 XTX 24GB"
+[lab 16:54:38] gates: {'load': True, 'chat': True, 'reasoning': True, 'tools': True, 'context': True, 'speed': True}
+    decode 89.0 tok/s, prefill 2332 tok/s
+[lab 16:54:38] PASSED: wrote registry/recipes/amd/rx-7900-xtx-24gb/inkling-2-mini.strata-inkling.128k.last512.json

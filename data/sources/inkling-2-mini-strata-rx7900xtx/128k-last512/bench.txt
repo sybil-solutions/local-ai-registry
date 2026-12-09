@@ -1,0 +1,14 @@
+Patched source build (inkling2 0.1.74 + prefill-last512), one RX 7900 XTX, 1 slot, fp16 KV, DFlash 2.
+Same binary for both arms; only --chunk and STRATA_INK_PREFILL_LAST512 differ.
+
+chunk 512 (reference)
+  c1_decode            110.95 tok/s
+  prefill_4096         2679.9 tok/s  (3302 tokens)
+  prefill_32768        2701.4 tok/s  (25554 tokens)
+  long 97.7K prompt    1962.6 tok/s prefill, 41.0 s TTFT, next decode 71.25 tok/s, retrieval 3/3
+
+chunk 2048 + STRATA_INK_PREFILL_LAST512=1
+  c1_decode            110.86 tok/s
+  prefill_4096         3240.9 / 3410.0 tok/s (two runs)
+  prefill_32768        3472.6 / 3493.0 tok/s (two runs)
+  long 97.7K prompt    2384.3 tok/s prefill, 41.0 s TTFT, next decode 75.23 tok/s, retrieval 3/3
