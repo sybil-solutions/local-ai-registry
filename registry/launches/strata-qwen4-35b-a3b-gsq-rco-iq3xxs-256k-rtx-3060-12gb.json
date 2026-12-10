@@ -1,0 +1,44 @@
+{
+  "id": "strata-qwen4-35b-a3b-gsq-rco-iq3xxs-256k-rtx-3060-12gb",
+  "kind": "host",
+  "engine": "strata",
+  "variant": "gsq-rco-iq3xxs",
+  "about": "Text-only Qwen4-35B-A3B GSQ-RCO IQ3_XXS with a 262,144-token window on one RTX 3060 12 GB. Strata 0.1.77 CUDA 13 uses growing INT8 KV with INT8 Tensor Core prompt attention (STRATA_PROMPT_ATTN_IMMA=1), bit-exact prefill/HC fusion switches, a Q8_0 n-gram table streamed from NVMe, an 8,192-token prefill chunk, --short-read 32, and the bundled Q4 MTP drafter (--spec 3, --spec-min-p 0.5) with Strata's bundled English draft vocabulary (draft_vocab_en.bin; lossless target verification, favors English draft acceptance). Additional requests queue. High is the server's default reasoning effort. The vendor's automatic answer-room reasoning cap is disabled. Long high-effort replies can use the available context. Both registry runs completed naturally with no runaway thinking observed.",
+  "command": [
+    "bash",
+    "data/sources/strata-qwen4-gsq-rco-3060/run.sh"
+  ],
+  "install": "From the registry checkout for this recipe, verify data/sources/strata-qwen4-gsq-rco-3060/run.sh (SHA-256 593ddcb9a7f81e97d29736fd33321d66f8ab78e8afd099560357c53c0923508b) and run bash data/sources/strata-qwen4-gsq-rco-3060/run.sh --install. The runner pins and verifies both Strata 0.1.77 release archive hashes and the engine executable.",
+  "env": {
+    "STRATA_NO_ACQUIRE": "1",
+    "GGML_NO_BACKTRACE": "1"
+  },
+  "port": 18094,
+  "config": {
+    "at": "strata-qwen4-3060/serve.template.json",
+    "text": "{\n  \"exe\": \"@ROOT@/engine/strata\",\n  \"cwd\": \"@ROOT@/control\",\n  \"tokenizer\": \"@ROOT@/prepared/pack/tokenizer\",\n  \"log\": \"@ROOT@/engine.log\",\n  \"lib_dirs\": [\n    \"@ROOT@/engine\"\n  ],\n  \"model_name\": \"qwen4-35b-a3b-gsq-rco-iq3_xxs\",\n  \"arch\": \"qwen4exp_q4_lite\",\n  \"args\": [\n    \"--pack\",\n    \"@ROOT@/prepared/pack\",\n    \"--native\",\n    \"@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf\",\n    \"--native-dense-gguf\",\n    \"@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf\",\n    \"--ple-gguf\",\n    \"@ROOT@/weights/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf\",\n    \"--expert-profile\",\n    \"@ROOT@/prepared/expert-profile.bin\",\n    \"--expert-cache\",\n    \"auto\",\n    \"--vram-reserve-mib\",\n    \"512\",\n    \"--kv\",\n    \"int8\",\n    \"--max-context\",\n    \"262144\",\n    \"--kv-grow\",\n    \"--kv-resident\",\n    \"0\",\n    \"--prefill\",\n    \"8192\",\n    \"--mtp\",\n    \"@ROOT@/prepared/mtp\",\n    \"--spec\",\n    \"3\",\n    \"--spec-min-p\",\n    \"0.5\",\n    \"--short-read\",\n    \"32\",\n    \"--mtp-draft-vocab\",\n    \"@ROOT@/control/data/draft_vocab_en.bin\",\n    \"--mtp-q4\",\n    \"all\"\n  ],\n  \"env\": {\n    \"STRATA_HC_Q8_FAST\": \"1\",\n    \"STRATA_PF_FUSE_COMBINE_WRITE\": \"1\",\n    \"STRATA_PF_FUSE_INJECT\": \"1\",\n    \"STRATA_PF_SG_DOT\": \"1\",\n    \"STRATA_PF_HC_REGION\": \"1\",\n    \"STRATA_HC_Q8_BF16TC\": \"1\",\n    \"STRATA_PROMPT_ATTN_IMMA\": \"1\"\n  },\n  \"gpu\": 0,\n  \"host\": \"127.0.0.1\",\n  \"port\": 18094,\n  \"drafting\": \"manual\",\n  \"thinking\": \"on\",\n  \"effort\": \"high\",\n  \"answer_room\": false\n}\n"
+  },
+  "weights": [
+    {
+      "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "revision": "57c1c9fe6aeb68330d48cbe970f17e514896ba88",
+      "at": "strata-qwen4-3060/weights",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/Niko1221/Strata/releases/tag/v0.2.29",
+  "needs": {
+    "host_ram_gb": 20,
+    "disk_gb": 55,
+    "fast_storage": "nvme"
+  },
+  "setup": "Linux x86_64 and an NVIDIA driver compatible with CUDA 13. Run from the registry checkout containing this recipe. Put strata-qwen4-3060 on a local NVMe SSD, using a symlink if needed. Allow 55 GB for raw and prepared weights plus about 3 GB for the pinned runtime. Download the two pinned files, then run the launcher. Its first start performs the verified preparation. The model serves text over loopback. Note: owner measurements were taken with gpu_unlock 2.0.0 active (gpu_unlock.targets=all, unlocking full-rate FP16/BF16->FP32 Tensor Core accumulation, 50.7 TFLOPS measured); stock/locked RTX 3060 12 GB cards work identically but may observe lower prefill throughput while decode speed is unaffected."
+}
