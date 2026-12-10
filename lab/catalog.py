@@ -4,6 +4,10 @@ two machines, ...), each with its picks (at most 3, one per model, the first rec
 (more), and each recipe with its rendered launch. The card's own `picks` and `more` are its one-card setup, so a
 client that runs one card never sees a recipe that needs several. `--check` fails if it is stale.
 
+A recipe whose model makes something other than text (`kind`, e.g. "image") is not in `recipes` and no card names it:
+every client before kinds takes each recipe there for a chat model. It is in the catalog's own `more` (key -> recipe,
+the same shape), found by its `card`. The family, age and ranking rules below are about text models and skip it.
+
 Ranking on a card: family order in registry/models.json, then the newest model, then decode speed. A model
 older than max_age_days, or outside the families, is never picked. Standard library only."""
 import datetime as dt, hashlib, json, sys
@@ -34,20 +38,24 @@ def build(today=None):
     meta = json.loads((ROOT / "registry" / "models.json").read_text(encoding="utf-8"))
     fam = {f: i for i, f in enumerate(meta["families"])}
     prefer = json.loads((lab.REG / "prefer.json").read_text(encoding="utf-8")) if (lab.REG / "prefer.json").exists() else {}
-    cards, recipes = {}, {}
+    cards, recipes, other = {}, {}, {}
     for f in sorted(lab.RECIPES.rglob("*.json")):
         r = json.loads(f.read_text(encoding="utf-8"))
         if r["proof"][0].get("withdrawn"):
             continue  # retain historical proofs in source, but do not offer a withdrawn launch
         m = meta["models"].get(r["model"])
         old = 2 if r["proof"][0].get("reported") else 1 if r["proof"][0].get("legacy") else 0
-        if old != 1 and (not m or m["family"] not in fam or (today - dt.date.fromisoformat(m["released"])).days > meta["max_age_days"]):
+        if "kind" not in r and old != 1 and (not m or m["family"] not in fam or (today - dt.date.fromisoformat(m["released"])).days > meta["max_age_days"]):
             continue
         key = f.relative_to(lab.RECIPES).with_suffix("").as_posix()
         launch = lab.render(r)
         if launch.get("companion"):
             continue  # a second container on a card of another kind: a registry candidate, never a one-card recipe
-        recipes[key] = {**r, "launch": launch, "profile": lab.profile_file(r["engine"].split("@")[0] + ".json").relative_to(ROOT).as_posix()}
+        entry = {**r, "launch": launch, "profile": lab.profile_file(r["engine"].split("@")[0] + ".json").relative_to(ROOT).as_posix()}
+        if "kind" in r:
+            other[key] = entry  # not a text model: kept apart, in no card's picks
+            continue
+        recipes[key] = entry
         # a lab recipe ranks above a legacy one, and a legacy one above one reported by its publisher
         mf = (fam.get(m["family"], len(fam)), -dt.date.fromisoformat(m["released"]).toordinal()) if m else (len(fam), 0)
         gguf = r["engine"].startswith("llama") or "gguf" in r["weights"].lower()  # GGUF only where nothing else runs yet
@@ -82,7 +90,7 @@ def build(today=None):
                            "picks": one["picks"], "more": one["more"], "setups": setups}
     used = {k for c in out_cards.values() for s in c["setups"] for k in s["picks"] + s["more"]}
     body = {"schema": "local-ai-registry/catalog/4", "models": meta["models"], "builds": meta.get("builds", {}), "cards": out_cards,
-            "recipes": {k: v for k, v in sorted(recipes.items()) if k in used}}
+            "recipes": {k: v for k, v in sorted(recipes.items()) if k in used}, "more": dict(sorted(other.items()))}
     text = json.dumps(body, separators=(",", ":"), sort_keys=True)
     return json.dumps({**body, "sha256": hashlib.sha256(text.encode()).hexdigest()}, separators=(",", ":"), sort_keys=True) + "\n"
 

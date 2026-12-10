@@ -1,0 +1,63 @@
+{
+  "id": "sd.cpp-vulkan-flux.2-klein-4b-q8-0-b390",
+  "engine": "sd.cpp",
+  "about": "FLUX.2 klein 4B (Q8_0 GGUF, Qwen3-4B Q4_K_M text encoder, FLUX.2 VAE) on Intel Arc B390 (64 GB unified) with stable-diffusion.cpp's sd-server on Vulkan: one model that makes pictures and edits them, 4 steps, over the OpenAI images API (/v1/images/generations, /v1/images/edits).",
+  "image": "ghcr.io/leejet/stable-diffusion.cpp@sha256:b1ce407a1209c9de14b0a0e5850d4820ee2251746b963b1b0e1662578fbf37e6",
+  "backend": "intel-xpu",
+  "port": 1234,
+  "entrypoint": "/sd-server",
+  "args": [
+    "--diffusion-model",
+    "/models/flux/flux-2-klein-4b-Q8_0.gguf",
+    "--llm",
+    "/models/qwen/Qwen3-4B-Q4_K_M.gguf",
+    "--vae",
+    "/models/vae/vae/diffusion_pytorch_model.safetensors",
+    "--cfg-scale",
+    "1.0",
+    "--steps",
+    "4",
+    "-l",
+    "0.0.0.0",
+    "--listen-port",
+    "1234"
+  ],
+  "env": {},
+  "shm": "64m",
+  "weights": [
+    {
+      "repo": "leejet/FLUX.2-klein-4B-GGUF",
+      "revision": "3b1f5a9dc3abb32238b053aeb3d823c30afdacbd",
+      "at": "/models/flux",
+      "layout": "dir",
+      "files": [
+        "flux-2-klein-4b-Q8_0.gguf"
+      ]
+    },
+    {
+      "repo": "unsloth/Qwen3-4B-GGUF",
+      "revision": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+      "at": "/models/qwen",
+      "layout": "dir",
+      "files": [
+        "Qwen3-4B-Q4_K_M.gguf"
+      ]
+    },
+    {
+      "repo": "black-forest-labs/FLUX.2-klein-4B",
+      "revision": "e7b7dc27f91deacad38e78976d1f2b499d76a294",
+      "at": "/models/vae",
+      "layout": "dir",
+      "files": [
+        "vae/diffusion_pytorch_model.safetensors"
+      ]
+    }
+  ],
+  "config": null,
+  "ctx": 0,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "setup": "One Intel Arc B390 (64 GB unified memory), render-node passthrough only. Run by hand on 2026-12-10, not by the lab: the lab's six checks are for text models. Measured there at 4 steps: a 768x768 picture in about 87 s on the first request (which includes loading the model), a 768x768 edit in about 120 s, a 512x512 picture in 48 s. It also ran with no network, every capability dropped and a read-only file system with a tmpfs /tmp. The image is upstream's master-vulkan tag at the digest pinned here, with /sd-server as the entrypoint (the image's own is /sd-cli); shm is Docker's default. Weights are three pinned files, 6.97 GB in all: the FLUX.2 klein 4B Q8_0 GGUF, the Qwen3-4B Q4_K_M GGUF it uses as its text encoder, and the FLUX.2 VAE.",
+  "source": "https://github.com/leejet/stable-diffusion.cpp/tree/50caf6d45204e2abf81c257c2eb625309afc3b3a"
+}

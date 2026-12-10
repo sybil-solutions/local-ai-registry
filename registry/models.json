@@ -1008,6 +1008,18 @@
       "good_for": "Uncensored chat on 8 GB cards",
       "logo": "qwen",
       "hf": "sudoingx/Offrail-27B-Uncensored"
+    },
+    "flux.2-klein-4b": {
+      "family": "flux",
+      "name": "FLUX.2 klein 4B",
+      "released": "2026-01-15",
+      "reasoning": false,
+      "vision": false,
+      "kind": "image",
+      "about": "Black Forest Labs' FLUX.2 [klein] 4B: a 4B rectified-flow transformer distilled to 4 steps that both makes pictures from text and edits pictures it is given, with Qwen3-4B as its text encoder. Apache-2.0.",
+      "good_for": "Making and editing pictures on one card, in 4 steps",
+      "logo": "hf",
+      "hf": "black-forest-labs/FLUX.2-klein-4B"
     }
   },
   "builds": {
@@ -1621,6 +1633,10 @@
     "turboderp/Qwen4-35B-A3B-exl3@4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493": {
       "format": "EXL3 · 3.65bpw H5 V6, 8-bit n-gram table and 3-bit MTP",
       "size_gb": 38.8
+    },
+    "leejet/FLUX.2-klein-4B-GGUF@3b1f5a9dc3abb32238b053aeb3d823c30afdacbd": {
+      "format": "GGUF · Q8_0 (Qwen3-4B Q4_K_M text encoder, FLUX.2 VAE)",
+      "size_gb": 6.97
     }
   }
 }
