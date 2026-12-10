@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "oracomputing/Inkling-2-Mini-Ora-GGUF@bb3f8842fbaa865e000796de404d737b604b2728",
+  "engine": "llama.cpp-inkling-2-mini-ora-2.4bpw-64k-rtx-2080-8gb@ee14771752d4",
+  "set": {},
+  "card": "rtx-2080-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 2080"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 2080",
+  "launch_sha256": "f10bdff4ee70735c94f75f6271f68436eef958586e84f1f6961304f3ee48a244",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 44.9,
+  "prefill": 429,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 456,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "8Gnx6RxGQ5tmJUd11ukta8zHmTAocNky"
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: b2330c86",
+   "code": "b2330c86",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 337
+  },
+  "context": {
+   "prompt_tokens": 45470,
+   "seconds": 106.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 27.7,
+   "tokens_in_window": 1241,
+   "tokens_total": 1241,
+   "seconds_total": 27.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 429,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
