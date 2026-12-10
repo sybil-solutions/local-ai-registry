@@ -1,0 +1,64 @@
+{
+  "id": "splash-qwen4-35b-a3b-mlx4bit-incodflash2-180-256k",
+  "kind": "host",
+  "engine": "splash",
+  "about": "Qwen4-35B-A3B (mlx-community MLX 4-bit g64, 32.15 GB, vision) + Inco DFlash2 draft (fine-tuned from RadixArk's on long contexts), resident PLE table (--ple-memory off), 256K, on Splash 1.8.0 Metal (40-core M5 Max 128 GB)",
+  "command": [
+    "runtimes/splash-1.8.0/splash-1.8.0-arm64-macos26/python/bin/python3",
+    "-m",
+    "install.launcher",
+    "serve",
+    "--model",
+    "local/qwen4-35b-a3b",
+    "--model-dir",
+    "models/mlx-community-Qwen4-35B-A3B-4bit-8f55c017",
+    "--draft-model",
+    "models/incoai-Qwen4-35B-A3B-DFlash2-c5a91526",
+    "--offline",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18096",
+    "--max-context",
+    "256K",
+    "--ple-memory",
+    "off",
+    "--max-concurrent-requests",
+    "1",
+    "--max-cache-disk",
+    "0",
+    "--idle-release",
+    "off",
+    "--no-webui"
+  ],
+  "install": "https://github.com/incoai/splash/releases/download/1.8.0/splash-1.8.0-arm64-macos26.tar.gz#sha256=b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a",
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "PYTHONPATH": "runtimes/splash-1.8.0/splash-1.8.0-arm64-macos26"
+  },
+  "port": 18096,
+  "weights": [
+    {
+      "repo": "mlx-community/Qwen4-35B-A3B-4bit",
+      "revision": "8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+      "at": "models/mlx-community-Qwen4-35B-A3B-4bit-8f55c017",
+      "layout": "dir"
+    },
+    {
+      "repo": "incoai/Qwen4-35B-A3B-DFlash2",
+      "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+      "at": "models/incoai-Qwen4-35B-A3B-DFlash2-c5a91526",
+      "layout": "dir",
+      "files": [
+        "config.json",
+        "model.safetensors"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "setup": "Run on an Apple M3+ Mac (128 GB unified memory, macOS 26.4+) on AC power with default iogpu.wired_limit_mb=0. Unpack the Splash 1.8.0 release tarball into runtimes/splash-1.8.0/.",
+  "variant": "mlx4bit-incodflash2"
+}

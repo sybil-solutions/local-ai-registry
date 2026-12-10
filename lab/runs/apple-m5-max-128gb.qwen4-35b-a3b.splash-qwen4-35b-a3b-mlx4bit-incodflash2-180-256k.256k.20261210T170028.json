@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "mlx-community/Qwen4-35B-A3B-4bit@8f55c0174eea7d6ee46ccaefdc1b59b219800209",
+  "engine": "splash-qwen4-35b-a3b-mlx4bit-incodflash2-180-256k@49e6c04f4582",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-10",
+  "on": "owner",
+  "gpu": "Apple M5 Max 128GB (40-core GPU)",
+  "launch_sha256": "4c3c1f3b1f756de435dd1c75222f22f3d88d08dbbedf8b5e75ee03794ee9f8da",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 161.2,
+  "prefill": 3401,
+  "served": "local/qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--draft-model",
+   "models/incoai-Qwen4-35B-A3B-DFlash2-c5a91526"
+  ],
+  "chat": {
+   "content": "Red, Yellow, Blue\n\n(Those are the traditional primary colors used in painting/pigment mixing. For light and screens, the primary colors are Red, Green, Blue.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_1dbe4de3b8fbf7662e4ba81e2ee7235e_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nAnd as requested, the code the tool returned is: **f2d8e035**",
+   "code": "f2d8e035",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 207
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 62.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 11.5,
+   "tokens_in_window": 1861,
+   "tokens_total": 1861,
+   "seconds_total": 11.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3401,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
