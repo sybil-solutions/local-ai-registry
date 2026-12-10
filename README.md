@@ -13,7 +13,7 @@ registry/                      the source of truth, tiny
                                       one recipe (~400 bytes): weights, engine, settings, proof
   models.json                         each model: family, release date, what it is for
 lab/            run, check and publish recipes (lab.py try | convert | render | check); digest.py: the Monday report
-dist/           catalog.json: everything above, rendered, at most 3 picks per GPU setup
+dist/           catalog.json: everything above, rendered, at most 3 picks per GPU setup; recipes of another kind than text under `more`
 site/           local.sybilsolutions.ai and its API (static, on Cloudflare Pages)
 sdk/            js/ and python/: pick a recipe for a GPU, print the command
 app/            local-ai: run a recipe on any Linux, from a terminal or a status bar
@@ -44,6 +44,22 @@ a fresh passing lab proof before offering it again.
 - `proof`: the latest passing runs. A proof marked `proxy` was run on the sibling card it names; one marked `legacy` passed the older acceptance (load and chat) and is waiting for a full run.
 
 `python3 lab/lab.py render <recipe>` prints the full launch: image, arguments, config file, weights location, port.
+
+### Models that make something other than text
+
+A recipe says what its model makes with a top-level `kind`. Text is the default and is never written; the only other
+kind so far is `"image"` (`lab.KINDS`). This is not `launch.kind`, which says whether the engine is a container or a
+host program. The model's record in `models.json` carries the same `kind`, and `lab.py check` fails if they differ.
+
+`registry/recipes/intel/intel-arc-b390-64gb/flux.2-klein-4b.sd.cpp.image.json` is the first: FLUX.2 klein 4B on
+stable-diffusion.cpp's `sd-server`, which answers the OpenAI images API (`/v1/images/generations`, `/v1/images/edits`).
+Such a recipe has no context window, so its kind stands in the file name where the context would, and the KV floor
+does not apply. The lab's six checks are for chat models and cannot run on it yet, so its proof is `reported`: no
+tok/s, and what was measured (seconds a picture) is in the proof's `note` and the launch's `setup`.
+
+In `dist/catalog.json` these recipes are under `more` (key to recipe, the same shape as `recipes`), found by their
+`card`. They are never in `recipes`, in a card's `picks`, `more` or `setups`, or in the plugin exports, because every
+client before kinds takes each recipe there for a chat model. Local AI reads `more` from its Images extension on.
 
 A launch that keeps weights in system RAM or reads them from disk while serving also states what the host needs besides the card, and the plugin offers it only where the machine has it:
 
@@ -163,4 +179,4 @@ The rules are in [BOUNTIES.md](https://github.com/sybil-solutions/.github/blob/m
 ## Using it
 
 - **Omarchy Local AI 6.10+** reads `plugin/v3/recipes.json`; older versions retain the independent v2 export and cache.
-- **Anything else** reads `dist/catalog.json` (or https://local.sybilsolutions.ai/api/v2/catalog.json): `cards.<card>.picks` lists recipe keys for one card, first one recommended; `cards.<card>.setups` does the same for each setup (one card, several cards in one machine, several machines); and `recipes.<key>.launch` is the rendered launch. The SDKs in `sdk/` do the matching for you.
+- **Anything else** reads `dist/catalog.json` (or https://local.sybilsolutions.ai/api/v2/catalog.json): `cards.<card>.picks` lists recipe keys for one card, first one recommended; `cards.<card>.setups` does the same for each setup (one card, several cards in one machine, several machines); and `recipes.<key>.launch` is the rendered launch. The SDKs in `sdk/` do the matching for you. Recipes for models that make something other than text are in `more.<key>`, apart (see above); a client that only runs chat models can ignore it.

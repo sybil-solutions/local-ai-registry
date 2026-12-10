@@ -29,7 +29,10 @@ BUILDERS["ghcr.io/sybil-solutions/gateway"] = (
 # Approval is the image name. The tag is stripped before this check, and a
 # digest pin is still required. https://github.com/sybil-solutions/local-ai-registry/issues/297
 # lmsysorg/sglang (SGLang's own Docker Hub release, e.g. the inkling-2-mini tag) has no attestation either.
+# ghcr.io/leejet/stable-diffusion.cpp is stable-diffusion.cpp's own image (its build.yml pushes master-vulkan and the
+# other backends from master); it publishes no attestation, and gh attestation verify returns 404.
 OFFICIAL = {
+    "ghcr.io/leejet/stable-diffusion.cpp",
     "lmsysorg/sglang",
     "vllm/vllm-openai-rocm",
 }

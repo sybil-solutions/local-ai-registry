@@ -45,6 +45,11 @@ SPEC = re.compile(r"(speculative|dspark|spec[_-]|draft|mtp)", re.I)  # matched a
 KV_FLOOR_TOKENS = 131072
 KV_FLOOR_ABOVE_VRAM_GB = 8
 KV_FLOOR_EXEMPT = "kv-floor-exempt.json"  # next to recipes/
+# What a recipe's model makes. Text is the default and is never written; any other kind is the recipe's top-level
+# `kind` (not `launch.kind`, which says container or host program). A recipe of another kind is not a chat model: it
+# has no context window, the six gates and the KV floor do not apply to it, and the catalog files it under `more`,
+# apart from `recipes`, so no client that takes every recipe for a text model is handed one.
+KINDS = ("image",)
 
 
 def log(msg):
@@ -123,14 +128,16 @@ def card(card_id):
 def recipe_path(r, launch):
     """recipes/<vendor>/<card>/<model>.<engine kind>.<context>k[.<n>x][.<variant>].json, n = every card in the setup;
     variant = the launch's optional `variant` (a-z, 0-9, dashes), for several recipes of one model, engine kind and
-    context on one card that differ in what the host needs (e.g. ram28, ram58: experts in RAM vs read from NVMe)"""
+    context on one card that differ in what the host needs (e.g. ram28, ram58: experts in RAM vs read from NVMe).
+    A recipe of another kind than text (KINDS) has no context: its kind stands where the context would."""
     kind = profile(r["engine"]).get("engine", r["engine"].split("@")[0])
     n = launch.get("machines", 1) * launch.get("cards", 1)
     many = f".{n}x" if n > 1 else ""  # several cards, in one computer or across several
     var = launch.get("variant") or ""
     assert not var or re.fullmatch(r"[a-z0-9][a-z0-9-]{0,23}", var), f"variant {var!r}"
     var = f".{var}" if var else ""
-    return RECIPES / card(r["card"])["vendor"] / r["card"] / f"{r['model']}.{kind}.{launch['ctx'] // 1024}k{many}{var}.json"
+    size = r.get("kind") or f"{launch['ctx'] // 1024}k"
+    return RECIPES / card(r["card"])["vendor"] / r["card"] / f"{r['model']}.{kind}.{size}{many}{var}.json"
 
 
 def dirname(weights):
@@ -827,6 +834,7 @@ def check_needs(n):
 def cmd_check(_):
     bad = []
     exempt = kv_floor_exempt()
+    models = json.loads((REG / "models.json").read_text(encoding="utf-8")).get("models", {})
     gone = sorted(x for x in exempt if not (RECIPES / x).exists())
     if gone:
         bad.append(f"registry/{KV_FLOOR_EXEMPT}: lists recipes that do not exist: {', '.join(gone)}")
@@ -838,7 +846,10 @@ def cmd_check(_):
             bad.append(f"{name}: not a JSON recipe ({e})")
             continue
         try:
-            assert set(r) == {"model", "weights", "engine", "set", "card", "proof"}, f"fields {sorted(r)}"
+            assert set(r) - {"kind"} == {"model", "weights", "engine", "set", "card", "proof"}, f"fields {sorted(r)}"
+            assert "kind" not in r or r["kind"] in KINDS, f"kind is one of {', '.join(KINDS)}, or absent for a text model"
+            # the model's record says the same, so a recipe for an image model can never be filed as a text one
+            assert r["model"] not in models or models[r["model"]].get("kind") == r.get("kind"), "kind differs from the model's in models.json"
             assert isinstance(r["set"], dict), "set is not an object"
             assert isinstance(r["proof"], list) and r["proof"], "the recipe has no proof"
             assert r["weights"] == "baked-into-image" or re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}", r["weights"]), "weights not pinned"
@@ -873,7 +884,7 @@ def cmd_check(_):
             assert need <= set(r["proof"][0]["gates"].split()), "latest proof lacks a gate"
             assert f.stat().st_size <= MAX_RECIPE_BYTES, f"{f.stat().st_size} bytes"
             rel = f.relative_to(RECIPES).as_posix()
-            low = not p.get("withdrawn") and below_kv_floor(r, launch)
+            low = not p.get("withdrawn") and "kind" not in r and below_kv_floor(r, launch)
             if rel in exempt:
                 assert low, f"listed in {KV_FLOOR_EXEMPT} but not below the KV floor; remove it from the list"
             else:
