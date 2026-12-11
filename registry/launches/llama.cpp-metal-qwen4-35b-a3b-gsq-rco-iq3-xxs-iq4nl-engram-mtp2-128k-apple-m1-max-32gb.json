@@ -1,0 +1,78 @@
+{
+  "id": "llama.cpp-metal-qwen4-35b-a3b-gsq-rco-iq3-xxs-iq4nl-engram-mtp2-128k-apple-m1-max-32gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "variant": "gsq-iq3-xxs-iq4nl-mtp2",
+  "about": "Qwen4-35B-A3B as IST-DASLab's GSQ-RCO IQ3_XXS GGUF (3.25 bpw) with Unsloth's IQ4_NL engram (n-gram) table (11.52 GB, the table bundled in Unsloth's UD-IQ1_S to UD-Q4_K_XL quants) loaded by --ple and read from the SSD on demand (--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU, as in Unsloth's Qwen4 guide). Official llama.cpp b13145 macOS arm64 release (Metal; commit efa8709c5) at 131,072 tokens, one slot, on a 32 GB Apple M1 Max with the default GPU memory limit. The built-in MTP layer drafts 2 tokens (--spec-draft-n-max 2, Unsloth's recommended depth). The GSQ card measured its 99.6% recovery with the BF16 table, not this IQ4_NL table. --cache-ram 0 prevents host prompt caching from adding memory pressure on 32 GB. Qwen4 thinking-mode sampling. Text only.",
+  "command": [
+    "llama-b13145/llama-server",
+    "-m",
+    "models/Qwen4-35B-A3B-GSQ-RCO-GGUF-07427053/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+    "--ple",
+    "models/Qwen4-35B-A3B-GGUF-3260a77d/engram/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file",
+    "--load-mode",
+    "mmap",
+    "--lazy-mode",
+    "on",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "-c",
+    "131072",
+    "-np",
+    "1",
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "--cache-ram",
+    "0",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--alias",
+    "qwen4-35b-a3b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b13145/llama-b13145-bin-macos-arm64.tar.gz#sha256=cbc6540d997a89ff2f67c4600d104011d206d85a6f2112380b82a6a902bc109f",
+  "env": {},
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "revision": "0742705378427bf2655f4cfbbfa4cc1a03d37a97",
+      "at": "models/Qwen4-35B-A3B-GSQ-RCO-GGUF-07427053",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
+      ]
+    },
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+      "at": "models/Qwen4-35B-A3B-GGUF-3260a77d",
+      "layout": "dir",
+      "files": [
+        "engram/Qwen4-35B-A3B-engram-IQ4_NL.gguf_file"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal",
+  "setup": "macOS on Apple silicon with 32 GB or more and ~28 GB free on the internal SSD (the engram table is memory-mapped and read on demand). Unpack the archive into llama-b13145/ next to models/ and run from that directory. Weights stay memory-mapped (do not pass --no-mmap or --mlock); quit other memory-heavy apps first.",
+  "source": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+}
