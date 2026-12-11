@@ -154,6 +154,33 @@ python3 lab/lab.py try <repo>@<commit> --model <id> --engine tabbyapi-exl3 --car
 
 `try` rents the card on Vast (or RunPod, or `--on endpoint --endpoint <url>` for your own machine), runs the six checks, writes the recipe only if all pass, and destroys the machine. `lab/campaign.py <plan>` runs many at once. `lab.py convert <card>` re-runs a `legacy` recipe the same way. Then `make` and open a pull request; CI runs `make check`.
 
+### Tuning it first: the inference-optimisation skill
+
+The lab checks that a launch works and how fast it is. It does not find the fast settings. For that there is the
+[inference-optimisation skill](https://github.com/sybil-solutions/inference-optimisation-skill), an agent skill
+(Claude Code, Codex, or any model through its `PROMPT.md`) that hill-climbs a model server on your own machine:
+
+- it works out the ceiling first (decode from memory bandwidth, prefill from compute), so you know how far a result is from the limit;
+- it changes one setting at a time and keeps it only if it beats the control runs on both sides of it;
+- a new best only counts once it passes a long-context retrieval check, under your memory cap.
+
+```bash
+git clone https://github.com/sybil-solutions/inference-optimisation-skill
+mkdir -p ~/.claude/skills && cp -r inference-optimisation-skill/skills/inference-optimisation ~/.claude/skills/
+```
+
+Then ask your agent, for example, "hill-climb decode and prefill for the model on :8000 under a 40 GiB cap".
+
+The skill ends where this registry starts. Whichever side you come from, a tuned server becomes a recipe the same way:
+
+1. **Freeze the launch you benchmarked** in `registry/launches/<id>.json`: the same arguments and environment, weights as `<repo>@<full commit>`, and the engine pinned. A container image is pinned by digest and has to come from a builder `lab/image_trust.py` admits. A program on the host (`"kind": "host"`) is pinned by source commit or by a download with its sha256, and listens on `127.0.0.1`.
+2. **Run the lab against the running server:** `python3 lab/lab.py try <repo>@<commit> --model <id> --engine <launch id> --card <card> --on endpoint --endpoint http://127.0.0.1:<port> --gpu "<your GPU>"`. It runs the six checks and, if all pass, writes the recipe and a run record under `lab/runs/`.
+3. **Commit both exactly as written** (`git add -f lab/runs/<file>.json`; that folder is git-ignored). The proof's `log` is a hash of the record, so an edited record, or a launch changed after the run, no longer matches and the run has to be repeated.
+4. **Give a fine-tune or an abliterated build its own model** in `registry/models.json`, not the base model's id.
+5. **Put the evidence** (the skill's `PLAN.md`, `THEORY.md` and ledger, and build and server logs) under `data/sources/<name>/`, run `make` and `make check`, and open a pull request.
+
+The lab's speed is single-user decode over the first 30 seconds of one streamed answer, counted with the tokenizer; the skill's harness reports medians of several runs. Say which number is which in the pull request.
+
 ### Bounties
 
 Cards and models without a tested recipe carry a **$50 bounty**: [open bounties](https://github.com/sybil-solutions/local-ai-registry/issues?q=is%3Aissue+is%3Aopen+label%3Abounty).
