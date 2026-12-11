@@ -1,0 +1,42 @@
+{
+ "id": "strata-inkling-2-mini-sq-20-128k-rx-7900-xtx",
+ "kind": "host",
+ "engine": "strata-inkling",
+ "about": "Inkling-2-Mini in Strata's native SQ-20 pack (19.37 GB, bit-exact lossless re-encode of the original quantized weights; 24-layer looped MoE, 128 experts, top-8) served by Strata's Inkling engine 0.1.73 on one RX 7900 XTX 24 GB (gfx1100): one slot, 128K context, fp16 KV, the DFlash 2 drafter (verified samples, exact), GPU vision reader, and all 3,072 experts (14.62 GiB) in VRAM. No quality trades are active: the pack is KLD 0 against the original, KV is fp16, and the drafter's proposals are verified by the exact model. Single-slot numbers with the LACT host profile (320 W, -160 mV, MCLK 1300): decode 111.2 tok/s median of six fixed 512-token prompts, prefill 2,686 tok/s at 4K and 2,707 tok/s at 32K cold prompts, and a 125,008-token prompt prefetched at 1,778 tok/s (TTFT 70.3 s) with all three retrieval needles answered exactly. The one knobs that mattered over the engine's auto-fit were --parallel 1 with an explicit --kv fp16 (3.8 % decode, 7 % prefill) because the auto-fit opens three slots and then has to fall back to fp8 KV, which loses 18-24 % on gfx1100 (no native fp8 dot).",
+ "command": ["strata", "serve", "--profile", "strata-inkling-2-mini-sq-20-128k.json", "--port", "8081"],
+ "install": "Install Strata Terminal 0.2.28 (Control 0.1.75.2) from its signed release feed, then select the Inkling engine component `0.1.73-linux-x86_64-hip-rx7900` (`strata components use 0.1.73`, `strata components engines` lists `inkling2 0.1.73 hip-rx7900`). The Terminal carries its own Python, so there are no pip packages to install; the engine ships its own ROCm runtime.",
+ "setup": "Put the pinned packs in <data>/models/inkling-2-mini: Inkling-2-Mini-SQv2-20.strata (19,374,768,128 bytes, sha256 429671f8eb5b50e593856e6eb82ebb7da9d1f07e99b553438b196f72cc86a6d6), Inkling-2-Mini-Vision-v2.strata (636,551,168 bytes, sha256 34a176505276729b58744fc9ee40a5005bbff9a590d8e1f7dbe82baf33ef07d5) and the DFlash 2 drafter saved as dflash2.safetensors (551,600,700 bytes, sha256 cf7dbb08560dfd99544af0cdbab2915406fc571f516b19aff0fe113b9458d387 from strata-engine/Inkling-2-Mini-DFlash2 at 04ecd36faef74e696f0a7b6b3c119264442a6234). Export the tokenizer from the pack with `strata-inkling --export-tokenizer <pack> <data>/packs/inkling-2-mini-sq-20/tokenizer` (it embeds only the chat template) and write the run config from this launch's config text. Start with `strata serve --profile strata-inkling-2-mini-sq-20-128k.json --port 8081`. The published numbers use the LACT host profile on this PC (power cap 320 W, -160 mV voltage offset, MCLK 1300, auto-applied by the process rule `strata-inkling`); measure without it if you need stock-voltage numbers. Optional: `lact_apply.py --max-memory-clock 1400` after the start adds 1.7 % decode (113.1 tok/s), not included in this launch. Stay at 128K: a 256K prefill crash on gfx1100 is open upstream (Niko1221/Strata #6835).",
+ "config": {
+  "at": "strata-inkling-2-mini-sq-20-128k.json",
+  "text": "{\n \"exe\": \"component:strata-inkling\",\n \"args\": [\n  \"--native\",\n  \"<data>/models/inkling-2-mini/Inkling-2-Mini-SQv2-20.strata\",\n  \"--max-context\",\n  \"131072\",\n  \"--kv\",\n  \"fp16\",\n  \"--vision\",\n  \"<data>/models/inkling-2-mini/Inkling-2-Mini-Vision-v2.strata\",\n  \"--vision-reader\",\n  \"gpu\",\n  \"--vram-experts-gb\",\n  \"14.66\",\n  \"--draft\",\n  \"dflash2\",\n  \"--draft-beam\",\n  \"1\"\n ],\n \"cwd\": \"<data>\",\n \"tokenizer\": \"<data>/packs/inkling-2-mini-sq-20/tokenizer\",\n \"model_name\": \"inkling-2-mini-sq-20\",\n \"arch\": \"inkling2_loop\",\n \"drafting\": \"auto\",\n \"backend\": \"hip\",\n \"gpu\": 0,\n \"log\": \"<data>/logs/inkling-2-mini-sq-20-128k.log\",\n \"port\": 8081,\n \"parallel\": 1\n}"
+ },
+ "port": 8081,
+ "weights": [
+  {
+   "repo": "strata-engine/Inkling-2-Mini-Strata",
+   "revision": "5623ceb47d7a01db827460ce1c23e7818a75661b",
+   "at": "models/inkling-2-mini",
+   "layout": "dir",
+   "files": ["Inkling-2-Mini-SQv2-20.strata", "Inkling-2-Mini-Vision-v2.strata"]
+  },
+  {
+   "repo": "strata-engine/Inkling-2-Mini-DFlash2",
+   "revision": "04ecd36faef74e696f0a7b6b3c119264442a6234",
+   "at": "models/inkling-2-mini",
+   "layout": "dir",
+   "files": ["dflash2.safetensors"]
+  }
+ ],
+ "ctx": 131072,
+ "seqs": 1,
+ "vision": true,
+ "backend": "amd-rocm",
+ "cards": 1,
+ "source": "https://huggingface.co/strata-engine/Inkling-2-Mini-Strata/tree/5623ceb47d7a01db827460ce1c23e7818a75661b",
+ "needs": {
+  "host_ram_gb": 8.0,
+  "disk_gb": 30.0,
+  "fast_storage": "nvme",
+  "cpus": 8
+ }
+}

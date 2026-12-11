@@ -1,0 +1,321 @@
+320 Inkling/HIP settings
+STRATA_HIPBLASLT                 default=None     status=rollback   Inkling2 HIP hipBLASLt dispatch toggle in engine/src/inkling2/hip/ink_hip_blaslt.hpp:62; =0 rolls back to cust
+STRATA_HIPBLASLT_MIN_M           default=8        status=default    code_default=8 in engine/src/inkling2/hip/ink_hip_backend.hip.cpp:631; minimum M for Inkling2 hipBLASLt dispat
+STRATA_HIPBLASLT_MOE_MIN_B       default=999999   status=opt-in     code_default=999999 in engine/src/inkling2/hip/ink_hip_backend.hip.cpp:638; opt-in batch threshold for unpack-
+STRATA_HIPBLASLT_TABLE           default=None     status=default    the engine finds tuning/<arch>-hipblaslt-<version>.txt beside its executable by itself on gfx1151 (owner 2026-
+STRATA_HIPBLASLT_TUNING          default=None     status=opt-in     [auto] documented for users (docs/AMD_HIP.md:93), 7 more
+STRATA_HIPBLASLT_VERBOSE         default=None     status=opt-in     [auto] documented for users (docs/AMD_HIP.md:625)
+STRATA_HIP_ADAPT_KERNEL_COPY     default=None     status=opt-in     [reviewed] "Opt-in: does the adaptive swaps copies with a kernel instead of SDMA (#884, 2x gfx1030 hang)". [re
+STRATA_HIP_CPU_SPLIT             default=None     status=rollback   strata-inkling HIP hybrid decode (0221 INKSPEED, #6727): every single-token RAM expert job is split over row s
+STRATA_HIP_DBG_HASH              default=None     status=research   HIP debug switch: prints a hash of intermediate buffers for A/B identity checks; off by default.
+STRATA_HIP_DSPARK_PROF           default=None     status=research   diagnostic DSpark HIP profiler output in engine/src/inkling2/hip/ink_hip_backend.hip.cpp:1430
+STRATA_HIP_DYNAMIC_QUEUES        default=None     status=opt-in     AMD HIP: by default the engine sets DEBUG_HIP_DYNAMIC_QUEUES=0 before HIP init to avoid RDNA4 dynamic-queue co
+STRATA_HIP_EXP8                  default=None     status=rollback   global HIP override for EXP_MODE=8 fused dispatch across RDNA2-4 in engine/src/kernels/hip/hip_unsloth_wmma.cu
+STRATA_HIP_FAST_DEC              default=None     status=default    enabled by default on gfx1151 Windows via engine/src/core/arch_defaults.cpp:212 (read in rdna_gr.cu:551, rdna_
+STRATA_HIP_HYB_PROF              default=None     status=research   strata-inkling HIP hybrid decode (0221 INKSPEED): =1 prints where a hybrid decode step goes (GPU wait, CPU wai
+STRATA_HIP_KV_FP8_SMALL          default=None     status=opt-in     HIP cards of 13 GB and less keep an FP16 K/V by default (lossless: FP8 K/V costs KLD 0.005-0.09 against FP16);
+STRATA_HIP_MAPPED_COHERENT       default=None     status=rollback   default on in engine/src/hy4flash/run/hy4_gpu.h:377 and engine/include/strata/hip_compat/cuda_runtime.h:133; =
+STRATA_HIP_MOE_I8                default=None     status=default    enabled by default on RDNA4 (gfx120x), off on RDNA3/3.5 in engine/src/inkling2/hip/ink_hip_backend.hip.cpp:644
+STRATA_HIP_PROF                  default=None     status=research   diagnostic per-op HIP timing profiler in engine/src/inkling2/hip/ink_hip_backend.hip.cpp:3030
+STRATA_HIP_PROMPT_F16            default=None     status=default    on by default for a Radeon 780M (gfx1103, integrated, Linux) and for the discrete RX 6000 cards (gfx1030 / gfx
+STRATA_HIP_QUEUE_PRIME           default=None     status=rollback   [reviewed] HIP queue priming became default on R9700 Linux in 0.2.1; variable forces or sets it. [docs/release
+STRATA_HIP_RDNA2_GEMM            default=None     status=rollback   RDNA2 (gfx103x) dense BF16 GEMM, 64x64 fdot2 tiles; bit-identical to the old kernel (KLD 0), prefill +16-22%. 
+STRATA_HIP_RDNA2_MOE             default=None     status=opt-in     RDNA2 (gfx103x) tiled grouped-MoE prefill kernels (batches of 96 rows and more): OPT-IN, =1 enables. Not bit-i
+STRATA_HIP_ROUTER_FAST           default=None     status=default    [auto] on unless set to 0 (src/kernels/cuda/router_top10.cu:429)
+STRATA_HIP_ROUTER_OLD            default=None     status=opt-in     [auto] documented for users (docs/AMD_HIP.md:309)
+STRATA_HIP_SWIGLU_FUSED          default=None     status=research   [auto] off unless set, not documented for users
+STRATA_HIP_TREE_PROF             default=None     status=research   diagnostic DSpark tree verify HIP profiler in engine/src/inkling2/hip/ink_hip_backend.hip.cpp:1685,4443
+STRATA_HIP_VMM                   default=None     status=default    [reviewed] Used where device supports VMM; "STRATA_HIP_VMM=0 turns it off". [src/core/vmm.cpp:156]
+STRATA_HIP_WMMA                  default=None     status=default    [auto] on by default for some GPU architectures only (? src/core/arch_defaults.cpp:163=1; gfx1151 (Windows) sr
+STRATA_HIP_WMMA_MIN_CAP          default=None     status=research   [auto] not documented for users; code default not readable from the call
+STRATA_HIP_WMMA_MIN_Q            default=None     status=opt-in     [auto] documented for users (docs/AMD_HIP.md:302)
+STRATA_INK_5060TI_MACRO_BF16     default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_5090_DRAFTPOL         default=None     status=rollback   RTX 5090 C1 tokens-per-ms DFlash 2 draft policy and small-M PDL kernels (on by default on the 5090 row in Fast
+STRATA_INK_5090_DRAFTPOL_EXACT   default=0        status=opt-in     Exact form of STRATA_INK_5090_DRAFTPOL (1 disables the timing-dependent draft policy and lossy 5090 draftpol k
+STRATA_INK_5090_PF_ATOMIC        default=None     status=rollback   1 restores the atomic float summation of the MoE output in prefill steps of 1024 rows and more (RTX 5090 famil
+STRATA_INK_ADMIT_PROF            default=None     status=research   [reviewed] diagnostic: any value prints one [ADMIT] line per serve step and the CUDA backend admission timings
+STRATA_INK_AGGR_DEC_TAIL         default=None     status=research   Intel Arc Battlemage --turbo: 1 applies the router tail skip to every decode step from layer 18 on (aggressive
+STRATA_INK_ATTN_PROBE            default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_ATTN_PROBE_DUMP       default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_ATTN_PROBE_DUMP_VISIT default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_ATTN_PROBE_EVERY      default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_ATTN_PROBE_MAXREC     default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_ATTN_PROBE_MINCTX     default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_ATTN_PROBE_NEEDLE     default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_B70_FLASH_PREFILL     default=None     status=research   Intel Arc Battlemage: number, the position from which the XMX flash prompt attention is used (default: always;
+STRATA_INK_B70_KERNELS           default=None     status=opt-in     Intel Arc: 1 forces the B70 kernel set on a GPU that is not detected as Battlemage (the set is on by default o
+STRATA_INK_B70_OFF               default=None     status=rollback   Intel Arc Battlemage: 1 turns off every B70 default of 0.2.25 (Level Zero V2, the B70 kernel set, 4096-token p
+STRATA_INK_B70_SG32_ORDER        default=None     status=research   Intel Arc Battlemage: 0, 1 or 2: the summation order of the sub-group-32 expert decode kernel (default 0); cha
+STRATA_INK_B70_SPLITK            default=None     status=research   Intel Arc Battlemage: number, the position from which flash decoding splits K (default 4096; 0 = never, 1 = al
+STRATA_INK_B70_TURBO             default=None     status=opt-in     Intel Arc Battlemage: 1 is the same as --turbo for the Arc fast set (Q8_ROW trunk, FP8 hybrid KV, Quest block 
+STRATA_INK_BENCH_CORPUS          default=None     status=research   strata-inkling --bench: path of a token file (binary int32 or numbers in text) used as the prompt instead of t
+STRATA_INK_BF16_1TERM_X          default=None     status=research   Intel Arc Battlemage exact set: 1 uses the 1-term bf16 matmul for prompt steps (faster, no longer bit-identica
+STRATA_INK_CHUNK_AUTO            default=None     status=rollback   strata-inkling CUDA (0221 INKCUDA): without --chunk the prefill chunk is picked from the memory left after the
+STRATA_INK_CPU_PROF              default=None     status=research   strata-inkling CUDA hybrid (0221 INKPLACE): prints how long the CPU lane spent on the cold experts; diagnostic
+STRATA_INK_DEC_PCIE_SHARE        default=None     status=default    Fraction of missed MoE experts streamed to GPU over PCIe concurrently with CPU workers during inkling2 decode/
+STRATA_INK_DF2_NO_Q4_SCREEN      default=None     status=rollback   Intel Arc with DFlash 2: 1 turns the 4-bit candidate screen of the drafter off.
+STRATA_INK_DF2_RING_PLAN         default=None     status=opt-in     [reviewed] 0.2.25 item 25: 1 = the K/V planner reserves room for the DFlash 2 context rings of every slot the 
+STRATA_INK_DFLASH2               default=None     status=research   DFlash 2 drafter tuning / format switches (weights format, slots, codebook, confidence exponent, profile, dump
+STRATA_INK_DFLASH2_CODEBOOK      default=None     status=research   DFlash 2 drafter tuning / format switches (weights format, slots, codebook, confidence exponent, profile, dump
+STRATA_INK_DFLASH2_CONF_POW      default=None     status=research   DFlash 2 drafter tuning / format switches (weights format, slots, codebook, confidence exponent, profile, dump
+STRATA_INK_DFLASH2_DUMP          default=None     status=research   DFlash 2 drafter tuning / format switches (weights format, slots, codebook, confidence exponent, profile, dump
+STRATA_INK_DFLASH2_F32           default=None     status=research   Test hook (NV-OLDER): runs DFlash 2 in the FP32 form (the form cards below sm_80 take) on an sm_80+ card too. 
+STRATA_INK_DFLASH2_FIXED         default=None     status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_FIXED_D       default=None     status=research   Metal DFlash 2 drafter: fixed draft width instead of the adaptive one (tuning).
+STRATA_INK_DFLASH2_FORCE         default=None     status=opt-in     =1 loads DFlash 2 even when the residency-first rule (strata/core/ink_draft_rule.hpp) would not: same as --dra
+STRATA_INK_DFLASH2_GRAPH         default=None     status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_HEAD_BLOCKS   default=768      status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_NOINGEST      default=None     status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_NOSKIP        default=None     status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_NOTAP         default=None     status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_PATH          default=None     status=research   SYCL DFlash 2 drafter: explicit sidecar path (STRATA_INK_DFLASH2 does the same).
+STRATA_INK_DFLASH2_PLAIN         default=None     status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_PROF          default=None     status=research   DFlash 2 drafter tuning / format switches (weights format, slots, codebook, confidence exponent, profile, dump
+STRATA_INK_DFLASH2_RATIO         default=None     status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_SCREEN        default=None     status=research   A/B switch of DFlash 2's head screen: cublas (INT8 GEMM, sm_61+) or kernel (dp4a). Unset: by compute capabilit
+STRATA_INK_DFLASH2_SF4           default=None     status=research   bf16 = widen the DFlash 2 file SF4 feed-forward matrices on the host to bf16 (HIP; default runs them as native
+STRATA_INK_DFLASH2_SLOTS         default=0        status=research   DFlash 2 drafter tuning / format switches (weights format, slots, codebook, confidence exponent, profile, dump
+STRATA_INK_DFLASH2_TRACE         default=None     status=research   AMD-RDNA32 (RDNA2 / RDNA3 DFlash 2 HIP port and IQ decode): tuning / A/B switch for the HIP backend.
+STRATA_INK_DFLASH2_W4            default=None     status=research   DFlash 2 drafter tuning / format switches (weights format, slots, codebook, confidence exponent, profile, dump
+STRATA_INK_DFLASH2_WQ            default=None     status=research   DFlash 2 drafter tuning / format switches (weights format, slots, codebook, confidence exponent, profile, dump
+STRATA_INK_DRAFTER               default=None     status=default    Inkling drafter: DFlash 2 is the only drafter on CUDA since 0.2.23 (sidecar beside the model); =dspark is the 
+STRATA_INK_DYNAMIC_PINNED_MIB    default=0        status=opt-in     [reviewed] #7100: N MiB of extra page-locked host RAM for a frequency-replaced cache of streamed experts (nati
+STRATA_INK_ELASTIC_1M            default=None     status=opt-in     strata-inkling CUDA: the 3-tier elastic K/V cache (VRAM, host RAM, SSD) for 64K to 1M tokens, off unless =1. A
+STRATA_INK_ELASTIC_COMPACT       default=None     status=rollback   strata-inkling CUDA, COMPACT trunk: =0 keeps the COMPACT load without the elastic expert pool.
+STRATA_INK_ELASTIC_COMPACT_MAX_CTX default=262144   status=opt-in     strata-inkling CUDA, COMPACT elastic pool: the largest context the pool is proven for (default 262144); above 
+STRATA_INK_ELASTIC_DRAFT_HOST_PCT default=10.0     status=opt-in     strata-inkling CUDA, COMPACT elastic pool: percent of the 3072 experts on the host from which the pool counts 
+STRATA_INK_ELASTIC_EXPERTS       default=None     status=rollback   strata-inkling CUDA, elastic expert pool (0.2.25): d_sec4 in virtual memory, the global K/V grows on the card 
+STRATA_INK_ELASTIC_HEAT          default=None     status=opt-in     strata-inkling CUDA, elastic expert pool: choose the experts to give up by the router's own counts of the last
+STRATA_INK_ELASTIC_HOST_GIB      default=None     status=opt-in     strata-inkling HIP, elastic pool: size of the pinned host copy of the experts that leave the card, in GiB (1..
+STRATA_INK_ELASTIC_MACRO_HOST    default=None     status=rollback   strata-inkling CUDA: =0 keeps the generic chunked prefill for the evicted experts (the old behaviour of that l
+STRATA_INK_ELASTIC_MIN_EXP_MIB   default=None     status=default    strata-inkling CUDA, elastic expert pool: the floor of experts that stay on the card (256..32768 MiB, default 
+STRATA_INK_ELASTIC_MULTI         default=None     status=rollback   strata-inkling HIP: =0 makes the cold experts of a prompt batch take the host-copy path instead of extra passe
+STRATA_INK_ELASTIC_STAGE         default=None     status=rollback   strata-inkling HIP: =0 turns off the in-visit staging of cold experts at decode (B == 1); the layers that lost
+STRATA_INK_ELASTIC_TEST_EVICT_MIB default=0        status=research   strata-inkling HIP test hook: at the first decode step give this many MiB of the coldest experts to the K/V po
+STRATA_INK_EXACT                 default=None     status=default    strata-inkling CUDA hybrid (0221 INKPLACE): which lane computes the cold experts. Unset (default) = speed-firs
+STRATA_INK_EXACT_GRAPH           default=None     status=rollback   strata-inkling CUDA hybrid exact mode (0221 INKPLACE): the cold experts' copies run inside the decode CUDA gra
+STRATA_INK_EXACT_ROWS            default=None     status=rollback   Inkling HIP engine. Unset (default): while a DSpark verify window runs, every linear layer, the attention, the
+STRATA_INK_FAST_KERNELS          default=None     status=opt-in     Opt-in fast kernel set of the card (--fast-kernels; Terminal: strata launch --fast-kernels). On a verified Rad
+STRATA_INK_GGUF_CHUNK256         default=None     status=rollback   GSQ-RCO IQ-type GGUF experts (GSQ lane): tensor-core prefill kernels, type-specialised decode kernels, compact
+STRATA_INK_GGUF_COMPACT          default=None     status=rollback   GSQ-RCO IQ-type GGUF experts (GSQ lane): tensor-core prefill kernels, type-specialised decode kernels, compact
+STRATA_INK_GGUF_DP4A             default=None     status=opt-in     Intel Arc Battlemage fast set: 1 uses the dp4a decode kernels for every GGUF expert type (by default only Q6_K
+STRATA_INK_GGUF_MT               default=0        status=research   strata-inkling CUDA (0221 INKSPEED): tokens per group of the dp4a kernels for the GGUF-stored experts (Q8_0 an
+STRATA_INK_GGUF_SPEC             default=None     status=rollback   GSQ-RCO IQ-type GGUF experts (GSQ lane): tensor-core prefill kernels, type-specialised decode kernels, compact
+STRATA_INK_GOV_BACKOFF           default=None     status=default    [reviewed] 0.2.25 item 6: 0 = after a failed drafting window the governor (--draft-adapt) pauses a fixed 40 pl
+STRATA_INK_GUARD_DEBUG           default=None     status=research   strata-inkling HIP: =1 prints every VRAM guard sample (headroom, advice) to stderr.
+STRATA_INK_HASH                  default=None     status=research   Inkling HIP engine, debug: =1 prints an order independent hash of the hidden state per row and visit ([HASH] l
+STRATA_INK_HASH_VISIT            default=None     status=research   strata-inkling CUDA, debug (0221 DETERM): which visit STRATA_INK_HASH / the tap dump reports.
+STRATA_INK_HEAD_SCREEN           default=None     status=default    INT8-screened exact top-128 of the head (PERF-STEP). Unset: on in the RTX 5090 fast set, off in exact mode; =0
+STRATA_INK_HEAD_SCREEN_CHECK     default=None     status=default    INT8-screened exact top-128 of the head (PERF-STEP). Unset: on in the RTX 5090 fast set, off in exact mode; =0
+STRATA_INK_INTELARC              default=None     status=opt-in     SYCL opt-in for Intel Arc (Alchemist, Battlemage, Core Ultra), off by default; the master switch checks the de
+STRATA_INK_INTELARC_BF16_SCONV   default=None     status=opt-in     Intel Arc Battlemage fast set: 1 keeps the short-conv history in bf16 (off by default on Battlemage: it breaks
+STRATA_INK_INTELARC_BMG_FAST     default=None     status=opt-in     Intel Arc Battlemage: 1 asks for the Arc fast set the way --turbo does (it is refused on Battlemage without it
+STRATA_INK_INTELARC_EXACT        default=None     status=opt-in     SYCL opt-in for Intel Arc (Alchemist, Battlemage, Core Ultra), off by default; the master switch checks the de
+STRATA_INK_INTELARC_FP8_KV       default=None     status=opt-in     Intel Arc Battlemage fast set: 1 stores FP8 K/V for contexts under 16384 too (by default only from 16384 on); 
+STRATA_INK_INTELARC_NO_BF16_SCONV default=None     status=research   SYCL Intel Arc fast mode: switch the bf16 short-conv state off (A/B isolation).
+STRATA_INK_INTELARC_NO_FP8_KV    default=None     status=research   SYCL Intel Arc fast mode: switch the FP8 KV cache off (A/B isolation).
+STRATA_INK_INTELARC_NO_Q8_TRUNK  default=None     status=research   SYCL Intel Arc fast mode: switch the int8 attention trunk off (A/B isolation).
+STRATA_INK_INTELARC_NO_Q8_UNEMBED default=None     status=rollback   Intel Arc fast set: 1 keeps the LM head in its stored format instead of the Q8_ROW copy (A/B only).
+STRATA_INK_IQ4NL_TC              default=None     status=rollback   GSQ-RCO IQ-type GGUF experts (GSQ lane): tensor-core prefill kernels, type-specialised decode kernels, compact
+STRATA_INK_IQ_TC                 default=None     status=rollback   GSQ-RCO IQ-type GGUF experts (GSQ lane): tensor-core prefill kernels, type-specialised decode kernels, compact
+STRATA_INK_IQ_TC_MASK            default=0x7      status=rollback   GSQ-RCO IQ-type GGUF experts (GSQ lane): tensor-core prefill kernels, type-specialised decode kernels, compact
+STRATA_INK_IQ_TG                 default=8        status=research   [reviewed] 93e5e3932a: token groups per weight decode in the RCO tensor-core prefill kernels (default 8); a tu
+STRATA_INK_KEEP_MAPPED_PAGES     default=None     status=rollback   strata-inkling GGUF loader (0221 INKCUDA): the pages of a range already copied out of the read-only mapping ar
+STRATA_INK_KV_FIRST              default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_KV_FLOOR_MIB          default=None     status=opt-in     strata-inkling HIP, elastic K/V: free memory the card keeps when the K/V takes new chunks, in MiB (0..8192, de
+STRATA_INK_KV_K8V4               default=None     status=opt-in     strata-inkling CUDA, elastic K/V (STRATA_INK_ELASTIC_1M): K8V4 K/V type selection.
+STRATA_INK_KV_PREALLOC           default=None     status=opt-in     Opt-in (0.2.24, #6770; also --kv-prealloc): maps the global K/V of the whole context the card holds (at most -
+STRATA_INK_KV_RAM_MB             default=0        status=opt-in     strata-inkling CUDA, elastic K/V: host RAM cap in MiB for the tier-1 K/V.
+STRATA_INK_KV_SSD_DIR            default=None     status=opt-in     strata-inkling CUDA, elastic K/V: the directory of the tier-2 SSD file (a private per-user directory by defaul
+STRATA_INK_KV_SSD_FORCE          default=None     status=research   strata-inkling CUDA, elastic K/V: force the SSD tier for testing.
+STRATA_INK_KV_VMM                default=None     status=rollback   Rollback (0.2.24, #6770): =0 takes the global K/V back to the earlier growth (new buffer, copy, free the old o
+STRATA_INK_LANE_PROBE_OLD        default=None     status=rollback   Rollback (0.2.25): =1 brings back the old cold-expert lane rule of the launch probe (one probe per lane, the C
+STRATA_INK_M1_DNPF               default=None     status=opt-in     The M=1 gate+up expert kernel prefetches the expert's down matrix into L2 (PERF-STEP). Off until measured.
+STRATA_INK_M5MAX                 default=None     status=opt-in     Metal opt-in for the Apple M5 Max (Apple10, Metal 4, 32+ GPU cores, 64+ GiB), off by default; the master switc
+STRATA_INK_M5MAX_CHUNK           default=None     status=research   Metal M5 Max fast mode: prefill chunk size override (diagnostics / ablation).
+STRATA_INK_M5MAX_EXACT           default=None     status=opt-in     Metal opt-in for the Apple M5 Max (Apple10, Metal 4, 32+ GPU cores, 64+ GiB), off by default; the master switc
+STRATA_INK_M5MAX_FP8_KV          default=None     status=research   Metal M5 Max fast mode: FP8 KV cache on/off override (diagnostics / ablation).
+STRATA_INK_M5MAX_I8_MM_MIN_M     default=5        status=research   Metal M5 Max fast mode: smallest batch for the int8 NAX GEMM (diagnostics / ablation).
+STRATA_INK_M5MAX_I8_TRUNK        default=None     status=research   Metal M5 Max fast mode: int8 trunk on/off override (diagnostics / ablation).
+STRATA_INK_M5MAX_MPP_MOE_MIN_M   default=16       status=research   Metal M5 Max fast mode: smallest per-expert batch for the NAX MoE (diagnostics / ablation).
+STRATA_INK_M5MAX_PROF            default=None     status=research   Metal M5 Max: per-stage GPU profile dump (measurement only).
+STRATA_INK_MAX_PREFILL_CHUNK     default=None     status=opt-in     [reviewed] #7110: N >= 64 sets the HIP dispatch guard's prompt chunk cap by hand (an R9700's 64 CUs read as 32
+STRATA_INK_MOE_2TERM             default=None     status=research   Intel Arc Battlemage exact set: forces the 2-term BM128 expert matmul variant (the exact default already uses 
+STRATA_INK_MOE_V1                default=None     status=rollback   strata-inkling CUDA sm_80..89 (0221 INKSPEED): =1 uses the old SF4 / MX8 expert kernel for batches of 24 or mo
+STRATA_INK_NO_B70_DEFAULTS       default=None     status=rollback   Intel Arc Battlemage: 1 turns off every B70 default of 0.2.25 (Level Zero V2, the B70 kernel set, 4096-token p
+STRATA_INK_NO_B70_KERNELS        default=None     status=rollback   Intel Arc Battlemage: 1 goes back to the earlier decode and prompt kernels (A/B and bug hunting).
+STRATA_INK_NO_CAND               default=None     status=rollback   strata-inkling serve (0221 INKSPEED, #6779): =1 returns the full logit rows to the host sampler instead of the
+STRATA_INK_NO_DF2_XMX_SCR        default=None     status=rollback   Intel Arc Battlemage with DFlash 2: 1 turns the XMX int8 candidate screen off.
+STRATA_INK_NO_EXACT_XMX          default=None     status=rollback   Intel Arc Battlemage exact set: 1 turns the 2-term bf16 XMX matmul for prompt steps off (back to the scalar ke
+STRATA_INK_NO_EXACT_XMX_ATTN     default=None     status=rollback   Intel Arc Battlemage exact set: 1 turns the 2-term XMX FlashAttention for prompt steps off.
+STRATA_INK_NO_GGUF_DP4A          default=None     status=rollback   Intel Arc Battlemage fast set: 1 turns the Q6_K dp4a decode kernel off.
+STRATA_INK_NO_GRAPH              default=None     status=research   strata-inkling CUDA (0221 INKSPEED, #6798): =1 launches every kernel of a step eagerly (no CUDA Graph); diagno
+STRATA_INK_NO_GRAPH_WARMUP       default=None     status=rollback   Intel Arc Battlemage with DFlash 2: 1 skips recording the decode graphs at the start of a request (they are re
+STRATA_INK_NO_PLD                default=None     status=rollback   Intel Arc Battlemage with DFlash 2: 1 turns the suffix (prompt lookup) drafter off.
+STRATA_INK_NO_Q8_XMX             default=None     status=rollback   Intel Arc Battlemage: 1 turns the Q8_ROW XMX matmul for 4 to 16 tokens off and uses the one-token kernel for e
+STRATA_INK_NO_QUEST              default=None     status=rollback   Intel Arc Battlemage --turbo: 1 turns the Quest block selection of the global attention off.
+STRATA_INK_NO_SG32_MOE           default=None     status=rollback   Intel Arc Battlemage: 1 turns the sub-group-32 expert decode kernels off.
+STRATA_INK_NO_SPEC_TREE          default=None     status=rollback   Intel Arc Battlemage with DFlash 2: 1 turns the speculative tree verify off (linear verify only).
+STRATA_INK_NO_TURBO_CODA_SF4     default=None     status=rollback   Intel Arc Battlemage --turbo: 1 skips the load-time MX8/Q8_0 to SF4 repack of the last four layers' experts (m
+STRATA_INK_NO_XMX_ATTN           default=None     status=rollback   Intel Arc Battlemage: 1 turns the XMX FlashAttention prompt and decode kernels off.
+STRATA_INK_NO_XMX_SPLITK         default=None     status=rollback   Intel Arc Battlemage: 1 turns the XMX split-K flash decoding kernel off.
+STRATA_INK_NUMA                  default=None     status=opt-in     strata-inkling CUDA hybrid: =1 binds the CPU expert pool to NUMA nodes (Linux); no difference was measured on 
+STRATA_INK_OOM_RETRY             default=None     status=rollback   strata-inkling CUDA start-up (0221 INKCUDA, #6644 #6792): an allocation that does not fit is met by a smaller 
+STRATA_INK_PDL                   default=-1       status=default    Programmatic dependent launch of the decode graphs (PERF-STEP). Default on for the RTX 5090 row only; =1 on an
+STRATA_INK_PDL_LOG               default=None     status=research   PDL bisect / tuning switch (PERF-STEP): per-kernel and block-count limits, log, port. Debug use only.
+STRATA_INK_PDL_MAXBLK            default=0        status=research   PDL bisect / tuning switch (PERF-STEP): per-kernel and block-count limits, log, port. Debug use only.
+STRATA_INK_PDL_MINBLK            default=2        status=research   PDL bisect / tuning switch (PERF-STEP): per-kernel and block-count limits, log, port. Debug use only.
+STRATA_INK_PDL_ONLY              default=None     status=research   PDL bisect / tuning switch (PERF-STEP): per-kernel and block-count limits, log, port. Debug use only.
+STRATA_INK_PDL_PORT              default=2        status=research   PDL bisect / tuning switch (PERF-STEP): per-kernel and block-count limits, log, port. Debug use only.
+STRATA_INK_PDL_SKIP              default=None     status=research   PDL bisect / tuning switch (PERF-STEP): per-kernel and block-count limits, log, port. Debug use only.
+STRATA_INK_PF_TILE               default=None     status=rollback   strata-inkling CUDA sm_80..89 (0221 PARITY): prefill chunks of 256 tokens or more run the SF4 / MX8 experts wi
+STRATA_INK_PIC_CACHE_MB          default=None     status=default    [reviewed] 0.2.25 item 2: cap in MiB of the encoded pictures kept for reuse (default 256, least recently used 
+STRATA_INK_PIC_REUSE             default=None     status=default    [reviewed] 0.2.25 item 2: 0 = a prompt with pictures is read whole every turn (before 0.2.25); default on: the
+STRATA_INK_PIN_GB                default=None     status=rollback   strata-inkling CUDA hybrid (0221 INKPLACE, owner decision): the cap in GiB on the pinned host expert arena. Un
+STRATA_INK_PREFILL_CAP           default=None     status=opt-in     strata-inkling serve (0221 INKSPEED, #6779): N = most prompt tokens read per step while another request decode
+STRATA_INK_PREFILL_MIN_SLOT      default=None     status=rollback   [reviewed] e473dc980a: with many prompts queued, read at least N prompt tokens of a slot per step (the backend
+STRATA_INK_PROF                  default=None     status=research   strata-inkling CUDA (0221 INKSPEED): =1 launches eagerly and prints where a decode step goes (runner phases, M
+STRATA_INK_PROMOTE_ASYNC         default=None     status=rollback   Inkling HIP hybrid engine. Unset (default): a promoted expert is used only after its DMA copy has finished (th
+STRATA_INK_Q80_TC                default=256      status=rollback   strata-inkling CUDA sm_80+ (0221 INKSPEED): Q8_0 experts of a GGUF on the int8 tensor cores from this many tok
+STRATA_INK_Q8_0_DENSE            default=None     status=rollback   strata-inkling CUDA, one GPU of compute capability 8.6 only (0221 INKSPEED; the int8 GEMM loses at one token o
+STRATA_INK_QUEST_DECODE_BLKS     default=None     status=research   Intel Arc Battlemage --turbo: number of 64-token blocks kept in decode (default 96); measurement only.
+STRATA_INK_QUEST_PREFILL_BLKS    default=None     status=research   Intel Arc Battlemage --turbo: number of 64-token blocks kept per query tile in prompt steps (default 128); mea
+STRATA_INK_R9700                 default=None     status=opt-in     Master switch of the HIP R9700 kernels (gfx1201, Radeon AI PRO R9700 32 GB; any other GPU refuses cleanly). Un
+STRATA_INK_R9700_ASYNC_CKPT      default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). In the default (0.2.23) set it is off at one slot (i
+STRATA_INK_R9700_BSPEC_C0_MIN    default=0.36     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_BSPEC_DF2_MAX   default=64       status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_BSPEC_K         default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_BSPEC_K2_THR    default=0.44     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_CAND            default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_CHUNK           default=None     status=opt-in     Prefill chunk of the R9700 kernels. Default set (as 0.2.23): 8192 for one slot, 2048 for 2 to 15, 512 for 16 a
+STRATA_INK_R9700_CODA_SF4        default=None     status=opt-in     Part of the R9700 fast kernel set (HIP, gfx1201): off in the default set, on with --fast-kernels / STRATA_INK_
+STRATA_INK_R9700_DF2_DMS         default=1.80     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_DF2_FAST        default=None     status=opt-in     Part of the R9700 fast kernel set (HIP, gfx1201): off in the default set, on with --fast-kernels / STRATA_INK_
+STRATA_INK_R9700_DF2_GPOW        default=0.46     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_DF2_LPOW        default=0.85     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_DF2_PLAIN       default=0        status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_DF2_PLD         default=0        status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_DF2_SLOPE       default=1.0      status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_DF2_TREE        default=1        status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_EXACT           default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_EXACT_CHUNK     default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_FIXED_SWA       default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_FP8_BLASLT      default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_FP8_DECODE      default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_FP8_MOE         default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_FP8_TAIL        default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_FP8_TAPS        default=-1       status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_FP8_TRUNK       default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_FUSED_1SPLIT    default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_FUSED_ATTN      default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_GQA4            default=None     status=opt-in     Part of the R9700 fast kernel set (HIP, gfx1201): off in the default set, on with --fast-kernels / STRATA_INK_
+STRATA_INK_R9700_GRAPH_WARM      default=None     status=opt-in     R9700 SQ-20 fast form (HIP, gfx1201): on by default once STRATA_INK_R9700=1 on a verified Radeon AI PRO R9700 
+STRATA_INK_R9700_INT4_SCREEN     default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_KCOAL_MOE       default=None     status=opt-in     Part of the R9700 fast kernel set (HIP, gfx1201): off in the default set, on with --fast-kernels / STRATA_INK_
+STRATA_INK_R9700_MALL_PIN        default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_NT_MALL         default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_PREWARM         default=None     status=opt-in     R9700 SQ-20 fast form (HIP, gfx1201): on by default once STRATA_INK_R9700=1 on a verified Radeon AI PRO R9700 
+STRATA_INK_R9700_Q4_GATEA        default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_Q4_GVWO         default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_Q4_SCREEN       default=None     status=opt-in     Part of the R9700 fast kernel set (HIP, gfx1201): off in the default set, on with --fast-kernels / STRATA_INK_
+STRATA_INK_R9700_Q5_TRUNK        default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_Q5_WO           default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_Q6_TAPS         default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_Q6_TRUNK        default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_Q8_TRUNK        default=None     status=opt-in     Part of the R9700 fast kernel set (HIP, gfx1201): off in the default set, on with --fast-kernels / STRATA_INK_
+STRATA_INK_R9700_SF4_TRUNK       default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_SPEC            default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_TGRAPH_WARM     default=None     status=opt-in     R9700 SQ-20 fast form (HIP, gfx1201): on by default once STRATA_INK_R9700=1 on a verified Radeon AI PRO R9700 
+STRATA_INK_R9700_TREE_FP8_MOE    default=None     status=opt-in     On-GPU top-128 candidate rows of the HIP R9700 (gfx1201). Off in the default (0.2.23) set, where it cost 1.6 p
+STRATA_INK_R9700_W2_128CTA       default=None     status=research   R9700 fast kernel set: the 128-CTA MoE w2 kernel for 1..2 rows. Off by default (the 256-CTA kernel runs); W2_1
+STRATA_INK_R9700_W2_1EXP         default=None     status=research   R9700 SQ-20 research or tuning knob (HIP, gfx1201): off by default, only read on a verified Radeon AI PRO R970
+STRATA_INK_R9700_W2_256CTA       default=None     status=research   R9700 fast kernel set: the 256-CTA MoE w2 kernel for 1..2 rows. Default on in the fast kernel set; =0 turns it
+STRATA_INK_RAM_CAP_MB            default=0        status=opt-in     strata-inkling CUDA, elastic K/V: explicit host RAM ceiling in MiB for the host-expert and K/V budgets.
+STRATA_INK_RTX5060TI             default=None     status=rollback   Old name of STRATA_INK_SM120 (RTX 5060 Ti hand-over); the new name wins. =0 is the old path.
+STRATA_INK_RTX5060TI_EXACT       default=None     status=rollback   Old name of STRATA_INK_SM120_EXACT (RTX 5060 Ti hand-over); the new name wins.
+STRATA_INK_RTX5090               default=None     status=rollback   Old name of STRATA_INK_SM120 (RTX 5090 hand-over); the new name wins. =0 is the old path.
+STRATA_INK_RTX5090_EXACT         default=None     status=rollback   Old name of STRATA_INK_SM120_EXACT (RTX 5090 hand-over); the new name wins.
+STRATA_INK_SLOT_CACHE_MIB        default=None     status=opt-in     #7620: host RAM (MiB) for conversations parked instead of overwritten; same as --slot-cache-mib, off by defaul
+STRATA_INK_SM120                 default=None     status=default    RTX 50 (sm_120) fast mode, docs/INKLING_SM120.md. Unset: the default of the card's table row (on for the RTX 5
+STRATA_INK_SM120_BEAM            default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_BSPEC_KD        default=3        status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_C64_DRAFT_K     default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_C64_TAIL_MODE   default=1        status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_CHAIN2          default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_CHAIN2_THR      default=0.55     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_CHUNK           default=256      status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_EXACT           default=None     status=opt-in     RTX 50 (sm_120) exact form of the fast mode: only the parts that keep the tokens identical to the old path (RT
+STRATA_INK_SM120_M1_TC           default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_MACRO_BF16      default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_MAX_NODES       default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_MOE_FORCE       default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_MX8_TO_SF4      default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_PCIE_SHARE      default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_PF              default=128      status=rollback   strata-inkling CUDA sm_120 (0221 INKSPEED): L2 prefetch window in bytes per weight row (a multiple of 32) of t
+STRATA_INK_SM120_PFD             default=0        status=research   strata-inkling CUDA sm_120 (0221 INKSPEED): the same L2 prefetch window for the FP4 down expert kernel, defaul
+STRATA_INK_SM120_PFQ             default=None     status=rollback   K256 expert GEMM for prefill (f-prefill, bit-identical). =0 restores the old kernel.
+STRATA_INK_SM120_PF_MX8          default=0        status=opt-in     strata-inkling CUDA sm_120 (0221 INKSPEED): L2 prefetch window of the MX8 gate/up expert kernel (layers 20-23 
+STRATA_INK_SM120_PLD             default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_PLD_MAX_M       default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_ROW             default=None     status=research   Use the named table row (5090, 5060ti-16, ...) on a card without a measured row, at the user's own risk. docs/
+STRATA_INK_SM120_SF4_TRUNK       default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_SPEC_COST       default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SM120_SPEC_PLAIN      default=None     status=opt-in     strata-inkling CUDA, RTX 50 (sm_120) fast mode (docs/INKLING_SM120.md): a tuning number or part of the fast mo
+STRATA_INK_SPEC                  default=None     status=research   strata-inkling serve (0221 DSPARK): =block / =adapt, drafting measurement experiments (the linear block-8 draf
+STRATA_INK_SPEC_BEAM             default=None     status=research   strata-inkling CUDA drafter (0221 DSPARK): the window shape of the drafter's tree step (1 = one linear chain);
+STRATA_INK_SPEC_COST             default=None     status=research   strata-inkling CUDA drafter (0221 DSPARK): the cost the chain fall-back counts for a verify step; the same as 
+STRATA_INK_SPEC_LOG              default=None     status=research   strata-inkling CUDA drafter (0221 DSPARK): prints the drafter's window decisions; diagnostic.
+STRATA_INK_SPEC_PLAIN            default=None     status=research   strata-inkling CUDA drafter (0221 DSPARK): below this chance the step falls back to one plain token; the same 
+STRATA_INK_SPLIT                 default=None     status=rollback   strata-inkling CUDA hybrid (0221 INKPLACE): the cold experts' rows are shared by the CPU pool; =0 gives each e
+STRATA_INK_STEPTIME              default=None     status=research   strata-inkling CUDA (0221 PARITY): =1 prints every 100 one-token decode steps the host time between steps, the
+STRATA_INK_STRIXHALO             default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_ASYNC_CKPT  default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_C64         default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_C64_K       default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_C64_SPEC    default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_CHUNK       default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_EXACT       default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_FLUSH       default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_FP8_KV_C64  default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_NT          default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_PASS0_PRUNE default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_PASS0_SURVIVE default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_PF_I8       default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_PF_IU4      default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_PLD         default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_SAMPLED_TREE default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_SCREEN_U4   default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_SF4_TAPS    default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_SLAB        default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_SWA_FUSED   default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_TREE16      default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_TRI_ENGINE  default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_TRUNK_Q8    default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_TURBO       default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_STRIXHALO_ZEN5        default=None     status=opt-in     HIP opt-in for the Strix Halo (gfx1151), off by default; the master switch also checks the real card (arch, me
+STRATA_INK_SWA_RING              default=None     status=research   strata-inkling HIP (0221 DETERM, #6878): N overrides the size of the sliding-window K/V ring (tokens); default
+STRATA_INK_TAIL_SKIP             default=None     status=opt-in     Opt-in router tail skip (TAILSKIP): off, turbo or turbo-max; --turbo / --turbo-max set it. Answers differ slig
+STRATA_INK_TAP_VISITS            default=None     status=research   Inkling HIP engine, debug (strata-inkling --spec-check): a,b,c,d moves the four host taps from visits 5,23,41,
+STRATA_INK_TC_ATTN_DEFAULT       default=None     status=rollback   strata-inkling CUDA (0.2.26): the tensor-core split-K attention runs by default for the one-token decode step 
+STRATA_INK_TC_ATTN_DEPTH         default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_TC_ATTN_KV8           default=None     status=opt-in     strata-inkling CUDA (0.2.25): run the tensor-core split-K attention also for K8V8 / K8V4 K/V (the old kernel o
+STRATA_INK_TC_ATTN_MIN_CTX       default=0        status=default    strata-inkling CUDA (0.2.25): below this K/V capacity (allocated global positions) the old attention kernel ke
+STRATA_INK_TC_ATTN_NBUF          default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_TC_ATTN_SPLITS        default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_TEST_STEAL_MIB        default=None     status=research   test hook of strata-inkling's CUDA start-up allocation (0221 INKCUDA, #6644 #6792): holds N MiB of the card af
+STRATA_INK_THREADS               default=None     status=research   strata-inkling CUDA hybrid: the size of the CPU expert pool (1 to 128), for sweeps; the default follows the ma
+STRATA_INK_TIER                  default=None     status=rollback   strata-inkling CUDA hybrid (0221 INKPLACE): an adaptive hot-expert tier that keeps the experts the routing ask
+STRATA_INK_TIER_LOG              default=None     status=research   strata-inkling CUDA hybrid (0221 INKPLACE): prints each tier round; diagnostic.
+STRATA_INK_TIER_ROWS             default=None     status=research   strata-inkling CUDA hybrid (0221 INKPLACE): rows between tier rounds, for sweeps.
+STRATA_INK_TIER_SWAPS            default=None     status=research   strata-inkling CUDA hybrid (0221 INKPLACE): swaps per tier round, for sweeps.
+STRATA_INK_TOPUP_MAXB            default=256      status=opt-in     [reviewed] #7009: the largest prefill chunk (rows, default 256, at least 64) that STRATA_INK_TOPUP_MOE=1 sends
+STRATA_INK_TOPUP_MOE             default=None     status=opt-in     [reviewed] #7009: 1 = prefill chunks of 64..TOPUP_MAXB rows use the 8-wave int8 grouped-MoE kernels (author: b
+STRATA_INK_TRACE                 default=None     status=research   strata-inkling CUDA hybrid (0221 INKPLACE): path of a routing trace file (which experts each token asked for);
+STRATA_INK_VERIFY_SHARED_KV      default=None     status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_VERIFY_SHARED_ROWS    default=8        status=opt-in     Long-context work (PERF-LONGCTX / LCTX): tensor-core split-K decode attention (TC_ATTN, fast only), one-read v
+STRATA_INK_VISION_IDLE_S         default=None     status=research   Seconds the GPU picture reader stays loaded after the last picture (default 120; --vision-idle-s).
+STRATA_INK_VISION_READER         default=None     status=default    Picture reader of an Inkling model: auto (the 24 GB rule: CPU reader under 24 GB, the card's from 24 GB), gpu 
+STRATA_INK_VIT_PREC              default=None     status=research   Precision form of the GPU picture reader's matrix products (BF16 tensor cores by default, FP32-class accuracy)
+STRATA_INK_VRAM_GUARD            default=None     status=rollback   strata-inkling, elastic expert pool (0.2.25): live VRAM pressure guard (platform/vram_guard): sheds experts wh
+STRATA_INK_VRAM_HIGH_MIB         default=None     status=default    VRAM guard: headroom above which shed experts may come back (128..8192 MiB, default 512).
+STRATA_INK_VRAM_LOW_MIB          default=None     status=default    VRAM guard: headroom below which experts are shed (64..4096 MiB, default 192).

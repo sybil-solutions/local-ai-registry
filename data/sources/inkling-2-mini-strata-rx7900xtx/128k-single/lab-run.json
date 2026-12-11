@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "strata-engine/Inkling-2-Mini-Strata@5623ceb47d7a01db827460ce1c23e7818a75661b",
+  "engine": "strata-inkling-2-mini-sq-20-128k-rx-7900-xtx@59191f41fe27",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-08",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB",
+  "launch_sha256": "8c2442133ea38b416b055d2fb02276ef82ee2fe838f7b236fad52556a9029549",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 88.5,
+  "prefill": 1834,
+  "served": "inkling-2-mini-sq-20"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 251,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_4bb001983fe9437780a1a952",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris is currently 17°C and overcast. The code from the tool is: ee2b4a7c",
+   "code": "ee2b4a7c",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 429
+  },
+  "context": {
+   "prompt_tokens": 91890,
+   "seconds": 50.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 12.5,
+   "tokens_in_window": 1107,
+   "tokens_total": 1107,
+   "seconds_total": 12.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1834,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "7131a71514a2ffad183f382afacd24785ceb9d5f6c98910ece07177bb0cf7de3"
+}
