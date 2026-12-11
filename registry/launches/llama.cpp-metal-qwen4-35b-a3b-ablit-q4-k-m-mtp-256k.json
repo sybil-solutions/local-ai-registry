@@ -1,0 +1,63 @@
+{
+  "id": "llama.cpp-metal-qwen4-35b-a3b-ablit-q4-k-m-mtp-256k",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "Qwen4-35B-A3B abliterated (SC117 UD-Q4_K_M tensor-transplant of Unsloth's UD-Q4_K_M: 78 residual-writer tensors, layers 8-33, refusals 99%-10% thinking-off / 97%-5% thinking-on, macro KLD 0.037) with the embedded abliterated MTP head as its own draft (2 tokens) on Homebrew llama.cpp Metal, all layers on the GPU (the 11.5 GB IQ4_NL n-gram table stays on disk under the default lazy mode), 262,144-token context, one sequence",
+  "command": [
+    "llama-b12973/llama-server",
+    "-m",
+    "models/SC117-Qwen4-35B-A3B-abliterated-UD-GGUF-4506910f/UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+    "-c",
+    "262144",
+    "-np",
+    "1",
+    "-fit",
+    "off",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-ngl",
+    "99",
+    "-b",
+    "2048",
+    "-ub",
+    "2048",
+    "--jinja",
+    "--no-mmproj",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--reasoning-format",
+    "deepseek",
+    "--alias",
+    "Qwen4-35B-A3B-ablit-SC117",
+    "--metrics",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b12973/llama-b12973-bin-macos-arm64.tar.gz#sha256=532a020383a8f6a6431a5ea84bf8c65e5cfa8e6be6a89d1f6ef40d5a283b366e",
+  "env": {},
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "revision": "4506910f25535c114bb2139213518677e6c1335e",
+      "at": "models/SC117-Qwen4-35B-A3B-abliterated-UD-GGUF-4506910f",
+      "layout": "dir",
+      "files": [
+        "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+        "UD-Q4_K_M/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "metal"
+}
