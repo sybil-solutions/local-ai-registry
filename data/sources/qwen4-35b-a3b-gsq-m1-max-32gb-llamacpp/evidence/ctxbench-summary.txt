@@ -1,0 +1,28 @@
+== ar
+      0 pt=    76 decode= 47.6 [46.88, 47.6, 47.6] prefill= 317.3 ttft=   0.2 out=[512, 512, 512] correct=[None, None, None]
+   8192 pt=  7536 decode= 45.7 [45.48, 45.7, 46.15] prefill= 620.5 ttft=  12.1 out=[512, 512, 512] correct=[True, True, True]
+  25000 pt= 22753 decode= 44.2 [44.24, 44.1, 44.7] prefill= 595.4 ttft=  38.2 out=[512, 512, 512] correct=[True, True, True]
+  peak sys=25.59 GiB  peak server footprint=2.02 GiB (+ model mapping 13.1 GiB resident)  swap start/max/end=4930/4930/4930 MiB
+  server page-ins +101069 (1.66 GB)  disk read +1.67 GB  n-gram resident 11 -> 1536 MiB
+== ar-64k
+  64000 pt= 58020 decode= 41.4 [40.99, 41.41, 41.85] prefill= 569.1 ttft= 101.9 out=[512, 512, 512] correct=[True, True, True]
+  peak sys=26.12 GiB  peak server footprint=2.05 GiB (+ model mapping 13.1 GiB resident)  swap start/max/end=4930/4930/4930 MiB
+  server page-ins +21831 (0.36 GB)  disk read +0.36 GB  n-gram resident 1536 -> 1946 MiB
+== ar-128k
+ 128000 pt=115973 decode= 37.3 [37.26] prefill= 541.2 ttft= 214.3 out=[512] correct=[True]
+  peak sys=29.53 GiB  peak server footprint=6.79 GiB (+ model mapping 13.0 GiB resident)  swap start/max/end=5007/5287/5287 MiB
+  server page-ins +210089 (3.44 GB)  disk read +3.45 GB  n-gram resident 0 -> 804 MiB
+== ar-256k
+ 256000 pt=231826 decode= 32.0 [31.98] prefill= 460.8 ttft= 503.1 out=[512] correct=[True]
+  peak sys=29.52 GiB  peak server footprint=6.87 GiB (+ model mapping 13.0 GiB resident)  swap start/max/end=5287/5947/5931 MiB
+  server page-ins +492087 (8.06 GB)  disk read +8.06 GB  n-gram resident 781 -> 917 MiB
+== mtp
+      0 pt=    77 decode= 55.4 [56.16, 55.43, 54.86] prefill= 301.1 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None] accept=0.524 [0.538, 0.524, 0.519]
+   8192 pt=  7537 decode= 51.1 [51.12, 51.88, 50.68] prefill= 553.6 ttft=  13.6 out=[512, 512, 512] correct=[True, True, True] accept=0.497 [0.497, 0.507, 0.481]
+  25000 pt= 22754 decode= 48.8 [48.77, 47.36, 51.21] prefill= 512.5 ttft=  44.4 out=[512, 512, 512] correct=[True, True, True] accept=0.479 [0.479, 0.466, 0.524]
+  peak sys=27.09 GiB  peak server footprint=2.32 GiB (+ model mapping 13.5 GiB resident)  swap start/max/end=5931/5931/5923 MiB
+  server page-ins +127085 (2.08 GB)  disk read +2.09 GB  n-gram resident 0 -> 1331 MiB
+== mtp-64k
+  64000 pt= 58021 decode= 46.6 [46.62] prefill= 487.6 ttft= 119.0 out=[512] correct=[True] accept=0.486 [0.486]
+  peak sys=24.27 GiB  peak server footprint=2.37 GiB (+ model mapping 13.5 GiB resident)  swap start/max/end=5923/5923/5923 MiB
+  server page-ins +25986 (0.43 GB)  disk read +0.43 GB  n-gram resident 1331 -> 1741 MiB

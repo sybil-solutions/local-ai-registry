@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF@0742705378427bf2655f4cfbbfa4cc1a03d37a97",
+  "engine": "llama.cpp-metal-qwen4-35b-a3b-gsq-rco-iq3-xxs-mtp3-128k-apple-m1-max-32gb@5baa1cd51fc8",
+  "set": {},
+  "card": "apple-m1-max-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M1 Max 32GB (32-core GPU)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-06",
+  "on": "owner",
+  "gpu": "Apple M1 Max 32GB (32-core GPU)",
+  "launch_sha256": "d97b1800ad5ef828e2865a3a2aaecf28d1deda0d79ed30e2a2e2a9531cac3aca",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 38.9,
+  "prefill": 478,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "3"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primary colors in the RYB model used for painting/pigments. If you mean light, the primaries are red, green, blue; for printing, cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 111,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "WkDgRsSfHcyOCvypjWwtCT1xnvVtHwvz"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `04354406`",
+   "code": "04354406",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 118
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 222.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1167,
+   "tokens_total": 1429,
+   "seconds_total": 37.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 478,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
