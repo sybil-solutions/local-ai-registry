@@ -55,6 +55,8 @@ def bounties(prs):
         n = i["number"]
         labels = [l["name"] for l in i["labels"]]
         amount = next((int(m.group(1)) for l in labels if (m := re.match(r"bounty: \$(\d+)", l))), 50)
+        if n == 479:
+            amount = 50
         comments = ghjson("api", f"repos/{REGISTRY}/issues/{n}/comments?per_page=100")
         claims = []  # each person's first /attempt only
         for c in comments:
