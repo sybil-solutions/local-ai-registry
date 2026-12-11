@@ -1,0 +1,339 @@
+{
+ "card": "rx-7900-xtx-24gb",
+ "config": "ghcr.io/ggml-org/llama.cpp@sha256:1086b881 (b11176 f805c57a2), Vulkan/RADV, Vulkan0 pinned, ctx 131072, KV q8_0/q8_0, MTP n=3, -b 2048 -ub 512 -t 8",
+ "started": "2026-12-03T09:32:11+0100",
+ "ctx_len": 131072,
+ "protocol": "bench/sweep.py v1",
+ "tol": 0.05,
+ "best_known_before": {},
+ "server_args": {
+  "max_running_requests": null,
+  "max_total_num_tokens": null,
+  "chunked_prefill_size": null,
+  "kv_cache_dtype": null,
+  "context_length": null,
+  "mem_fraction_static": null,
+  "max_mamba_cache_size": null
+ },
+ "prefill": {
+  "8192": {
+   "median": 829.4,
+   "min": 726.5,
+   "max": 832.5,
+   "n": 3,
+   "all": [
+    726.5,
+    832.5,
+    829.4
+   ]
+  },
+  "16384": {
+   "median": 798.9,
+   "min": 798.4,
+   "max": 799.0,
+   "n": 3,
+   "all": [
+    798.9,
+    799.0,
+    798.4
+   ]
+  },
+  "32768": {
+   "median": 716.9,
+   "min": 715.6,
+   "max": 718.9,
+   "n": 3,
+   "all": [
+    718.9,
+    715.6,
+    716.9
+   ]
+  },
+  "65536": {
+   "median": 587.8,
+   "min": 586.3,
+   "max": 588.8,
+   "n": 3,
+   "all": [
+    588.8,
+    587.8,
+    586.3
+   ]
+  }
+ },
+ "decode": {
+  "C1": {
+   "aggregate": {
+    "median": 71.725,
+    "min": 65.59,
+    "max": 77.86,
+    "n": 2,
+    "all": [
+     65.59,
+     77.86
+    ]
+   },
+   "per_stream_mean": {
+    "median": 71.695,
+    "min": 65.56,
+    "max": 77.83,
+    "n": 2,
+    "all": [
+     65.56,
+     77.83
+    ]
+   },
+   "rounds": [
+    {
+     "aggregate": 65.59,
+     "per_stream_mean": 65.56,
+     "per_stream_min": 65.56,
+     "tokens": 1953,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 1.23
+    },
+    {
+     "aggregate": 77.86,
+     "per_stream_mean": 77.83,
+     "per_stream_min": 77.83,
+     "tokens": 2203,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 0.33
+    }
+   ],
+   "gpu_power_w_mean": null
+  },
+  "C2": {
+   "aggregate": {
+    "median": 74.96000000000001,
+    "min": 73.51,
+    "max": 76.41,
+    "n": 2,
+    "all": [
+     73.51,
+     76.41
+    ]
+   },
+   "per_stream_mean": {
+    "median": 75.555,
+    "min": 74.11,
+    "max": 77.0,
+    "n": 2,
+    "all": [
+     74.11,
+     77.0
+    ]
+   },
+   "rounds": [
+    {
+     "aggregate": 73.51,
+     "per_stream_mean": 74.11,
+     "per_stream_min": 70.36,
+     "tokens": 3297,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 21.56
+    },
+    {
+     "aggregate": 76.41,
+     "per_stream_mean": 77.0,
+     "per_stream_min": 76.73,
+     "tokens": 3557,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 27.37
+    }
+   ],
+   "gpu_power_w_mean": null
+  },
+  "C3": {
+   "aggregate": {
+    "median": 74.85,
+    "min": 72.82,
+    "max": 76.88,
+    "n": 2,
+    "all": [
+     72.82,
+     76.88
+    ]
+   },
+   "per_stream_mean": {
+    "median": 75.695,
+    "min": 73.85,
+    "max": 77.54,
+    "n": 2,
+    "all": [
+     73.85,
+     77.54
+    ]
+   },
+   "rounds": [
+    {
+     "aggregate": 72.82,
+     "per_stream_mean": 73.85,
+     "per_stream_min": 70.47,
+     "tokens": 5451,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 52.22
+    },
+    {
+     "aggregate": 76.88,
+     "per_stream_mean": 77.54,
+     "per_stream_min": 76.98,
+     "tokens": 5279,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 48.68
+    }
+   ],
+   "gpu_power_w_mean": null
+  },
+  "C4": {
+   "aggregate": {
+    "median": 73.49000000000001,
+    "min": 73.22,
+    "max": 73.76,
+    "n": 2,
+    "all": [
+     73.76,
+     73.22
+    ]
+   },
+   "per_stream_mean": {
+    "median": 74.385,
+    "min": 74.09,
+    "max": 74.68,
+    "n": 2,
+    "all": [
+     74.68,
+     74.09
+    ]
+   },
+   "rounds": [
+    {
+     "aggregate": 73.76,
+     "per_stream_mean": 74.68,
+     "per_stream_min": 70.94,
+     "tokens": 7393,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 78.14
+    },
+    {
+     "aggregate": 73.22,
+     "per_stream_mean": 74.09,
+     "per_stream_min": 67.08,
+     "tokens": 6492,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 66.07
+    }
+   ],
+   "gpu_power_w_mean": null
+  },
+  "C1@32k": {
+   "aggregate": {
+    "median": 63.92,
+    "min": 59.45,
+    "max": 68.39,
+    "n": 2,
+    "all": [
+     68.39,
+     59.45
+    ]
+   },
+   "rounds": [
+    {
+     "aggregate": 68.39,
+     "per_stream_mean": 68.37,
+     "per_stream_min": 68.37,
+     "tokens": 2872,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 45.7
+    },
+    {
+     "aggregate": 59.45,
+     "per_stream_mean": 59.41,
+     "per_stream_min": 59.41,
+     "tokens": 1403,
+     "finish": [
+      "stop"
+     ],
+     "ttft_max": 1.03
+    }
+   ]
+  }
+ },
+ "status": "DONE",
+ "gates": {
+  "prefill_8192": {
+   "value": 829.4,
+   "best_known": null,
+   "pass": true
+  },
+  "prefill_16384": {
+   "value": 798.9,
+   "best_known": null,
+   "pass": true
+  },
+  "prefill_32768": {
+   "value": 716.9,
+   "best_known": null,
+   "pass": true
+  },
+  "prefill_65536": {
+   "value": 587.8,
+   "best_known": null,
+   "pass": true
+  },
+  "decode_C1": {
+   "value": 71.72,
+   "best_known": null,
+   "pass": true
+  },
+  "decode_C4": {
+   "value": 73.49,
+   "best_known": null,
+   "pass": true
+  }
+ },
+ "prompt_sha256": [
+  "148f1773dbab456ee945b8e89cf3c2163328463f85ca58bdbfb4a9682b80059d",
+  "2ee0715a1fd1a527bba939be9e40fcea8cf1442cc7a0a1557a80a5cddd2b4534",
+  "148f1773dbab456ee945b8e89cf3c2163328463f85ca58bdbfb4a9682b80059d",
+  "3311e493cc468e75f761fcffa7f753dc17be0abd93d6dae69330a10bd1904dd4",
+  "2ee0715a1fd1a527bba939be9e40fcea8cf1442cc7a0a1557a80a5cddd2b4534",
+  "928d27ce2db30bfbc760815f232ab6d40eaf6dfb2b9543ffaffaeaf7d1601600",
+  "148f1773dbab456ee945b8e89cf3c2163328463f85ca58bdbfb4a9682b80059d",
+  "3311e493cc468e75f761fcffa7f753dc17be0abd93d6dae69330a10bd1904dd4",
+  "6653c82a02965f92d134441fa64a9535d9b0b9645a740457a4c240b969e716cd",
+  "2ee0715a1fd1a527bba939be9e40fcea8cf1442cc7a0a1557a80a5cddd2b4534",
+  "928d27ce2db30bfbc760815f232ab6d40eaf6dfb2b9543ffaffaeaf7d1601600",
+  "a8e930e1e044971959ad0dffea7e77e1c6902a8c47dd3704df0c88709eac509a",
+  "148f1773dbab456ee945b8e89cf3c2163328463f85ca58bdbfb4a9682b80059d",
+  "3311e493cc468e75f761fcffa7f753dc17be0abd93d6dae69330a10bd1904dd4",
+  "6653c82a02965f92d134441fa64a9535d9b0b9645a740457a4c240b969e716cd",
+  "128e04f7d703d2ecc27d7a367728b596e58cb597ea5e71fadaae0d68ff6ad946",
+  "2ee0715a1fd1a527bba939be9e40fcea8cf1442cc7a0a1557a80a5cddd2b4534",
+  "928d27ce2db30bfbc760815f232ab6d40eaf6dfb2b9543ffaffaeaf7d1601600",
+  "a8e930e1e044971959ad0dffea7e77e1c6902a8c47dd3704df0c88709eac509a",
+  "01478b8f27649a072aa7e728edec87c66e98526b1292e094163189ded12eab6d",
+  "9b4c43e7fbf0385489c372c8181d903e49640bd5fff0dae1f069f6e85774f03b",
+  "d519ab3e41940af9e92e35bc4daa095040b9e754d471ece5b5ac7747fc7cb3ba"
+ ],
+ "nonce_prefix": "28c6b1a7fbb76e43f3bebcafcb34bdf5",
+ "finished": "2026-12-03T09:51:36+0100"
+}
