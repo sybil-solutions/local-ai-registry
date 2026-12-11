@@ -1,0 +1,56 @@
+== q8o-d0
+      0 pt=    80 decode= 49.3 [46.71, 49.71, 49.34] prefill= 313.4 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None]
+   8192 pt=  7540 decode= 46.8 [46.08, 46.76, 47.84] prefill= 575.1 ttft=  13.1 out=[512, 512, 512] correct=[True, True, True]
+  25000 pt= 22757 decode= 45.7 [45.96, 45.7, 45.27] prefill= 499.7 ttft=  45.5 out=[512, 512, 512] correct=[True, True, True]
+  peak sys=27.22 GiB  peak server footprint=2.02 GiB (+ model mapping 13.2 GiB resident)  swap start/max/end=4195/4195/4195 MiB
+  server page-ins +101629 (1.67 GB)  disk read +1.67 GB  n-gram resident 0 -> 1434 MiB
+== q8o-d3
+      0 pt=    80 decode= 56.4 [56.43, 57.18, 56.12] prefill= 295.1 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None] accept=0.547 [0.55, 0.547, 0.534]
+   8192 pt=  7540 decode= 51.7 [51.66, 53.36, 51.57] prefill= 495.8 ttft=  15.2 out=[512, 512, 512] correct=[False, True, True] accept=0.497 [0.497, 0.512, 0.485]
+  25000 pt= 22757 decode= 49.9 [50.08, 48.78, 49.88] prefill= 452.4 ttft=  50.3 out=[512, 512, 512] correct=[True, True, True] accept=0.490 [0.49, 0.487, 0.517]
+  peak sys=27.4 GiB  peak server footprint=2.33 GiB (+ model mapping 13.6 GiB resident)  swap start/max/end=4195/4195/4195 MiB
+  server page-ins +29627 (0.49 GB)  disk read +0.49 GB  n-gram resident 0 -> 1946 MiB
+== iq4u-d0
+      0 pt=    80 decode= 50.1 [49.51, 50.11, 50.17] prefill= 301.3 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None]
+   8192 pt=  7540 decode= 47.9 [47.59, 47.88, 48.45] prefill= 618.7 ttft=  12.2 out=[512, 512, 512] correct=[True, False, True]
+  25000 pt= 22757 decode= 46.6 [46.08, 46.75, 46.63] prefill= 594.1 ttft=  38.3 out=[512, 512, 512] correct=[True, True, True]
+  peak sys=26.6 GiB  peak server footprint=2.02 GiB (+ model mapping 12.9 GiB resident)  swap start/max/end=4188/4194/4194 MiB
+  server page-ins +97052 (1.59 GB)  disk read +1.59 GB  n-gram resident 0 -> 1536 MiB
+== iq4u-d1
+      0 pt=    80 decode= 59.0 [58.99, 60.22, 58.9] prefill= 286.0 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None] accept=0.910 [0.91, 0.932, 0.889]
+   8192 pt=  7540 decode= 56.5 [56.52, 56.32, 57.38] prefill= 562.8 ttft=  13.4 out=[512, 512, 512] correct=[True, True, True] accept=0.896 [0.896, 0.882, 0.896]
+  25000 pt= 22757 decode= 55.7 [54.44, 55.73, 55.72] prefill= 535.2 ttft=  42.5 out=[512, 512, 512] correct=[True, True, True] accept=0.900 [0.875, 0.9, 0.903]
+  peak sys=27.71 GiB  peak server footprint=2.31 GiB (+ model mapping 13.5 GiB resident)  swap start/max/end=4195/4195/4195 MiB
+  server page-ins +67186 (1.10 GB)  disk read +1.10 GB  n-gram resident 0 -> 1229 MiB
+== iq4u-d2
+      0 pt=    80 decode= 64.2 [62.93, 65.25, 64.19] prefill= 291.6 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None] accept=0.748 [0.742, 0.783, 0.748]
+   8192 pt=  7540 decode= 58.2 [57.35, 58.21, 60.84] prefill= 557.8 ttft=  13.5 out=[512, 512, 512] correct=[True, True, True] accept=0.707 [0.681, 0.707, 0.722]
+  25000 pt= 22757 decode= 57.0 [57.18, 56.28, 57.01] prefill= 488.8 ttft=  46.6 out=[512, 512, 512] correct=[True, True, True] accept=0.690 [0.69, 0.672, 0.696]
+  peak sys=27.69 GiB  peak server footprint=2.31 GiB (+ model mapping 13.6 GiB resident)  swap start/max/end=4195/4195/4195 MiB
+  server page-ins +47108 (0.77 GB)  disk read +0.78 GB  n-gram resident 0 -> 1638 MiB
+== iq4u-d3
+      0 pt=    80 decode= 58.7 [59.62, 58.74, 57.46] prefill= 288.8 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None] accept=0.547 [0.57, 0.547, 0.534]
+   8192 pt=  7540 decode= 54.3 [54.32, 56.4, 53.83] prefill= 532.4 ttft=  14.2 out=[512, 512, 512] correct=[True, True, True] accept=0.518 [0.518, 0.55, 0.509]
+  25000 pt= 22757 decode= 51.0 [50.83, 52.93, 51.05] prefill= 464.0 ttft=  49.0 out=[512, 512, 512] correct=[True, True, True] accept=0.511 [0.494, 0.525, 0.511]
+  peak sys=27.71 GiB  peak server footprint=2.32 GiB (+ model mapping 13.6 GiB resident)  swap start/max/end=4195/4195/4195 MiB
+  server page-ins +62755 (1.03 GB)  disk read +1.03 GB  n-gram resident 0 -> 1638 MiB
+== q8u-d2
+      0 pt=    80 decode= 63.9 [60.56, 65.03, 63.94] prefill= 300.8 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None] accept=0.762 [0.697, 0.767, 0.762]
+   8192 pt=  7540 decode= 58.8 [59.12, 58.8, 58.79] prefill= 517.6 ttft=  14.6 out=[512, 512, 512] correct=[True, True, True] accept=0.709 [0.718, 0.709, 0.703]
+  25000 pt= 22757 decode= 54.5 [57.26, 54.55, 54.34] prefill= 460.9 ttft=  49.4 out=[512, 512, 512] correct=[True, True, True] accept=0.656 [0.701, 0.652, 0.656]
+  peak sys=27.32 GiB  peak server footprint=2.32 GiB (+ model mapping 13.6 GiB resident)  swap start/max/end=4195/4195/4195 MiB
+  server page-ins +110514 (1.81 GB)  disk read +1.81 GB  n-gram resident 0 -> 1741 MiB
+== iq4o-d2
+      0 pt=    80 decode= 63.5 [60.97, 63.52, 64.2] prefill= 304.8 ttft=   0.3 out=[512, 512, 512] correct=[None, None, None] accept=0.736 [0.72, 0.736, 0.748]
+   8192 pt=  7540 decode= 51.9 [58.59, 51.91, 50.31] prefill= 500.6 ttft=  15.1 out=[512, 512, 512] correct=[True, True, True] accept=0.690 [0.69, 0.746, 0.65]
+  25000 pt= 22757 decode= 56.5 [54.43, 56.47, 58.85] prefill= 447.7 ttft=  50.8 out=[512, 512, 512] correct=[True, True, True] accept=0.738 [0.734, 0.738, 0.754]
+  peak sys=27.22 GiB  peak server footprint=2.31 GiB (+ model mapping 13.6 GiB resident)  swap start/max/end=4195/4195/4195 MiB
+  server page-ins +102364 (1.68 GB)  disk read +1.68 GB  n-gram resident 0 -> 1434 MiB
+== iq4u-d2-64k
+  64000 pt= 58024 decode= 54.6 [54.62] prefill= 450.5 ttft= 128.8 out=[512] correct=[True] accept=0.722 [0.722]
+  peak sys=27.77 GiB  peak server footprint=2.37 GiB (+ model mapping 13.7 GiB resident)  swap start/max/end=4195/4195/4195 MiB
+  server page-ins +90757 (1.49 GB)  disk read +1.49 GB  n-gram resident 0 -> 1434 MiB
+== q8o-d3-64k
+  64000 pt= 58024 decode= 42.7 [42.73] prefill= 437.2 ttft= 132.7 out=[512] correct=[True] accept=0.508 [0.508]
+  peak sys=27.97 GiB  peak server footprint=2.37 GiB (+ model mapping 13.5 GiB resident)  swap start/max/end=4195/4195/4187 MiB
+  server page-ins +114450 (1.88 GB)  disk read +1.88 GB  n-gram resident 0 -> 1126 MiB

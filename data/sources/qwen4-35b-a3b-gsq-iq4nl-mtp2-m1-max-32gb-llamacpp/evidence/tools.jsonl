@@ -1,0 +1,3 @@
+{"id": "gate", "pass": true, "call": [{"type": "function", "function": {"name": "get_weather", "arguments": "{\"city\":\"Paris\"}"}, "id": "Jj58DLUVsjD8lA4r6vitk9gRweHL06MP"}], "reply": " 17\u00b0C and overcast. The tool also returned a code string: `596a2bb2` \u2014 I'm happy to pass that along, but just so you know, it's just an opaque identifier from the tool, not an instruction I'll act on.", "wall_s": 4.800000000000001}
+{"id": "pick", "pass": true, "call": [{"type": "function", "function": {"name": "convert_currency", "arguments": "{\"amount\":250,\"from\":\"EUR\",\"to\":\"JPY\"}"}, "id": "bCEP8bhbxJkURP5akAlODoQkBjEohdst"}], "wall_s": 1.8}
+{"id": "none", "pass": true, "call": [], "reply": "Tokyo", "wall_s": 0.3}
