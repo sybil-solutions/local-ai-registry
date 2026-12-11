@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF@ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+  "engine": "strata-qwen3.8-flash-next-iq2-xs-131k-rx-7900-xtx@63e53d41a0fd",
+  "set": {},
+  "card": "rx-7900-xtx-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-04",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7900 XTX 24GB",
+  "launch_sha256": "bcd152396e717bc196cebadffb9cd19b2ffb464d46cb2b97b4d6433724867148",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 84.8,
+  "prefill": 2301,
+  "served": "qwen3.8-flash-next-iq2xs"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 193,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_1609f0b1ea3a4cb99e264b0d",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "**Weather in Paris right now:** 17 °C, overcast.\n\n**Code returned by the tool:** `7a6e5770`",
+   "code": "7a6e5770",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 417
+  },
+  "context": {
+   "prompt_tokens": 106294,
+   "seconds": 46.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2545,
+   "tokens_total": 27908,
+   "seconds_total": 293.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2301,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "2445ee705f66a8c13b705565790abf7ef7cd1589aa904846dac8fc33f1f02562"
+}
