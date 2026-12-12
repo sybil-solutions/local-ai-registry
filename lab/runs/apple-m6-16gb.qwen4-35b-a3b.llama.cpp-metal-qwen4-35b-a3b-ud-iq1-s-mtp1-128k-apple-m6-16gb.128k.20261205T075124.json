@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "llama.cpp-metal-qwen4-35b-a3b-ud-iq1-s-mtp1-128k-apple-m6-16gb@dc6eca8cde04",
+  "set": {},
+  "card": "apple-m6-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M6"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-05",
+  "on": "owner",
+  "gpu": "Apple M6",
+  "launch_sha256": "c527653f63be9314f337686af169f55b86406debadaf2ebd577c0122d0e3332b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 53.8,
+  "prefill": 555,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "1"
+  ],
+  "chat": {
+   "content": "Red, Blue, Yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 128,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "X6xsPFpjXYjuTtNcYdNuU5cDTU48YZ6Y"
+    }
+   ],
+   "reply": "The weather in Paris right now is:\n\n- **Temperature:** 17°C\n- **Conditions:** Overcast\n- **Weather code:** `04b8c481`\n\nThe code the tool returned is **04b8c481**.",
+   "code": "04b8c481",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 443
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 191.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1615,
+   "tokens_total": 1867,
+   "seconds_total": 35.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 555,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
