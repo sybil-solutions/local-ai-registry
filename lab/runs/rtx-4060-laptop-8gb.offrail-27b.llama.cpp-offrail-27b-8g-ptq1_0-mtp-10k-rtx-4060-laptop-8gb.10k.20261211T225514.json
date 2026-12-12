@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "offrail-27b",
+  "weights": "sudoingx/Offrail-27B-Uncensored@3d9982fa0d342dffa8e95eb5b73e3275306c0579",
+  "engine": "llama.cpp-offrail-27b-8g-ptq1_0-mtp-10k-rtx-4060-laptop-8gb@71961376bec2",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "c54994530b4f74a1e86cf9e6d89659019ee053b459a3d576df9fb8566c600803",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 32.3,
+  "prefill": 181,
+  "served": "models/Offrail-27B-8G.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 321,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "0TM2186FZYptAl1YEIcanDkApVL2b6JB"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** bd548387",
+   "code": "bd548387",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 117
+  },
+  "context": {
+   "prompt_tokens": 7932,
+   "seconds": 43.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 969,
+   "tokens_total": 2975,
+   "seconds_total": 72.3,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 181,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

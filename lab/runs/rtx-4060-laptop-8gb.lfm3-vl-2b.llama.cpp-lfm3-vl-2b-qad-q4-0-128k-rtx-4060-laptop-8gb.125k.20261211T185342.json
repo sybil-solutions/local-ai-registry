@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm3-vl-2b",
+  "weights": "LiquidAI/LFM3-VL-2B-GGUF@1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+  "engine": "llama.cpp-lfm3-vl-2b-qad-q4-0-128k-rtx-4060-laptop-8gb@821d0ae4e5d4",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "ad107f79df2f2bd47b624e53d4db6bdb72dd76845670c47686a5572c81b981b7",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 168.0,
+  "prefill": 4771,
+  "served": "LFM3-VL-2B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 3745,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "r2lqCht3gqU2h2JzmWWhgJGGdVWcWCPS"
+    }
+   ],
+   "reply": "The current weather in **Paris** is:\n\n- **Temperature:** 17 °C  \n- **Sky condition:** Overcast  \n\nThe code returned by the weather service for this query is **`b9dc0ac2`**.",
+   "code": "b9dc0ac2",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 617
+  },
+  "context": {
+   "prompt_tokens": 89702,
+   "seconds": 18.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 5041,
+   "tokens_total": 24906,
+   "seconds_total": 163.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4771,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

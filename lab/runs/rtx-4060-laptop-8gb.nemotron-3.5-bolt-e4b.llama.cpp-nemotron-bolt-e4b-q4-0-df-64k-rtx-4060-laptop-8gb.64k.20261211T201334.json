@@ -1,0 +1,87 @@
+{
+ "recipe": {
+  "model": "nemotron-3.5-bolt-e4b",
+  "weights": "bartowski/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF@7a243bc11b80212594a71d2ecddde5798a43e265",
+  "engine": "llama.cpp-nemotron-bolt-e4b-q4-0-df-64k-rtx-4060-laptop-8gb@53bec65a6120",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "2155c6c6f19f83c61fc5a751b106eda3ec2500c6dd77916f9a3d93cfd779a8e4",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 78.1,
+  "prefill": 2000,
+  "served": "Nemotron-3.5-Bolt-E4B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-dflash",
+   "--model-draft",
+   "/draft/Nemotron-3.5-Bolt-E4B-DFlash-BF16.gguf",
+   "--spec-draft-n-max",
+   "2",
+   "--spec-draft-ngl",
+   "999"
+  ],
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 709,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "9X7dXeaUx4li3qTWyeVlx22NIlNta04h"
+    }
+   ],
+   "reply": "The weather in Paris is 17°C and overcast.\n\nThe code is: 429a1cb5",
+   "code": "429a1cb5",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 619
+  },
+  "context": {
+   "prompt_tokens": 52589,
+   "seconds": 26.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 11.7,
+   "tokens_in_window": 917,
+   "tokens_total": 917,
+   "seconds_total": 11.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2000,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

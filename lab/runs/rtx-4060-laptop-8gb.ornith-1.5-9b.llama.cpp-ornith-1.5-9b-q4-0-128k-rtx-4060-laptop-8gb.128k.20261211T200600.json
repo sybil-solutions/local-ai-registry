@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "ornith-1.5-9b",
+  "weights": "bartowski/Ornith-1.5-9B-GGUF@1fc60d6805eaa18bbed4088391db9336eb9581c4",
+  "engine": "llama.cpp-ornith-1.5-9b-q4-0-128k-rtx-4060-laptop-8gb@53bec65a6120",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "8694d97e750f9962ab9d3664840163354aa75f577324ceae46433a8999952719",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 44.5,
+  "prefill": 1194,
+  "served": "Ornith-1.5-9B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue.",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 255,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "gqocwLYZ9qNTlnMf47VF3p4HdICaIvo7"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Conditions:** Overcast\n- **Code:** 19b6b553\n\nSo the code the tool gave me is: **19b6b553**",
+   "code": "19b6b553",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 138
+  },
+  "context": {
+   "prompt_tokens": 106252,
+   "seconds": 89.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 22.9,
+   "tokens_in_window": 1018,
+   "tokens_total": 1018,
+   "seconds_total": 23.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1194,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

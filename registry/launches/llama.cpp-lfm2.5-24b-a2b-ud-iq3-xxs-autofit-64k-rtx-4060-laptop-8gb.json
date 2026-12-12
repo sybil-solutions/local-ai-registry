@@ -1,0 +1,99 @@
+{
+  "id": "llama.cpp-lfm2.5-24b-a2b-ud-iq3-xxs-autofit-64k-rtx-4060-laptop-8gb",
+  "engine": "llama.cpp",
+  "about": "LFM2.5 24B A2B (GGUF · UD-IQ3_XXS (experts in RAM)) at 65,536-token context on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB, Ada Lovelace sm89, driver 620.85.02, Ryzen 9 8945HS, 16 GB RAM). Lab (6/6 gates): 62.4 tok/s decode, 1510 tok/s prefill, peak 7332 MiB VRAM, MemAvailable drop 2.62 GB (swap delta 1.34 GB).",
+  "image": "ghcr.io/ggml-org/llama.cpp:server-cuda12@sha256:53bec65a6120e8ab8cb76af725c3b05a7f098b5308c96e5d9f8dad98f1f1f639",
+  "backend": "nvidia",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "--model",
+    "/models/LFM2.5-24B-A2B-UD-IQ3_XXS.gguf",
+    "--alias",
+    "LFM2.5-24B-A2B",
+    "--cache-type-k",
+    "q4_0",
+    "--cache-type-v",
+    "q4_0",
+    "--load-mode",
+    "none",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "65536",
+    "--fit-target",
+    "512",
+    "--flash-attn",
+    "on",
+    "--ubatch-size",
+    "1024",
+    "--parallel",
+    "1",
+    "--jinja",
+    "--cache-ram",
+    "0",
+    "--metrics",
+    "--temp",
+    "0.1",
+    "--top-k",
+    "50",
+    "--repeat-penalty",
+    "1.05"
+  ],
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+  },
+  "shm": "1g",
+  "weights": [
+    {
+      "repo": "unsloth/LFM2.5-24B-A2B-GGUF",
+      "revision": "aacc77834f6aa568c93b4dbd6d295059736be98c",
+      "at": "/models",
+      "layout": "dir",
+      "files": "LFM2.5-24B-A2B-UD-IQ3_XXS.gguf"
+    }
+  ],
+  "config": null,
+  "ctx": 65536,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 6,
+    "disk_gb": 8.96
+  },
+  "plugin": {
+    "name": "LFM2.5 24B A2B",
+    "family": "lfm",
+    "format": "GGUF · UD-IQ3_XXS (experts in RAM)",
+    "engine": "llama.cpp",
+    "servedName": "LFM2.5-24B-A2B",
+    "sizeGb": 8.96,
+    "minDriver": "535.0",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": false,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 65536,
+      "kvTokens": 65536
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "LFM2.5-24B-A2B-UD-IQ3_XXS.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 8.96
+      }
+    ],
+    "asset": null
+  },
+  "ids": {}
+}

@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "groot-19b-a3b",
+  "weights": "bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF@0025df0d03fb385344394f4e5afd73ce47da0680",
+  "engine": "llama.cpp-groot-19b-q2-k-vision-256k-rtx-4060-laptop-8gb@53bec65a6120",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "7a8ee5beb43e54d2c09af2550e0c26028054d17ab4bdefb5a58c1cca6bdc1df8",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 61.6,
+  "prefill": 686,
+  "served": "Groot-19B-A3B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Green, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 642,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "UdCyJkES9e6S7U1Y9y2JY7H6v00n5J0v"
+    }
+   ],
+   "reply": "The current weather in Paris is:\n- Temperature: 17°C\n- Sky condition: overcast\n- Code: **5798eabf**",
+   "code": "5798eabf",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 246
+  },
+  "context": {
+   "prompt_tokens": 213570,
+   "seconds": 311.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1847,
+   "tokens_total": 4886,
+   "seconds_total": 83.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 686,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
