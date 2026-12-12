@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "granite-4.2-3b",
+  "weights": "ibm-granite/granite-4.2-3b-GGUF@c40945d71cd90f249a56985e8155551a9188dc30",
+  "engine": "llama.cpp-granite-4.2-3b-q4-0-128k-rtx-4060-laptop-8gb@821d0ae4e5d4",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "eef667f0b8b3f1e637687f50d85bd05b2d9f1fa468d516f35108267768e5656b",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 92.0,
+  "prefill": 606,
+  "served": "Granite-4.2-3B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 7075,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "mDGOZ2ZhjAMoVmANyJqzGyBFuB0LL1FX"
+    }
+   ],
+   "reply": "The current weather in Paris is 17°C with overcast skies. Code: 69c04bb1.",
+   "code": "69c04bb1",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 8954
+  },
+  "context": {
+   "prompt_tokens": 87246,
+   "seconds": 143.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 10.4,
+   "tokens_in_window": 960,
+   "tokens_total": 960,
+   "seconds_total": 10.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 606,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

@@ -1,0 +1,97 @@
+{
+  "id": "llama.cpp-granite-4.2-3b-q4-0-128k-rtx-4060-laptop-8gb",
+  "engine": "llama.cpp",
+  "about": "Granite 4.2 3B (GGUF · Q4_0) at 131,072-token context on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB, Ada Lovelace sm89, driver 620.85.02, Ryzen 9 8945HS, 16 GB RAM). Lab (6/6 gates): 92.0 tok/s decode, 606 tok/s prefill, peak 5348 MiB VRAM, MemAvailable drop 1.05 GB (swap delta 0.01 GB).",
+  "image": "ghcr.io/ggml-org/llama.cpp:server-cuda12@sha256:821d0ae4e5d4e82a2ad8d08973b5f9cd5d0b84524b1d2439ed1f3e41ebc6b4c7",
+  "backend": "nvidia",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "--model",
+    "/models/granite-4.2-3b-Q4_0.gguf",
+    "--alias",
+    "Granite-4.2-3B",
+    "--cache-type-k",
+    "q4_0",
+    "--cache-type-v",
+    "q4_0",
+    "--n-gpu-layers",
+    "999",
+    "--fit",
+    "off",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "131072",
+    "--flash-attn",
+    "on",
+    "--ubatch-size",
+    "512",
+    "--parallel",
+    "1",
+    "--jinja",
+    "--cache-ram",
+    "0",
+    "--metrics",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95"
+  ],
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+  },
+  "shm": "1g",
+  "weights": [
+    {
+      "repo": "ibm-granite/granite-4.2-3b-GGUF",
+      "revision": "c40945d71cd90f249a56985e8155551a9188dc30",
+      "at": "/models",
+      "layout": "dir",
+      "files": "granite-4.2-3b-Q4_0.gguf"
+    }
+  ],
+  "config": null,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 2,
+    "disk_gb": 2.13
+  },
+  "plugin": {
+    "name": "Granite 4.2 3B",
+    "family": "granite",
+    "format": "GGUF · Q4_0",
+    "engine": "llama.cpp",
+    "servedName": "Granite-4.2-3B",
+    "sizeGb": 2.13,
+    "minDriver": "535.0",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": false,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 131072,
+      "kvTokens": 131072
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "granite-4.2-3b-Q4_0.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 2.13
+      }
+    ],
+    "asset": null
+  },
+  "ids": {}
+}

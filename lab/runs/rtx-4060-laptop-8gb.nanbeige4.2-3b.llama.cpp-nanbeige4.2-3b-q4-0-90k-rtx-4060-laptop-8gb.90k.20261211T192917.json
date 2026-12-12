@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "nanbeige4.2-3b",
+  "weights": "bartowski/Nanbeige_Nanbeige4.2-3B-GGUF@17562eefe9752007209148d5f7a6e275fc8d8077",
+  "engine": "llama.cpp-nanbeige4.2-3b-q4-0-90k-rtx-4060-laptop-8gb@821d0ae4e5d4",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "780876836fbf70a87e33a059171653926d85a4531d5d1278d62b9fe82fe720d1",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 50.5,
+  "prefill": 300,
+  "served": "Nanbeige4.2-3B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 2155,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "jTUptvnMBNx4EJe3AM7AeF3zaZgIugv9"
+    }
+   ],
+   "reply": "17°C**. It looks like a mild but cloudy day — not quite sunny, but not cold either!\n\nAs requested, here's the code/function call I used to retrieve this information:\n\n```\nget_weather(city=\"Paris\")\n```",
+   "code": "ddfd4c0b",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 90
+  },
+  "context": {
+   "prompt_tokens": 74423,
+   "seconds": 248.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1516,
+   "tokens_total": 5629,
+   "seconds_total": 128.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 300,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
