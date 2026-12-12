@@ -1,0 +1,82 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "kindlingai/Qwen4-35B-A3B-exlr8-k2-k3-k4@161790ba2d977a2e954fbef3b63a50f693418761",
+  "engine": "tessera-qwen4-35b-a3b-exlr8-k4-mtp5-1024k-rtx-pro-6000-blackwell-96gb@5d31840b3cdb",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-09",
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W)",
+  "launch_sha256": "881b24bd33ff4a4ace8495afd2d6b2defab9a202aebe88da73b84720a5f9eac5",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 218.1,
+  "prefill": 9492,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--mtp",
+   "5",
+   "--spec-adaptive"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primary colors in art/painting. In light, the primaries are red, green, and blue; in printing, cyan, magenta, and yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_6b1984310",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `5b829728`\n\nThe code returned by the tool is **5b829728**, as requested.",
+   "code": "5b829728",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 126
+  },
+  "context": {
+   "prompt_tokens": 884701,
+   "seconds": 93.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 6.2,
+   "tokens_in_window": 1352,
+   "tokens_total": 1352,
+   "seconds_total": 6.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 9492,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
