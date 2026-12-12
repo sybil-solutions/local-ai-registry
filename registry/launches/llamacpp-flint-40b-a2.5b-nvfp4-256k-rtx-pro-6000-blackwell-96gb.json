@@ -1,0 +1,64 @@
+{
+  "id": "llamacpp-flint-40b-a2.5b-nvfp4-256k-rtx-pro-6000-blackwell-96gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "variant": "nvfp4",
+  "about": "Recursive Flint 40B-A2.5B (39.8B MoE, ~2.5B active) official NVFP4 GGUF (RecursiveSI/flint-nvfp4-gguf, 22.9 GB) 100% resident in VRAM on one RTX PRO 6000 Blackwell 96 GB (sm_120a) with full 262,144-token F16 KV cache and Recursive's recommended sampling defaults via llama.cpp built at commit 527b67126edabbaec810786ef4ffa98046f6e7b0.",
+  "command": [
+    "llama.cpp-527b6712/build/bin/llama-server",
+    "-m",
+    "models/flint-nvfp4-gguf-6ec43e19/flint-nvfp4.gguf",
+    "--alias",
+    "flint-40b-a2.5b",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8100",
+    "-ngl",
+    "99",
+    "-c",
+    "262144",
+    "-np",
+    "1",
+    "-fa",
+    "on",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "--jinja",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/commit/527b67126edabbaec810786ef4ffa98046f6e7b0",
+  "env": {},
+  "port": 8100,
+  "weights": [
+    {
+      "repo": "RecursiveSI/flint-nvfp4-gguf",
+      "revision": "6ec43e19b565fc8d560e2d04985d7724f20673bf",
+      "at": "models/flint-nvfp4-gguf-6ec43e19",
+      "layout": "dir",
+      "files": [
+        "flint-nvfp4.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 16,
+    "disk_gb": 24
+  },
+  "setup": "Build ggml-org/llama.cpp at commit 527b67126edabbaec810786ef4ffa98046f6e7b0 with CUDA sm_120a support (-DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=120a). Download RecursiveSI/flint-nvfp4-gguf@6ec43e19b565fc8d560e2d04985d7724f20673bf (flint-nvfp4.gguf, 22.9 GB). Entire model and 262K F16 KV fit in VRAM on one 96 GB card with compact sliding-window caching. Zero thinking or output caps.",
+  "source": "https://github.com/ggml-org/llama.cpp/commit/527b67126edabbaec810786ef4ffa98046f6e7b0"
+}
