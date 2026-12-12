@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm3-1.7b",
+  "weights": "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "engine": "llama.cpp-lfm3-1.7b-qad-q4-0-256k-rtx-4060-laptop-8gb@821d0ae4e5d4",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "efb32e533673443f16ab7f95851f73f3bb9aefe70629e7f0614747db79d59951",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 170.5,
+  "prefill": 3038,
+  "served": "LFM3-1.7B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, green, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1077,
+   "content": "\\boxed{130}"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "jEpJnsdIqBlatbDHxy3ysEq1d3wljdId"
+    }
+   ],
+   "reply": "The current weather in Paris is **overcast** with a temperature of **17°C**.  \nThe code returned by the tool is: **cfaeed2c**.",
+   "code": "cfaeed2c",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 540
+  },
+  "context": {
+   "prompt_tokens": 184722,
+   "seconds": 60.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 23.8,
+   "tokens_in_window": 4062,
+   "tokens_total": 4062,
+   "seconds_total": 23.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3038,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

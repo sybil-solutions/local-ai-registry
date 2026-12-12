@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm2.5-8b-a1b",
+  "weights": "LiquidAI/LFM2.5-8B-A1B-GGUF@49c14831707011e64d70b2ebd8462ba08d608434",
+  "engine": "llama.cpp-lfm2.5-8b-a1b-q4-0-64k-rtx-4060-laptop-8gb@53bec65a6120",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "b13fec34307ca011dc2640e66c504c4280e4f053ff9e30582d5f351f5bfa4b8a",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 182.1,
+  "prefill": 4736,
+  "served": "LFM2.5-8B-A1B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "\nred, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 768,
+   "content": "\n\\boxed{130}"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "5iLmkmxoDiBlKEmvv0QWJ1Qvw7HSF1sI"
+    }
+   ],
+   "reply": "th a temperature of 17°C.  \n**Weather Data:**  \n- **City:** Paris  \n- **Temperature (°C):** 17  \n- **Sky Condition:** Overcast  \n\n*Note: The code \"362d77d5\" represents the weather code for this data.*",
+   "code": "362d77d5",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 0
+  },
+  "context": {
+   "prompt_tokens": 45461,
+   "seconds": 9.6,
+   "content": "\n58213"
+  },
+  "speed": {
+   "window_s": 8.5,
+   "tokens_in_window": 1556,
+   "tokens_total": 1556,
+   "seconds_total": 8.6,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4736,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
