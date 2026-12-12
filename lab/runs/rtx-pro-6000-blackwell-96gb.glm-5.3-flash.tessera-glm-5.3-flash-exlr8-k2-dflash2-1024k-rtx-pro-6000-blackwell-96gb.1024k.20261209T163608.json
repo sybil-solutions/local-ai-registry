@@ -1,0 +1,82 @@
+{
+ "recipe": {
+  "model": "glm-5.3-flash",
+  "weights": "kindlingai/glm-5.3-flash-exlr8-k2-k3-k4@ed2df048741ed387a9be5d43723057c843a3bcfd",
+  "engine": "tessera-glm-5.3-flash-exlr8-k2-dflash2-1024k-rtx-pro-6000-blackwell-96gb@e735841b1aba",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-09",
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition (300 W)",
+  "launch_sha256": "a9532009c0a257429f217430e291c9256cc0ec4ef3943ec5039686d4208a1509",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 134.8,
+  "prefill": 1022,
+  "served": "glm-5.3-flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--draft",
+   "models/GLM-5.3-Flash-DFlash2-6cc6c481",
+   "--spec-adaptive"
+  ],
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 196,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_6b19804b0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n\nThe code returned by the tool is: `2852626e`",
+   "code": "2852626e",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 152
+  },
+  "context": {
+   "prompt_tokens": 751923,
+   "seconds": 735.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 4046,
+   "tokens_total": 12865,
+   "seconds_total": 76.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1022,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
