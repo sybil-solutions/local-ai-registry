@@ -1,0 +1,49 @@
+{
+  "id": "basalt-inkling-2-mini-nvfp4-mx8-1024k-rtx-pro-6000-blackwell-96gb",
+  "kind": "host",
+  "engine": "basalt",
+  "variant": "nvfp4-mx8",
+  "about": "Inkling-2-Mini (26.4B looped MoE, 5.4B active, NVFP4 layers 0-19 + MXFP8 layers 20-23, built-in Vision encoder + DSpark drafter) in one 19.6 GB .basalt file (jesdga/Inkling-2-Mini-Basalt) running 100% resident on one RTX PRO 6000 Blackwell 96 GB (sm_120) at full 1,048,576-token native context with FP8 compressed KV cache via canonical jesdga95/basalt v0.7.2 (commit c696074aa19b348df8efcdf2ce5da31f3a61293e).",
+  "command": [
+    "basalt-v0.7.2/bin/basalt",
+    "serve",
+    "models/Inkling-2-Mini-Basalt-c2afac3a/Inkling-2-Mini-NVFP4-MX8.basalt",
+    "--alias",
+    "inkling-2-mini",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8100",
+    "--vision",
+    "dynamic",
+    "--max-context",
+    "1048576",
+    "--kv",
+    "fp8"
+  ],
+  "install": "https://github.com/jesdga95/basalt/releases/tag/v0.7.2",
+  "env": {},
+  "port": 8100,
+  "weights": [
+    {
+      "repo": "jesdga/Inkling-2-Mini-Basalt",
+      "revision": "c2afac3adb772e14d77b2ea2ac7068ad4460e932",
+      "at": "models/Inkling-2-Mini-Basalt-c2afac3a",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-NVFP4-MX8.basalt"
+      ]
+    }
+  ],
+  "ctx": 1048576,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 16,
+    "disk_gb": 22
+  },
+  "setup": "Build canonical jesdga95/basalt v0.7.2 (commit c696074aa19b348df8efcdf2ce5da31f3a61293e) with CUDA 13 sm_120 support: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CUDA_ARCHITECTURES=120 -DBASALT_MODELS=\"qwen4exp;inkling2\" && cmake --build build -j. Download jesdga/Inkling-2-Mini-Basalt@c2afac3adb772e14d77b2ea2ac7068ad4460e932 (Inkling-2-Mini-NVFP4-MX8.basalt, 19.6 GB, SHA-256 28ec70723feaa037942a02f55b9d5e898276f3e62a3b1fa083745f932a041b99). Built-in DSpark drafter and dynamic Vision run enabled on one 96 GB card at 1M context. Zero thinking or output caps.",
+  "source": "https://github.com/jesdga95/basalt/releases/tag/v0.7.2"
+}
