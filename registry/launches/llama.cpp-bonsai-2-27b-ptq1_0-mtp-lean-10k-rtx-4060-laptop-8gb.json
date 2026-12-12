@@ -1,0 +1,63 @@
+{
+  "id": "llama.cpp-bonsai-2-27b-ptq1_0-mtp-lean-10k-rtx-4060-laptop-8gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "bonsai-2-27b (GGUF) at 10,240-token context on an NVIDIA GeForce RTX 4060 Laptop GPU (8 GB, Ada Lovelace sm89, driver 620.85.02, Ryzen 9 8945HS, 16 GB RAM). Lab (6/6 gates): 31.8 tok/s decode, 178 tok/s prefill, peak 6650 MiB VRAM, MemAvailable drop 2.87 GB (swap delta 0.38 GB).",
+  "install": "curl -fsSL -o bonsai2-sm89.tar.gz https://huggingface.co/sudoingX/Ternary-Bonsai-2-27B-PTQ1_0-MTP-GGUF/resolve/fc13bb8af037f46e07425e73ff5a9ac3d75b8924/bonsai2-small-gpu-linux-x64-cuda12.4-sm86-sm89-285542d.tar.gz && tar xzf bonsai2-sm89.tar.gz",
+  "command": [
+    "bonsai2-small-gpu-linux-x64-cuda12.4-sm86-sm89-285542d/bin/llama-server",
+    "-m",
+    "models/Ternary-Bonsai-2-27B-PTQ1_0-mtp-lean.gguf",
+    "-ngl",
+    "99",
+    "-fa",
+    "on",
+    "-c",
+    "10240",
+    "-np",
+    "1",
+    "-ctk",
+    "q4_0",
+    "-ctv",
+    "q4_0",
+    "--jinja",
+    "--reasoning-effort",
+    "medium",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "-ub",
+    "16",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "env": {
+    "LD_LIBRARY_PATH": "bonsai2-small-gpu-linux-x64-cuda12.4-sm86-sm89-285542d/lib",
+    "GGML_CUDA_BATCH_INVARIANT": "1"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "sudoingX/Ternary-Bonsai-2-27B-PTQ1_0-MTP-GGUF",
+      "revision": "fc13bb8af037f46e07425e73ff5a9ac3d75b8924",
+      "at": "models",
+      "layout": "dir",
+      "files": [
+        "Ternary-Bonsai-2-27B-PTQ1_0-mtp-lean.gguf"
+      ]
+    }
+  ],
+  "ctx": 10240,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "needs": {
+    "host_ram_gb": 4,
+    "disk_gb": 6.3
+  },
+  "setup": "Not Docker. Linux x86-64 with an NVIDIA driver for CUDA 12.4+. The bundle is the prebuilt sm86/sm89 build of sudoingX's bonsai2 branch.",
+  "source": "https://huggingface.co/sudoingX/Ternary-Bonsai-2-27B-PTQ1_0-MTP-GGUF"
+}

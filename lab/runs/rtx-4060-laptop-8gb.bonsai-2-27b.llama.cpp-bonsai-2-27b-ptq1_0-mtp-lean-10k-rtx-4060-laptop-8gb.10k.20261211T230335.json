@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "bonsai-2-27b",
+  "weights": "sudoingX/Ternary-Bonsai-2-27B-PTQ1_0-MTP-GGUF@fc13bb8af037f46e07425e73ff5a9ac3d75b8924",
+  "engine": "llama.cpp-bonsai-2-27b-ptq1_0-mtp-lean-10k-rtx-4060-laptop-8gb@0ba08bdade65",
+  "set": {},
+  "card": "rtx-4060-laptop-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-11",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "launch_sha256": "87c8fc3f48594d67ba490a18c7bed234236a6e00d4ca51c99da6ec70f47eadc5",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 31.8,
+  "prefill": 178,
+  "served": "models/Ternary-Bonsai-2-27B-PTQ1_0-mtp-lean.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "Red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 307,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "Rssv2lIBKu8pse3eUkpkvoqrrG8KfYkA"
+    }
+   ],
+   "reply": "Here's the current weather in **Paris**:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `51a94c54`",
+   "code": "51a94c54",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 231
+  },
+  "context": {
+   "prompt_tokens": 7932,
+   "seconds": 44.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 955,
+   "tokens_total": 1055,
+   "seconds_total": 33.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 178,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

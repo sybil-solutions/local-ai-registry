@@ -1,0 +1,45 @@
+{
+ "host": {
+  "kernel": "7.3.8-1-cachyos",
+  "cpu": "AMD Ryzen 9 8945HS w/ Radeon 780M Graphics",
+  "cpus": 16,
+  "avx512": true
+ },
+ "ram": {
+  "total_gb": 16.01,
+  "available_gb": 7.16,
+  "swap_total_gb": 50.37,
+  "swap_used_gb": 3.13
+ },
+ "storage": {
+  "path": "/var/tmp/sybil-bench/weights",
+  "free_gb": 51.01,
+  "total_gb": 532.58,
+  "device": "/dev/nvme0n1p1",
+  "fstype": "btrfs",
+  "physical_disks": [
+   {
+    "disk": "nvme0n1",
+    "nvme": true,
+    "rotational": false,
+    "model": "WD PC SN5000S SDEQNSJ-1T00-1002"
+   }
+  ],
+  "all_nvme": true
+ },
+ "gpus": [
+  {
+   "vendor": "nvidia",
+   "index": 0,
+   "name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+   "vram_gb": 8,
+   "vram_mib": 8188,
+   "vram_used_mib": 41,
+   "unified_memory": false,
+   "pci": "00000000:01:00.0",
+   "pcie_gen_max": "4",
+   "pcie_width_max": "8",
+   "driver": "620.85.02"
+  }
+ ]
+}
