@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm3-1.7b",
+  "weights": "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "engine": "llama.cpp-lfm3-1.7b-qad-q4-0-128k-2seq-rtx-3060-12gb@821d0ae4e5d4",
+  "set": {},
+  "card": "rtx-3060-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3060"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-01",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "launch_sha256": "9e911ad722c69210000e930ea4970c676dfe89ec69edd465d04e4c6f826b7921",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 183.8,
+  "prefill": 4030,
+  "served": "LFM3-1.7B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Green, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1280,
+   "content": "\\boxed{130}"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "x9Ji4SNRo7Kbl5eJKGKFoVRWerhYoB74"
+    }
+   ],
+   "reply": "The current weather in Paris is:\n- **Temperature**: 17°C  \n- **Sky condition**: Overcast  \n- **Code**: `fca3c019`\n\nSo, the code from the tool is **`fca3c019`**.",
+   "code": "fca3c019",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 487
+  },
+  "context": {
+   "prompt_tokens": 91882,
+   "seconds": 22.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 5513,
+   "tokens_total": 10413,
+   "seconds_total": 59.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4030,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
