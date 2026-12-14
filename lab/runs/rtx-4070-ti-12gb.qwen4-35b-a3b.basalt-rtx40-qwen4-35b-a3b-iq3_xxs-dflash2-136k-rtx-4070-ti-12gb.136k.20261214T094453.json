@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt@d7c10b3dc22aec34b46e076b9643f005ab6d5489",
+  "engine": "basalt-rtx40-qwen4-35b-a3b-iq3_xxs-dflash2-136k-rtx-4070-ti-12gb@5e429eacde26",
+  "set": {},
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-14",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti",
+  "launch_sha256": "a9a56aa9ec346a14fca8703c502102e526d9783908c8980470a87d94e62d82ca",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 161.3,
+  "prefill": 4890,
+  "served": "qwen4"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--drafter",
+   "dflash2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primary colors in art/painting. In light-based color, the primaries are red, green, blue; in printing, cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 204,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_ea08a68ae3d0478089c21cda",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `784ef1cc`\n\nThe code the tool returned is `784ef1cc` — I've repeated it above as requested.",
+   "code": "784ef1cc",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 317
+  },
+  "context": {
+   "prompt_tokens": 112970,
+   "seconds": 23.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 7.4,
+   "tokens_in_window": 1191,
+   "tokens_total": 1191,
+   "seconds_total": 9.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 4890,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

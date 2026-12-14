@@ -1,0 +1,72 @@
+{
+  "id": "basalt-rtx40-qwen4-35b-a3b-iq3_xxs-dflash2-136k-rtx-4070-ti-12gb",
+  "kind": "host",
+  "engine": "basalt-rtx40",
+  "variant": "dflash2",
+  "about": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS, text-only (BF16 PLE table read directly from disk, --ple-io direct), as a .basalt pack with the RadixArk DFlash2 drafter attached in the pack (--drafter dflash2 --spec 8), served by Basalt-RTX40 v0.3.10 (FahadAlAlawi fork for RTX 40 / sm_89, commit 581ff0bab5380244adf1ee870174212a2d138535; canonical Basalt in PR #707 targets Blackwell sm_120) on one RTX 4070 Ti 12 GB at 139,264 context, int8 KV cache, one sequence (--max-running 1, --vision off).",
+  "command": [
+    "bin/basalt",
+    "serve",
+    "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-d7c10b3d/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2.basalt",
+    "--python",
+    ".venv/bin/python",
+    "--alias",
+    "qwen4",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--max-running",
+    "1",
+    "--vision",
+    "off",
+    "--kv",
+    "int8",
+    "--max-context",
+    "139264",
+    "--kv-resident",
+    "0",
+    "--ple-io",
+    "direct",
+    "--drafter",
+    "dflash2",
+    "--spec",
+    "8",
+    "--ram-reserve-mib",
+    "8192",
+    "--resident-budget-gib",
+    "16",
+    "--checkpoint-pool-mib",
+    "512",
+    "--vram-reserve-mib",
+    "544"
+  ],
+  "install": "curl -fL -o /tmp/basalt-rtx40-v0.3.10.tar.gz https://github.com/FahadAlAlawi/Basalt-RTX40/releases/download/Basalt-RTX40-v0.3.10/basalt-rtx40-v0.3.10-linux-x64.tar.gz && curl -fL -o /tmp/llama-b13071.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13071/llama-b13071-bin-ubuntu-cuda-13.5-x64.tar.gz && curl -fL -o /tmp/cudart-b13071.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13071/cudart-llama-b13071-bin-ubuntu-cuda-13.5-x64.tar.gz && printf '%s  %s\\n' 0140c68742adbe5584768b31ff992c455cd89bca6c4d0484b06006a6c30e05a7 /tmp/basalt-rtx40-v0.3.10.tar.gz | sha256sum -c - && printf '%s  %s\\n' d60bf3226a9973f8bf0828b4b65f605899398bddbeb5d6f3954632e7242f97c7 /tmp/llama-b13071.tar.gz | sha256sum -c - && printf '%s  %s\\n' 9e6d8aa7e4aa128dddf77e6f3b7e4a752d40a71986616180fccdbcb93a370bd9 /tmp/cudart-b13071.tar.gz | sha256sum -c - && tar -xzf /tmp/basalt-rtx40-v0.3.10.tar.gz && mkdir -p basalt-rtx40-v0.3.10-linux-x64/llama-b13071-cuda13.5 && tar -xzf /tmp/llama-b13071.tar.gz -C basalt-rtx40-v0.3.10-linux-x64/llama-b13071-cuda13.5 --strip-components=1 && tar -xzf /tmp/cudart-b13071.tar.gz -C basalt-rtx40-v0.3.10-linux-x64/llama-b13071-cuda13.5 --strip-components=1 && python3 -m venv basalt-rtx40-v0.3.10-linux-x64/.venv && basalt-rtx40-v0.3.10-linux-x64/.venv/bin/python -m pip install -r basalt-rtx40-v0.3.10-linux-x64/requirements.txt",
+  "env": {
+    "LD_LIBRARY_PATH": "llama-b13071-cuda13.5"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt",
+      "revision": "d7c10b3dc22aec34b46e076b9643f005ab6d5489",
+      "at": "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-d7c10b3d",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2.basalt"
+      ]
+    }
+  ],
+  "ctx": 139264,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 18,
+    "disk_gb": 62,
+    "fast_storage": "nvme"
+  },
+  "setup": "Linux x86-64, NVIDIA driver >= 580.95.05 (measured on 620.85.02), Python >= 3.12 for the engine venv (requirements.txt in the Basalt-RTX40 tarball; 9 pinned packages, no torch needed for serve or convert), 32 GB host RAM, power profile balanced, and an otherwise idle GPU (prestart VRAM in the 450-750 MiB band, port 8080 free; a logged-in desktop session adds VRAM and eats the thin margin). Layout-B (tarball-root cwd; the host schema/render has no cwd field, so this cd is an instruction, not a field): run the install shell from the directory that will hold basalt-rtx40-v0.3.10-linux-x64/ — it extracts the Basalt tarball there and extracts the two llama.cpp b13071 tarballs inside it at llama-b13071-cuda13.5/ — then cd basalt-rtx40-v0.3.10-linux-x64/ and download the weights there, so models/ is inside the tarball root. Every relative path in the launch then resolves from the tarball root: bin/basalt, .venv/bin/python, models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-d7c10b3d/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2.basalt, and LD_LIBRARY_PATH=llama-b13071-cuda13.5. The Basalt launcher runs in its source tree (the tarball root) and makes --model paths absolute, so the parent-directory form cannot start. The Basalt tarball ships no CUDA 13 runtime: LD_LIBRARY_PATH points at the extracted llama.cpp b13071 cudart directory inside the tarball root (libcudart.so.13, libcublas.so.13, libcublasLt.so.13) or the engine does not load. Pack provenance: self-converted with the tarball's tools/convert/convert.py from ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF@5ad37d0645bfce69cab202c1077fad1243e25bed shard 1 (sha256 6c9edd5ee7913f23bb57160408b0f9c7acf9d92354b84dcaba7bdbc0a0e5b033) plus its BF16 PLE (sha256 7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49): --gguf <shard1> --no-vision --compat-bf16 --name qwen4 (plain pack 58208357201 B, sha256 110702bd4e9a67f97f92c9d37940f551da640249739ebe24cb7d5f233fcf62cc, 12 sections, verify 1022/1022), then RadixArk DFlash2 attached in place from RadixArk/Qwen4-35B-A3B-Dflash2@162f0a55c9d0649a91eaf7d4514df15f6c5c95c8 (model.safetensors sha256 50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d): attached pack 58768305671 B, sha256 8fa1b2ef5755e7ad522401831398ec290767a5787f05397a47ab9a17985eecfb, 13 sections, post-attach verify 1022 checked, 0 differ. Never drop --ram-reserve-mib 8192, --resident-budget-gib 16 or --checkpoint-pool-mib 512: with --vram-reserve-mib 544 and --kv-resident 0 they are the measured caps for this 32 GB RAM / 12 GB VRAM rig (no --resident-experts flag anywhere; resident experts are the engine profile default, bounded by the budget). --ple-io direct reads the PLE table from the pack on NVMe while serving, hence fast_storage=nvme; host_ram_gb 18 is the measured MemAvailable fall in the lab run (17.35 GiB, ceil to 18; the provisional 16 from the earlier RssAnon peak ~15.65 GiB is superseded). Hosted pack (artifact form A1): CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt@d7c10b3dc22aec34b46e076b9643f005ab6d5489, file Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2.basalt (58,768,305,671 B, LFS oid = attached-pack sha256 8fa1b2ef5755e7ad522401831398ec290767a5787f05397a47ab9a17985eecfb; see the HF repo's SHA256SUMS.txt and convert/section-shas.txt).",
+  "source": "https://github.com/FahadAlAlawi/Basalt-RTX40/releases/tag/Basalt-RTX40-v0.3.10"
+}
