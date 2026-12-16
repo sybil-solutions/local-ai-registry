@@ -6,14 +6,14 @@
 }
 .frame {
   position: relative; display: block; width: 100%;
-  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
   overflow: hidden;
+  transition: border-color 0.15s ease;
 }
 .frame:hover { border-color: var(--line-2, var(--dim)); }
 .img {
   display: block; width: 100%; height: auto; object-fit: contain;
-  /* matches the matte baked into the downloaded assets */
-  background: #141414;
+  background: var(--sunken);
 }
 .cap {
   font-size: 12px; line-height: 1.5; color: var(--dim); margin: 0;

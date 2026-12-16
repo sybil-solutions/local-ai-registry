@@ -1,32 +1,36 @@
-.area { margin-top:20px; }
-.toolbar { display:flex; flex-wrap:wrap; align-items:flex-end; gap:16px; margin-bottom:20px; }
-.search { display:flex; flex-direction:column; gap:8px; flex:1 1 280px; max-width:520px; color:var(--dim); font-size:12px; }
-.search input { width:100%; min-width:0; padding:12px 14px; border:1px solid var(--line-2); border-radius:4px; background:transparent; color:var(--text); font:inherit; font-size:13px; }
-.count { margin-left:auto; color:var(--dim); font-size:12px; padding-bottom:12px; }
-.sortControl { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:12px; }
-.sortControl label { color:var(--dim); }
-.sortControl select, .sortControl button, .recipeField select { min-width:0; padding:10px 12px; border:1px solid var(--line-2); border-radius:4px; background:var(--bg); color:var(--text); font:inherit; font-size:12px; }
-.area input:focus-visible, .area select:focus-visible, .area button:focus-visible, .area a:focus-visible { outline:2px solid var(--crimson); outline-offset:2px; }
-.cards { margin:0; }
-.card { min-width:0; }
-.identity { min-width:0; }
-.identity > :first-child { flex-shrink:0; }
-.identity a { min-width:0; overflow-wrap:anywhere; }
-.vendorLogo { width:48px; height:32px; object-fit:contain; filter:invert(1); opacity:.9; }
-.card :global(.meta) { align-items:baseline; }
-.card :global(.meta) span { overflow-wrap:anywhere; }
-.metrics b { white-space:normal; overflow-wrap:anywhere; }
-.metrics span { display:block; }
-.needs { display:grid; gap:4px; margin:0; color:var(--dim); font-size:12px; }
-.needs div { display:grid; grid-template-columns:90px minmax(0,1fr); gap:8px; }
-.needs dt { color:var(--faint); }
-.needs dd { margin:0; overflow-wrap:anywhere; }
-.recipeField { display:flex; flex-direction:column; gap:8px; color:var(--dim); font-size:12px; }
-.recipeField select { width:100%; }
-.command { min-width:0; margin-top:4px; padding-top:16px; border-top:1px solid var(--line); }
-.commandHead { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px; }
-.commandHead button { position:static; }
-.command p { color:var(--dim); font-family:var(--sans); font-size:13px; line-height:1.6; }
-.command pre { max-height:360px; margin-top:14px; }
-.note, .empty { color:var(--dim); font-family:var(--sans); font-size:12px; line-height:1.7; margin-top:16px; }
-@media (max-width:640px) { .search { flex-basis:100%; max-width:none; } .count { margin-left:0; padding-bottom:0; } .sortControl { width:100%; } .sortControl select { flex:1; } }
+.area { margin-top: 24px; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+.search { display: flex; flex-direction: column; gap: 8px; flex: 1 1 280px; max-width: 520px; color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+.search input { width: 100%; min-width: 0; padding: 11px 14px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); color: var(--text); font-family: var(--sans); font-size: 14px; letter-spacing: 0; text-transform: none; outline: none; transition: border-color 0.15s ease; }
+.search input::placeholder { color: var(--faint); }
+.search input:focus { border-color: var(--dim); }
+.count { margin-left: auto; color: var(--faint); font-family: var(--mono); font-size: 12px; padding-bottom: 11px; font-variant-numeric: tabular-nums; }
+.count b { color: var(--text); font-weight: 500; }
+.sortControl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; }
+.sortControl label { color: var(--faint); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.sortControl select, .sortControl button, .recipeField select { min-width: 0; padding: 10px 13px; border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); color: var(--text); font-family: var(--mono); font-size: 12px; cursor: pointer; transition: border-color 0.15s ease; }
+.sortControl select:hover, .sortControl button:hover, .recipeField select:hover { border-color: var(--dim); }
+.area input:focus-visible, .area select:focus-visible, .area button:focus-visible, .area a:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+.cards { margin: 0; }
+.card { min-width: 0; }
+.identity { min-width: 0; }
+.identity > :first-child { flex-shrink: 0; }
+.identity a { min-width: 0; overflow-wrap: anywhere; }
+.vendorLogo { width: 48px; height: 32px; object-fit: contain; filter: invert(1); opacity: 0.88; }
+.card :global(.meta) { align-items: baseline; }
+.card :global(.meta) span { overflow-wrap: anywhere; }
+.metrics b { white-space: normal; overflow-wrap: anywhere; }
+.metrics span { display: block; }
+.needs { display: grid; gap: 6px; margin: 0; color: var(--dim); font-family: var(--mono); font-size: 12px; padding: 10px 12px; background: var(--sunken); border: 1px solid var(--line); border-radius: 6px; }
+.needs div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; }
+.needs dt { color: var(--faint); }
+.needs dd { margin: 0; overflow-wrap: anywhere; }
+.recipeField { display: flex; flex-direction: column; gap: 7px; color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+.recipeField select { width: 100%; letter-spacing: 0; text-transform: none; }
+.command { min-width: 0; margin-top: 6px; padding-top: 18px; border-top: 1px solid var(--line); }
+.commandHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.commandHead button { position: static; }
+.command p { color: var(--dim); font-family: var(--sans); font-size: 13.5px; line-height: 1.6; margin: 10px 0 0; }
+.command pre { max-height: 360px; margin-top: 14px; }
+.note, .empty { color: var(--faint); font-family: var(--sans); font-size: 13px; line-height: 1.7; margin-top: 20px; }
+@media (max-width: 640px) { .search { flex-basis: 100%; max-width: none; } .count { margin-left: 0; padding-bottom: 0; } .sortControl { width: 100%; } .sortControl select { flex: 1; } }

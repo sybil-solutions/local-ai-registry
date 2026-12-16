@@ -28,7 +28,8 @@ Strata native host stack (no container):
 
 ## Serving shape
 
-- **Context & KV:** `131,072` tokens, 1 slot, `--kv k8v4`. All `3,072` routed experts load in VRAM (`trunk=1.87 GB`, `0` host experts at start). Strata's elastic expert pool keeps K/V on the GPU (growing from `8,192` to `98,304` tokens via virtual memory during the 91,890-token context gate with no copy, temporarily moving `461` cold experts to the pinned `2.41 GiB` host arena while keeping `2,611` on the card, then restoring `3,040` on the card when the long request ends).
+- **Context & KV:** `131,072` tokens, 1 slot, `--kv k8v4`. All `3,072` routed experts load in VRAM (`trunk=1.87 GB`, `0` host experts at start). Strata's elastic expert pool keeps K/V on the GPU (growing from `8,192` to `98,304` tokens via virtual memory during the 91,890-token context gate with no copy, temporarily moving `461` cold experts to the pinned `2.41 GiB` host arena while keeping `2,611` on the card, then restoring `3,040` on the card when the long request ends). Full `131,072`-token occupancy was not exercised; the context gate reached `91,890` tokens (`98,304` allocated KV, 70.1% of 128K) with `109 MiB` minimum free VRAM remaining alongside the `404 MiB` desktop compositor.
+- **Host RAM & disk:** Measured `MemAvailable` drop was `6,770.1 MiB` (`6.61 GiB`), recorded as `needs.host_ram_gb: 8` and `needs.disk_gb: 11.134` for the pinned weights. Strata Control also passes `--conversation-cache-gb 8` (`$HOME/.local/state/strata/conversations/Inkling-2-Mini-SQ-10.strata`), which wrote `1,188 MiB` during the 91.9K context gate (up to `8 GiB` cap). Note: `needs` and `setup` metadata in the launch JSON were clarified after the `2026-12-05` proof without changing the pinned runtime, weights, command, or launcher script (`@f1ec56dca751` and `launch_config_sha256` `8c9094ed...` remain identical to the run; the recorded proof's original `launch_sha256` `4351ce93...` is preserved untouched).
 - **Vision:** `--vision Inkling-2-Mini-Vision.strata`. Strata runs the vision reader on CPU on cards under 24 GB (`0 MiB` VRAM overhead).
 - **Drafting & fidelity:** `--draft off` (exact answers, no tail skip, no output or reasoning caps). On a 12 GB card, Strata's DFlash 2 drafter reserves 1,255 MiB and spills 505 experts off VRAM; leaving drafting off keeps all 3,072 experts on the GPU at load.
 
@@ -48,7 +49,7 @@ Strata native host stack (no container):
 
 ### Telemetry (`memwatch.jsonl`, 193 samples at 1 Hz)
 
-- **VRAM:** `404 MiB` before start -> **`11,832 MiB` peak** (`109 MiB` minimum free out of `12,288 MiB`)
+- **VRAM:** `404 MiB` before start -> **`11,832 MiB` peak** (`109 MiB` minimum free out of `12,288 MiB` at 91,890 prompt tokens / 98,304 allocated KV; full 131K occupancy not exercised)
 - **System RAM:** `27,589.2 MiB` idle -> `20,819.1 MiB` minimum (`6.61 GiB` maximum `MemAvailable` drop)
 - **Swap:** **`0.0 MiB`** used throughout
 - **GPU thermal / power:** `50–67 °C`, `21.1–170.0 W`
@@ -60,9 +61,9 @@ Strata native host stack (no container):
 | `../../../lab/runs/rtx-3060-12gb.inkling-2-mini.strata-inkling-2-mini-sq-10-k8v4-128k-rtx-3060-12gb.128k.20261205T023801.json` | Untouched `lab/lab.py try` record (`log` prefix `be7a7fe72283d435`) | `24887cf3f7245647242457e54267345f9115bfc89c05b87b51180ab6f89a71ba` |
 | `lab-try.log` | Console output of `lab/lab.py try --on endpoint` | `b76d71b1f8bea356225b440f1fbf9bd6c069d072bcd69a4b8ef727ab7e07b42e` |
 | `run-server.log` | Sanitized `strata-inkling` engine log for the gate session | `e9091f27b8e114f4dbfd6d112f2812ce2f5be5b9f34d45a639dbbab683947107` |
-| `memwatch.jsonl` | 1 Hz `nvidia-smi` + `/proc/meminfo` log across the full run (193 samples) | `9864598d080dd7dba645fe5bdaadba6d95351f05841e38aa8c98d4ede29adf32` |
+| `memwatch.jsonl` | 1 Hz `nvidia-smi` + `/proc/meminfo` log across the run (193 samples; ends `02:38:03Z` mid-vision check) | `9864598d080dd7dba645fe5bdaadba6d95351f05841e38aa8c98d4ede29adf32` |
 | `host.json` | Machine, OS, driver, and Strata version facts | `1716727f7aee6e8e18b1a716f1871409da413b5994813a8c1eb0bc14f6f823e5` |
 | `meminfo.txt` | `/proc/meminfo` snapshot before server start | `c08cf9d84112013cb72d0413b1704ea16305dd5c052e93c0437820e7be15ca23` |
 | `nvidia-smi-before.txt` | `nvidia-smi` snapshot before server start | `585221f94de724e879278aa16225c6da0fa3763d62091b372f7203f267df0b2c` |
-| `nvidia-smi-after.txt` | `nvidia-smi` snapshot after gates + vision check | `44de5bc3ef5419be0fff4c7bf667300cce51e827471ef7483873841d67a017e1` |
+| `nvidia-smi-after.txt` | `nvidia-smi` snapshot captured at `20:38:03` (100% GPU, 147 W) during the 2.21 s vision check immediately after the 6 gates ended at `20:38:01` | `44de5bc3ef5419be0fff4c7bf667300cce51e827471ef7483873841d67a017e1` |
 | `vision-check.json` | Verified real image round-trip in the same serving session | `c7f6c9ca433551ff7936bf7c6ce978cd7a8299c2bce27f6b294e5b3620c819f1` |

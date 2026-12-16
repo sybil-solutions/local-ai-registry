@@ -7,6 +7,14 @@ import "./globals.css";
 const mono = localFont({ src: [{ path: "../assets/mono-400.ttf", weight: "400" }, { path: "../assets/mono-500.ttf", weight: "500" }], variable: "--font-mono" });
 // Geist 1.9.0 from vercel/geist-font; license in assets/geist-OFL.txt.
 const sans = localFont({ src: "../assets/geist-sans.woff2", variable: "--font-sans", weight: "100 900" });
+// Newsreader variable (OFL 1.1) — shared editorial serif with sybilsolutions.ai.
+const serif = localFont({
+  src: [
+    { path: "../assets/newsreader.woff2", weight: "200 800", style: "normal" },
+    { path: "../assets/newsreader-italic.woff2", weight: "200 800", style: "italic" },
+  ],
+  variable: "--font-serif",
+});
 const SITE = "https://local.sybilsolutions.ai";
 
 export const metadata: Metadata = {
@@ -20,7 +28,7 @@ export const metadata: Metadata = {
 /** The page shell: fonts and analytics. The landing page (/) draws its own header; the registry pages share theirs in (registry)/layout.tsx. */
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${mono.variable} ${sans.variable}`}>
+    <html lang="en" className={`${mono.variable} ${sans.variable} ${serif.variable}`}>
       <body>
         {children}
         <PostHog />

@@ -1,112 +1,136 @@
-/* The rendered Hugging Face model card: charcoal, hairlines, mono headings — the same dense
-   wiki look as the rest of the registry, scoped so the untrusted README cannot restyle the page. */
+/* The rendered Hugging Face model card: warm obsidian, parchment ink, editorial serif headings,
+   generous table padding — scoped so untrusted README markup cannot restyle the page. */
 
 .meta {
   font-family: var(--mono);
   font-size: 12px;
-  color: var(--dim);
-  margin: 0 0 20px;
-  padding-bottom: 12px;
+  color: var(--faint);
+  margin: 0 0 24px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
-.meta a { color: var(--text); }
-.meta a:hover { color: #fff; }
+.meta a { color: var(--dim); border-bottom: 1px solid var(--line-2); padding-bottom: 1px; }
+.meta a:hover { color: var(--text); border-bottom-color: var(--accent-strong); }
 
 .unavailable {
   border: 1px solid var(--line-2);
   border-left: 2px solid var(--crimson);
-  border-radius: 4px;
-  padding: 16px 18px;
+  border-radius: 8px;
+  padding: 18px 22px;
   background: var(--panel);
 }
 .unavailable p { margin: 0; font-family: var(--sans); color: var(--warm); }
 .unavailable p + p { margin-top: 8px; font-size: 13px; }
 
-/* The card body. Keep sentences in sans, names and code in mono, like the landing. */
-.card { font-family: var(--sans); font-size: 14.5px; line-height: 1.65; color: var(--text); max-width: 72ch; }
+.card { font-family: var(--sans); font-size: 15px; line-height: 1.7; color: var(--text); max-width: 78ch; }
 .card > :first-child { margin-top: 0; }
 
 .card h1, .card h2, .card h3, .card h4, .card h5, .card h6 {
-  font-family: var(--mono);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.2;
-  margin: 32px 0 12px;
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  margin: 36px 0 14px;
+  color: var(--text);
 }
-.card h1 { font-size: 26px; }
-.card h2 { font-size: 21px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-.card h3 { font-size: 17px; }
-.card h4, .card h5, .card h6 { font-size: 15px; color: var(--warm); }
+.card h1 { font-size: 30px; }
+.card h2 { font-size: 24px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.card h3 { font-size: 20px; }
+.card h4, .card h5, .card h6 { font-family: var(--mono); font-size: 13.5px; letter-spacing: 0.04em; color: var(--dim); }
 
-.card p { margin: 0 0 14px; }
-.card a { color: var(--crimson); text-decoration: none; }
-.card a:hover { text-decoration: underline; }
+.card p { margin: 0 0 16px; color: var(--text); }
+.card a { color: var(--accent-strong); text-decoration: none; border-bottom: 1px solid rgba(246, 104, 88, 0.35); }
+.card a:hover { border-bottom-color: var(--accent-strong); }
 
-.card ul, .card ol { margin: 0 0 14px; padding-left: 24px; }
-.card li { margin: 4px 0; }
+.card ul, .card ol { margin: 0 0 16px; padding-left: 24px; }
+.card li { margin: 6px 0; }
 .card li::marker { color: var(--faint); }
 
 .card blockquote {
-  margin: 0 0 14px;
-  padding: 2px 16px;
-  border-left: 2px solid var(--line-2);
+  margin: 0 0 18px;
+  padding: 4px 18px;
+  border-left: 2px solid var(--crimson);
   color: var(--dim);
 }
 
-.card hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+.card hr { border: 0; border-top: 1px solid var(--line); margin: 32px 0; }
 
-/* Inline code and fenced blocks. */
+/* Inline code and fenced blocks */
 .card code {
   font-family: var(--mono);
-  font-size: 0.9em;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 1px 5px;
-}
-.card pre {
+  font-size: 0.88em;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 4px;
-  padding: 14px 16px;
-  overflow-x: auto;
-  margin: 0 0 16px;
+  padding: 2px 6px;
 }
-.card pre code { background: none; border: 0; padding: 0; font-size: 12.5px; line-height: 1.55; }
+.card pre {
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 20px;
+  overflow-x: auto;
+  margin: 0 0 20px;
+}
+.card pre code { background: none; border: 0; padding: 0; font-size: 12.5px; line-height: 1.6; }
 
-/* GFM tables: hairline grid, same as the spec sheets. */
+/* GFM tables: comfortable cell padding, clean horizontal scroll, tabular numbers */
 .card table {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
-  margin: 0 0 18px;
+  margin: 0 0 24px;
   font-family: var(--mono);
   font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
   display: block;
   overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
 }
-.card th, .card td { border: 1px solid var(--line); padding: 7px 11px; text-align: left; vertical-align: top; }
-.card th { background: var(--panel-2); font-weight: 500; }
-.card tr:nth-child(even) td { background: var(--panel); }
+.card th, .card td {
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  padding: 11px 16px;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.5;
+}
+.card th:last-child, .card td:last-child { border-right: 0; }
+.card tbody tr:last-child td { border-bottom: 0; }
+.card th {
+  background: var(--sunken);
+  color: var(--faint);
+  font-weight: 400;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.card tr:nth-child(even) td { background: rgba(236, 230, 218, 0.018); }
 
-/* Media: trusted images only; untrusted ones arrive as .mc-extimg links. */
-.card img { max-width: 100%; height: auto; border-radius: 4px; margin: 4px 0; }
+/* Media */
+.card img { max-width: 100%; height: auto; border-radius: 6px; margin: 6px 0; }
 .card :global(.mc-extimg) {
   display: inline-block;
   font-family: var(--mono);
   font-size: 12px;
   color: var(--dim);
   border: 1px dashed var(--line-2);
-  border-radius: 3px;
-  padding: 2px 8px;
+  border-radius: 4px;
+  padding: 3px 9px;
   margin: 2px 0;
 }
-.card :global(.mc-extimg):hover { color: var(--text); text-decoration: none; }
+.card :global(.mc-extimg):hover { color: var(--text); border-bottom-style: dashed; }
 
 .card details {
   border: 1px solid var(--line);
-  border-radius: 4px;
-  padding: 10px 14px;
-  margin: 0 0 16px;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 0 0 18px;
   background: var(--panel);
 }
-.card summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--warm); }
+.card summary { cursor: pointer; font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.card summary:hover { color: var(--text); }
