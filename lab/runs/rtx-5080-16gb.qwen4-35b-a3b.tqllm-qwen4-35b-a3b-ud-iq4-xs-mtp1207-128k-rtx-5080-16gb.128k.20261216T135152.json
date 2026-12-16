@@ -1,0 +1,80 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@3ef64303abd0e81681d257437fc35d1ab0d49519",
+  "engine": "tqllm-qwen4-35b-a3b-ud-iq4-xs-mtp1207-128k-rtx-5080-16gb@1b4863474829",
+  "set": {},
+  "card": "rtx-5080-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 5080"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-16",
+  "on": "owner",
+  "gpu": "RTX 5080",
+  "launch_sha256": "90275d3053294d1855361ec14be4dc447221852d86e0b218a9d8294c3d4344f9",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 165.6,
+  "prefill": 5506,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--mtp"
+  ],
+  "chat": {
+   "content": "Red, green, blue\n\n(These are the additive primaries used for light. In traditional painting, the primaries are usually given as red, yellow, blue; in printing, cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `d97a33ec`",
+   "code": "d97a33ec",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 609
+  },
+  "context": {
+   "prompt_tokens": 106265,
+   "seconds": 19.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 7.6,
+   "tokens_in_window": 1256,
+   "tokens_total": 1256,
+   "seconds_total": 8.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 5506,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "c8513d6f088dc13d33ce1b063e49342efb48630a21f4e077fbdc3b0be9acc881"
+}

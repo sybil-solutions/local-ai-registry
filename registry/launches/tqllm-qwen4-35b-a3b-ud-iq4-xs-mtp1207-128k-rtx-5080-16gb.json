@@ -1,0 +1,88 @@
+{
+  "id": "tqllm-qwen4-35b-a3b-ud-iq4-xs-mtp1207-128k-rtx-5080-16gb",
+  "kind": "host",
+  "engine": "tqllm",
+  "variant": "mtp1207",
+  "about": "The RTX 5080 UD-IQ4_XS weights (llama.cpp-unsloth-qwen4-35b-a3b-ud-iq4-xs-mtp1-q8kv-ncmoe17-128k-rtx-5080-16gb) served by tqLLM 3.2.0 (github.com/turbo-tan/tqllm, engine 28ef0f4) instead of llama.cpp: the same two unsloth shards at 131,072 tokens, with Qwen's 12-07 MTP head as a separate IQ4 sidecar (YTan2000/Qwen4.0-35B-A3B-TQ, Qwen4-35B-A3B-MTP1207-IQ4.gguf) and its 40,960-token draft vocabulary, listed in a tqLLM manifest (.tqfn). tqLLM's Flash-Next path keeps a profile-driven cache of the routed experts on the card (about 169 slots per layer at start), streams the rest from a pinned host pool, holds the 11.5 GB n-gram table and older KV positions (bf16) in RAM, and drafts with the MTP head (--mtp). --prompt-park 0 keeps no parked prompt between requests. Three server flags fit it to 16 GB, found in the lab (see setup): --max-tokens 8192, --reasoning on and --prompt-cache off. Lab 12-16 with them: 165.6 tok/s decode, 5,506 tok/s prefill. Same-day A/B on this card against the llama.cpp b12973 launch on the same shards (12-15, greedy, thinking off, first request of each prompt, median of 21): 159.5 vs 80.7 tok/s decode, prefill 4,052 vs 777 tok/s at 14.5K and 4,650 vs 621 tok/s at 79K, both at about 15.4 GB of the card (the A/B ran tqLLM's defaults, prompt cache on). Host: Intel i9-9900K (8 cores), 64 GB RAM, PCIe 3.0, Ubuntu, the card not driving a display.",
+  "command": [
+    "tqllm-3.2.0/bin/tqserve",
+    "--context",
+    "131072",
+    "--prompt-park",
+    "0",
+    "--np",
+    "1",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8095",
+    "--model",
+    "qwen4-35b-a3b-ud-iq4-xs-mtp1207.tqfn",
+    "--mtp",
+    "--reasoning",
+    "on",
+    "--max-tokens",
+    "8192",
+    "--prompt-cache",
+    "off",
+    "--name",
+    "qwen4-35b-a3b",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--presence-penalty",
+    "0.0"
+  ],
+  "install": "python3 -m venv tqllm-3.2.0 && tqllm-3.2.0/bin/pip install tqllm==3.2.0 nvidia-cuda-runtime==13.5.76 nvidia-cublas==13.11.0.59 nvidia-cuda-nvrtc==13.5.79 nvidia-cusolver==12.4.2.4 nvidia-cusparse==12.9.8.2 nvidia-nvjitlink==13.5.79 huggingface_hub==2.7.0 (Linux x86-64, glibc 2.34 or newer, Python 3.10 or newer, NVIDIA driver 580 or newer for CUDA 13; the wheel is tqllm-3.2.0-py3-none-manylinux_2_34_x86_64.whl, sha256 fe2535a3bb1f32cdf8eb41b6371a122dd153e9c4a98881f52b1d8364f35e82be, with the tqserve server binary and its CUDA 13 libraries from the pinned NVIDIA wheels)",
+  "pip": [
+    "tqllm==3.2.0",
+    "nvidia-cuda-runtime==13.5.76",
+    "nvidia-cublas==13.11.0.59",
+    "nvidia-cuda-nvrtc==13.5.79",
+    "nvidia-cusolver==12.4.2.4",
+    "nvidia-cusparse==12.9.8.2",
+    "nvidia-nvjitlink==13.5.79",
+    "huggingface_hub==2.7.0"
+  ],
+  "env": {},
+  "port": 8095,
+  "config": {
+    "at": "qwen4-35b-a3b-ud-iq4-xs-mtp1207.tqfn",
+    "text": "gguf=models/Qwen4-35B-A3B-GGUF-3ef64303/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf\ngguf=models/Qwen4-35B-A3B-GGUF-3ef64303/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf\nmtp=models/Qwen4.0-35B-A3B-TQ-89ef4d30/Qwen4-35B-A3B-MTP1207-IQ4.gguf\ndraft_vocab=models/Qwen4.0-35B-A3B-TQ-89ef4d30/mtp-vocab/qwen4_40960.txt\n"
+  },
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "3ef64303abd0e81681d257437fc35d1ab0d49519",
+      "at": "models/Qwen4-35B-A3B-GGUF-3ef64303",
+      "layout": "dir",
+      "files": [
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf",
+        "UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf"
+      ]
+    },
+    {
+      "repo": "YTan2000/Qwen4.0-35B-A3B-TQ",
+      "revision": "89ef4d30d7424ebfdf7ebaf8678ebbb74ac2ca15",
+      "at": "models/Qwen4.0-35B-A3B-TQ-89ef4d30",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-MTP1207-IQ4.gguf",
+        "mtp-vocab/qwen4_40960.txt"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "needs": {
+    "host_ram_gb": 34,
+    "disk_gb": 32.55
+  },
+  "setup": "Not Docker; Linux x86-64 with glibc 2.34 or newer, Python 3.10 or newer and an NVIDIA driver for CUDA 13 (580 or newer; measured on 595.112.07). Create the venv with the install line next to models/ and run from that directory; tqserve loads its CUDA 13 libraries from the venv's NVIDIA wheels, so no system CUDA toolkit is needed. The weights are held in system RAM (the routed-expert pool and the n-gram table): the server's resident memory peaked at 31.6 GiB, so the host needs about 34 GB free. The card is full: 15.2 GB in use when ready (35 s after start), 15.56 GB peak of 16.3; close other GPU programs first, and on a machine with more than one GPU expose only the 5080 (CUDA_VISIBLE_DEVICES). Three flags are needed on 16 GB. --max-tokens 8192: tqLLM reserves card KV for the prompt plus the whole output budget when a request starts, and a request with no max_tokens (or a cap of 12,288 or more) failed with HTTP 500 \"out of memory: attention KV page\"; each request's output is capped at 8,192 tokens. --reasoning on: without it the server returns no reasoning_content for this model. --prompt-cache off: with the cache on, a 64K prompt that extended a cached 32K one failed its prefill plan (HTTP 500, 10,003 MB needed, 9,736 MB free). The cost is that every turn prefills the whole conversation again: about 12 s at 64K, 19 s at 96K and 22 s at 107K tokens. --prefill-chunk 12288 also fixed the growing case but broke short prompts (HTTP 500 \"active set exceeds slots\" on the tool gate), so it is not used. The server opened no outbound connections during the lab.",
+  "source": "https://github.com/turbo-tan/tqllm/tree/28ef0f4"
+}
