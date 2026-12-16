@@ -9,7 +9,7 @@ One continuous session on one machine (`2026-12-05 02:34–02:38 UTC`): `lab/lab
 ## Machine
 
 - **GPU:** NVIDIA GeForce RTX 3060 12 GB (Ampere, `sm_86`, stock 170 W power limit, driver `615.78.08`, CUDA UMD `13.4`)
-- **CPU / RAM:** AMD Ryzen 7 5800 (8 cores / 16 threads), 31.2 GiB system RAM (`27.6 GiB` `MemAvailable` before start)
+- **CPU / RAM:** AMD Ryzen 7 5800 (8 cores / 16 threads), 31.2 GiB system RAM (`26.9 GiB` / `27,589.2 MiB` `MemAvailable` before start)
 - **OS:** Omarchy Linux, kernel `7.2.15-1-omarchy`
 - Desktop compositor (Hyprland + quickshell) used `404 MiB` VRAM before start; no other model server was running. Details in `host.json`, `meminfo.txt`, and `nvidia-smi-before.txt` / `nvidia-smi-after.txt`.
 
@@ -28,7 +28,7 @@ Strata native host stack (no container):
 
 ## Serving shape
 
-- **Context & KV:** `131,072` tokens, 1 slot, `--kv k8v4`. All `3,072` routed experts load in VRAM (`trunk=1.87 GB`, `0` host experts at start). Strata's elastic expert pool keeps K/V on the GPU (growing from `8,192` to `98,304` tokens via virtual memory during the 91,890-token context gate with no copy, temporarily moving `461` cold experts to the pinned `2.41 GiB` host arena while keeping `2,611` on the card, then restoring `3,040` on the card when the long request ends). Full `131,072`-token occupancy was not exercised; the context gate reached `91,890` tokens (`98,304` allocated KV, 70.1% of 128K) with `109 MiB` minimum free VRAM remaining alongside the `404 MiB` desktop compositor.
+- **Context & KV:** `131,072` tokens, 1 slot, `--kv k8v4`. All `3,072` routed experts load in VRAM (`trunk=1.87 GB`, `0` host experts at start). Strata's elastic expert pool keeps K/V on the GPU (growing from `8,192` to `98,304` tokens via virtual memory during the 91,890-token context gate with no copy, temporarily moving `461` cold experts to the pinned `2.41 GiB` host arena while keeping `2,611` on the card, then restoring `3,040` on the card when the long request ends). Full `131,072`-token occupancy was not exercised; the context gate reached `91,890` prompt tokens (`98,304` peak allocated KV, 70.1% of 128K), and minimum free VRAM during the session was `109 MiB` (observed at `02:35:20Z` during early KV growth from `16,384` to `24,576` tokens, before elastic expert shedding restored headroom alongside the `404 MiB` desktop compositor).
 - **Host RAM & disk:** Measured `MemAvailable` drop was `6,770.1 MiB` (`6.61 GiB`), recorded as `needs.host_ram_gb: 8` and `needs.disk_gb: 11.134` for the pinned weights. Strata Control also passes `--conversation-cache-gb 8` (`$HOME/.local/state/strata/conversations/Inkling-2-Mini-SQ-10.strata`), which wrote `1,188 MiB` during the 91.9K context gate (up to `8 GiB` cap). Note: `needs` and `setup` metadata in the launch JSON were clarified after the `2026-12-05` proof without changing the pinned runtime, weights, command, or launcher script (`@f1ec56dca751` and `launch_config_sha256` `8c9094ed...` remain identical to the run; the recorded proof's original `launch_sha256` `4351ce93...` is preserved untouched).
 - **Vision:** `--vision Inkling-2-Mini-Vision.strata`. Strata runs the vision reader on CPU on cards under 24 GB (`0 MiB` VRAM overhead).
 - **Drafting & fidelity:** `--draft off` (exact answers, no tail skip, no output or reasoning caps). On a 12 GB card, Strata's DFlash 2 drafter reserves 1,255 MiB and spills 505 experts off VRAM; leaving drafting off keeps all 3,072 experts on the GPU at load.
@@ -49,7 +49,7 @@ Strata native host stack (no container):
 
 ### Telemetry (`memwatch.jsonl`, 193 samples at 1 Hz)
 
-- **VRAM:** `404 MiB` before start -> **`11,832 MiB` peak** (`109 MiB` minimum free out of `12,288 MiB` at 91,890 prompt tokens / 98,304 allocated KV; full 131K occupancy not exercised)
+- **VRAM:** `404 MiB` before start -> **`11,832 MiB` peak** (`109 MiB` session minimum free out of `12,288 MiB`, observed at `02:35:20Z` during the early `16,384 -> 24,576` KV growth pressure event; the long-context gate reached `91,890` prompt tokens / `98,304` peak allocated KV, and full 131K occupancy was not exercised)
 - **System RAM:** `27,589.2 MiB` idle -> `20,819.1 MiB` minimum (`6.61 GiB` maximum `MemAvailable` drop)
 - **Swap:** **`0.0 MiB`** used throughout
 - **GPU thermal / power:** `50–67 °C`, `21.1–170.0 W`
