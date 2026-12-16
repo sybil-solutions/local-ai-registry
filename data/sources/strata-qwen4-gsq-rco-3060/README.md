@@ -26,18 +26,22 @@ STRATA_NO_ACQUIRE=1 GGML_NO_BACKTRACE=1 bash "$runner"
 ```
 
 The installer verifies the v0.2.29 release archives for Strata control 0.1.77
-and q4-lite 0.1.77 CUDA 13, the control commit, the engine executable, and
-`control/data/draft_vocab_en.bin`. Preparation verifies both pinned GGUF inputs
-and rebuilds (or re-verifies when cached) the trunk, native expert pack, and
-bundled MTP drafter. Normal startup re-verifies the installed binary,
-`draft_vocab_en.bin`, the n-gram GGUF, and all prepared artifacts before
-launching. At pinned commit `57c1c9fe6aeb68330d48cbe970f17e514896ba88`,
+and q4-lite 0.1.77 CUDA 13, the control commit, and the engine executable.
+Preparation verifies both pinned GGUF inputs and, when building a fresh
+`strata-qwen4-3060/prepared/` directory, verifies the eight generated tensor
+and profile files before moving the staged directory into place atomically.
+Cached `prepared/` directories, `prepared/pack/tokenizer/`, and
+`control/data/draft_vocab_en.bin` (digest `36915152...` recorded in
+`measured.json`) are not re-verified on reuse by this proven runner; because
+modifying `run.sh` changes its SHA-256 in `install` and therefore invalidates
+the host `@pin` under `lab/lab.py`, runner hardening is deferred to a follow-up
+PR with a fresh clean-directory GPU `lab/lab.py try` run. At pinned commit
+`57c1c9fe6aeb68330d48cbe970f17e514896ba88`,
 `ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` contains only
 `Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf` (there is no
 `00002-of-00002.gguf` shard in the repository; the separate `ngram/` GGUF is
 the second weight component). Note that a fresh clean-directory
-`--install -> --prepare -> serve` run was not re-executed after post-review
-script hardening.
+`--install -> --prepare -> serve` run has not been re-executed.
 
 The selected launch uses an 8,192-token prefill chunk, growing INT8 KV with
 INT8 Tensor Core prompt attention (`STRATA_PROMPT_ATTN_IMMA=1`), Strata's
@@ -66,10 +70,7 @@ measured — lower prefill throughput is expected on stock cards, and decode
 parity is expected rather than demonstrated (MTP multi-token verification may
 also exercise Tensor Core paths).
 
-Post-review hardening of `run.sh` (adding `draft_vocab_en.bin` verification and
-cached-artifact verification on `--prepare` and launch) updated only the
-`install` string (`run.sh` SHA-256) and `@pin` prefix in the recipe while
-restoring the measured `setup` text. The runtime config (`serve.template.json`,
-`config.sha256` `39e4e602...`), args, env, weights, and binaries are unchanged
-from the `2026-12-10` lab proofs (`launch_sha256` `0096cc1a276d...`, preserved
-untouched in the proof records and `measured.json`).
+The launch JSON's `setup` text matches the `2026-12-10` lab proofs verbatim,
+so both the host engine pin (`@5e19f3a80ae1`) and rendered `launch_sha256`
+(`0096cc1a276dddf0db3f72e105e6e6d321cdc4b009a8f033f1db84903611806f`) match
+both recorded proof logs and `measured.json` bit-for-bit.

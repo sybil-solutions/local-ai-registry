@@ -8,7 +8,7 @@
     "bash",
     "data/sources/strata-qwen4-gsq-rco-3060/run.sh"
   ],
-  "install": "From the registry checkout for this recipe, verify data/sources/strata-qwen4-gsq-rco-3060/run.sh (SHA-256 8e020c589bcfc1a5fbc842441cac5abde27867cc501ae0a5cfa8fdd15d50a1f8) and run bash data/sources/strata-qwen4-gsq-rco-3060/run.sh --install. The runner pins and verifies both Strata 0.1.77 release archive hashes, the engine executable, draft_vocab_en.bin, and the prepared/n-gram artifacts on preparation and launch.",
+  "install": "From the registry checkout for this recipe, verify data/sources/strata-qwen4-gsq-rco-3060/run.sh (SHA-256 593ddcb9a7f81e97d29736fd33321d66f8ab78e8afd099560357c53c0923508b) and run bash data/sources/strata-qwen4-gsq-rco-3060/run.sh --install. The runner pins and verifies both Strata 0.1.77 release archive hashes and the engine executable.",
   "env": {
     "STRATA_NO_ACQUIRE": "1",
     "GGML_NO_BACKTRACE": "1"
