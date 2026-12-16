@@ -26,10 +26,18 @@ STRATA_NO_ACQUIRE=1 GGML_NO_BACKTRACE=1 bash "$runner"
 ```
 
 The installer verifies the v0.2.29 release archives for Strata control 0.1.77
-and q4-lite 0.1.77 CUDA 13, the control commit, and the engine executable.
-Preparation verifies both GGUF inputs and rebuilds the trunk, native expert
-pack, and bundled MTP drafter. The recipe pins the launch, and the runner
-checks the prepared tensor files against the measured build.
+and q4-lite 0.1.77 CUDA 13, the control commit, the engine executable, and
+`control/data/draft_vocab_en.bin`. Preparation verifies both pinned GGUF inputs
+and rebuilds (or re-verifies when cached) the trunk, native expert pack, and
+bundled MTP drafter. Normal startup re-verifies the installed binary,
+`draft_vocab_en.bin`, the n-gram GGUF, and all prepared artifacts before
+launching. At pinned commit `57c1c9fe6aeb68330d48cbe970f17e514896ba88`,
+`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF` contains only
+`Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf` (there is no
+`00002-of-00002.gguf` shard in the repository; the separate `ngram/` GGUF is
+the second weight component). Note that a fresh clean-directory
+`--install -> --prepare -> serve` run was not re-executed after post-review
+script hardening.
 
 The selected launch uses an 8,192-token prefill chunk, growing INT8 KV with
 INT8 Tensor Core prompt attention (`STRATA_PROMPT_ATTN_IMMA=1`), Strata's
@@ -39,7 +47,9 @@ prefill/HC fusion flags (`STRATA_HC_Q8_FAST=1`, `STRATA_HC_Q8_BF16TC=1`,
 VRAM reserve, and the bundled Q4 MTP drafter (`--spec 3 --spec-min-p 0.5
 --mtp-q4 all`) with Strata's bundled English draft vocabulary
 (`control/data/draft_vocab_en.bin`; target verification remains exact across
-the full vocabulary, while draft acceptance favors English). The engine reads
+the full vocabulary, while draft acceptance favors English). `STRATA_ROUTE_TAIL_SKIP=0`
+reported in `measured.json`'s `effective_engine_environment` reflects Strata's
+engine default (not explicitly overridden in `serve.template.json`). The engine reads
 the Q8_0 n-gram table from NVMe. The default reasoning effort is high. The
 explicit `answer_room: false` disables Strata's automatic reasoning budget.
 Generation still fits within the tokens remaining in the context window.
@@ -51,5 +61,15 @@ registry's sampling and timing protocol. The uncapped comparison uses greedy
 decoding with reasoning off and the same checkpoint in both configurations.
 Owner measurements were captured with `gpu_unlock` 2.0.0 active
 (`gpu_unlock.targets=all`, unlocking full-rate FP16/BF16->FP32 Tensor Core
-accumulation at 50.7 TFLOPS); stock/locked RTX 3060 12 GB cards run the same
-recipe cleanly, with lower prefill throughput expected and decode unaffected.
+accumulation at 50.7 TFLOPS); stock/locked RTX 3060 12 GB throughput was not
+measured — lower prefill throughput is expected on stock cards, and decode
+parity is expected rather than demonstrated (MTP multi-token verification may
+also exercise Tensor Core paths).
+
+Post-review hardening of `run.sh` (adding `draft_vocab_en.bin` verification and
+cached-artifact verification on `--prepare` and launch) updated only the
+`install` string (`run.sh` SHA-256) and `@pin` prefix in the recipe while
+restoring the measured `setup` text. The runtime config (`serve.template.json`,
+`config.sha256` `39e4e602...`), args, env, weights, and binaries are unchanged
+from the `2026-12-10` lab proofs (`launch_sha256` `0096cc1a276d...`, preserved
+untouched in the proof records and `measured.json`).
