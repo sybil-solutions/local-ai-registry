@@ -1,0 +1,61 @@
+{
+  "id": "pico-dgx-ds4-deepseek-v4.1-flash-1214-1024k-4x",
+  "engine": "pico-dgx-ds4",
+  "about": "DeepSeek-V4.1-Flash-1214 (official unmodified checkpoint 8108c1f4, 1M context, 32 active slots, DSpark speculative decoding) served by the MIT-licensed Picom-code/pico-dgx-ds4 (922dddb1) C++20/CUDA + RoCEv2 engine and Rust dsfront OpenAI server with climb1214 E01-E21 multi-concurrency optimizations across four NVIDIA DGX Sparks (GB10, sm_121a) over dual 200G ConnectX-7 RoCEv2.",
+  "image": "ghcr.io/sybil-solutions/pico-dgx-ds4-spark@sha256:2c14a6b12858df9944dbd3ab4948c2123ee339e5ce1f6d88e15b1541a876d531",
+  "provenance": "https://github.com/sybil-solutions/local-ai-images/actions/runs/49977295523",
+  "backend": "nvidia",
+  "port": 18893,
+  "entrypoint": [
+    "/opt/pico/entrypoint.sh"
+  ],
+  "args": [
+    "serve"
+  ],
+  "env": {
+    "PICO_TRACK": "lossless",
+    "PICO_RANK": "${NODE_RANK}",
+    "PICO_FLEET": "/etc/pico/fleet.conf",
+    "PICO_LISTEN": "127.0.0.1:18893",
+    "PICO_TOKENIZER": "/models/DeepSeek-V4.1-Flash-1214/tokenizer.json",
+    "PICO_MODEL_NAME": "deepseek-v4.1-flash-1214",
+    "PICO_THINKING": "1",
+    "DSGB10_COPY": "0",
+    "DSGB10_COPY_SHARED": "0",
+    "DSGB10_WIDE": "256",
+    "DSGB10_ATTN_WIDE_SPLIT": "1",
+    "DSGB10_MIXED_PREFILL": "1",
+    "DSGB10_MIXED_OVERLAP": "1",
+    "DSGB10_AR_BULK_OPT": "1",
+    "DSGB10_DRAFT_TOP3": "1",
+    "DSGB10_DRAFT_OEA_CAP": "32",
+    "DSGB10_HEADG_256": "1"
+  },
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+      "at": "/models/DeepSeek-V4.1-Flash-1214",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 32,
+  "vision": false,
+  "cards": 1,
+  "flags": [
+    "--gpus all",
+    "--network host",
+    "--ipc=host",
+    "--cap-add IPC_LOCK",
+    "--ulimit memlock=-1:-1",
+    "--device /dev/infiniband:/dev/infiniband",
+    "-v ${FLEET_CONF}:/etc/pico/fleet.conf:ro",
+    "-v ${DSGB10_DATA}:/data/dsgb10"
+  ],
+  "machines": 4,
+  "setup": "Four NVIDIA DGX Sparks (GB10, sm_121a, 128 GB each = 512 GB LPDDR5X) connected over dual 200G ConnectX-7 RoCEv2 rails. On each node convert the official deepseek-ai/DeepSeek-V4.1-Flash-1214 (rev 8108c1f4) safetensors to rank<r>.dsw and Engram NVMe shards using the bundled dsw_convert and engram_pack binaries, create fleet.conf from /opt/pico/fleet.example.conf, verify the ring with ring_test, and launch one container per node (PICO_RANK=0..3). Rank 0 starts both dsgb10_rank and dsfront (OpenAI HTTP/SSE on 127.0.0.1:18893; dsfront forbids 0.0.0.0). Default PICO_TRACK=lossless is 100% bit-exact (OEA off, FP32 reduce-scatter, full-129,280-vocab float64 KL=0.00000 nats). Measured on 4x DGX Spark (E21-A, 60s steady-state blended prose/code/JSON/SQL/agentic, unique cold prompts, natural EOS, no max_tokens caps): C1 117.6, C2 146.2, C4 167.7, C8 232.3, C16 288.6, C32 379.8 agg tok/s (22,788 TPM, +67.8% vs stock E00), 25K cold prefill 9,595 tok/s (needle PASS), 32/32 verifiable C32 gate PASS. Optional Track B KLD-gated hot-set mass-weighted OEA-Cap (off at C1): PICO_TRACK=kld80 (KL=0.0656 nats, C32 669.6 tok/s / 40,176 TPM) or PICO_TRACK=kld64 (KL=0.0982 nats <= 0.10, E21-B2: C1 117.6, C2 154.7, C8 334.9, C16 499.6, C32 745.2 tok/s / 44,710 TPM; peak E19-B1 767.8 tok/s / 46,068 TPM, 32/32 verifiable gate PASS).",
+  "source": "https://github.com/sybil-solutions/local-ai-images/tree/main/pico-dgx-ds4-spark"
+}
