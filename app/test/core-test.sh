@@ -53,7 +53,7 @@ CT_SHIM='
 printf "%s\n" "$*" >>"$SHIM/$(basename "$0").log"
 c=$SHIM/containers
 case $1 in
-info) [[ -n ${SHIM_ROOT:-} ]] && exit 1; echo "Runtimes: nvidia runc" ;;
+info) [[ -n ${SHIM_ROOT:-} ]] && exit 1; echo "Runtimes: nvidia runc"; printf "%524288s\n" "" ;;
 image) exit 1 ;;
 pull) : ;;
 network) : ;;
@@ -210,7 +210,9 @@ pass "when Docker needs root, a copy that is not root-owned all the way up is re
 
 # rootless Podman: Docker out of reach, Podman on the PATH; GPUs as CDI devices, the gateway as you
 shim podman "$CT_SHIM"
-shim nvidia-ctk 'echo nvidia.com/gpu=0; echo nvidia.com/gpu=all'
+# Match before the final write. A reader that exits early would break the pipe
+# and make the producer look like a failed toolkit check under pipefail.
+shim nvidia-ctk 'echo nvidia.com/gpu=0; printf "%524288s\n" ""; echo nvidia.com/gpu=all'
 SHIM_ROOT=1 "$CLI" run "$ID" nvidia:0
 SHIM_ROOT=1 wait_for ready
 engine=$(grep -- "--name local-ai-$ID-engine" "$SHIM/podman.log")
@@ -227,3 +229,10 @@ pass "stop uses the runtime the model started with"
 "$CLI" doctor >"$TMP/doctor" || true
 grep -q "RTX 4090  24 GB  rtx-4090-24gb" "$TMP/doctor" && grep -q "GT 710  2 GB  no tested model yet" "$TMP/doctor" || fail "doctor" "$(cat "$TMP/doctor")"
 pass "doctor lists each card with its kind, or says it has no tested model"
+grep -q "NVIDIA cards reach containers" "$TMP/doctor" || fail "long Docker info" "$(cat "$TMP/doctor")"
+SHIM_ROOT=1 "$CLI" doctor >"$TMP/doctor" || true
+grep -q "NVIDIA cards reach containers" "$TMP/doctor" || fail "long CDI listing" "$(cat "$TMP/doctor")"
+shim nvidia-ctk 'echo nvidia.com/gpu=0; exit 1'
+SHIM_ROOT=1 "$CLI" doctor >"$TMP/doctor" || true
+grep -q "NVIDIA container toolkit's CDI spec" "$TMP/doctor" || fail "failed CDI listing" "$(cat "$TMP/doctor")"
+pass "toolkit checks read long reports completely and still require a successful command"
