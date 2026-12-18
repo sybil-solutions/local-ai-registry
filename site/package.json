@@ -1,10 +1,12 @@
 {
   "name": "local-ai-site",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/api.mjs && node scripts/model-cards.mjs && next build",
-    "start": "next start"
+    "build": "node scripts/api.mjs && next build && npm run check:export",
+    "check:export": "node --experimental-strip-types scripts/check-export.mjs",
+    "refresh:cards": "node scripts/model-cards.mjs"
   },
   "dependencies": {
     "next": "^15.5.28",

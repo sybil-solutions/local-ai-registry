@@ -1,34 +1,85 @@
 // Local AI registry, JavaScript. No dependencies; works in Node 18+, Deno, Bun and browsers.
 //   const r = await pick({ gpu: "NVIDIA GeForce RTX 4090", vram: 24 });
 //   console.log(command(r));
-export const URL = "https://local.sybilsolutions.ai/api/v2/catalog.json";
+import { detect } from "./detect.js";
+export { detect };
 
-// One fetch per URL, shared while it is in flight; a failed fetch is dropped and retried on the next call. The Python SDK
-// keeps loaded catalogs per URL the same way.
-const cached = new Map();
-/** The whole catalog: cards (with their picks), recipes (with rendered launches), models. */
-export async function catalog(url = URL) {
-  if (!cached.has(url)) {
-    cached.set(url, fetch(url).then((r) => { if (!r.ok) throw new Error(`catalog: ${r.status}`); return r.json(); })
-      .catch((e) => { cached.delete(url); throw e; }));
-  }
-  return cached.get(url);
+// The direct endpoint stays available to callers with a custom catalog URL.
+// By default the SDKs and desktop app track the same release on main.
+export const URL = "https://local.sybilsolutions.ai/api/v2/catalog.json";
+export const RELEASE_URL = "https://raw.githubusercontent.com/sybil-solutions/local-ai-registry/main/dist/release.json";
+
+async function sha256(data) {
+  // Node 18 has Web Crypto in the built-in module but not always on globalThis.
+  const subtle = globalThis.crypto?.subtle ?? (await import(/* webpackIgnore: true */ "node:crypto")).webcrypto.subtle;
+  return Array.from(new Uint8Array(await subtle.digest("SHA-256", data)), (n) => n.toString(16).padStart(2, "0")).join("");
 }
 
-const norm = (s) => s.toLowerCase().replace(/\((r|tm)\)/g, "").replace(/geforce|nvidia|amd|radeon|intel|graphics|[^a-z0-9]/g, "");
-const mobile = (s) => /laptop|mobile|maxq/.test(s);
-const names = (id, c) => [norm(c.name), norm(id), ...(c.match?.names ?? [])];
-/** The card id for a GPU as the driver names it (nvidia-smi, amd-smi, lspci) and its memory in GB. */
-const matches = (id, c, n) => {
-  const mob = mobile(n);
-  return names(id, c).filter((x) => x && mobile(x) === mob && n.includes(x));
-};
-export function detect(cat, gpu, vram) {
-  const n = norm(gpu);
-  const hits = Object.entries(cat.cards).filter(([id, c]) => matches(id, c, n).length > 0 && (!vram || Math.abs(c.vram_gb - vram) <= 2));
-  const best = ([id, c]) => Math.max(...matches(id, c, n).map((x) => x.length));
-  return hits.sort((a, b) => best(b) - best(a) ||
-    (vram ? Math.abs(a[1].vram_gb - vram) - Math.abs(b[1].vram_gb - vram) : 0))[0]?.[0] ?? null;
+const MAX_CATALOG = 64_000_000;
+async function get(url, limit) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(30000) });
+  if (!response.ok) throw new Error(`catalog: ${response.status}`);
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error("empty registry response");
+  const chunks = [];
+  let length = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    length += value.byteLength;
+    if (length > limit) {
+      await reader.cancel();
+      throw new Error("registry response exceeds size limit");
+    }
+    chunks.push(value);
+  }
+  const data = new Uint8Array(length);
+  let at = 0;
+  for (const chunk of chunks) { data.set(chunk, at); at += chunk.byteLength; }
+  return data;
+}
+
+// The manifest contains only ASCII text and integers. Key order is independent
+// of any formatting applied to JSON by a mirror.
+const sorted = (_, value) => (value && typeof value === "object" && !Array.isArray(value)
+  ? Object.fromEntries(Object.keys(value).sort().map(key => [key, value[key]])) : value);
+
+async function load(url) {
+  const link = new globalThis.URL(url, globalThis.location?.href);
+  const manifest = link.pathname.endsWith("/release.json");
+  const source = JSON.parse(new TextDecoder().decode(await get(url, manifest ? 64_000 : MAX_CATALOG)));
+  if (!manifest) return source;
+  const { id, ...body } = source;
+  const file = body.files?.["catalog.json"];
+  if (body.schema !== "local-ai-registry/release/1" || file?.schema !== "local-ai-registry/catalog/4" ||
+      !Number.isSafeInteger(file.bytes) || file.bytes < 1 || file.bytes > MAX_CATALOG || !/^[0-9a-f]{64}$/.test(file.sha256) ||
+      await sha256(new TextEncoder().encode(JSON.stringify(body, sorted))) !== id) {
+    throw new Error("invalid registry release");
+  }
+  const target = new globalThis.URL("catalog.json", link);
+  target.searchParams.set("release", id);
+  const bytes = await get(target.href, file.bytes);
+  if (bytes.byteLength !== file.bytes || await sha256(bytes) !== file.sha256) throw new Error("registry catalog hash mismatch");
+  const cat = JSON.parse(new TextDecoder().decode(bytes));
+  if (cat.schema !== file.schema || Object.keys(cat.cards).length !== file.cards || Object.keys(cat.recipes).length !== file.recipes) {
+    throw new Error("catalog differs from registry release");
+  }
+  return cat;
+}
+
+const cached = new Map();
+/** Load a verified release or a direct custom catalog. Share in-flight requests and retry errors. */
+export async function catalog(url = RELEASE_URL) {
+  url = String(url);
+  const hit = cached.get(url);
+  if (hit && Date.now() < hit.expires) return hit.value;
+  const entry = { expires: Infinity };
+  entry.value = load(url).then((cat) => {
+    entry.expires = Date.now() + 300000;
+    return cat;
+  }).catch((e) => { cached.delete(url); throw e; });
+  cached.set(url, entry);
+  return entry.value;
 }
 
 /** The recommended recipe for a GPU (or null); `all: true` returns the card's top three. */
