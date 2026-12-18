@@ -1,0 +1,101 @@
+{
+  "id": "vllm-nemochonk-nano-1024k-2x",
+  "engine": "vllm",
+  "about": "Mistral NemoChonk-Nano-95B-A7B-Preview (MistralLarge5ForConditionalGeneration, official unmodified MXFP8/MXFP4 checkpoint, 63.33 GB, full 1,048,576-token context, native vision, built-in MTP k=2 with NVFP4 draft LM head and local argmax reduction, reasoning low/high/max, tool calling) on 2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2). Runs on ghcr.io/sybil-solutions/vllm-nemochonk-sm12x (vLLM nightly 5443de9e + mistral/Mistral5-NemoChonk-Preview@16916ca + SM120 PRs #7/#18/#19/#21/#23/#24/#25/#26 + SM120-tuned PR #15 fused Householder Triton GDP decode + measured SM120 TP2 skinny GEMM plans + RoutedMoEOverlap for HummingIndexedExperts via _DEDICATED_MOE_WORKSPACE). 100% lossless default (VLLM_MISTRAL_GDP_ONLINE_MXFP8=0; set =1 for optional labelled lossy +3% online MXFP8 GDP toggle). KV pool: 48.24 GiB/GPU (96.48 GiB total, 12,387 blocks/rank) = 8,624,642 KV tokens (8.23x full 1M contexts, up to 16 concurrent sequences) + 8,192-token vision encoder cache.",
+  "image": "ghcr.io/sybil-solutions/vllm-nemochonk-sm12x@sha256:791b432143fa60a6ce6deb92677fa6b2bc3b91a5d2b02446b0c83def66b2fb60",
+  "backend": "nvidia",
+  "port": 8001,
+  "entrypoint": null,
+  "args": [
+    "/models/nemochonk-nano",
+    "--served-model-name",
+    "nemochonk-nano",
+    "--tokenizer-mode",
+    "mistral",
+    "--config-format",
+    "mistral",
+    "--load-format",
+    "mistral",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"draft_lm_head_quantization\":\"nvfp4\",\"use_local_argmax_reduction\":true}",
+    "--reasoning-parser",
+    "mistral",
+    "--tool-call-parser",
+    "mistral",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "1048576",
+    "--gpu-memory-utilization",
+    "0.92",
+    "--max-num-seqs",
+    "16",
+    "--tensor-parallel-size",
+    "2",
+    "--enable-prefix-caching",
+    "--safetensors-load-strategy",
+    "eager",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8001"
+  ],
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "VLLM_MISTRAL_FUSED_AR_WIDE_RESIDUAL": "0",
+    "VLLM_MISTRAL_ROUTED_MOE_OVERLAP": "1",
+    "VLLM_MISTRAL_ROUTED_MOE_OVERLAP_SIDE_AR_MAX": "64",
+    "VLLM_MISTRAL_GDP_ONLINE_MXFP8": "0"
+  },
+  "shm": "32g",
+  "weights": [
+    {
+      "repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "at": "/models/nemochonk-nano",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 16,
+  "vision": true,
+  "cards": 2,
+  "resources": {
+    "memlockUnlimited": true
+  },
+  "setup": "2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2, CUDA 13.2+, NVIDIA driver >= 580, tested on 1x Workstation + 1x Max-Q at 300W stock cap over PCIe 4.0 x16 P2P). Use --ipc=host and --shm-size=32g --ulimit memlock=-1 for direct CUDA P2P CustomAllreduce. MEMORY BUDGET (measured ready state): 31.38 GiB/GPU weights, 0.54 GiB/GPU CUDA graphs, 48.24 GiB/GPU KV cache (12,387 blocks/rank, 5 hybrid groups x 704-token pages = 8,624,642 KV tokens = 8.23x full 1,048,576-token contexts) + 8,192-token vision encoder cache (0.05 GiB). THROUGHPUT (100% lossless default, greedy): C1 median 296.1 tok/s (peak 338.4; 88.4% of ~335 tok/s practical BW+AR ceiling), C16 aggregate 1,720.8 tok/s (113-140 tok/s/stream), short TTFT 59.1 ms, 4K prefill 9,162-9,991 tok/s, 32K prefill 13,808-13,992 tok/s; 459K needle 3/3 (334.0 tok/s decode, TTFT 59.5s); 1,037K/1,048K needle 3/3 (294.7 tok/s decode, TTFT 216.6s); official 6-gate lab run 327.7 tok/s (7,942 tok in 24.2s) and 704,649-token context gate at 6,241 tok/s; vision PASS (0.97s on 1144x1046 map); reasoning low/high/max, tool calling, strict JSON, prefix caching all PASS. Note: MistralLarge5 accepts reasoning_effort in ['low', 'high', 'max'] only.",
+  "plugin": {
+    "name": "NemoChonk-Nano-95B-A7B",
+    "family": "mistral",
+    "format": "MXFP8 / MXFP4 \u00b7 MTP2 \u00b7 Vision",
+    "engine": "vllm",
+    "servedName": "nemochonk-nano",
+    "sizeGb": 63.33,
+    "minDriver": "580.0",
+    "asset": null,
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": true,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 1048576,
+      "kvTokens": 8624642
+    },
+    "weights": [
+      {
+        "sizeGb": 63.33,
+        "layout": "dir",
+        "mountPath": "/models",
+        "dir": "nemochonk-nano",
+        "files": ""
+      }
+    ]
+  },
+  "ids": {
+    "rtx-pro-6000-blackwell-96gb": "nemochonk-nano-1024k-rtxpro6000-vllm-tp2"
+  }
+}
