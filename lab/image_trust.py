@@ -31,6 +31,7 @@ BUILDERS["ghcr.io/sybil-solutions/gateway"] = (
 # lmsysorg/sglang (SGLang's own Docker Hub release, e.g. the inkling-2-mini tag) has no attestation either.
 OFFICIAL = {
     "lmsysorg/sglang",
+    "vllm/vllm-openai",
     "vllm/vllm-openai-rocm",
 }
 PATHS = ["registry/engines", "registry/launches", "plugin/v2/recipes.json", "plugin/v3/recipes.json"]

@@ -1,0 +1,188 @@
+{
+  "accelerator": {
+    "count": 1,
+    "scope": "Grace Blackwell Ultra Desktop Superchip (1x Blackwell Ultra GPU + 72-core Grace CPU over 900 GB/s NVLink-C2C)",
+    "unit": "GPU"
+  },
+  "accelerator_backend": "nvidia",
+  "aliases": [
+    "NVIDIA GB300"
+  ],
+  "captured_at": "2026-12-18",
+  "commercial": {
+    "availability": {
+      "provenance": {
+        "captured_at": "2026-12-18T09:25:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+          }
+        ]
+      },
+      "state": "available"
+    },
+    "channel_status": "partner_system_only",
+    "current_street_price": null,
+    "msrp": null,
+    "prices": []
+  },
+  "compute": {
+    "architecture": "NVIDIA Grace Blackwell Ultra GB300",
+    "cpu_cores": 72,
+    "cuda_cores": null,
+    "fp4_tflops": {
+      "structured_2_4": 20000
+    },
+    "stats": {
+      "fp4": {
+        "structured_2_4": {
+          "provenance": {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "sources": [
+              {
+                "captured_at": "2026-12-18T09:25:00Z",
+                "kind": "vendor",
+                "publisher": "NVIDIA",
+                "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+              }
+            ]
+          },
+          "state": "known",
+          "unit": "tflops",
+          "value": 20000
+        }
+      }
+    }
+  },
+  "facts": {
+    "accelerator.count": {
+      "provenance": {
+        "captured_at": "2026-12-18T09:25:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+          }
+        ]
+      },
+      "state": "known",
+      "unit": "GPU"
+    },
+    "compute.architecture": {
+      "provenance": {
+        "captured_at": "2026-12-18T09:25:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+          }
+        ]
+      },
+      "state": "known"
+    },
+    "compute.cpu_cores": {
+      "provenance": {
+        "captured_at": "2026-12-18T09:25:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+          }
+        ]
+      },
+      "state": "known"
+    },
+    "compute.fp4_tflops": {
+      "provenance": {
+        "captured_at": "2026-12-18T09:25:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+          }
+        ]
+      },
+      "state": "known",
+      "unit": "tflops"
+    },
+    "memory.bandwidth_gb_per_s": {
+      "provenance": {
+        "captured_at": "2026-12-18T09:25:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+          }
+        ]
+      },
+      "state": "known"
+    },
+    "memory.vram_gb": {
+      "provenance": {
+        "captured_at": "2026-12-18T09:25:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+          }
+        ]
+      },
+      "state": "known"
+    },
+    "memory.vram_type": {
+      "provenance": {
+        "captured_at": "2026-12-18T09:25:00Z",
+        "sources": [
+          {
+            "captured_at": "2026-12-18T09:25:00Z",
+            "kind": "vendor",
+            "publisher": "NVIDIA",
+            "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+          }
+        ]
+      },
+      "state": "known"
+    }
+  },
+  "family": "dgx-station-gb300",
+  "id": "dgx-station-gb300-252gb",
+  "kind": "discrete",
+  "memory": {
+    "bandwidth_gb_per_s": 7100,
+    "cpu_memory_gb": 496,
+    "vram_gb": 252,
+    "vram_type": "HBM3e (+ 496 GB coherent Grace LPDDR5X over 900 GB/s NVLink-C2C)"
+  },
+  "name": "NVIDIA DGX Station GB300",
+  "product_names": [
+    "NVIDIA DGX Station"
+  ],
+  "products": [
+    "dgx-station"
+  ],
+  "schema_version": "local-ai-registry/v1",
+  "sources": [
+    {
+      "captured_at": "2026-12-18T09:25:00Z",
+      "kind": "vendor",
+      "publisher": "NVIDIA",
+      "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/"
+    }
+  ],
+  "vendor": "nvidia"
+}

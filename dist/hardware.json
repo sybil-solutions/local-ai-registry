@@ -4228,6 +4228,67 @@
    ],
    "captured_at": "2026-08-27"
   },
+  "dgx-station-gb300-252gb": {
+   "name": "NVIDIA DGX Station GB300",
+   "vendor": "nvidia",
+   "kind": "discrete",
+   "family": "dgx-station-gb300",
+   "vram_gb": 252,
+   "bandwidth_gb_s": 7100,
+   "products": [
+    "NVIDIA DGX Station"
+   ],
+   "memory": [
+    [
+     "Memory",
+     "252 GB HBM3e (+ 496 GB coherent Grace LPDDR5X over 900 GB/s NVLink-C2C)"
+    ],
+    [
+     "Bandwidth",
+     "7,100 GB/s"
+    ],
+    [
+     "Host memory",
+     "496 GB"
+    ]
+   ],
+   "compute": [
+    [
+     "Architecture",
+     "NVIDIA Grace Blackwell Ultra GB300"
+    ],
+    [
+     "CPU cores",
+     "72"
+    ],
+    [
+     "Form",
+     "Grace Blackwell Ultra Desktop Superchip (1x Blackwell Ultra GPU + 72-core Grace CPU over 900 GB/s NVLink-C2C)"
+    ]
+   ],
+   "tflops": [
+    [
+     "FP4",
+     null,
+     20000
+    ]
+   ],
+   "price": [
+    [
+     "Availability",
+     "In stock"
+    ]
+   ],
+   "listings": [],
+   "sources": [
+    {
+     "publisher": "NVIDIA",
+     "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/",
+     "at": "2026-12-18"
+    }
+   ],
+   "captured_at": "2026-12-18"
+  },
   "intel-arc-pro-b60-24gb": {
    "name": "Intel Arc Pro B60",
    "vendor": "intel",
