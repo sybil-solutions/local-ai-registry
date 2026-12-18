@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 
+import catalog
 import lab
 import release
 
@@ -32,10 +33,19 @@ def problem(recipe, promoted=False):
         return None  # these make no lab acceptance claim
     if proof.get("launch_sha256") != lab.launch_hash(launch):
         return "lab proof must match the complete rendered launch"
+    if not set(lab.GATES) <= set(proof.get("gates", "").split()):
+        return "lab proof is missing a required gate"
     tps = proof.get("tps")
     if proof.get("failed") or type(tps) not in (int, float) or not math.isfinite(tps) or tps < lab.MIN_TPS:
         return "lab proof records a failure or has no passing decode measurement"
     return None
+
+
+def evidence(rows):
+    direct = [row for row in rows.values()
+              if not any(row["proof"][0].get(k) for k in ("legacy", "reported", "proxy", "failed"))]
+    bound = sum(row["proof"][0].get("launch_sha256") == lab.launch_hash(row["launch"]) for row in direct)
+    return f"{bound}/{len(direct)}"
 
 
 def review(before, after):
@@ -48,6 +58,7 @@ def review(before, after):
     errors = [f"{key}: {reason}" for key in sorted(changes | promoted) if (reason := problem(new[key], key in promoted))]
     added = len(new.keys() - old.keys())
     lines = [f"Recipes: {added} added, {len(changes) - added} changed, {len(old.keys() - new.keys())} removed.",
+             f"Direct proofs with matching launch hashes: {evidence(old)} -> {evidence(new)}.",
              f"Changed first picks: {len(moved)}."]
     for setup in moved:
         card, cards, machines = setup
@@ -56,13 +67,36 @@ def review(before, after):
     return lines, errors
 
 
+def outside_catalog(base, published):
+    """New evidence can be ineligible for a pick (age, companion, family) and still enter source."""
+    paths = subprocess.check_output(["git", "diff", "--name-only", "-z", "--no-renames", "--diff-filter=AMT",
+                                     base, "--", "registry/recipes"], cwd=lab.ROOT)
+    for path in paths.decode("utf-8").split("\0"):
+        if not path.endswith(".json"):
+            continue
+        file = lab.ROOT / path
+        key = file.relative_to(lab.RECIPES).with_suffix("").as_posix()
+        if key in published:
+            continue
+        row = json.loads(file.read_bytes())
+        if row["proof"][0].get("withdrawn"):
+            continue
+        reason = problem({**row, "launch": lab.render(row)})
+        if reason:
+            yield f"{key}: {reason}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", required=True)
     args = parser.parse_args()
     base = subprocess.check_output(["git", "show", f"{args.base}:dist/catalog.json"], cwd=lab.ROOT)
-    head = (lab.ROOT / "dist/catalog.json").read_bytes()
-    lines, errors = review(json.loads(base), json.loads(head))
+    # Show the proposed changes even when the contributor missed a generated file.
+    # The independent freshness gate still requires all outputs to match.
+    head = catalog.build().encode("utf-8")
+    proposed = json.loads(head)
+    lines, errors = review(json.loads(base), proposed)
+    errors.extend(outside_catalog(args.base, proposed["recipes"]))
     lines.insert(0, f"Catalog: {len(head):,} bytes ({len(head)-len(base):+,}).")
     print("\n".join(lines + errors))
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
