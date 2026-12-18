@@ -96,7 +96,7 @@ def pick(gpu, vram=None, all=False, cat=None):
     return rs if all else (rs[0] if rs else None)
 
 
-GPU = {"cpu": "", "nvidia": "--gpus all", "amd-rocm": "--device /dev/kfd --device /dev/dri", "amd-vulkan": "--device /dev/dri", "intel-xpu": "--device /dev/dri"}
+GPU = {"cpu": "", "amd-rocm": "--device /dev/kfd --device /dev/dri", "amd-vulkan": "--device /dev/dri", "intel-xpu": "--device /dev/dri"}
 
 
 def _q(s):
@@ -187,19 +187,26 @@ def steps(r):
     e = l.get("entrypoint")
     ep = e if isinstance(e, list) else [e] if e else []
     args = _pairs(ep[1:] + l["args"], _value)
+    # Use the per-machine count, including when a legacy profile asked for all GPUs.
+    cards = l.get("cards", 1)
+    if type(cards) is not int or not 1 <= cards < 2**53:
+        raise ValueError("invalid GPU count")
+    gpu = GPU.get(l.get("backend"), f"--gpus {cards}")
+    flags = [x for x in l.get("flags") or [] if x not in ("--gpus all", "gpus: all")]
+    env = [f"-e {k}={_value(v)}" for k, v in (l.get("env") or {}).items() if k != "NVIDIA_VISIBLE_DEVICES"]
     if l.get("prepare"):
-        options = list(l.get('flags') or []) + _resources(l) + ([f"--shm-size {l['shm']}"] if l.get('shm') else [])
-        options += [f"-e {k}={_value(v)}" for k, v in (l.get('env') or {}).items() if k != 'NVIDIA_VISIBLE_DEVICES']
+        options = flags + _resources(l) + ([f"--shm-size {l['shm']}"] if l.get('shm') else [])
+        options += env
         options += [f"--entrypoint {_q(ep[0])}"] if ep else []
-        prep = ["docker run --rm", "" if l['prepare'].get('gpu') is False else GPU.get(l.get("backend") or "nvidia", GPU["nvidia"]), '--user "$(id -u):$(id -g)"', "-e HOME=/tmp"]
+        prep = ["docker run --rm", "" if l['prepare'].get('gpu') is False else gpu, '--user "$(id -u):$(id -g)"', "-e HOME=/tmp"]
         prep += options + [f"-v {prepared}:{l['prepare']['at']}"] + mounts + [image] + [_q(x) for x in ep[1:] + l["prepare"]["args"]]
         out.append({"title": "Prepare the model (first start)", "code": f"mkdir -p {prepared}\n" + " \\\n  ".join(x for x in prep if x)})
         mounts.insert(0, f"-v {prepared}:{l['prepare']['at']}:ro")
         if l['prepare'].get('verifyArgs'):
             out.append({'title': 'Verify the prepared model', 'code': ' '.join(['docker run --rm', '--user "$(id -u):$(id -g)"', '-e HOME=/tmp'] + options + mounts + [image] + [_q(x) for x in ep[1:] + l['prepare']['verifyArgs']])})
-    run = ["docker run --rm", GPU.get(l.get("backend") or "nvidia", GPU["nvidia"]), f"-p 8000:{l['port']}"] + list(l.get("flags") or []) + _resources(l)
+    run = ["docker run --rm", gpu, f"-p 8000:{l['port']}"] + flags + _resources(l)
     run += [f"--shm-size {l['shm']}"] if l.get("shm") else []
-    run += [f"-e {k}={_value(v)}" for k, v in (l.get("env") or {}).items()] + mounts
+    run += env + mounts
     run += [f"--entrypoint {_q(ep[0])}"] if ep else []
     m = l.get("machines")
     title = f"Start the server on each of the {m} machines (NODE_RANK 0 to {m - 1})" if m else "Start the server"

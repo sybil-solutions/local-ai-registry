@@ -27,6 +27,8 @@ export default async function RecipePage({ params }: P) {
   const g = gates(r);
   const s = status(r);
   const p = r.proof[0];
+  const sweep = r.sweep;
+  const evidence = "https://github.com/sybil-solutions/local-ai-registry/blob/main/registry/evidence/";
   const w = weightsList(r.launch)[0];
   const run = steps(r);
   const endpoint = `http://localhost:${r.launch.kind === "host" ? r.launch.port : 8000}/v1`;
@@ -40,11 +42,34 @@ export default async function RecipePage({ params }: P) {
       {m.about && <p style={{ maxWidth: "70ch", marginTop: 22 }}>{m.about}</p>}
 
       <section className="grid cols-4">
-        <div className="stat"><b>{p.tps ? Math.round(p.tps) : "–"} tok/s</b><span>decode</span></div>
+        <div className="stat"><b>{p.tps ? Math.round(p.tps) : "–"} tok/s</b><span>{sweep ? "C1 acceptance" : "decode"}</span></div>
         <div className="stat"><b>{p.prefill ? Math.round(p.prefill).toLocaleString("en-US") : "–"} tok/s</b><span>prefill</span></div>
         <div className="stat"><b>{ctxLabel(r.launch.ctx)}</b><span>context window</span></div>
         <div className="stat"><b className={s.tone}>{s.label}</b><span>{p.at ? fmtDate(p.at) : "earlier"}</span></div>
       </section>
+
+      {sweep && <section data-sweep={sweep.sha256}>
+        <span className="label">Concurrent requests</span>
+        <div className="table-wrap">
+          <table className="t" aria-label="Median throughput by concurrency">
+            <thead><tr>
+              <th scope="col">Requests</th><th className="num" scope="col">Decode</th>
+              <th className="num" scope="col">End to end</th><th className="num" scope="col">First token</th>
+            </tr></thead>
+            <tbody>{sweep.levels.map((row) => <tr key={row.concurrency} data-concurrency={row.concurrency}>
+              <td className="key">C{row.concurrency}</td>
+              <td className="num">{row.decode_tps.toFixed(1)} tok/s</td>
+              <td className="num">{row.wall_tps.toFixed(1)} tok/s</td>
+              <td className="num">{row.ttft_ms.toFixed(1)} ms</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+        <p className="dim">Medians across {sweep.waves} runs after one warm-up. Throughput totals all simultaneous requests.
+          End-to-end timing includes queueing. The C1 acceptance test uses a separate prompt.</p>
+        <p className="dim">The context test retrieved the code from {sweep.context_tokens.toLocaleString("en-US")} input tokens.{" "}
+          <a style={{ textDecoration: "underline" }} href={evidence + sweep.proof_log.slice(7) + ".json"}>Gate results</a>{" · "}
+          <a style={{ textDecoration: "underline" }} href={evidence + sweep.sha256 + ".sweep.json"}>Request timings</a></p>
+      </section>}
 
       <section>
         <span className="label">Run it</span>

@@ -47,6 +47,11 @@ for i, (got, sts) in json.loads(js).items():
             command = st[-1]["code"]
             assert "--gpus" not in command and "--device" not in command, f"CPU launch requires a GPU for {k}"
         launch = cat["recipes"][k]["launch"]
+        if launch.get("backend") == "nvidia" and launch.get("kind") != "host":
+            command = st[-1]["code"]
+            assert command.count("--gpus ") == 1, k
+            assert f'--gpus {launch.get("cards", 1)} ' in command, k
+            assert "NVIDIA_VISIBLE_DEVICES=all" not in command and "gpus: all" not in command, k
         weights = launch.get("weights") or []
         weights = weights if isinstance(weights, list) else [weights]
         downloads = [shlex.split(cmd.replace("\\\n", "")) for step in st if step["title"] == "Download the weights" for cmd in step["code"].split("\n\n")]

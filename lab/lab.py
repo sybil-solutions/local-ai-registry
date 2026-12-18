@@ -886,6 +886,10 @@ def cmd_check(_):
             p = r["proof"][0]
             assert isinstance(p, dict), "the proof is not an object"
             assert isinstance(p.get("gates"), str), "the proof's gates are not a string"
+            if "sweep" in p:
+                # Check source-only recipes too. The catalog filters some of them out.
+                import evidence
+                evidence.summary(r, launch)
             if launch.get("resources") or "verifyArgs" in (launch.get("prepare") or {}):
                 check_execution(launch)
                 # a reported proof is its publisher's run, not an acceptance: there is no lab hash to bind
@@ -909,7 +913,7 @@ def cmd_check(_):
             else:
                 assert not low, (f"{kv_tokens(r, launch)} KV tokens on {setup_vram_gb(r, launch):g} GB: below the "
                                  f"{KV_FLOOR_TOKENS}-token floor for setups over {KV_FLOOR_ABOVE_VRAM_GB} GB")
-        except (AssertionError, KeyError, ValueError, SystemExit, FileNotFoundError,
+        except (AssertionError, KeyError, ValueError, SystemExit, OSError, ArithmeticError,
                 IndexError, TypeError, AttributeError) as e:
             bad.append(f"{name}: {e}")
     print("\n".join(bad) or f"recipes ok: {len(list(RECIPES.rglob('*.json')))}")

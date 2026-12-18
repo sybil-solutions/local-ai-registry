@@ -60,6 +60,13 @@ def review(before, after):
     lines = [f"Recipes: {added} added, {len(changes) - added} changed, {len(old.keys() - new.keys())} removed.",
              f"Direct proofs with matching launch hashes: {evidence(old)} -> {evidence(new)}.",
              f"Changed first picks: {len(moved)}."]
+    for key in sorted(changes):
+        run = new[key].get("sweep")
+        if run:
+            results = ", ".join(f"C{row['concurrency']} {row['decode_tps']:.1f}" for row in run["levels"])
+            lines.append(f"{key} ({run['waves']} waves, aggregate decode tok/s): {results}.")
+        elif new[key]["launch"].get("seqs", 1) > 1:
+            lines.append(f"{key}: no verified concurrency sweep attached.")
     for setup in moved:
         card, cards, machines = setup
         lines.append(f"{card} ({cards} cards x {machines} machines): "
