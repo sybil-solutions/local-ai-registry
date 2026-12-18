@@ -47,6 +47,11 @@ for i, (got, sts) in json.loads(js).items():
             command = st[-1]["code"]
             assert "--gpus" not in command and "--device" not in command, f"CPU launch requires a GPU for {k}"
         launch = cat["recipes"][k]["launch"]
+        if launch.get("backend") == "nvidia" and launch.get("kind") != "host":
+            command = st[-1]["code"]
+            assert command.count("--gpus ") == 1, k
+            assert f'--gpus {launch.get("cards", 1)} ' in command, k
+            assert "NVIDIA_VISIBLE_DEVICES=all" not in command and "gpus: all" not in command, k
         weights = launch.get("weights") or []
         weights = weights if isinstance(weights, list) else [weights]
         downloads = [shlex.split(cmd.replace("\\\n", "")) for step in st if step["title"] == "Download the weights" for cmd in step["code"].split("\n\n")]
@@ -85,6 +90,7 @@ fixture = {"model": "typed-pack", "launch": {"image": "example.invalid/server@sh
     "backend": "nvidia", "weights": [{"repo": "fixture/raw", "revision": "b"*40, "at": "/models/raw"}],
     "port": 8000, "args": ["serve"], "entrypoint": ["python3", "/engine.py"], "shm": "8g",
     "env": {"MODE": "exact", "NVIDIA_VISIBLE_DEVICES": "all"},
+    "cards": 2, "flags": ["--ipc host", "--gpus device=0", "--gpus=all", "gpus: all", " --gpus count=3"],
     "resources": {"memoryBytes": 59055800320, "memorySwapBytes": 59055800320, "memlockUnlimited": True, "ipcLock": True},
     "prepare": {"at": "/models", "args": ["prepare"], "verifyArgs": ["verify-pack"], "gpu": False, "sizeGb": 117}}}
 py_steps = L.steps(fixture)
@@ -99,10 +105,24 @@ for step in py_steps[1:]:
     assert argv[argv.index(fixture['launch']['image'])+1:] == ["/engine.py", {"Prepare the model (first start)": "prepare", "Verify the prepared model": "verify-pack", "Start the server": "serve"}[step['title']]]
     mounts = [argv[i+1] for i, value in enumerate(argv) if value == '-v']
     assert any(m.endswith(':/models/raw:ro') for m in mounts)
+    assert "--ipc" in argv and not any(a.startswith("--gpus=") or a == "gpus:" for a in argv)
     if step['title'] != 'Start the server':
         assert '--gpus' not in argv and '--device' not in argv and 'NVIDIA_VISIBLE_DEVICES=all' not in argv
+    else:
+        assert argv.count('--gpus') == 1 and argv[argv.index('--gpus') + 1] == "2"
     if step['title'] == 'Verify the prepared model':
         assert all(m.endswith(':ro') for m in mounts)
+fixture["launch"]["cards"] = None
+try:
+    L.steps(fixture)
+except ValueError as exc:
+    assert "invalid GPU count" in str(exc)
+else:
+    raise AssertionError("an explicit null GPU count must fail")
+bad = subprocess.run(["node", "--input-type=module", "-e",
+    'import {readFileSync} from "node:fs"; import {steps} from "./sdk/js/index.js"; steps(JSON.parse(readFileSync(0,"utf8")));'],
+    input=json.dumps(fixture), capture_output=True, text=True)
+assert bad.returncode != 0 and "invalid GPU count" in bad.stderr
 print(f"sdk ok: {len(cat['cards'])} cards, {n} recipes, js and python agree")
 # A native binary and its Python adapter both need installation.
 fixture = {"model": "native-fixture", "launch": {"kind": "host", "pip": ["tokenizers==0.22.2"],
@@ -161,20 +181,21 @@ PY
 node --input-type=module -e '
 import { catalog } from "./sdk/js/index.js";
 const calls = [];
+const first = "https://example.invalid/first.json";
 globalThis.fetch = async (url) => {
   calls.push(url);
   if (calls.length === 1) throw new Error("offline");
   if (calls.length === 2) return { ok: false, status: 503 };
-  return { ok: true, json: async () => ({ url }) };
+  return Response.json({ url });
 };
-const fails = async () => { try { await catalog(); } catch { return true; } return false; };
+const fails = async () => { try { await catalog(first); } catch { return true; } return false; };
 if (!(await fails()) || !(await fails())) throw new Error("a failed fetch should reject");
-if ((await catalog()).url === undefined || calls.length !== 3) throw new Error("a failed fetch is cached");
-await catalog();
+if ((await catalog(first)).url === undefined || calls.length !== 3) throw new Error("a failed fetch is cached");
+await catalog(first);
 if (calls.length !== 3) throw new Error("a loaded catalog is fetched again");
 const other = "https://example.invalid/other.json";
 if ((await catalog(other)).url !== other) throw new Error("another URL returns the first catalog");
-if ((await catalog()).url === other || (await catalog(other)).url !== other || calls.length !== 4) throw new Error("the cache keeps only the latest URL");
+if ((await catalog(first)).url === other || (await catalog(other)).url !== other || calls.length !== 4) throw new Error("the cache keeps only the latest URL");
 const same = await Promise.all([catalog("https://example.invalid/third.json"), catalog("https://example.invalid/third.json")]);
 if (same[0] !== same[1] || calls.length !== 5) throw new Error("concurrent calls for one URL should share one fetch");
 '

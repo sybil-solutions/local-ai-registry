@@ -4,7 +4,7 @@
   "description": "The Local AI registry: the tested model for a GPU, and the exact command to run it",
   "type": "module",
   "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
-  "files": ["index.js", "index.d.ts", "README.md"],
+  "files": ["index.js", "detect.js", "index.d.ts"],
   "license": "MIT",
   "repository": { "type": "git", "url": "https://github.com/sybil-solutions/local-ai-registry", "directory": "sdk/js" }
 }

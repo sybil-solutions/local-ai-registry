@@ -1,11 +1,11 @@
-# EXL3 on TabbyAPI for cards short of three tested picks: lab/campaign.py lab/plans/exl3-gaps.txt --engine tabbyapi-exl3
-rtx-4070-super-12gb turboderp/Qwen3.8-27B-exl3@25019f1663e0e0bcfc363609f1dbabd5604b04e4 qwen3.8-27b draft=mtp vision=true
-rtx-3080-ti-12gb turboderp/Qwen3.8-27B-exl3@25019f1663e0e0bcfc363609f1dbabd5604b04e4 qwen3.8-27b draft=mtp vision=true
-rtx-3080-ti-12gb turboderp/gemma-4-12B-it-exl3@e8d17ffbe696accdba72a47dac858d7e880d709e gemma-4-12b ctx=65536 tools=null "vars={enable_thinking: true}" vision=true
-rtx-5070-12gb turboderp/gemma-4-12B-it-exl3@e8d17ffbe696accdba72a47dac858d7e880d709e gemma-4-12b ctx=65536 tools=null "vars={enable_thinking: true}" vision=true
+# EXL3 on TabbyAPI for cards short of three tested picks: lab/campaign.py lab/plans/exl3-gaps.txt --engine tabbyapi-exl3 --dry-run
+# Below the KV floor | rtx-4070-super-12gb turboderp/Qwen3.8-27B-exl3@25019f1663e0e0bcfc363609f1dbabd5604b04e4 qwen3.8-27b draft=mtp vision=true
+# Below the KV floor | rtx-3080-ti-12gb turboderp/Qwen3.8-27B-exl3@25019f1663e0e0bcfc363609f1dbabd5604b04e4 qwen3.8-27b draft=mtp vision=true
+# Below the KV floor | rtx-3080-ti-12gb turboderp/gemma-4-12B-it-exl3@e8d17ffbe696accdba72a47dac858d7e880d709e gemma-4-12b ctx=65536 tools=null "vars={enable_thinking: true}" vision=true
+# Below the KV floor | rtx-5070-12gb turboderp/gemma-4-12B-it-exl3@e8d17ffbe696accdba72a47dac858d7e880d709e gemma-4-12b ctx=65536 tools=null "vars={enable_thinking: true}" vision=true
 rtx-5060-8gb turboderp/gemma-4-12B-it-exl3@38309570753c5fde71a818feb513b1e09a81fc18 gemma-4-12b tools=null "vars={enable_thinking: true}" vision=true
 rtx-4000-ada-20gb turboderp/Qwen3.8-27B-exl3@4acd9ad5af224ec9e8815a54d71a033f378a7e9d qwen3.8-27b ctx=131072
 rtx-4000-ada-20gb TheMelonGod/Qwen3.5-9B-exl3@e98453aa143a24fab9eb14b718daed02e2fa6eef qwen3.5-9b ctx=131072 draft=mtp seqs=2
-rtx-4000-ada-20gb turboderp/gemma-4-26B-A4B-it-exl3@fcd233b05c0b89563035be29e26d681fbf2bcc1d gemma-4-26b-a4b tools=null "vars={enable_thinking: true}" vision=true
+# Below the KV floor | rtx-4000-ada-20gb turboderp/gemma-4-26B-A4B-it-exl3@fcd233b05c0b89563035be29e26d681fbf2bcc1d gemma-4-26b-a4b tools=null "vars={enable_thinking: true}" vision=true
 rtx-pro-4500-blackwell-32gb turboderp/Qwen3.8-27B-exl3@f33f26d929e2b20ef21361145d582f5239e3831f qwen3.8-27b ctx=262144
-rtx-pro-4500-blackwell-32gb turboderp/gemma-4-26B-A4B-it-exl3@241bce8ff2259445258144a660678c47030867cf gemma-4-26b-a4b ctx=65536 tools=null "vars={enable_thinking: true}" vision=true
+# Below the KV floor | rtx-pro-4500-blackwell-32gb turboderp/gemma-4-26B-A4B-it-exl3@241bce8ff2259445258144a660678c47030867cf gemma-4-26b-a4b ctx=65536 tools=null "vars={enable_thinking: true}" vision=true

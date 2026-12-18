@@ -51,7 +51,7 @@ class Engine(BaseHTTPRequestHandler):
         if self.config["tools"] == "use":
             # a model that was asked for the code repeats it; one that was not asked does not
             code = f", code {result.get('code', '')}" if "repeat the code" in asked else ""
-            return {"content": f"{result['city']} is {result['temp_c']} C and {result['sky']}{code}"}
+            return {"content": f"{result['city']} is {result['temp_c']} C and {result['sky']}{code}" + self.config.get("extra", "")}
         return {"content": "I could not retrieve live conditions; Paris typically averages around 17 C in September."}
 
     def reply(self, message, status=200):
@@ -90,6 +90,16 @@ class GateAnswerTests(unittest.TestCase):
             with self.subTest(answer=answer):
                 self.config["reasoning"] = answer
                 self.assertFalse(self.gates()["ok"]["reasoning"])
+
+    def test_long_replies_keep_the_actual_passing_answers(self):
+        extra = " more text" * 50
+        self.config.update(reasoning=extra + " 130." + extra, extra=extra)
+        evidence = self.gates()
+        self.assertTrue(evidence["ok"]["reasoning"] and evidence["ok"]["tools"])
+        self.assertIn("130.", evidence["reasoning"]["content"])
+        self.assertIn(evidence["tools"]["code"], evidence["tools"]["reply"])
+        for reply in (evidence["reasoning"]["content"], evidence["tools"]["reply"]):
+            self.assertLessEqual(len(reply), 200)
 
     def test_reasoning_gate_accepts_the_number(self):
         for answer in ("130", "130.", "155 - 25 = 130"):

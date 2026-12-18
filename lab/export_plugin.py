@@ -231,12 +231,13 @@ if __name__ == "__main__":
         out = ROOT / "plugin" / f"v{version}" / "recipes.json"
         text = build(version)
         if "--check" in sys.argv:
-            current = out.exists() and out.read_text(encoding="utf-8") == text
+            current = out.exists() and out.read_bytes() == text.encode("utf-8")
             print(f"{out.relative_to(ROOT)} is " + ("current" if current else "stale: run lab/export_plugin.py"))
             ok = ok and current
         else:
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(text, encoding="utf-8")
             json.loads(text)
-            print(f"wrote {out.relative_to(ROOT)}: {len(text)} bytes")
+            data = text.encode("utf-8")
+            out.write_bytes(data)
+            print(f"wrote {out.relative_to(ROOT)}: {len(data)} bytes")
     sys.exit(0 if ok else 1)

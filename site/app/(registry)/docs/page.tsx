@@ -12,13 +12,12 @@ const TREE = `registry/                     the source of truth, tiny
                                     one recipe (~400 bytes): weights, engine, settings, proof
   models.json                       each model: family, release date, what it is for
 lab/            make recipes: lab.py (try, convert, render, check), catalog.py
-dist/           catalog.json: everything above, rendered, 3 picks per GPU
+dist/           release manifest, catalog with up to 3 picks per setup, hardware
 site/           this website and its API
 sdk/            js/ and python/: pick a recipe for a GPU, print the command
 app/            local-ai: run a recipe on any Linux
-images/         the container images we build (gateway, tabbyapi-exl3, ...)
 plugin/         what the Omarchy Local AI plugin reads
-data/           everything the registry held before; nothing reads it`;
+data/           hardware specifications, source evidence and historical records`;
 
 const RECIPE = `{"model":"qwen3.5-9b",
  "weights":"TheMelonGod/Qwen3.5-9B-exl3@22ef1303062e0f6d0b282440f8c1f685947f4938",
@@ -65,9 +64,11 @@ export default function Docs() {
           <table className="t">
             <thead><tr><th>Endpoint</th><th>Returns</th></tr></thead>
             <tbody>
+              <tr><td className="key"><code>GET /api/v2/release.json</code></td><td className="dim">Release ID, selection policy, file sizes and SHA-256 hashes of the exact downloads</td></tr>
+              <tr><td className="key"><code>GET /api/v2/hardware.json</code></td><td className="dim">Hardware specifications and sources, including devices without recipes</td></tr>
               <tr><td className="key"><code>GET /api/v2/catalog.json</code></td><td className="dim">Everything: every GPU, its picks, every recipe with its rendered launch</td></tr>
               <tr><td className="key"><code>GET /api/v2/gpus/&lt;gpu&gt;.json</code></td><td className="dim">One GPU and its top recipes, launches included</td></tr>
-              <tr><td className="key"><code>GET /api/v2/pick?gpu=RTX%203090&amp;vram=24</code></td><td className="dim">The recommended recipe for the GPU a program detected</td></tr>
+              <tr><td className="key"><code>GET /api/v2/pick?gpu=RTX%203090&amp;vram=24</code></td><td className="dim">Release ID, recommended single-card recipe and alternatives. A known GPU with only multi-card setups returns a null recipe.</td></tr>
             </tbody>
           </table>
         </div>
@@ -76,7 +77,7 @@ export default function Docs() {
 
       <section id="sdk"><span className="label">SDK</span>
         <pre className="code">{`// JavaScript (sdk/js): no dependencies
-import { pick, command } from "@local-ai/registry";
+import { pick, command } from "@sybilsolutions/local-ai";
 const r = await pick({ gpu: "NVIDIA GeForce RTX 4090", vram: 24 });
 console.log(command(r));
 

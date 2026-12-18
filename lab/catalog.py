@@ -5,11 +5,13 @@ two machines, ...), each with its picks (at most 3, one per model, the first rec
 client that runs one card never sees a recipe that needs several. `--check` fails if it is stale.
 
 Ranking on a card: family order in registry/models.json, then the newest model, then decode speed. A model
-older than max_age_days, or outside the families, is never picked. Standard library only."""
+older than max_age_days at the reviewed age_as_of date, or outside the families, is
+excluded unless it is a legacy recipe. Standard library only."""
 import datetime as dt, hashlib, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab
+import evidence
 
 ROOT = lab.ROOT
 OUT = ROOT / "dist" / "catalog.json"
@@ -29,9 +31,10 @@ def owner_pick(prefer, recipe, stem, old):
     return old == 0 and (prefer.get(f"{recipe['card']}/{recipe['model']}") or {}).get("recipe") == stem
 
 
-def build(today=None):
-    today = today or dt.date.today()
+def build():
     meta = json.loads((ROOT / "registry" / "models.json").read_text(encoding="utf-8"))
+    # Advancing this date is a reviewed change. Replaying a commit always uses its policy.
+    cutoff = dt.date.fromisoformat(meta["age_as_of"]) - dt.timedelta(days=meta["max_age_days"])
     fam = {f: i for i, f in enumerate(meta["families"])}
     prefer = json.loads((lab.REG / "prefer.json").read_text(encoding="utf-8")) if (lab.REG / "prefer.json").exists() else {}
     cards, recipes = {}, {}
@@ -41,13 +44,15 @@ def build(today=None):
             continue  # retain historical proofs in source, but do not offer a withdrawn launch
         m = meta["models"].get(r["model"])
         old = 2 if r["proof"][0].get("reported") else 1 if r["proof"][0].get("legacy") else 0
-        if old != 1 and (not m or m["family"] not in fam or (today - dt.date.fromisoformat(m["released"])).days > meta["max_age_days"]):
+        if old != 1 and (not m or m["family"] not in fam or dt.date.fromisoformat(m["released"]) < cutoff):
             continue
         key = f.relative_to(lab.RECIPES).with_suffix("").as_posix()
         launch = lab.render(r)
         if launch.get("companion"):
             continue  # a second container on a card of another kind: a registry candidate, never a one-card recipe
         recipes[key] = {**r, "launch": launch, "profile": lab.profile_file(r["engine"].split("@")[0] + ".json").relative_to(ROOT).as_posix()}
+        if "sweep" in r["proof"][0]:
+            recipes[key]["sweep"] = evidence.summary(r, launch)
         # a lab recipe ranks above a legacy one, and a legacy one above one reported by its publisher
         mf = (fam.get(m["family"], len(fam)), -dt.date.fromisoformat(m["released"]).toordinal()) if m else (len(fam), 0)
         gguf = r["engine"].startswith("llama") or "gguf" in r["weights"].lower()  # GGUF only where nothing else runs yet
@@ -90,9 +95,9 @@ def build(today=None):
 if __name__ == "__main__":
     text = build()
     if "--check" in sys.argv:
-        ok = OUT.exists() and OUT.read_text(encoding="utf-8") == text
+        ok = OUT.exists() and OUT.read_bytes() == text.encode("utf-8")
         print("dist/catalog.json is current" if ok else "dist/catalog.json is stale: run lab/catalog.py")
         sys.exit(0 if ok else 1)
     OUT.parent.mkdir(exist_ok=True)
-    OUT.write_text(text, encoding="utf-8")
+    OUT.write_bytes(text.encode("utf-8"))
     print(f"wrote {OUT.relative_to(ROOT)}: {len(text)} bytes")

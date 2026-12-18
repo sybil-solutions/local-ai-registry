@@ -2,7 +2,26 @@
 
 **https://local.sybilsolutions.ai**
 
-The model to run on your GPU, and exactly how to run it. Every recipe here is the output of a run that passed six checks on that card: it loads, chats, reasons, calls tools, holds its context window, and decodes at 15 tok/s or more.
+Find a model for your hardware and the steps to run it. Lab recipes carry six checks for loading, chat, reasoning, tools, context and decode speed. The catalog also labels legacy runs, sibling-card tests and publisher reports.
+
+## Run a release locally
+
+For an offline copy, extract the verified `local-ai-server.zip` from the
+[main CI artifact](docs/releases.md#ci-and-distribution) and run `node server.mjs`
+inside `local-ai-server`. The [standalone guide](docs/standalone.md) includes
+examples for the desktop app and both SDKs.
+
+With Node 22.18+ and this checkout, `make serve` starts the read-only API on loopback.
+It needs no database, GPU, npm install or network connection. In a second terminal, try
+
+```sh
+curl -fsS http://127.0.0.1:8787/api/v2/release.json
+curl -fsS 'http://127.0.0.1:8787/api/v2/pick?gpu=RTX%203090&vram=24'
+```
+
+Set `LOCAL_AI_REGISTRY=http://127.0.0.1:8787/api/v2/release.json` in the desktop app
+or pass that URL to either SDK's `catalog()`. See [releases](docs/releases.md)
+to build from source, verify an archive, deploy or roll back.
 
 ```
 registry/                      the source of truth, tiny
@@ -13,12 +32,12 @@ registry/                      the source of truth, tiny
                                       one recipe (~400 bytes): weights, engine, settings, proof
   models.json                         each model: family, release date, what it is for
 lab/            run, check and publish recipes (lab.py try | convert | render | check); digest.py: the Monday report
-dist/           catalog.json: everything above, rendered, at most 3 picks per GPU setup
+dist/           release.json, catalog.json (up to 3 picks per setup), hardware.json
 site/           local.sybilsolutions.ai and its API (static, on Cloudflare Pages)
 sdk/            js/ and python/: pick a recipe for a GPU, print the command
 app/            local-ai: run a recipe on any Linux, from a terminal or a status bar
 plugin/         what the Omarchy Local AI plugin reads (paths are fixed)
-data/           everything the registry held before, as it was; nothing reads it
+data/           hardware specifications, source evidence and historical records
 docs/           design.md
 ```
 
@@ -139,20 +158,47 @@ Model cards are public Hugging Face README snapshots pinned to their source
 commit, cached in `site/lib/model-cards.data.json` and sanitized during the
 static build. Missing catalog model links are resolved from verified upstream
 metadata or matching public repositories, with provenance shown on the page.
-`npm run build` fetches newly used cards; to refresh existing snapshots, run
-`node scripts/model-cards.mjs --refresh` from `site/`, then build.
+The build reads committed snapshots offline. From `site/`, run
+`npm run refresh:cards` for newly used cards or `npm run refresh:cards -- --refresh`
+for all of them. Review the changed snapshots before committing.
 Hardware image provenance lives in `site/lib/hardware-photos.json`; add the
 original-source image and its attribution there when adding hardware.
 
 ## Adding or updating a recipe
 
-Recipes are never written by hand. Run one:
+Preview one launch or an entire plan with no rental or network access.
 
-```bash
-python3 lab/lab.py try <repo>@<commit> --model <id> --engine tabbyapi-exl3 --card <card> --set ctx=65536 --set draft=mtp
+```sh
+python3 lab/lab.py try nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80 \
+  --model qwen3.8-27b --engine vllm --card rtx-pro-6000-blackwell-96gb --set ctx=262144 --dry-run
+python3 lab/campaign.py lab/plans/vllm-nvfp4.txt --engine vllm --jobs 2 --dry-run
 ```
 
-`try` rents the card on Vast (or RunPod, or `--on endpoint --endpoint <url>` for your own machine), runs the six checks, writes the recipe only if all pass, and destroys the machine. `lab/campaign.py <plan>` runs many at once. `lab.py convert <card>` re-runs a `legacy` recipe the same way. Then `make` and open a pull request; CI runs `make check`.
+Removing `--dry-run` starts paid Vast rentals by default. A single `try` also supports
+RunPod or `--on endpoint --endpoint <url>` for your own server. Use the latter for
+multi-card setups. The lab records each attempt and writes a recipe only after
+the six gates pass. `lab.py convert <card>` retests a legacy recipe.
+
+A campaign validates all lines before starting, rejects conflicting writes and
+reuses only exact passing direct launches. Review the plan when upgrading.
+Old proofs without a matching launch hash now queue a new run. Use `--rerun`
+to repeat even exact matches. Each attempt has separate child logs and
+`jobs.jsonl` in `lab/runs/campaign-*/`. A failed child fails the campaign.
+Run `make` and `make check` before opening a pull request.
+
+### Measuring concurrent requests
+
+The six gates qualify a launch. A separate [streaming sweep](docs/sweeps.md)
+measures simultaneous requests on that same endpoint. It records aggregate
+decode, wall-clock throughput and time to first token at C1, C2, C4 and C8
+up to the launch's capacity. The catalog includes only verified summaries.
+The [agent skill](.agents/skills/local-ai-recipe/SKILL.md) covers the full
+workflow, including when to keep a separate hardware variant.
+
+After committing, run `make check-submission BASE=origin/main` in a clean
+checkout. It checks generated files, Linux client behavior, changes to picks,
+image provenance, both SDKs and the static site. New container digests require
+access to their attestations. No GPU or rental is involved in this check.
 
 ### Bounties
 

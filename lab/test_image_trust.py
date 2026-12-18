@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import subprocess
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 from image_trust import images, verify
 
 
@@ -25,12 +25,16 @@ class ImageTrustTest(unittest.TestCase):
                 git("add", ".")
                 git("commit", "-m", "base")
                 base = git("rev-parse", "HEAD").strip()
+                for name in ("copy.json", "with spaces.json", "tabs\tand\nlines.json"):
+                    path.with_name(name).write_bytes(path.read_bytes())
                 path.write_text('{"image":"ghcr.io/0xsero/gateway:new@sha256:' + digest +
                     '","nested":{"image":"ghcr.io/0xsero/exl3xpu@sha256:' + "b" * 64 + '"}}', encoding="utf-8")
                 git("add", ".")
                 git("commit", "-m", "new image")
-                self.assertEqual(images("HEAD") - images(base),
-                    {"ghcr.io/0xsero/exl3xpu@sha256:" + "b" * 64})
+                with patch("image_trust.subprocess.check_output", wraps=subprocess.check_output) as calls:
+                    self.assertEqual(images("HEAD") - images(base),
+                        {"ghcr.io/0xsero/exl3xpu@sha256:" + "b" * 64})
+                    self.assertEqual(calls.call_count, 4)
                 with self.assertRaises(subprocess.CalledProcessError):
                     images("missing-base")
             finally:

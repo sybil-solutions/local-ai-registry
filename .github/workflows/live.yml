@@ -1,0 +1,33 @@
+name: Live registry
+
+# Pages deploys independently. Keep production health separate from the PR gate.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-registry
+  cancel-in-progress: true
+
+jobs:
+  deployed:
+    if: github.repository == 'sybil-solutions/local-ai-registry' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            dist
+            lab
+            plugin
+            registry
+      - name: Verify the deployed release, every GPU and pick, and the raw GitHub mirror
+        run: |
+          python3 lab/check_live.py --all-cards --attempts 16 --interval 30 \
+            --raw "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/main"

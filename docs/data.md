@@ -24,9 +24,9 @@ Vast has most consumer and pro NVIDIA cards, some only on unverified hosts (`--a
 | `sglang` | SGLang 0.5.20 (CUDA 13), upstream runtime image | NVFP4, FP8, AWQ/GPTQ, BF16 | any NVIDIA card |
 
 ```
-python3 lab/lab.py try nvidia/Qwen3.8-27B-NVFP4@482ca0f3… --model qwen3.8-27b --engine vllm \
-    --card rtx-5090-32gb --set ctx=65536 --set mem=0.92
-python3 lab/campaign.py lab/plans/vllm-nvfp4.txt --engine vllm --jobs 5
+python3 lab/lab.py try nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80 --model qwen3.8-27b --engine vllm \
+    --card rtx-pro-6000-blackwell-96gb --set ctx=262144 --dry-run
+python3 lab/campaign.py lab/plans/vllm-nvfp4.txt --engine vllm --jobs 5 --dry-run
 ```
 
 Settings a recipe may change: `ctx`, `seqs`, `mem` (GPU memory fraction), `kv` (KV cache dtype), `tools` and `think` (parsers), `extra` (any further server flags, as one string). The plan files in `lab/plans/` are the campaigns: one line per card and build.

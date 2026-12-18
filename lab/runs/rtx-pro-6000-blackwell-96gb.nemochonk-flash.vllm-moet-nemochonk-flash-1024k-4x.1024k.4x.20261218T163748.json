@@ -1,0 +1,82 @@
+{
+  "recipe": {
+    "model": "nemochonk-flash",
+    "weights": "mistralai/NemoChonk-Flash-422B-A24B-Preview@418b84aa0a1f4c912fe220f544f515a44b259389",
+    "engine": "vllm-moet-nemochonk-flash-1024k-4x@6e02a296c209ed687b7642646753f7e9ab59dfe912c6f0276734cfc3c7c01a4b",
+    "set": {},
+    "card": "rtx-pro-6000-blackwell-96gb"
+  },
+  "where": {
+    "on": "owner",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition"
+  },
+  "passed": true,
+  "proof": {
+    "at": "2026-12-18",
+    "on": "owner",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+    "launch_sha256": "4f503f96fd3f72202f704250fc4493d0a433cbebb95044792ddcb1419c45b971",
+    "gates": "load chat reasoning tools context speed",
+    "tps": 110.1,
+    "prefill": 3401,
+    "served": "nemochonk-flash"
+  },
+  "evidence": {
+    "ok": {
+      "load": true,
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "context": true,
+      "speed": true
+    },
+    "spec": [
+      "--speculative-config",
+      "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"use_local_argmax_reduction\":true,\"draft_lm_head_quantization\":\"nvfp4\"}",
+      "VLLM_MOET_SPARSE_MQA_DRAFT_META=1"
+    ],
+    "chat": {
+      "content": "Red, yellow, blue",
+      "finish": "stop"
+    },
+    "reasoning": {
+      "thinking_chars": 180,
+      "content": "130"
+    },
+    "tools": {
+      "call": [
+        {
+          "id": "f8mrj8BbI",
+          "type": "function",
+          "function": {
+            "name": "get_weather",
+            "arguments": "{\"city\": \"Paris\"}"
+          }
+        }
+      ],
+      "reply": "Paris right now: **17\u00b0C**, **overcast**.\n\nCode: `b13cb28e`",
+      "code": "b13cb28e",
+      "finish": "stop",
+      "calls_again": 0,
+      "thinking_chars": 355
+    },
+    "context": {
+      "prompt_tokens": 704649,
+      "seconds": 207.2,
+      "content": "58213"
+    },
+    "speed": {
+      "window_s": 30.0,
+      "tokens_in_window": 3303,
+      "tokens_total": 9933,
+      "seconds_total": 77.3,
+      "counted": "tokenizer",
+      "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+    },
+    "prefill": {
+      "value": 3401,
+      "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+    }
+  },
+  "launch_config_sha256": "4f503f96fd3f72202f704250fc4493d0a433cbebb95044792ddcb1419c45b971"
+}
