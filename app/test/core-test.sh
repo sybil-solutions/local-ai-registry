@@ -21,7 +21,7 @@ ID=test-model-rtx4090
 SHA=ad7facb2586fc6e966c004d7d1d16b024f5805ff7cb47c7a85dabd8b48892ca7 # 4096 zero bytes, what the Hub shim serves
 PIN=ghcr.io/x/engine@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 
-# recipes <image>: one card kind, one recipe, in the vendored schema
+# recipes <image>: one card kind, one recipe, in the v2 schema
 recipes() {
   jq -nc --arg id "$ID" --arg img "$1" '{schemaVersion: "omarchy-local-ai/recipes/2", registryCommit: ("d" * 40),
     gateway: {image: ("ghcr.io/x/gateway@sha256:" + ("b" * 64))},
@@ -85,14 +85,25 @@ http://127.0.0.1:*)
     echo "{\"usage\":{\"completion_tokens\":60}}"
   fi ;;
 esac'
-! command -v node >/dev/null || ln -s "$(command -v node)" "$TMP/bin/node"
-export PATH=$TMP/bin:/usr/bin:/bin
+source "$ROOT/test/isolated-path.sh"
 
 recipes "$PIN"
 "$CLI" snapshot >"$TMP/snap.json"
 [[ $(jq -r '.kinds[0].hw, .kinds[0].free[0], .kinds[0].models[0].id, (.gpus[] | select(.hw == "") | .name)' "$TMP/snap.json" | paste -sd' ') == "rtx-4090-24gb nvidia:0 $ID GT 710" ]] ||
   fail "snapshot" "$(jq -c . "$TMP/snap.json")"
 pass "the snapshot matches the card to its kind and its one recipe, and lists a card with no recipe"
+
+jq '.hardware["rtx-4090-24gb"].recipes |= (.[0] as $r | . + [
+  ($r + {id:"needs", needs:{host_ram_gb:64}}), ($r + {id:"reported", reported:true}),
+  ($r + {id:"many"} | .weights[0].files = "a.bin,b.bin")])' "$DATA/recipes.json" >"$TMP/extra"
+mv "$TMP/extra" "$DATA/recipes.json"
+"$CLI" snapshot | jq -e --arg id "$ID" '[.kinds[].models[].id] == [$id]' >/dev/null || fail "unsupported recipe visible"
+for id in needs reported many; do
+  "$CLI" run "$id" nvidia:0 2>"$TMP/err" && fail "unsupported recipe started"
+  grep -q "recipe refused" "$TMP/err" || fail "unsupported reason" "$(cat "$TMP/err")"
+done
+recipes "$PIN"
+pass "unsupported host needs, reported recipes and multiple filenames are refused in both the panel and CLI"
 
 # The panel's view model reads this exact snapshot: a shape the backend changed and Model.js did not is a
 # view that throws, which the panel can only show as an error

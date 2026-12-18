@@ -69,7 +69,7 @@ export function setupOf(r: Recipe) {
 /** The setups beyond one card, as "4×" or "2 machines". */
 export const setupTag = (s: Setup) => (s.machines > 1 ? `${s.machines} machines` : `${s.cards}×`);
 export const model = (r: Recipe): Model => models[r.model] ?? { family: "", name: r.model, released: "", reasoning: false, vision: false };
-export const engineKind = (r: Recipe) => r.slug.slice(r.model.length + 1).replace(/\.\d+k(\.\d+x)?$/, "");
+export const engineKind = (r: Recipe) => r.slug.slice(r.model.length + 1).replace(/\.\d+k(?:\.\d+x)?(?:\.[a-z0-9-]+)?$/, "");
 export const weightsList = (l: Launch) => (Array.isArray(l.weights) ? l.weights : [l.weights]).filter((w) => w && w.repo);
 
 /** What a recipe proved, in plain words. */

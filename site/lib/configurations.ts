@@ -45,6 +45,11 @@ function hostRequirements(r: Recipe): string {
   ].filter(Boolean).join(" · ");
 }
 
+// A row can contain a subset of a setup (e.g. just its NVMe variants).
+// Its first command must follow the catalog's order, even after filtering.
+const rank = new Map(cards.flatMap(c => c.setups.flatMap(setup =>
+  [...setup.picks, ...setup.more].map((key, index) => [key, index] as const))));
+
 export function configurationRows(selected: Recipe[]): ConfigurationRow[] {
   const groups = new Map<string, ConfigurationRow>();
   for (const r of selected) {
@@ -71,6 +76,7 @@ export function configurationRows(selected: Recipe[]): ConfigurationRow[] {
   }
   // Short labels can collide (same engine, format and rounded context); fall back to the recipe slug there.
   for (const row of groups.values()) {
+    row.variants.sort((a, b) => rank.get(a.key)! - rank.get(b.key)!);
     const seen = new Map<string, number>();
     for (const v of row.variants) seen.set(v.label, (seen.get(v.label) ?? 0) + 1);
     for (const v of row.variants) if (seen.get(v.label)! > 1) v.label += ` · ${v.key.slice(v.key.lastIndexOf("/") + 1)}`;

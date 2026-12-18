@@ -47,6 +47,8 @@ const snap = {
   deployments: [{ id: 'd', name: 'Qwen3.8-27B', keys: ['a0'], state: 'ready', agent: 'pi', session: { all: { tokens: 10 } } }],
 }
 const home = model.build(snap, { view: 'home' })
+const groupOnly = model.build({ ...snap, kinds: [{ ...snap.kinds[0], models: [] }] }, { view: 'home' })
+assertDeepEqual(groupOnly.rows.filter(r => r.run).map(r => r.run.action), ['run|q2|a1,a2'], 'local-ai a multi-card-only kind never offers a single-card launch')
 assertDeepEqual(home.rows.map(r => r.type), ['run', 'sec', 'slot', 'slot', 'slot', 'field'], 'local-ai home: running cards, then available GPUs and groups, then all GPUs')
 assertDeepEqual(home.rows.slice(2, 4).map(r => [r.label, r.run.action]), [['Arc Pro B70', 'run|q|a1'], ['Arc Pro B70', 'run|q|a2']], 'local-ai only free GPUs are listed, each running its model in one click')
 assertDeepEqual([home.rows[4].label, home.rows[4].run.action], ['2 × Arc Pro B70', 'run|q2|a1,a2'], 'local-ai two free cards of a kind are also offered as a group, its own row')

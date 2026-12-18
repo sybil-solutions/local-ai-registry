@@ -5,22 +5,57 @@
 
     python3 local_ai_registry.py "RTX 4090" 24      # prints the command for your GPU
 """
+import hashlib
 import json
 import re
 import sys
+import time
+import urllib.parse
 import urllib.request
 
 URL = "https://local.sybilsolutions.ai/api/v2/catalog.json"
+RELEASE_URL = "https://raw.githubusercontent.com/sybil-solutions/local-ai-registry/main/dist/release.json"
 _cache = {}
+MAX_CATALOG = 64_000_000
 
 
-def catalog(url=URL):
-    """The whole catalog: cards (with their picks), recipes (with rendered launches), models."""
-    if url not in _cache:
-        req = urllib.request.Request(url, headers={"User-Agent": "local-ai-registry-sdk/1"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            _cache[url] = json.load(r)
-    return _cache[url]
+def _get(url, limit):
+    req = urllib.request.Request(url, headers={"User-Agent": "local-ai-registry-sdk/1"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = r.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError("registry response exceeds size limit")
+        return data
+
+
+def _load(url):
+    manifest = urllib.parse.urlsplit(url).path.endswith("/release.json")
+    source = json.loads(_get(url, 64_000 if manifest else MAX_CATALOG))
+    if not manifest:
+        return source
+    rid = source.pop("id", None)
+    file = source.get("files", {}).get("catalog.json", {})
+    body = json.dumps(source, sort_keys=True, separators=(",", ":")).encode()
+    if (source.get("schema") != "local-ai-registry/release/1" or file.get("schema") != "local-ai-registry/catalog/4"
+            or type(file.get("bytes")) is not int or not 1 <= file["bytes"] <= MAX_CATALOG
+            or not re.fullmatch(r"[a-f0-9]{64}", str(file.get("sha256")))
+            or hashlib.sha256(body).hexdigest() != rid):
+        raise ValueError("invalid registry release")
+    data = _get(urllib.parse.urljoin(url, "catalog.json?release=" + rid), file["bytes"])
+    if len(data) != file.get("bytes") or hashlib.sha256(data).hexdigest() != file.get("sha256"):
+        raise ValueError("registry catalog hash mismatch")
+    cat = json.loads(data)
+    if (cat["schema"] != file["schema"] or len(cat["cards"]) != file["cards"] or len(cat["recipes"]) != file["recipes"]):
+        raise ValueError("catalog differs from registry release")
+    return cat
+
+
+def catalog(url=RELEASE_URL):
+    """Load a verified release or a direct custom catalog. Recheck after five minutes."""
+    if url not in _cache or time.monotonic() >= _cache[url][0]:
+        cat = _load(url)
+        _cache[url] = (time.monotonic() + 300, cat)
+    return _cache[url][1]
 
 
 def _norm(s):
