@@ -1,0 +1,133 @@
+{
+  "id": "vllm-moet-nemochonk-flash-1024k-4x",
+  "engine": "vllm",
+  "about": "Mistral 5 Flash / NemoChonk-Flash-422B-A24B-Preview (MistralLarge5ForConditionalGeneration, official unmodified BF16 trunk + MXFP4 routed experts checkpoint, 240.53 GB, full 1,048,576-token context, Pixtral native vision, built-in MTP k=3 with lossless NVFP4 draft LM head and local argmax reduction, reasoning low/high/max, tool calling) on 4x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=4). Runs on ghcr.io/sybil-solutions/vllm-moet-nemochonk (kacper-daftcode/vLLM-Moet@7d795734 nemochonk-r8: vLLM nightly 5443de9e + mistral/Mistral5-NemoChonk-Preview@16916ca + native SM120 W4A8 MXFP4xMXFP8 routed MoE, fused rank-3 Householder GDP decode + gate GEMV, Wave-2 PDL PCIe P2P all-reduce + fused wide-residual, 0-SM CE-ALT all-reduce, VMM GDDR7 scale compression, Zero-Plane 12+4 BF16, and RoutedMoEOverlap). Measured ready state on 4x RTX PRO 6000 Workstation at 300 W cap: 71.59 GiB/GPU weights+runtime, 14.13 GiB/GPU KV cache (3,454 blocks/rank = 1,751,345 KV tokens = 1.67x full 1M context) + 8,192-token vision encoder cache.",
+  "image": "ghcr.io/sybil-solutions/vllm-moet-nemochonk@sha256:6e02a296c209ed687b7642646753f7e9ab59dfe912c6f0276734cfc3c7c01a4b",
+  "provenance": "https://github.com/sybil-solutions/local-ai-images/actions/runs/50296579196",
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": [
+    "vllm",
+    "serve"
+  ],
+  "args": [
+    "/models",
+    "--served-model-name",
+    "nemochonk-flash",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--tensor-parallel-size",
+    "4",
+    "--gpu-memory-utilization",
+    "0.95",
+    "--max-model-len",
+    "1048576",
+    "--max-num-seqs",
+    "8",
+    "--max-num-batched-tokens",
+    "8192",
+    "--max-cudagraph-capture-size",
+    "64",
+    "--tokenizer-mode",
+    "mistral",
+    "--config-format",
+    "mistral",
+    "--load-format",
+    "mistral",
+    "--reasoning-parser",
+    "mistral",
+    "--tool-call-parser",
+    "mistral",
+    "--enable-auto-tool-choice",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"use_local_argmax_reduction\":true,\"draft_lm_head_quantization\":\"nvfp4\"}",
+    "--max-logprobs",
+    "128",
+    "--enable-prompt-tokens-details"
+  ],
+  "env": {
+    "VLLM_ENGINE_READY_TIMEOUT_S": "3600",
+    "CUDA_DEVICE_MAX_CONNECTIONS": "32",
+    "NCCL_P2P_DISABLE": "0",
+    "NCCL_P2P_LEVEL": "SYS",
+    "VLLM_MOET_VMM_COMPRESS": "1",
+    "VLLM_MOET_GDP_SM120": "1",
+    "VLLM_MOET_GATE_SM120": "1",
+    "VLLM_MOET_SPARSE_MQA_DRAFT_META": "1",
+    "VLLM_MOET_P2P_AR": "1",
+    "VLLM_MOET_P2P_AR_WIDE": "1",
+    "VLLM_MOET_P2P_AR_ONESHOT_MAX_ROWS": "8",
+    "VLLM_MOET_P2P_AR_MAX_ROWS": "64",
+    "VLLM_MOET_P2P_AR_PDL": "1",
+    "VLLM_MOET_P2P_XOR": "1",
+    "VLLM_MOET_P2P_AR_TWOSHOT_W2": "1",
+    "VLLM_MOET_CE_AR": "1",
+    "VLLM_MOET_CE_AR_PIECES": "12",
+    "VLLM_MOET_ROUTED_MOE_OVERLAP": "1",
+    "VLLM_MOET_ZPLANE_LMHEAD": "1",
+    "VLLM_MOET_ZPLANE_BF16": "1",
+    "VLLM_MOET_ZPLANE_BF16_SITES": "wqkv_gate,routed_expert_up_proj,routed_expert_down_proj,o_proj",
+    "VLLM_MOET_ZPLANE_MAX_M": "4",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "shm": "32g",
+  "weights": [
+    {
+      "repo": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "revision": "418b84aa0a1f4c912fe220f544f515a44b259389",
+      "at": "/models",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 8,
+  "vision": true,
+  "cards": 4,
+  "needs": {
+    "host_ram_gb": 128,
+    "disk_gb": 250
+  },
+  "resources": {
+    "memlockUnlimited": true
+  },
+  "source": "https://github.com/sybil-solutions/local-ai-images/tree/e1568d4/vllm-moet-nemochonk",
+  "setup": "4x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=4, PCIe Gen5 x16 with GPU P2P across all pairs, NVIDIA driver >= 590, tested on pop-os Threadripper PRO 9965WX at 300 W GPU cap). Use --ipc=host --shm-size=32g --ulimit memlock=-1:-1 --ulimit stack=67108864. MEMORY BUDGET (measured ready state): 71.59 GiB/GPU weights+runtime, 0.37 GiB/GPU CUDA graphs, 14.13 GiB/GPU KV cache (3,454 blocks/rank = 1,751,345 KV tokens = 1.67x full 1,048,576-token context) + 8,192-token Pixtral vision encoder cache. LAB PROOF (300 W cap): 6/6 gates PASS — chat, reasoning (130), Mistral tool calling, 704,649-token needle-in-a-haystack context gate (3,507 tok/s cold prefill, 200.9s), 30s sustained essay speed 121.2 tok/s (3,639 tok in 30.0s; 175.2 tok/s on 512-tok Python code). Pixtral vision PASS (0.69s); OpenAI Chat (/v1/chat/completions), OpenAI Responses (/v1/responses), and Anthropic Messages (/v1/messages) all PASS. Note: MistralLarge5 accepts reasoning_effort in [\"low\", \"high\", \"max\"] only.",
+  "plugin": {
+    "name": "NemoChonk-Flash-422B-A24B",
+    "family": "mistral",
+    "format": "BF16 / MXFP4 · MTP3 · Vision",
+    "engine": "vllm",
+    "servedName": "nemochonk-flash",
+    "sizeGb": 240.53,
+    "minDriver": "590.0",
+    "asset": null,
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": true,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 1048576,
+      "kvTokens": 1751345
+    },
+    "weights": [
+      {
+        "sizeGb": 240.53,
+        "layout": "dir",
+        "mountPath": "/models",
+        "dir": "",
+        "files": ""
+      }
+    ]
+  },
+  "ids": {
+    "rtx-pro-6000-blackwell-96gb": "nemochonk-flash-1024k-rtxpro6000-vllm-tp4"
+  }
+}
