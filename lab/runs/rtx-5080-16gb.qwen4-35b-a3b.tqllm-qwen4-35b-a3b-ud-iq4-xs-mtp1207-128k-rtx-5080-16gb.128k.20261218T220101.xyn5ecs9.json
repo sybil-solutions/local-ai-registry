@@ -1,0 +1,80 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@3ef64303abd0e81681d257437fc35d1ab0d49519",
+  "engine": "tqllm-qwen4-35b-a3b-ud-iq4-xs-mtp1207-128k-rtx-5080-16gb@d0be5b047f72",
+  "set": {},
+  "card": "rtx-5080-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 5080"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-18",
+  "on": "owner",
+  "gpu": "RTX 5080",
+  "launch_sha256": "20d342c907131fd73690f5253f44e5f8c0d790f3fdf35d9b1cedf88cea37ce94",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 172.8,
+  "prefill": 5340,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--mtp"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. If you mean light/additive primaries, it's red, green, blue; for printing, it's cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 148,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `dc280c0e`\n\nLet me know if you'd like the weather anywhere else!",
+   "code": "dc280c0e",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 607
+  },
+  "context": {
+   "prompt_tokens": 106265,
+   "seconds": 19.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 9.0,
+   "tokens_in_window": 1548,
+   "tokens_total": 1548,
+   "seconds_total": 10.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 5340,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "c8513d6f088dc13d33ce1b063e49342efb48630a21f4e077fbdc3b0be9acc881"
+}
