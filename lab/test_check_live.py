@@ -57,6 +57,15 @@ class LiveTest(unittest.TestCase):
         with self.assertRaisesRegex(check_live.Drift, "invalid JSON"):
             check_live.check_api(self.api, self.files, self.urls.__getitem__)
 
+    def test_full_check_catches_drift_outside_the_sample(self):
+        with patch.object(check_live, "SAMPLES", ("multi",)):
+            for path in ("/gpus/one.json", "/pick?gpu=One&vram=12"):
+                changed = {**self.urls, self.api + path: b"null"}
+                with self.subTest(path=path):
+                    self.assertEqual(check_live.check_api(self.api, self.files, changed.__getitem__), ["multi"])
+                    with self.assertRaisesRegex(check_live.Drift, "differ"):
+                        check_live.check(self.files, self.site, self.raw, changed.__getitem__, all_cards=True)
+
     def test_weekly_report_flags_deployment_drift(self):
         with (patch.object(digest, "fetch", return_value=(200, None)), patch.object(digest, "flags", []),
               patch.object(release, "render", return_value=self.files),

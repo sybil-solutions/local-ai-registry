@@ -6,6 +6,11 @@ Find a model for your hardware and the steps to run it. Lab recipes carry six ch
 
 ## Run a release locally
 
+For an offline copy, extract the verified `local-ai-server.zip` from the
+[main CI artifact](docs/releases.md#ci-and-distribution) and run `node server.mjs`
+inside `local-ai-server`. The [standalone guide](docs/standalone.md) includes
+examples for the desktop app and both SDKs.
+
 With Node 22.18+ and this checkout, `make serve` starts the read-only API on loopback.
 It needs no database, GPU, npm install or network connection. In a second terminal, try
 

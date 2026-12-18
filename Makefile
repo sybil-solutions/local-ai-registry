@@ -19,7 +19,7 @@ check:
 	python3 sdk/test-release.py
 
 bundle: check
-	python3 lab/release.py --archive dist/registry.tar.gz
+	python3 lab/release.py --archive dist/registry.tar.gz --server-zip dist/local-ai-server.zip
 
 # Test the commit that will go to review. Image trust reads Git objects.
 check-submission:
@@ -37,4 +37,4 @@ serve:
 	node --experimental-strip-types site/scripts/serve.mjs
 
 check-live:
-	python3 lab/check_live.py --raw https://raw.githubusercontent.com/sybil-solutions/local-ai-registry/main
+	python3 lab/check_live.py --all-cards --raw https://raw.githubusercontent.com/sybil-solutions/local-ai-registry/main

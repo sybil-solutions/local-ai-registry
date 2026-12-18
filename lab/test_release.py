@@ -7,6 +7,7 @@ import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
+import zipfile
 
 import catalog
 import release
@@ -69,6 +70,25 @@ class ReleaseTest(unittest.TestCase):
             self.assertEqual(tar.getnames(), sorted(files))
             for name, data in files.items():
                 self.assertEqual(tar.extractfile(name).read(), data)
+
+    def test_server_zip_is_reproducible_and_contains_only_distribution_files(self):
+        files = release.render()
+        first, second = io.BytesIO(), io.BytesIO()
+        release.server_archive(files, first)
+        release.server_archive(dict(reversed(files.items())), second)
+        self.assertEqual(first.getvalue(), second.getvalue())
+        with zipfile.ZipFile(first) as archive:
+            prefix = "local-ai-server/"
+            expected = {*release.SERVER_SOURCES, *release.FILES.values(), release.MANIFEST,
+                        "server.mjs", "README.md", "package.json"}
+            self.assertEqual(archive.namelist(), sorted(prefix + name for name in expected))
+            for name, source in {**release.FILES, "release.json": release.MANIFEST}.items():
+                self.assertEqual(archive.read(prefix + source), files[name])
+            for name in release.SERVER_SOURCES:
+                self.assertEqual(archive.read(prefix + name), (release.ROOT / name).read_bytes())
+            for entry in archive.infolist():
+                self.assertEqual(entry.external_attr >> 16, 0o100644)
+                self.assertEqual(entry.date_time, (1980, 1, 1, 0, 0, 0))
 
 
 if __name__ == "__main__":
