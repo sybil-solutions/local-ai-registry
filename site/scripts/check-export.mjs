@@ -47,7 +47,14 @@ for (const [id, card] of Object.entries(cat.cards)) {
   for (const setup of card.setups) {
     const groups = new Map();
     for (const key of [...setup.picks, ...setup.more]) {
-      const { model, launch } = cat.recipes[key];
+      const { model, launch, sweep } = cat.recipes[key];
+      if (sweep) {
+        const page = read(`../out/gpu/${id}/${key.split("/").pop()}/index.html`).toString();
+        assert(page.includes(`data-sweep="${sweep.sha256}"`), key);
+        assert.deepEqual([...page.matchAll(/data-concurrency="(\d+)"/g)].map(([, c]) => +c),
+          sweep.levels.map(row => row.concurrency), key);
+        assert(page.includes(`/registry/evidence/${sweep.sha256}.sweep.json`), key);
+      }
       const n = launch.needs;
       const group = [model, n?.host_ram_gb, n?.disk_gb, n?.fast_storage, n?.cpus].join("/");
       if (!groups.has(group)) groups.set(group, []);

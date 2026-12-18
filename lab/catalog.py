@@ -11,6 +11,7 @@ import datetime as dt, hashlib, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lab
+import evidence
 
 ROOT = lab.ROOT
 OUT = ROOT / "dist" / "catalog.json"
@@ -50,6 +51,8 @@ def build():
         if launch.get("companion"):
             continue  # a second container on a card of another kind: a registry candidate, never a one-card recipe
         recipes[key] = {**r, "launch": launch, "profile": lab.profile_file(r["engine"].split("@")[0] + ".json").relative_to(ROOT).as_posix()}
+        if "sweep" in r["proof"][0]:
+            recipes[key]["sweep"] = evidence.summary(r, launch)
         # a lab recipe ranks above a legacy one, and a legacy one above one reported by its publisher
         mf = (fam.get(m["family"], len(fam)), -dt.date.fromisoformat(m["released"]).toordinal()) if m else (len(fam), 0)
         gguf = r["engine"].startswith("llama") or "gguf" in r["weights"].lower()  # GGUF only where nothing else runs yet

@@ -181,6 +181,20 @@ to repeat even exact matches. Each attempt has separate child logs and
 `jobs.jsonl` in `lab/runs/campaign-*/`. A failed child fails the campaign.
 Run `make` and `make check` before opening a pull request.
 
+### Measuring concurrent requests
+
+The six gates qualify a launch. A separate [streaming sweep](docs/sweeps.md)
+measures simultaneous requests on that same endpoint. It records aggregate
+decode, wall-clock throughput and time to first token at C1, C2, C4 and C8
+up to the launch's capacity. The catalog includes only verified summaries.
+The [agent skill](.agents/skills/local-ai-recipe/SKILL.md) covers the full
+workflow, including when to keep a separate hardware variant.
+
+After committing, run `make check-submission BASE=origin/main` in a clean
+checkout. It checks generated files, Linux client behavior, changes to picks,
+image provenance, both SDKs and the static site. New container digests require
+access to their attestations. No GPU or rental is involved in this check.
+
 ### Bounties
 
 Cards and models without a tested recipe carry a **$50 bounty**: [open bounties](https://github.com/sybil-solutions/local-ai-registry/issues?q=is%3Aissue+is%3Aopen+label%3Abounty).

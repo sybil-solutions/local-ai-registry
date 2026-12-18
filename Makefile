@@ -1,5 +1,6 @@
 # The generated files and their checks; CI runs `make check`.
-.PHONY: all check bundle serve check-live
+.PHONY: all check bundle serve check-live check-submission
+BASE ?= origin/main
 
 all:
 	python3 lab/catalog.py
@@ -19,6 +20,18 @@ check:
 
 bundle: check
 	python3 lab/release.py --archive dist/registry.tar.gz
+
+# Test the commit that will go to review. Image trust reads Git objects.
+check-submission:
+	@git rev-parse --verify "$(BASE)^{commit}" >/dev/null
+	@test -z "$$(git status --porcelain --untracked-files=normal)" || { echo "Check the proposed commit in a clean checkout. Uncommitted files would be absent from CI."; exit 1; }
+	git diff --check "$(BASE)...HEAD"
+	$(MAKE) bundle
+	$(MAKE) -C app check
+	python3 lab/changes.py --base "$(BASE)"
+	python3 lab/image_trust.py --base "$(BASE)"
+	cd site && npm ci --ignore-scripts --no-audit --no-fund && NEXT_TELEMETRY_DISABLED=1 npm run build
+	git diff --exit-code HEAD
 
 serve:
 	node --experimental-strip-types site/scripts/serve.mjs

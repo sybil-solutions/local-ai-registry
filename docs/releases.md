@@ -130,3 +130,44 @@ when the build or rollout was missed. For a bad data change, revert the
 source change through review, regenerate all outputs together and run the
 same checks before rolling out again. A self-hosted server can restart with
 its previous verified bundle. Never splice files from two releases.
+
+### Direct uploads to Cloudflare Pages
+
+For a project configured for Direct Upload, a GitHub merge leaves the previous
+Pages deployment active until an authorized publisher uploads the new export.
+Use a clean checkout of the merged commit, an authenticated Wrangler CLI, and
+the project name in `PAGES_PROJECT`. The commands below assume the production
+branch is `main`. Keep the site's `functions/` directory beside `out/` so
+the deployment includes the live pick handler.
+
+```sh
+set -eu
+git fetch origin main
+commit=$(git rev-parse HEAD)
+test "$commit" = "$(git rev-parse origin/main)"
+test -z "$(git status --porcelain)"
+make bundle
+(cd site && npm ci --ignore-scripts --no-audit --no-fund && npm run build)
+git diff --exit-code HEAD
+(cd site && wrangler pages deploy out --project-name="${PAGES_PROJECT:?}" \
+  --branch="verify-$commit" --commit-hash="$commit" --commit-dirty=false)
+```
+
+Set `PREVIEW` to the immutable URL printed by Wrangler. Check the preview and
+make sure the branch has not advanced before publishing the same files.
+
+```sh
+set -eu
+python3 lab/check_live.py --site "${PREVIEW:?}"
+git fetch origin main
+test "$commit" = "$(git rev-parse HEAD)"
+test "$commit" = "$(git rev-parse origin/main)"
+git diff --exit-code HEAD
+(cd site && npm run check:export && wrangler pages deploy out --project-name="${PAGES_PROJECT:?}" \
+  --branch=main --commit-hash="$commit" --commit-dirty=false)
+make check-live
+```
+
+For a fork, use `lab/check_live.py --site` and `--raw` with that fork's
+own site and raw mirror. The default `make check-live` targets the upstream
+registry. Keep the last working Pages deployment ID until all checks pass.
