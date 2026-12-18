@@ -26,7 +26,7 @@ jq -nc --arg id "$ID" --arg img "$PIN" '{schemaVersion:"omarchy-local-ai/recipes
     "rx-9060-xt-16gb":{match:{backend:"amd-vulkan",vramGb:16,names:["rx9060xt"]},recipes:[{id:$id,name:"Test",family:"qwen",format:"GGUF",sizeGb:1,cards:1,image:$img,servedName:"test",weights:[],launch:{arguments:[],environment:{},port:8080},serving:{ctxTokens:32768},capabilities:{}}]},
     "rx-9070-xt-16gb":{match:{backend:"amd-rocm",vramGb:16,names:["rx9070xt"]},recipes:[]}
   }}' >"$DATA/recipes.json"
-export PATH=$TMP/bin:/usr/bin:/bin
+source "$ROOT/test/isolated-path.sh"
 "$CLI" snapshot >"$TMP/snapshot.json"
 jq -e '(.gpus | map(del(.busy))) == [{backend:"amd-vulkan",index:0,product:"AMD Radeon RX 9060 XT",totalMiB:16304,usedMiB:100,tempC:40,node:"/dev/dri/by-path/pci-0000:03:00.0-render",key:"amd-vulkan:0",hw:"rx-9060-xt-16gb",vramGb:16,name:"RX 9060 XT"},
   {backend:"amd-rocm",index:1,product:"AMD Radeon RX 9070 XT",totalMiB:16304,usedMiB:200,tempC:41,node:"/dev/dri/by-path/pci-0000:09:00.0-render",key:"amd-rocm:1",hw:"rx-9070-xt-16gb",vramGb:16,name:"RX 9070 XT"}]' "$TMP/snapshot.json" >/dev/null || {

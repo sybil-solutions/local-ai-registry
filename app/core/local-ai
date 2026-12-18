@@ -5,7 +5,7 @@
 # Local AI: run a model validated for your GPU and open a coding agent on it, on any Linux desktop. The backend of
 # its panels (Quickshell, Waybar and others). One running model is one folder, $STATE/deploy/<recipe>:
 # config.json (which cards, which port, which agent and folder) and status.json (what it is doing now).
-# `snapshot` reads those with the GPUs and the vendored recipes and prints what the widget draws.
+# `snapshot` reads those with the GPUs and the v2 recipes and prints what the widget draws.
 #
 # `run` downloads the weights as you and checks every file against the Hub, then starts the engine on
 # a private network and a keyed gateway on 127.0.0.1, with Docker, or rootless Podman when Docker is out of
@@ -101,6 +101,12 @@ status() {
   [[ $was == "$2 ${3:-}" ]] || say "$1 $2 ${3:-}${5:+ error: $5}"
 }
 
+# This client has no host-resource planner and accepts one filename per
+# weight. Apply the same compatibility rules to the panel and direct starts.
+SUPPORTED='def supported:
+  .reported != true and .needs == null and .scratch == null
+  and all(.weights[]?; (.files // "") | test("^([A-Za-z0-9_-][A-Za-z0-9_.-]*)?$"));'
+
 # recipe <id>: a second copy of a recipe runs as <recipe>--2, and so on
 recipe() {
   jq -ce --arg id "${1%--*}" \
@@ -109,11 +115,12 @@ recipe() {
 
 # Every string of a recipe that becomes a path, an argument or an image is checked before anything runs.
 policy() {
-  jq -er --slurpfile all "$RECIPES" '
+  jq -er --slurpfile all "$RECIPES" "$SUPPORTED"'
     def name: test("^([A-Za-z0-9_-][A-Za-z0-9_.-]*)?$");
     def abs: test("^/[A-Za-z0-9_./-]+$") and (contains("..") | not);
     if (.image | test("^[a-z0-9./_:-]+@sha256:[0-9a-f]{64}$") | not) then "image is not pinned by digest"
     elif ($all[0].gateway.image | test("^[a-z0-9./_:-]+@sha256:[0-9a-f]{64}$") | not) then "gateway is not pinned by digest"
+    elif (supported | not) then "this recipe needs a newer client or a verified run"
     elif ((.cards // 1) | (. < 1 or . > 8)) then "invalid card count"
     elif ([.weights[]? | select(
         (.repository | test("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$") | not) or (.revision | test("^[0-9a-f]{40}$") | not)
@@ -479,7 +486,7 @@ phase_purge() {
     "$CT" rm -f "$c" >/dev/null
   done
   "$CT" network ls -q --filter "label=$LABEL=1" | xargs -r "$CT" network rm >/dev/null 2>&1 || true
-  jq -r '.gateway.image, .hardware[].recipes[].image' "$RECIPES" | sort -u | xargs -r "$CT" rmi >/dev/null 2>&1 || true
+  jq -r "$SUPPORTED"'.gateway.image, (.hardware[].recipes[] | select(supported) | .image)' "$RECIPES" | sort -u | xargs -r "$CT" rmi >/dev/null 2>&1 || true
 }
 
 # fail <message>: take the containers down and stop with the message
@@ -969,7 +976,7 @@ cmd_snapshot() {
   jq -nc --argjson g "$g" --argjson deps "$deps" --argjson tokens "$(tokens)" --slurpfile rec "$RECIPES" --arg ts "$ts" \
     --arg agent "$(get agent)" --arg folder "$(get folder)" --arg version "$VERSION" \
     --argjson folders "$(jq -c '.folders // []' "$STATE/settings.json" 2>/dev/null || echo '[]')" \
-    --argjson agents "$(for a in "${AGENTS[@]}"; do bin "$a" >/dev/null && echo "$a"; done | jq -Rsc 'split("\n") | map(select(length > 0))')" "$SUMMARY"'
+    --argjson agents "$(for a in "${AGENTS[@]}"; do bin "$a" >/dev/null && echo "$a"; done | jq -Rsc 'split("\n") | map(select(length > 0))')" "$SUMMARY$SUPPORTED"'
     ([$deps[].keys[]]) as $busy
     | ([$g[] | select(.usedMiB != null and .usedMiB > 2048 and (.key as $k | $busy | index($k) == null)) | .key]) as $taken
     | {version: $version, week: $tokens.week, total: $tokens.total, life: $tokens.life, defaults: {agent: $agent, folder: $folder}, agents: $agents, folders: $folders, tailnet: $ts,
@@ -978,8 +985,9 @@ cmd_snapshot() {
          free: [.[] | select(.key as $k | ($busy + $taken) | index($k) == null) | .key],
          taken: [.[] | select(.key as $k | $taken | index($k) != null) | .key],
          # the registry lists the recipes of a kind best first: the first on one card is its recommended model
-         models: [$rec[0].hardware[.[0].hw].recipes[] | select((.cards // 1) == 1) | summary],
-         groups: [$rec[0].hardware[.[0].hw].recipes[] | select((.cards // 1) > 1) | summary]}],
+         models: [$rec[0].hardware[.[0].hw].recipes[] | select(supported and (.cards // 1) == 1) | summary],
+         groups: [$rec[0].hardware[.[0].hw].recipes[] | select(supported and (.cards // 1) > 1) | summary]}
+         | select((.models + .groups) | length > 0)],
        deployments: $deps}'
 }
 

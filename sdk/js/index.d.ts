@@ -7,6 +7,7 @@ export type Recipe = { key?: string; model: string; weights: string; engine: str
 export type Card = { name: string; vendor: string; backend: string; vram_gb: number; bandwidth_gb_s: number | null; picks: string[] };
 export type Catalog = { schema: string; cards: Record<string, Card>; recipes: Record<string, Recipe>; models: Record<string, unknown> };
 export declare const URL: string;
+export declare const RELEASE_URL: string;
 export declare function catalog(url?: string): Promise<Catalog>;
 export declare function detect(cat: Catalog, gpu: string, vram?: number): string | null;
 export declare function pick(q: { gpu: string; vram?: number; all?: false }, cat?: Catalog): Promise<Recipe | null>;

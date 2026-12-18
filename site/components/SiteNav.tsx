@@ -1,4 +1,5 @@
 import Link from "next/link";
+import release from "../../dist/release.json";
 import copy from "@/lib/landing/copy.json";
 import s from "@/app/landing.module.css";
 
@@ -72,6 +73,7 @@ export function SiteFoot() {
               <li><Link href="/download/">Download</Link></li>
               <li><Link href="/videos/">Videos</Link></li>
               <li><Link href="/docs/">Docs &amp; API</Link></li>
+              <li><a href="/api/v2/release.json" title={release.id}>Release {release.id.slice(0, 12)}</a></li>
             </ul>
           </div>
           <div className={s.footCol}>

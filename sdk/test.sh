@@ -161,20 +161,21 @@ PY
 node --input-type=module -e '
 import { catalog } from "./sdk/js/index.js";
 const calls = [];
+const first = "https://example.invalid/first.json";
 globalThis.fetch = async (url) => {
   calls.push(url);
   if (calls.length === 1) throw new Error("offline");
   if (calls.length === 2) return { ok: false, status: 503 };
-  return { ok: true, json: async () => ({ url }) };
+  return Response.json({ url });
 };
-const fails = async () => { try { await catalog(); } catch { return true; } return false; };
+const fails = async () => { try { await catalog(first); } catch { return true; } return false; };
 if (!(await fails()) || !(await fails())) throw new Error("a failed fetch should reject");
-if ((await catalog()).url === undefined || calls.length !== 3) throw new Error("a failed fetch is cached");
-await catalog();
+if ((await catalog(first)).url === undefined || calls.length !== 3) throw new Error("a failed fetch is cached");
+await catalog(first);
 if (calls.length !== 3) throw new Error("a loaded catalog is fetched again");
 const other = "https://example.invalid/other.json";
 if ((await catalog(other)).url !== other) throw new Error("another URL returns the first catalog");
-if ((await catalog()).url === other || (await catalog(other)).url !== other || calls.length !== 4) throw new Error("the cache keeps only the latest URL");
+if ((await catalog(first)).url === other || (await catalog(other)).url !== other || calls.length !== 4) throw new Error("the cache keeps only the latest URL");
 const same = await Promise.all([catalog("https://example.invalid/third.json"), catalog("https://example.invalid/third.json")]);
 if (same[0] !== same[1] || calls.length !== 5) throw new Error("concurrent calls for one URL should share one fetch");
 '

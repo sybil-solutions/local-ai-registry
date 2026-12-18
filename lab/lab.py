@@ -25,6 +25,7 @@ import secrets
 import shlex
 import string
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -517,6 +518,7 @@ def run_gates(endpoint, launch, ev, ok):
             c, u, secs = chat(endpoint, served, [{"role": "user", "content": prompt + "\n\nWhat is the access code for the vault? Reply with only the code."}], timeout=ctx_timeout)
             break             # prefix cache, so the retry costs seconds, and the gate is the same check
         except urllib.error.HTTPError as e:  # the server answered: it refused the prompt, a retry would refuse it again
+            e.close()
             raise SystemExit(f"context gate: the server refused the prompt: {e.code} {e.reason}") from e
         except (OSError, http.client.HTTPException) as e:
             if isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError):
@@ -557,21 +559,37 @@ def run_gates(endpoint, launch, ev, ok):
 
 
 # ----------------------------------------------------------------------------- where it runs
+def save_attempt(name, suffix, text):
+    """Keep attempts distinct even when two runs of a launch finish in one second."""
+    RUNS.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", prefix=name + ".", suffix=suffix,
+                                     dir=RUNS, delete=False) as handle:
+        handle.write(text)
+    return Path(handle.name)
+
+
 def save_logs(handle, recipe):
     """The rented container's last 400 log lines, kept with the run evidence."""
     import subprocess
     try:
         out = subprocess.run(["vastai", "logs", str(handle["id"]), "--tail", "400"], capture_output=True, text=True, timeout=90).stdout
-        RUNS.mkdir(parents=True, exist_ok=True)
-        (RUNS / f"{recipe['card']}.{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%S')}.container.log").write_text(out, encoding="utf-8")
+        save_attempt(f"{recipe['card']}.{dt.datetime.now(dt.timezone.utc):%Y%m%dT%H%M%S}", ".container.log", out)
     except Exception as e:
         log(f"could not save the container log: {e}")
 
 
-def lab_spec(recipe, launch, args):
-    """What a rented host runs: the image, provisioning (weights, config file) and then the engine's argv."""
+def check_rental(launch):
+    if launch.get("cards", 1) != 1 or launch.get("machines", 1) != 1 or launch.get("companion"):
+        raise SystemExit("rental adapters request one GPU. Start this topology separately and use --on endpoint")
+    if launch.get("kind") == "host" or not launch.get("image"):
+        raise SystemExit("this launch needs its own host or build. Start it separately and use --on endpoint")
     if launch.get("prepare") or launch.get("resources"):
         raise SystemExit("run this typed model using the SDK steps first, then validate with --on endpoint")
+
+
+def lab_spec(recipe, launch, args):
+    """What a rented host runs: the image, provisioning (weights, config file) and then the engine's argv."""
+    check_rental(launch)
     import rent as vr
 
     class LabSpec(vr.Spec):
@@ -714,8 +732,7 @@ def _run_and_record(args, recipe, launch, slug):
         RUNS.mkdir(parents=True, exist_ok=True)
         run = {"recipe": recipe, "where": {k: v for k, v in where.items() if k not in ("handle", "provider")}, "passed": passed, "proof": proof, "evidence": evidence, "launch_config_sha256": (launch["config"] or {}).get("sha256")}
         text = json.dumps(run, indent=1, ensure_ascii=False)
-        run_path = RUNS / f"{args.card}.{slug}.{at.strftime('%Y%m%dT%H%M%S')}.json"
-        run_path.write_text(text + "\n", encoding="utf-8")
+        run_path = save_attempt(f"{args.card}.{slug}.{at:%Y%m%dT%H%M%S}", ".json", text + "\n")
     finally:
         stop()  # the box is destroyed after the record is written: a destroy failure cannot lose a paid run
     proof["log"] = "sha256:" + hashlib.sha256(text.encode()).hexdigest()[:16]
@@ -725,38 +742,49 @@ def _run_and_record(args, recipe, launch, slug):
     return passed, proof
 
 
-def cmd_try(args):
+def plan_try(args):
+    """Resolve the same normalized recipe and complete launch for one try or a campaign."""
     if not re.fullmatch(r"[\w.-]+/[\w.-]+@[0-9a-f]{40}", args.weights):
         raise SystemExit("weights must be <repo>@<40-hex revision>")
     card(args.card)
     p = profile(args.engine)
     sets = {}
     for kv in args.set:
-        k, _, v = kv.partition("=")
+        k, sep, v = kv.partition("=")
+        if not sep:
+            raise SystemExit(f"expected a key=value setting, got {kv!r}")
         if k not in p["defaults"]:
             raise SystemExit(f"{k} is not a setting of {p['id']}: {sorted(p['defaults'])}")
         v = int(v) if v.isdigit() else {"true": True, "false": False}.get(v, v)
         if v != p["defaults"][k]:
             sets[k] = v
+        else:
+            sets.pop(k, None)
     recipe = {"model": args.model, "weights": args.weights, "engine": f"{p['id']}@{pin(p)[:12]}",
               "set": sets, "card": args.card}
     launch = render(recipe)
     if below_kv_floor(recipe, launch):
         raise SystemExit(f"{kv_tokens(recipe, launch)} KV tokens on {setup_vram_gb(recipe, launch):g} GB: a setup over "
                          f"{KV_FLOOR_ABOVE_VRAM_GB} GB needs at least {KV_FLOOR_TOKENS} (raise ctx or seqs)")
+    return recipe, launch
+
+
+def cmd_try(args):
+    recipe, launch = plan_try(args)
+    profile_id = recipe["engine"].split("@")[0]
     if args.dry_run:
         print(json.dumps({"recipe": recipe, "launch": launch}, indent=2))
         return 0
     if launch.get("kind") == "host" and args.on != "endpoint":
-        raise SystemExit(f"{p['id']} runs on the owner's machine, not a rented container: start it and use --on endpoint")
-    passed, proof = _run_and_record(args, recipe, launch, f"{args.model}.{p['id']}.{launch['ctx'] // 1024}k")
+        raise SystemExit(f"{profile_id} runs on the owner's machine. Start it and use --on endpoint")
+    passed, proof = _run_and_record(args, recipe, launch, f"{args.model}.{profile_id}.{launch['ctx'] // 1024}k")
     if not passed:
         log("FAILED: no recipe written")
         return 1
     out = recipe_path(recipe, launch)
     out.parent.mkdir(parents=True, exist_ok=True)
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
-    proofs = [proof] + ([q for q in old["proof"] if old.get("weights") == recipe["weights"] and old.get("engine") == recipe["engine"] and old.get("set") == sets][:2] if old else [])
+    proofs = [proof] + ([q for q in old["proof"] if old.get("weights") == recipe["weights"] and old.get("engine") == recipe["engine"] and old.get("set") == recipe["set"]][:2] if old else [])
     out.write_text(json.dumps({**recipe, "proof": proofs}, separators=(",", ":")) + "\n", encoding="utf-8")
     log(f"PASSED: wrote {out.relative_to(ROOT)} ({out.stat().st_size} bytes)")
     return 0
@@ -825,6 +853,8 @@ def check_needs(n):
 
 
 def cmd_check(_):
+    if not __debug__:
+        raise SystemExit("Recipe validation requires assertions. Disable PYTHONOPTIMIZE and run without -O.")
     bad = []
     exempt = kv_floor_exempt()
     gone = sorted(x for x in exempt if not (RECIPES / x).exists())

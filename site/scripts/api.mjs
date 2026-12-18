@@ -1,18 +1,13 @@
-// Writes the static API into public/api/v2: the catalog, a tiny card index for the Pages Function, and one file per GPU with its picks rendered.
-import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
-const cat = JSON.parse(readFileSync(new URL("../../dist/catalog.json", import.meta.url)));
+// Materialize only after the full release has passed validation.
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { releaseAssets } from "./release.mjs";
+
+const assets = releaseAssets();
 const out = new URL("../public/api/v2/", import.meta.url);
 rmSync(out, { recursive: true, force: true });
-mkdirSync(new URL("gpus/", out), { recursive: true });
-writeFileSync(new URL("catalog.json", out), JSON.stringify(cat));
-const cardsIndex = {
-  cards: Object.fromEntries(
-    Object.entries(cat.cards).map(([id, c]) => [id, { name: c.name, vram_gb: c.vram_gb, ...(c.match ? { match: c.match } : {}) }]),
-  ),
-};
-writeFileSync(new URL("cards-index.json", out), JSON.stringify(cardsIndex));
-for (const [id, c] of Object.entries(cat.cards)) {
-  const { picks, ...card } = c;
-  writeFileSync(new URL(`gpus/${id}.json`, out), JSON.stringify({ id, ...card, recipes: picks.map((k) => ({ key: k, ...cat.recipes[k] })) }, null, 2));
+for (const [name, data] of assets) {
+  const path = new URL(name, out);
+  mkdirSync(new URL(".", path), { recursive: true });
+  writeFileSync(path, data);
 }
-console.log(`api: catalog + cards-index + ${Object.keys(cat.cards).length} gpus`);
+console.log(`api: ${assets.size} files for release ${JSON.parse(assets.get("release.json")).id}`);

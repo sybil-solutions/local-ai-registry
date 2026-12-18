@@ -20,6 +20,9 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+import check_live
+import release
+
 ROOT = Path(__file__).resolve().parent.parent
 ME = "0xSero"
 OWNER = "sybil-solutions"
@@ -177,25 +180,23 @@ def upstream():
 def site():
     status, _ = fetch(SITE)
     lines = [f"- {SITE}: HTTP {status}" if status == 200 else f"- {SITE}: {flag(f'HTTP {status}')}"]
-    status, live = fetch(f"{SITE}/api/v2/catalog.json")
-    if status != 200 or not isinstance(live, dict):
-        return lines + [f"- /api/v2/catalog.json: {flag(f'HTTP {status}')}"]
-    main = json.loads((ROOT / "dist" / "catalog.json").read_text(encoding="utf-8"))
-    counts = f"{len(live['cards'])} cards, {len(live['recipes'])} recipes"
-    if live.get("sha256") == main.get("sha256"):
-        return lines + [f"- /api/v2/catalog.json: {counts}, same as main's dist/catalog.json"]
-    return lines + [f"- /api/v2/catalog.json: {counts}; {flag('not the catalog on main')} "
-                    f"({len(main['cards'])} cards, {len(main['recipes'])} recipes in main's dist/catalog.json)"]
+    files = release.render()
+    try:
+        samples = check_live.check_api(f"{SITE}/api/v2", files)
+    except check_live.Drift as error:
+        return lines + [f"- {flag('registry deployment drift')} {error}"]
+    manifest = json.loads(files["release.json"])
+    return lines + [f"- Release {manifest['id'][:12]} matches main, including {len(samples)} live picks."]
 
 
 # ----------------------------------------------------------------------------- recipe drift
 def pins():
     """Every historical or org GHCR image digest in registry/ and the plugin export, and every Hugging Face weights pin in registry/."""
     images, weights = set(), set()
-    for f in sorted([*(ROOT / "registry").rglob("*.json"), ROOT / "plugin" / "v2" / "recipes.json"]):
+    for f in sorted([*(ROOT / "registry").rglob("*.json"), *(ROOT / "plugin").glob("v*/recipes.json")]):
         text = f.read_text(encoding="utf-8")
         images |= set(re.findall(r"ghcr\.io/((?:0xsero|sybil-solutions)/[\w.-]+?)(?::[\w.-]+)?@sha256:([0-9a-f]{64})", text))
-        if f.parts[-2] == "v2":
+        if f.parent.parent == ROOT / "plugin":
             continue
 
         def visit(v):

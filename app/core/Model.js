@@ -89,9 +89,9 @@ function slot(s, ui, g, at) {
   var kd = find(s.kinds || [], "hw", g.hw), d = (s.deployments || []).filter(function(x) { return x.keys.indexOf(g.key) >= 0 })[0]
   var row = { type: "slot", label: g.name, toggle: "pick|gpu:" + g.key, open: ui.open === "gpu:" + g.key }, note = "", chips = [], items = []
   var config = { label: "Config", action: d ? "more|" + d.id : kd ? "kind|" + kd.hw + "|" + g.key : "" }
-  if (!kd) {
+  if (!kd || (!d && !(kd.models || []).length)) {
     row.rank = 4
-    row.note = "no validated model yet"
+    row.note = kd && (kd.groups || []).length ? "requires multiple cards" : "no validated model yet"
     items = [{ label: "See supported cards ›", action: SUPPORTED }]
   } else if (d && d.state === "error") {
     row.rank = 2

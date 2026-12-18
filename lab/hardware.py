@@ -88,8 +88,9 @@ def build():
 if __name__ == "__main__":
     text = json.dumps(build(), indent=1, ensure_ascii=False) + "\n"
     if "--check" in sys.argv:
-        if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
+        if not OUT.exists() or OUT.read_bytes() != text.encode("utf-8"):
             sys.exit("dist/hardware.json is stale: run python3 lab/hardware.py")
     else:
-        OUT.write_text(text, encoding="utf-8")
+        OUT.parent.mkdir(exist_ok=True)
+        OUT.write_bytes(text.encode("utf-8"))
         print(f"{OUT.relative_to(ROOT)}: {len(json.loads(text)['hardware'])} records")
