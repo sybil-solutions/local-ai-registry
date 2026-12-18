@@ -161,13 +161,25 @@ original-source image and its attribution there when adding hardware.
 
 ## Adding or updating a recipe
 
-Recipes are never written by hand. Run one:
+Preview one launch or an entire plan with no rental or network access.
 
-```bash
-python3 lab/lab.py try <repo>@<commit> --model <id> --engine tabbyapi-exl3 --card <card> --set ctx=65536 --set draft=mtp
+```sh
+python3 lab/lab.py try nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80 \
+  --model qwen3.8-27b --engine vllm --card rtx-pro-6000-blackwell-96gb --set ctx=262144 --dry-run
+python3 lab/campaign.py lab/plans/vllm-nvfp4.txt --engine vllm --jobs 2 --dry-run
 ```
 
-`try` rents the card on Vast (or RunPod, or `--on endpoint --endpoint <url>` for your own machine), runs the six checks, writes the recipe only if all pass, and destroys the machine. `lab/campaign.py <plan>` runs many at once. `lab.py convert <card>` re-runs a `legacy` recipe the same way. Then `make` and open a pull request; CI runs `make check`.
+Removing `--dry-run` starts paid Vast rentals by default. A single `try` also supports
+RunPod or `--on endpoint --endpoint <url>` for your own server. Use the latter for
+multi-card setups. The lab records each attempt and writes a recipe only after
+the six gates pass. `lab.py convert <card>` retests a legacy recipe.
+
+A campaign validates all lines before starting, rejects conflicting writes and
+reuses only exact passing direct launches. Review the plan when upgrading.
+Old proofs without a matching launch hash now queue a new run. Use `--rerun`
+to repeat even exact matches. Each attempt has separate child logs and
+`jobs.jsonl` in `lab/runs/campaign-*/`. A failed child fails the campaign.
+Run `make` and `make check` before opening a pull request.
 
 ### Bounties
 
