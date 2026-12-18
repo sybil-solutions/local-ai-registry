@@ -38,7 +38,7 @@ def setup_run():
                         proof=proof, evidence=ev, launch_config_sha256=None))
     proof["log"] = "sha256:" + evidence.sha(gates[:-1])[:16]
     recipe["proof"] = [proof]
-    with patch("sweep.stream", side_effect=lambda url, model, tag, epoch: sample(tag)), redirect_stdout(io.StringIO()):
+    with patch("sweep.stream", side_effect=lambda url, model, tag, epoch, timeout: sample(tag)), redirect_stdout(io.StringIO()):
         trace = dict(schema=sweep.SUITE, at="2026-01-02T10:00:00+00:00", card="test", cards=1, machines=1,
                      model="demo", served="demo", launch_sha256=proof["launch_sha256"], proof_log=proof["log"],
                      seqs=2, waves=3, limit=8, prompt=sweep.PROMPT, counts="usage.completion_tokens",
@@ -82,7 +82,7 @@ class SweepTest(unittest.TestCase):
             root = Path(tmp)
             path = root / "recipe.json"
             path.write_bytes(encode(recipe))
-            argv = ["sweep.py", "--recipe", str(path), "--endpoint", f"http://127.0.0.1:{server.server_port}"]
+            argv = ["sweep.py", "--recipe", str(path), "--endpoint", f"http://127.0.0.1:{server.server_port}", "--timeout", "1200"]
             try:
                 with (patch.multiple(lab, ROOT=root, RUNS=root / "runs", render=lambda r: launch),
                       patch("sys.argv", argv), redirect_stdout(io.StringIO())):
@@ -94,6 +94,7 @@ class SweepTest(unittest.TestCase):
             trace, = (root / "runs").glob("*.sweep.json")
             raw = trace.read_bytes()
             self.assertNotIn(b"127.0.0.1", raw)
+            self.assertEqual(json.loads(raw)["timeout_s"], 1200)
             self.assertEqual(evidence.validate(recipe, launch, gates, raw)["waves"], 3)
 
     def test_usage_trailer_counts_tokens_and_truncated_streams_fail_closed(self):
@@ -116,13 +117,22 @@ class SweepTest(unittest.TestCase):
         self.assertEqual(sweep.metrics([sample("a"), sample("b")]),
                          dict(decode_tps=200, wall_tps=110, ttft_ms=10))
 
+    def test_slow_streams_use_the_selected_deadline_even_while_receiving_events(self):
+        body = b'data: {"choices":[{"delta":{"reasoning":"a"}}]}\n' * 2
+        with (patch("urllib.request.urlopen", return_value=io.BytesIO(body)) as request,
+              patch("time.monotonic_ns", side_effect=[0, 0, 0, 201 * 10**9]),
+              self.assertRaisesRegex(TimeoutError, "200 seconds")):
+            sweep.stream("http://fixture", "demo", "one", 0, timeout=200)
+        self.assertEqual(request.call_args.kwargs["timeout"], 200)
+
     def test_failure_retains_request_without_recording_endpoint_or_extra_levels(self):
-        def run(url, model, tag, epoch):
+        def run(url, model, tag, epoch, timeout):
+            self.assertEqual(timeout, 1200)
             if tag == sweep.tag_for("2/0", 0):
                 raise OSError("private address")
             return sample(tag)
         with patch("sweep.stream", side_effect=run), redirect_stdout(io.StringIO()):
-            result = sweep.run("http://fixture", "demo", 8, 3, 8)
+            result = sweep.run("http://fixture", "demo", 8, 3, 8, timeout=1200)
         self.assertFalse(result["complete"])
         self.assertTrue(result["rows"][1]["failed"])
         self.assertNotIn("median", result["rows"][1])
@@ -155,6 +165,8 @@ class SweepTest(unittest.TestCase):
     def test_incomplete_or_inconsistent_results_cannot_be_published(self):
         for mutate in [
             lambda t: t.update(complete=False), lambda t: t.update(waves=2),
+            lambda t: t.update(timeout_s=False), lambda t: t.update(timeout_s=0),
+            lambda t: t.update(timeout_s=sweep.MAX_TIMEOUT + 1),
             lambda t: t.update(seqs=8), lambda t: t.update(cards=2),
             lambda t: t.update(launch_sha256="b" * 64), lambda t: t.update(proof_log="sha256:" + "f" * 16),
             lambda t: t.update(limit=1), lambda t: t["rows"].pop(),

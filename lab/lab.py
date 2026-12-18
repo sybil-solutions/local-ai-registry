@@ -465,6 +465,18 @@ def select_served(models_data, launch):
     return ids[0]
 
 
+def answer_excerpt(text, start):
+    """Keep the answer that passed the gate even when the reply continues for pages."""
+    if start < 0:
+        return text[-200:]
+    left = max(0, min(start - 80, len(text) - 200))
+    return text[left:left + 200]
+
+
+def train_answer(content):
+    return re.search(r"\b0*130\b", content)
+
+
 def run_gates(endpoint, launch, ev, ok):
     """The gates themselves; `gates` keeps the evidence when one of them blows up."""
     ev["spec"] = speculation(launch)  # first, so a run that blows up still says what it ran
@@ -480,9 +492,9 @@ def run_gates(endpoint, launch, ev, ok):
     thinking = c["message"].get("reasoning_content") or c["message"].get("reasoning") or ""
     content = c["message"].get("content") or ""
     # the answer must be the number itself: "1300" or "the 130th train" do not answer the question
-    numbers = {int(n) for n in re.findall(r"\b\d+\b", content)}
-    ok["reasoning"] = bool(thinking.strip()) and 130 in numbers and "<think>" not in content
-    ev["reasoning"] = {"thinking_chars": len(thinking), "content": content[-200:]}
+    answer = train_answer(content)
+    ok["reasoning"] = bool(thinking.strip()) and bool(answer) and "<think>" not in content
+    ev["reasoning"] = {"thinking_chars": len(thinking), "content": answer_excerpt(content, answer.start() if answer else -1)}
     # tools: a call with the right arguments, then the result used in the reply
     tool = {"type": "function", "function": {"name": "get_weather", "description": "Current weather for a city",
             "parameters": {"type": "object", "properties": {"city": {"type": "string"}}, "required": ["city"]}}}
@@ -505,7 +517,7 @@ def run_gates(endpoint, launch, ev, ok):
         second = {"finish": c2.get("finish_reason"), "calls_again": len(c2["message"].get("tool_calls") or []),
                   "thinking_chars": len(c2["message"].get("reasoning_content") or c2["message"].get("reasoning") or "")}
     ok["tools"] = first and code in reply
-    ev["tools"] = {"call": calls[:1], "reply": reply[-200:], "code": code, **second}
+    ev["tools"] = {"call": calls[:1], "reply": answer_excerpt(reply, reply.find(code) if code else -1), "code": code, **second}
     # context: a code planted near the end of a prompt that fills ~85% of the window
     target = int(launch["ctx"] * 0.85)
     filler = " ".join(f"Line {i}: the archive notes that shipment {i * 7 % 997} left dock {i % 13} on schedule." for i in range(target // 24))  # ~23.6 tokens a line (measured: 32,834 tokens from 1,473 lines)
@@ -820,7 +832,10 @@ def cmd_proxy(args):
         p = r["proof"][0]
         if p.get("legacy") or p.get("proxy") or p.get("reported"):  # only our own lab runs carry over
             continue
-        r = {**r, "card": args.card, "proof": [{**p, "proxy": args.sibling}]}
+        # A sweep is evidence of the original card's concurrency only.
+        proxy = {**p, "proxy": args.sibling}
+        proxy.pop("sweep", None)
+        r = {**r, "card": args.card, "proof": [proxy]}
         out = recipe_path(r, render(r))
         if out.exists() and not json.loads(out.read_text(encoding="utf-8"))["proof"][0].get("proxy"):
             continue  # a real run on the card wins

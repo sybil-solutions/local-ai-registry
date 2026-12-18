@@ -41,7 +41,7 @@ def check_gates(recipe, launch, raw):
     require(all(ev["ok"].get(g) is True for g in lab.GATES), "missing or failed lab gate")
     require(ev["chat"]["finish"] == "stop" and ev["chat"]["content"].strip(), "chat evidence missing")
     answer = ev["reasoning"]
-    require(answer["thinking_chars"] > 0 and "130" in re.findall(r"\b\d+\b", answer["content"])
+    require(answer["thinking_chars"] > 0 and lab.train_answer(answer["content"])
             and "<think>" not in answer["content"], "reasoning evidence missing")
     tools = ev["tools"]
     call = tools["call"][0]["function"]
@@ -62,7 +62,7 @@ def check_gates(recipe, launch, raw):
     return prompt
 
 
-def check_wave(wave, c, label):
+def check_wave(wave, c, label, timeout):
     samples = wave["requests"]
     require(len(samples) == c and set(wave) == {"requests", *sweep.RATE_KEYS}, f"incomplete C{c} wave")
     for index, req in enumerate(samples):
@@ -72,7 +72,8 @@ def check_wave(wave, c, label):
                 and req["tag"] == sweep.tag_for(label, index) and req["finish"] == "stop"
                 and type(req["completion_tokens"]) is int and req["completion_tokens"] >= 2
                 and type(req["prompt_tokens"]) is int and req["prompt_tokens"] >= 1
-                and all(type(t) is int for t in times) and 0 <= times[0] <= times[1] < times[2] <= times[3],
+                and all(type(t) is int for t in times) and 0 <= times[0] <= times[1] < times[2] <= times[3]
+                and times[2] - times[0] <= timeout * 10**9,
                 f"invalid request in C{c} wave")
     require(max(r["start_ns"] for r in samples) < min(r["last_ns"] for r in samples),
             f"C{c} requests did not overlap")
@@ -91,13 +92,16 @@ def validate(recipe, launch, gates, raw):
                     launch_sha256=lab.launch_hash(launch), proof_log=proof["log"], seqs=seqs,
                     prompt=sweep.PROMPT, counts="usage.completion_tokens")
     require(all(trace[k] == v for k, v in expected.items()) and trace["complete"] is True, "sweep identity or status mismatch")
-    require(set(trace) == {*expected, "at", "warmup", "rows", "limit", "waves", "complete"}, "unexpected sweep fields")
+    # Original v1 captures used a fixed three-minute deadline.
+    timeout = trace.get("timeout_s", 180)
+    require(type(timeout) is int and 1 <= timeout <= sweep.MAX_TIMEOUT, "invalid stream timeout")
+    require(set(trace) - {"timeout_s"} == {*expected, "at", "warmup", "rows", "limit", "waves", "complete"}, "unexpected sweep fields")
     at = dt.datetime.fromisoformat(trace["at"])
     require(at.tzinfo is not None and at.date() >= dt.date.fromisoformat(proof["at"]), "invalid sweep date")
     waves = trace["waves"]
     require(type(waves) is int and 3 <= waves <= 10 and trace["limit"] in sweep.LEVELS,
             "a published sweep needs at least three waves")
-    check_wave(trace["warmup"], 1, "warmup")
+    check_wave(trace["warmup"], 1, "warmup", timeout)
     levels = []
     for c, row in zip(sweep.LEVELS, trace["rows"], strict=True):
         if c > seqs:
@@ -105,7 +109,7 @@ def validate(recipe, launch, gates, raw):
             continue
         require(c <= trace["limit"] and row.get("concurrency") == c and len(row.get("waves", [])) == waves
                 and set(row) == {"waves", "concurrency", "median"}, f"missing or incomplete C{c}")
-        rates = [check_wave(w, c, f"{c}/{i}") for i, w in enumerate(row["waves"])]
+        rates = [check_wave(w, c, f"{c}/{i}", timeout) for i, w in enumerate(row["waves"])]
         median = sweep.medians(rates)
         require(median == row["median"], f"incorrect median for C{c}")
         levels.append(dict(concurrency=c, **median))

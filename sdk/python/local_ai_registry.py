@@ -192,7 +192,7 @@ def steps(r):
     if type(cards) is not int or not 1 <= cards < 2**53:
         raise ValueError("invalid GPU count")
     gpu = GPU.get(l.get("backend"), f"--gpus {cards}")
-    flags = [x for x in l.get("flags") or [] if x not in ("--gpus all", "gpus: all")]
+    flags = [x for x in l.get("flags") or [] if not re.match(r"^\s*(?:--gpus(?:\s|=|$)|gpus\s*:)", x)]
     env = [f"-e {k}={_value(v)}" for k, v in (l.get("env") or {}).items() if k != "NVIDIA_VISIBLE_DEVICES"]
     if l.get("prepare"):
         options = flags + _resources(l) + ([f"--shm-size {l['shm']}"] if l.get('shm') else [])

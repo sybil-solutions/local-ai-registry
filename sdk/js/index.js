@@ -154,10 +154,10 @@ export function steps(r) {
   const args = pairs([...ep.slice(1), ...l.args], value);
   // Docker assigns this many GPUs on each machine. A legacy "all" flag
   // would also expose devices reserved for unrelated services.
-  const cards = l.cards ?? 1;
+  const cards = l.cards === undefined ? 1 : l.cards;
   if (!Number.isSafeInteger(cards) || cards < 1) throw new Error("invalid GPU count");
   const gpu = GPU[l.backend] ?? `--gpus ${cards}`;
-  const flags = (l.flags ?? []).filter((x) => x !== "--gpus all" && x !== "gpus: all");
+  const flags = (l.flags ?? []).filter((x) => !/^\s*(?:--gpus(?:\s|=|$)|gpus\s*:)/.test(x));
   const env = Object.entries(l.env ?? {}).filter(([k]) => k !== "NVIDIA_VISIBLE_DEVICES").map(([k, v]) => `-e ${k}=${value(v)}`);
   if (l.prepare) {
     const options = [...flags, ...resources(l), ...(l.shm ? [`--shm-size ${l.shm}`] : []),

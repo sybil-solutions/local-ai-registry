@@ -21,6 +21,8 @@ SUITE = "local-ai-registry/stream-sweep/1"
 LEVELS = (1, 2, 4, 8)
 PROMPT = "Write a short story of about 200 words about a lighthouse keeper. Include a beginning, middle and end."
 RATE_KEYS = ("decode_tps", "wall_tps", "ttft_ms")
+DEFAULT_TIMEOUT = 900
+MAX_TIMEOUT = 86400
 
 
 def tag_for(label, index):
@@ -39,7 +41,7 @@ def accepted(recipe, launch):
     return proof
 
 
-def stream(endpoint, model, tag, epoch):
+def stream(endpoint, model, tag, epoch, timeout=DEFAULT_TIMEOUT):
     """Retain relative monotonic offsets and server token counts. Do not retain generated text or credentials."""
     body = {"model": model, "messages": [{"role": "user", "content": f"[{tag}] {PROMPT}"}],
             "stream": True, "stream_options": {"include_usage": True}, "temperature": 0}
@@ -54,10 +56,10 @@ def stream(endpoint, model, tag, epoch):
 
     start = clock()
     done = False
-    with urllib.request.urlopen(req, timeout=180) as response:
+    with urllib.request.urlopen(req, timeout=timeout) as response:
         for line in response:
-            if clock() - start > 180 * 10**9:
-                raise TimeoutError("stream exceeded 180 seconds")
+            if clock() - start > timeout * 10**9:
+                raise TimeoutError(f"stream exceeded {timeout} seconds")
             if not line.startswith(b"data:"):
                 continue
             if line[5:].strip() == b"[DONE]":
@@ -99,7 +101,7 @@ def medians(waves):
     return {key: statistics.median(w[key] for w in waves) for key in RATE_KEYS}
 
 
-def burst(endpoint, model, size, label):
+def burst(endpoint, model, size, label, timeout):
     barrier = threading.Barrier(size, timeout=15)
     epoch = time.monotonic_ns()
 
@@ -107,7 +109,7 @@ def burst(endpoint, model, size, label):
         tag = tag_for(label, index)
         try:
             barrier.wait()
-            return stream(endpoint, model, tag, epoch)
+            return stream(endpoint, model, tag, epoch, timeout)
         except urllib.error.HTTPError as error:
             error.close()
             return {"tag": tag, "error": f"HTTP {error.code}"}
@@ -121,8 +123,8 @@ def burst(endpoint, model, size, label):
     return {"requests": samples, **metrics(samples)}
 
 
-def run(endpoint, model, seqs, repeats, limit):
-    warmup = burst(endpoint, model, 1, "warmup")
+def run(endpoint, model, seqs, repeats, limit, timeout=DEFAULT_TIMEOUT):
+    warmup = burst(endpoint, model, 1, "warmup", timeout)
     rows = []
     failed = bool(warmup.get("failed"))
     for c in LEVELS:
@@ -133,7 +135,7 @@ def run(endpoint, model, seqs, repeats, limit):
             continue
         waves = row["waves"] = []
         for i in range(repeats):
-            wave = burst(endpoint, model, c, f"{c}/{i}")
+            wave = burst(endpoint, model, c, f"{c}/{i}", timeout)
             waves.append(wave)
             if wave.get("failed"):
                 row["failed"] = failed = True
@@ -149,10 +151,14 @@ def main():
     parser.add_argument("--recipe", type=Path, required=True)
     parser.add_argument("--endpoint", required=True)
     parser.add_argument("--waves", type=int, default=3)
+    parser.add_argument("--timeout", type=int, default=DEFAULT_TIMEOUT,
+                        help="seconds allowed per response, including reasoning (default: %(default)s)")
     parser.add_argument("--max-concurrency", type=int, choices=LEVELS, default=8)
     args = parser.parse_args()
     if not 1 <= args.waves <= 10:
         parser.error("--waves must be between 1 and 10")
+    if not 1 <= args.timeout <= MAX_TIMEOUT:
+        parser.error(f"--timeout must be between 1 and {MAX_TIMEOUT} seconds")
     recipe = json.loads(args.recipe.read_bytes())
     launch = lab.render(recipe)
     key = lab.launch_hash(launch)
@@ -173,7 +179,8 @@ def main():
     trace = dict(schema=SUITE, at=at.isoformat(), card=recipe["card"], cards=launch.get("cards", 1),
                  machines=launch.get("machines", 1), model=recipe["model"], served=served, launch_sha256=key,
                  proof_log=proof["log"], seqs=seqs, waves=args.waves, limit=args.max_concurrency,
-                 prompt=PROMPT, counts="usage.completion_tokens", **run(url, served, seqs, args.waves, args.max_concurrency))
+                 prompt=PROMPT, counts="usage.completion_tokens", timeout_s=args.timeout,
+                 **run(url, served, seqs, args.waves, args.max_concurrency, args.timeout))
     output = lab.save_attempt(f"{recipe['card']}.{args.recipe.stem}.{at:%Y%m%dT%H%M%S}", ".sweep.json",
                               json.dumps(trace, indent=2, allow_nan=False) + "\n")
     print(f"Evidence {output.relative_to(lab.ROOT)}")

@@ -12,6 +12,8 @@ python3 lab/sweep.py --recipe "$RECIPE" --endpoint "$ENDPOINT" --waves 3
 
 Record the exact new `.sweep.json` path printed by the command as `TRACE`. The output is a separate attempt every time. Keep failed traces for diagnosis. A failure stops subsequent levels, exits nonzero and leaves the recipe untouched. A shorter diagnostic run can use `--max-concurrency 2` or `--waves 1`.
 
+The default timeout is 900 seconds per stream. Use `--timeout 1800` for a slow endpoint or long reasoning replies. Each capture records the deadline. The original v1 runner used 180 seconds when this field was absent. Responses must finish naturally. A timeout or length limit fails the wave.
+
 ## Verify and attach
 
 Review the two records for private data first. The sweep stores relative nanosecond offsets, prompt tags and server token counts. The gate record can contain generated replies and hardware details.

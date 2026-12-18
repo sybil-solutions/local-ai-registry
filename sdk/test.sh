@@ -90,6 +90,7 @@ fixture = {"model": "typed-pack", "launch": {"image": "example.invalid/server@sh
     "backend": "nvidia", "weights": [{"repo": "fixture/raw", "revision": "b"*40, "at": "/models/raw"}],
     "port": 8000, "args": ["serve"], "entrypoint": ["python3", "/engine.py"], "shm": "8g",
     "env": {"MODE": "exact", "NVIDIA_VISIBLE_DEVICES": "all"},
+    "cards": 2, "flags": ["--ipc host", "--gpus device=0", "--gpus=all", "gpus: all", " --gpus count=3"],
     "resources": {"memoryBytes": 59055800320, "memorySwapBytes": 59055800320, "memlockUnlimited": True, "ipcLock": True},
     "prepare": {"at": "/models", "args": ["prepare"], "verifyArgs": ["verify-pack"], "gpu": False, "sizeGb": 117}}}
 py_steps = L.steps(fixture)
@@ -104,10 +105,24 @@ for step in py_steps[1:]:
     assert argv[argv.index(fixture['launch']['image'])+1:] == ["/engine.py", {"Prepare the model (first start)": "prepare", "Verify the prepared model": "verify-pack", "Start the server": "serve"}[step['title']]]
     mounts = [argv[i+1] for i, value in enumerate(argv) if value == '-v']
     assert any(m.endswith(':/models/raw:ro') for m in mounts)
+    assert "--ipc" in argv and not any(a.startswith("--gpus=") or a == "gpus:" for a in argv)
     if step['title'] != 'Start the server':
         assert '--gpus' not in argv and '--device' not in argv and 'NVIDIA_VISIBLE_DEVICES=all' not in argv
+    else:
+        assert argv.count('--gpus') == 1 and argv[argv.index('--gpus') + 1] == "2"
     if step['title'] == 'Verify the prepared model':
         assert all(m.endswith(':ro') for m in mounts)
+fixture["launch"]["cards"] = None
+try:
+    L.steps(fixture)
+except ValueError as exc:
+    assert "invalid GPU count" in str(exc)
+else:
+    raise AssertionError("an explicit null GPU count must fail")
+bad = subprocess.run(["node", "--input-type=module", "-e",
+    'import {readFileSync} from "node:fs"; import {steps} from "./sdk/js/index.js"; steps(JSON.parse(readFileSync(0,"utf8")));'],
+    input=json.dumps(fixture), capture_output=True, text=True)
+assert bad.returncode != 0 and "invalid GPU count" in bad.stderr
 print(f"sdk ok: {len(cat['cards'])} cards, {n} recipes, js and python agree")
 # A native binary and its Python adapter both need installation.
 fixture = {"model": "native-fixture", "launch": {"kind": "host", "pip": ["tokenizers==0.22.2"],
