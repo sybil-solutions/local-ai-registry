@@ -2,7 +2,21 @@
 
 **https://local.sybilsolutions.ai**
 
-The model to run on your GPU, and exactly how to run it. Every recipe here is the output of a run that passed six checks on that card: it loads, chats, reasons, calls tools, holds its context window, and decodes at 15 tok/s or more.
+Find a model for your hardware and the steps to run it. Lab recipes carry six checks for loading, chat, reasoning, tools, context and decode speed. The catalog also labels legacy runs, sibling-card tests and publisher reports.
+
+## Run a release locally
+
+With Node 22.18+ and this checkout, `make serve` starts the read-only API on loopback.
+It needs no database, GPU, npm install or network connection. In a second terminal, try
+
+```sh
+curl -fsS http://127.0.0.1:8787/api/v2/release.json
+curl -fsS 'http://127.0.0.1:8787/api/v2/pick?gpu=RTX%203090&vram=24'
+```
+
+Set `LOCAL_AI_REGISTRY=http://127.0.0.1:8787/api/v2/release.json` in the desktop app
+or pass that URL to either SDK's `catalog()`. See [releases](docs/releases.md)
+to build from source, verify an archive, deploy or roll back.
 
 ```
 registry/                      the source of truth, tiny
@@ -13,12 +27,12 @@ registry/                      the source of truth, tiny
                                       one recipe (~400 bytes): weights, engine, settings, proof
   models.json                         each model: family, release date, what it is for
 lab/            run, check and publish recipes (lab.py try | convert | render | check); digest.py: the Monday report
-dist/           catalog.json: everything above, rendered, at most 3 picks per GPU setup
+dist/           release.json, catalog.json (up to 3 picks per setup), hardware.json
 site/           local.sybilsolutions.ai and its API (static, on Cloudflare Pages)
 sdk/            js/ and python/: pick a recipe for a GPU, print the command
 app/            local-ai: run a recipe on any Linux, from a terminal or a status bar
 plugin/         what the Omarchy Local AI plugin reads (paths are fixed)
-data/           everything the registry held before, as it was; nothing reads it
+data/           hardware specifications, source evidence and historical records
 docs/           design.md
 ```
 
@@ -139,8 +153,9 @@ Model cards are public Hugging Face README snapshots pinned to their source
 commit, cached in `site/lib/model-cards.data.json` and sanitized during the
 static build. Missing catalog model links are resolved from verified upstream
 metadata or matching public repositories, with provenance shown on the page.
-`npm run build` fetches newly used cards; to refresh existing snapshots, run
-`node scripts/model-cards.mjs --refresh` from `site/`, then build.
+The build reads committed snapshots offline. From `site/`, run
+`npm run refresh:cards` for newly used cards or `npm run refresh:cards -- --refresh`
+for all of them. Review the changed snapshots before committing.
 Hardware image provenance lives in `site/lib/hardware-photos.json`; add the
 original-source image and its attribution there when adding hardware.
 

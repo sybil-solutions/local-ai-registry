@@ -517,6 +517,7 @@ def run_gates(endpoint, launch, ev, ok):
             c, u, secs = chat(endpoint, served, [{"role": "user", "content": prompt + "\n\nWhat is the access code for the vault? Reply with only the code."}], timeout=ctx_timeout)
             break             # prefix cache, so the retry costs seconds, and the gate is the same check
         except urllib.error.HTTPError as e:  # the server answered: it refused the prompt, a retry would refuse it again
+            e.close()
             raise SystemExit(f"context gate: the server refused the prompt: {e.code} {e.reason}") from e
         except (OSError, http.client.HTTPException) as e:
             if isinstance(e, TimeoutError) or isinstance(getattr(e, "reason", None), TimeoutError):
@@ -825,6 +826,8 @@ def check_needs(n):
 
 
 def cmd_check(_):
+    if not __debug__:
+        raise SystemExit("Recipe validation requires assertions. Disable PYTHONOPTIMIZE and run without -O.")
     bad = []
     exempt = kv_floor_exempt()
     gone = sorted(x for x in exempt if not (RECIPES / x).exists())
