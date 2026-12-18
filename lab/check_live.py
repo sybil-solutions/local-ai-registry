@@ -2,6 +2,7 @@
 """Read-only deployment check against the checked-out release. No GPU or credentials required."""
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import sys
 import time
@@ -44,7 +45,7 @@ def check_bytes(url, expected, get):
         raise Drift(f"{url}: expected SHA-256 {release.digest(expected)}, got {release.digest(data)}")
 
 
-def check_api(base, files, get=fetch):
+def check_api(base, files, get=fetch, *, all_cards=False):
     """Check public URLs and rendered choices, including the no-single-card case."""
     rid = json.loads(files["release.json"])["id"]
     cat = json.loads(files["catalog.json"])
@@ -56,13 +57,10 @@ def check_api(base, files, get=fetch):
     if parsed(get(url), url) != {"release": rid, "cards": cards}:
         raise Drift(f"{url}: detection index differs from {rid}")
 
-    samples = [key for key in SAMPLES if key in cards] or list(cards)[:3]
-    empty = next((key for key, row in cat["cards"].items() if not row["picks"]), None)
-    if empty and empty not in samples:
-        samples.append(empty)
-    if not samples:
+    if not cards:
         raise Drift("no cards to test")
-    for key in samples:
+
+    def check_card(key):
         row = dict(cat["cards"][key])
         recipes = [{"key": k, **cat["recipes"][k]} for k in row.pop("picks")]
         url = f"{base}/gpus/{key}.json"
@@ -74,24 +72,39 @@ def check_api(base, files, get=fetch):
         expected = {"release": rid, "gpu": gpu, "recipe": recipes[0] if recipes else None, "alternatives": recipes[1:]}
         if parsed(get(url), url) != expected:
             raise Drift(f"{url}: {key} picks differ from {rid}")
+
+    if all_cards:
+        # Bound concurrent requests even as the catalog grows. Consume the
+        # iterator so failures on any worker reach the caller.
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(check_card, cards))
+        return list(cards)
+    samples = [key for key in SAMPLES if key in cards] or list(cards)[:3]
+    empty = next((key for key, row in cat["cards"].items() if not row["picks"]), None)
+    if empty and empty not in samples:
+        samples.append(empty)
+    for key in samples:
+        check_card(key)
     return samples
 
 
-def check(files, site, raw=None, get=fetch):
+def check(files, site, raw=None, get=fetch, *, all_cards=False):
     if raw:
         for name, path in {"release.json": release.MANIFEST, **release.FILES}.items():
             check_bytes(f"{raw}/{path}", files[name], get)
-    samples = check_api(f"{site}/api/v2", files, get)
+    samples = check_api(f"{site}/api/v2", files, get, all_cards=all_cards)
     rid = json.loads(files["release.json"])["id"]
     if rid.encode("ascii") not in get(f"{site}/hardware/"):
         raise Drift(f"{site}/hardware/: HTML missing release {rid}")
-    print(f"{site} serves {rid}. Verified {', '.join(samples)} and all release files.")
+    coverage = f"all {len(samples)} cards and picks" if all_cards else ", ".join(samples)
+    print(f"{site} serves {rid}. Verified {coverage} and all release files.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--site", default=SITE, help="site root, including preview deployments")
     parser.add_argument("--raw", help="also check a raw Git mirror at this base URL")
+    parser.add_argument("--all-cards", action="store_true", help="verify every GPU file and pick response")
     parser.add_argument("--attempts", type=int, default=1)
     parser.add_argument("--interval", type=int, default=30)
     args = parser.parse_args()
@@ -103,7 +116,7 @@ def main():
     print("Checking release", json.loads(files["release.json"])["id"], flush=True)
     for attempt in range(1, args.attempts + 1):
         try:
-            check(files, args.site.rstrip("/"), args.raw.rstrip("/") if args.raw else None)
+            check(files, args.site.rstrip("/"), args.raw.rstrip("/") if args.raw else None, all_cards=args.all_cards)
             return
         except Drift as e:
             print(f"Attempt {attempt}/{args.attempts}: {e}", file=sys.stderr)

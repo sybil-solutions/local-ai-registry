@@ -61,7 +61,10 @@ npm run build
 - `make check` verifies every generated file against source, runs the lab
   tests and exercises both SDKs against a temporary local server. It never
   rewrites stale generated files. `make bundle` runs those checks before
-  writing `dist/registry.tar.gz` with fixed member names, modes and timestamps.
+  writing `dist/registry.tar.gz` and `dist/local-ai-server.zip` with fixed
+  member names, modes and timestamps. The ZIP includes the standalone API,
+  the two SDKs and the same release files. CI starts it in an empty directory
+  and exercises the card and recommendation endpoints for every GPU.
 - The site exports the verified bytes, generates GPU files and checks
   the exported HTML and the real pick handler against the catalog. The build
   reads checked-in model cards. Use `npm run refresh:cards -- --refresh` in
@@ -83,16 +86,29 @@ and first-pick changes. A shared profile edit also changes its rendered recipes.
 Historical evidence stays in source. Changes claiming a new lab pass must
 match the complete rendered launch and meet the lab's speed floor.
 
-After a successful main push, the release job uploads the archive and manifest
-as one Actions artifact named with the commit and attempt. The canonical
-repository also attests both files. Use the GitHub CLI in the artifact directory
-to verify their origin before extraction.
+After a successful main push, the release job uploads the server ZIP, data
+archive and manifest as one Actions artifact named with the commit and attempt.
+Open [CI](https://github.com/sybil-solutions/local-ai-registry/actions/workflows/ci.yml),
+select a successful main run for the commit you want, and download its
+`registry-<commit>-<attempt>` artifact. Extract the outer Actions wrapper
+into an empty directory. The canonical repository attests all three files.
+Use the GitHub CLI in that directory to verify their origin before running
+or unpacking them. Set `COMMIT` to the full SHA of the selected run.
 
 ```sh
 repo=sybil-solutions/local-ai-registry
-for file in registry.tar.gz release.json; do
-  gh attestation verify "$file" --repo "$repo" --signer-workflow "$repo/.github/workflows/ci.yml" || exit 1
+for file in local-ai-server.zip registry.tar.gz release.json; do
+  gh attestation verify "$file" --repo "$repo" --signer-workflow "$repo/.github/workflows/ci.yml" \
+    --source-digest "${COMMIT:?}" || exit 1
 done
+unzip local-ai-server.zip
+cmp release.json local-ai-server/dist/release.json && (cd local-ai-server && node server.mjs)
+```
+
+The [standalone guide](standalone.md) includes examples for both bundled
+clients. To use the smaller data archive with an existing checkout, run
+
+```sh
 mkdir snapshot
 tar -xzf registry.tar.gz -C snapshot
 cmp release.json snapshot/release.json
@@ -116,7 +132,7 @@ The URLs at `main` and on the public website can change.
    `plugin` and `sdk/js` in the parent checkout.
 3. Use `python3 lab/check_live.py --site https://your-preview.example` for a
    full website preview. Run `make check-live` on the deployed commit to
-   compare the public files, HTML, GPU entries and dynamic picks to that
+   compare the public files, HTML, every GPU entry and its dynamic pick to that
    checkout and to raw GitHub. The separate Live registry workflow retries
    while caches converge. It checks an independent deployment and does not
    publish to Pages.
@@ -158,7 +174,7 @@ make sure the branch has not advanced before publishing the same files.
 
 ```sh
 set -eu
-python3 lab/check_live.py --site "${PREVIEW:?}"
+python3 lab/check_live.py --all-cards --site "${PREVIEW:?}"
 git fetch origin main
 test "$commit" = "$(git rev-parse HEAD)"
 test "$commit" = "$(git rev-parse origin/main)"

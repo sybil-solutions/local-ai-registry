@@ -2,3 +2,13 @@
 /dist/*.json text eol=lf
 /plugin/v*/recipes.json text eol=lf
 *.sh text eol=lf
+# Keep the portable server's sources byte-identical across checkouts.
+/LICENSE text eol=lf
+/docs/standalone.md text eol=lf
+/sdk/js/*.js text eol=lf
+/sdk/js/index.d.ts text eol=lf
+/sdk/js/package.json text eol=lf
+/sdk/python/local_ai_registry.py text eol=lf
+/site/scripts/serve.mjs text eol=lf
+/site/scripts/release.mjs text eol=lf
+/site/functions/api/v2/pick.ts text eol=lf
