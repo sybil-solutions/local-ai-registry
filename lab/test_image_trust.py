@@ -91,12 +91,15 @@ class ImageTrustTest(unittest.TestCase):
         for ref in ["refs/heads/main", "refs/heads/feature", "refs/tags/b11146-evil", "refs/tags/v1", "refs/heads/master/x"]:
             self.assertFalse(identity.search(base + ref), ref)
 
-    def test_official_vllm_rocm_is_approved_by_image_name(self):
+    def test_official_vllm_images_are_approved_by_image_name(self):
         # images() strips the tag before verify(). A tag left on is not its own approval.
         run = Mock(side_effect=AssertionError("network accessed"))
-        verify("vllm/vllm-openai-rocm@sha256:" + "a" * 64, run)
+        for repo in ("vllm/vllm-openai", "vllm/vllm-openai-rocm"):
+            verify(f"{repo}@sha256:" + "a" * 64, run)
         run.assert_not_called()
         for image in (
+            "vllm/vllm-openai:v0.35.0@sha256:" + "a" * 64,
+            "vllm/vllm-openai:latest",
             "vllm/vllm-openai-rocm:v0.31.0@sha256:" + "a" * 64,
             "vllm/vllm-openai-rocm:v0.31.0-base@sha256:" + "a" * 64,
             "vllm/vllm-openai-rocm:latest",

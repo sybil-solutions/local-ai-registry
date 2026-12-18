@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "deepseek-v4.1-flash",
+  "weights": "deepseek-ai/DeepSeek-V4.1-Flash-1214@1589ebaad349c28fa53ee02584ff0b48c1728522",
+  "engine": "vllm-deepseek-v4.1-flash-1214-512k-dgx-station-gb300@4f8ede685000",
+  "set": {},
+  "card": "dgx-station-gb300-252gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GB300"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-18",
+  "on": "owner",
+  "gpu": "NVIDIA GB300",
+  "launch_sha256": "0f3a1ce8d9fb8eb5edcc7f2e2ec252e135572c6d96b8baa1f6030554a3ba1615",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 172.6,
+  "prefill": 76490,
+  "served": "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"dspark\",\"num_speculative_tokens\":5,\"num_speculative_tokens_per_batch_size\":[[1,196,5]],\"draft_sample_method\":\"probabilistic\",\"enable_adaptive_verification\":true,\"rejection_sample_method\":\"block\",\"draft_lm_head_quantization\":\"fp8\"}"
+  ],
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 127,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_47d623a2a1bf4e6ab852dca3",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17 °C\n- **Sky:** Overcast\n- **Code:** `f76f07a1`",
+   "code": "f76f07a1",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 99
+  },
+  "context": {
+   "prompt_tokens": 351853,
+   "seconds": 4.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 6.6,
+   "tokens_in_window": 1145,
+   "tokens_total": 1145,
+   "seconds_total": 7.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 76490,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "0104178234154383408a765db91e560509312cb06ca1e2c782a465e9103d6ab4"
+}
