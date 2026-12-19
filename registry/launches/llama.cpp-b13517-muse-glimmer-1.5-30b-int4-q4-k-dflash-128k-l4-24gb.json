@@ -1,0 +1,36 @@
+{
+  "id": "llama.cpp-b13517-muse-glimmer-1.5-30b-int4-q4-k-dflash-128k-l4-24gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "backend": "nvidia",
+  "about": "Meta Muse Glimmer 1.5 30B official INT4 Q4_K GGUF with the official INT4 DFlash-2 drafter and vision projector at 131,072 tokens on one NVIDIA L4 24 GB. Official llama.cpp b13517 CUDA 12.8 build, flash attention on, speculative DFlash draft depth 15, one slot.",
+  "command": [
+    "bash",
+    "launch-muse-glimmer.sh"
+  ],
+  "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13517",
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b13517/llama-b13517-bin-ubuntu-cuda-12.8-x64.tar.gz#sha256=2c7b0def4dac79077f00f8deed0eeebf06a057a42e253fe41eee12822db73749",
+  "port": 8080,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": true,
+  "cards": 1,
+  "weights": [
+    {
+      "repo": "meta-models/Muse-Glimmer-1.5-30B-GGUF",
+      "revision": "916bf4e6737f6e99751310a7d4c569f21da516aa",
+      "at": "weights",
+      "layout": "dir",
+      "files": [
+        "Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+        "dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf",
+        "mmproj-Muse-Glimmer-1.5-30B-INT4.gguf"
+      ]
+    }
+  ],
+  "config": {
+    "at": "launch-muse-glimmer.sh",
+    "text": "#!/usr/bin/env bash\nset -euo pipefail\nif [[ ! -f cuda/cudart-llama-b13517-bin-ubuntu-cuda-12.8-x64/libcudart.so.12 ]]; then\n    curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13517/cudart-llama-b13517-bin-ubuntu-cuda-12.8-x64.tar.gz -o cudart-llama-b13517-bin-ubuntu-cuda-12.8-x64.tar.gz\n    printf '%s\\n' 'a5371c54ca4a480e0ef7ba969b2db4f000a27ee70b61ca21f44047e6e3d8b6e1  cudart-llama-b13517-bin-ubuntu-cuda-12.8-x64.tar.gz' | sha256sum -c\n    mkdir -p cuda\n    tar xzf cudart-llama-b13517-bin-ubuntu-cuda-12.8-x64.tar.gz -C cuda\nfi\nexport LD_LIBRARY_PATH=\"$PWD/cuda/cudart-llama-b13517-bin-ubuntu-cuda-12.8-x64:${LD_LIBRARY_PATH:-}\"\nexec ./llama-b13517/llama-server \\\n  -m weights/Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \\\n  --mmproj weights/mmproj-Muse-Glimmer-1.5-30B-INT4.gguf --image-max-tokens 4096 \\\n  --model-draft weights/dflash-Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf \\\n  --spec-type draft-dflash --spec-draft-n-max 15 -ngld 999 \\\n  -ngl 999 -fa on --fit off -c 131072 -np 1 \\\n  --alias muse-glimmer-1.5-30b --host 127.0.0.1 --port 8080 \\\n  --temp 1.0 --top-p 0.95 --top-k 64 --jinja\n"
+  },
+  "setup": "Not Docker; Linux x86-64 with an NVIDIA driver for CUDA 12.8 (570 or newer) and the CUDA 12 runtime libraries. Unpack the official llama.cpp b13517 Ubuntu CUDA 12.8 archive into llama-b13517/ next to weights/; launch-muse-glimmer.sh downloads and verifies the matching cudart-llama-b13517-bin-ubuntu-cuda-12.8-x64 archive into cuda/ and sets LD_LIBRARY_PATH. Uses about 21.8 GB of the L4 23.0 GB VRAM at 128K with vision; close other GPU programs first."
+}

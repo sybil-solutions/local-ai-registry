@@ -1,0 +1,110 @@
+{
+  "schema": "local-ai-registry/stream-sweep/1",
+  "at": "2026-12-19T16:31:50.502278+00:00",
+  "card": "rtx-4090-24gb",
+  "cards": 1,
+  "machines": 1,
+  "model": "muse-glimmer-1.5-30b",
+  "served": "muse-glimmer-1.5-30b",
+  "launch_sha256": "a72793a884d4957c9dc53906f39f925db73d9c72a1b32f4e5de967cdbd5d217a",
+  "proof_log": "sha256:be069ffb74eaabe4",
+  "seqs": 1,
+  "waves": 3,
+  "limit": 8,
+  "prompt": "Write a short story of about 200 words about a lighthouse keeper. Include a beginning, middle and end.",
+  "counts": "usage.completion_tokens",
+  "timeout_s": 900,
+  "warmup": {
+    "requests": [
+      {
+        "tag": "68f328e66710",
+        "start_ns": 5031433,
+        "first_ns": 711783291,
+        "last_ns": 10077050033,
+        "end_ns": 10077197866,
+        "completion_tokens": 1696,
+        "prompt_tokens": 182,
+        "finish": "stop"
+      }
+    ],
+    "decode_tps": 180.988,
+    "wall_tps": 168.385,
+    "ttft_ms": 706.752
+  },
+  "rows": [
+    {
+      "concurrency": 1,
+      "waves": [
+        {
+          "requests": [
+            {
+              "tag": "3b9d9b07264c",
+              "start_ns": 1091143,
+              "first_ns": 678050595,
+              "last_ns": 17407140492,
+              "end_ns": 17407273355,
+              "completion_tokens": 3752,
+              "prompt_tokens": 185,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 224.22,
+          "wall_tps": 215.556,
+          "ttft_ms": 676.959
+        },
+        {
+          "requests": [
+            {
+              "tag": "de35a46098bd",
+              "start_ns": 920089,
+              "first_ns": 675686322,
+              "last_ns": 9743319100,
+              "end_ns": 9744423192,
+              "completion_tokens": 1638,
+              "prompt_tokens": 182,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 180.532,
+          "wall_tps": 168.112,
+          "ttft_ms": 674.766
+        },
+        {
+          "requests": [
+            {
+              "tag": "71b831605f29",
+              "start_ns": 1146704,
+              "first_ns": 666707715,
+              "last_ns": 15596522377,
+              "end_ns": 15597949086,
+              "completion_tokens": 3340,
+              "prompt_tokens": 182,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 223.646,
+          "wall_tps": 214.146,
+          "ttft_ms": 665.561
+        }
+      ],
+      "median": {
+        "decode_tps": 223.646,
+        "wall_tps": 214.146,
+        "ttft_ms": 674.766
+      }
+    },
+    {
+      "concurrency": 2,
+      "skipped": "capacity"
+    },
+    {
+      "concurrency": 4,
+      "skipped": "capacity"
+    },
+    {
+      "concurrency": 8,
+      "skipped": "capacity"
+    }
+  ],
+  "complete": true
+}
