@@ -1,0 +1,46 @@
+{
+  "id": "tabbyapi-muse-glimmer-1.5-30b-exl3-4.0bpw-dflash2-128k-l4-24gb",
+  "kind": "host",
+  "engine": "tabbyapi",
+  "about": "Muse Glimmer 1.5 30B EXL3 4.0 bpw (aktor-lab @ 6c8e10a5, calibrated 6.0 bpw EXL3 vision) paired with the calibrated 4.0 bpw mixed DFlash-2 speculative draft model (aktor-lab) on ExLlamaV3 1.7.4 + TabbyAPI, 131,072-token Q4 KV cache, chunk_size 4096, and on-demand offloaded vision (0 idle VRAM) on one NVIDIA L4 24 GB. One slot; 37.4 tok/s decode at the six-gate acceptance and 57.4 tok/s C1 sweep decode.",
+  "command": [
+    "bash",
+    "launch-muse-exl3.sh"
+  ],
+  "install": "https://github.com/danbunnell/muse-glimmer-1.5-rtx3090/tree/62be61716ac4ad64ae97684b76f40f94fac809fe",
+  "pip": [
+    "torch==2.10.0+cu128",
+    "torchvision==0.25.0+cu128",
+    "exllamav3 @ https://github.com/turboderp-org/exllamav3/releases/download/v1.7.4/exllamav3-1.7.4+cu128.torch2.10.0-cp312-cp312-linux_x86_64.whl",
+    "tokenizers==0.23.3",
+    "pillow",
+    "huggingface_hub"
+  ],
+  "weights": [
+    {
+      "repo": "aktor-lab/Muse-Glimmer-1.5-30B-EXL3-4.0bpw",
+      "revision": "6c8e10a5c7f57d1195f5384464db80d64c343005",
+      "at": "models/Muse-Glimmer-1.5-30B-exl3-4.0bpw",
+      "layout": "dir",
+      "files": null
+    },
+    {
+      "repo": "aktor-lab/Muse-Glimmer-1.5-30B-assistant-EXL3-4.0bpw-mixed",
+      "revision": "8412b274ab5db8d7e8ef2603a87ad240fed26adb",
+      "at": "models/aktor-assistant-4.0bpw-mixed",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "launch-muse-exl3.sh",
+    "text": "#!/usr/bin/env bash\nset -euo pipefail\n\nROOT=\"$(cd \"$(dirname \"${BASH_SOURCE[0]}\")\" && pwd)\"\nexport PATH=\"$ROOT/.venv/bin:$PATH\"\nif [ ! -f \"$ROOT/tabbyAPI/start_options.json\" ]; then\n  printf '%s\\n' '{\"first_run_done\": true, \"gpu_lib\": \"cu12\"}' > \"$ROOT/tabbyAPI/start_options.json\"\nfi\nHOST=\"${HOST:-127.0.0.1}\"\nPORT=\"${PORT:-8000}\"\nMODELS_DIR=\"${MODELS_DIR:-$ROOT/models}\"\nCTX=\"${CTX:-131072}\"\n\nif [ ! -x \"$ROOT/.venv/bin/python\" ] || [ ! -f \"$ROOT/tabbyAPI/start.py\" ]; then\n  echo \"Environment not initialized. Run ./scripts/setup.sh first.\" >&2\n  exit 1\nfi\n\nTMP_CFG=\"$(mktemp /tmp/muse-exl3-XXXXXX.yaml)\"\ntrap 'rm -f \"$TMP_CFG\"' EXIT\n\ncat >\"$TMP_CFG\" <<EOF\nnetwork:\n  host: ${HOST}\n  port: ${PORT}\n  disable_auth: true\n\nmodel:\n  model_dir: ${MODELS_DIR}\n  model_name: Muse-Glimmer-1.5-30B-exl3-4.0bpw\n  max_seq_len: ${CTX}\n  cache_size: ${CTX}\n  cache_mode: 4,4\n  chunk_size: 4096\n  vision: true\n  vision_offload: true\n\ndraft_model:\n  draft_model_dir: ${MODELS_DIR}\n  draft_model_name: aktor-assistant-4.0bpw-mixed\n  draft_cache_mode: 4,4\n\nsampling:\n  override_preset: null\n\nlogging:\n  log_prompt: false\n  log_generation_params: false\n  log_requests: false\nEOF\n\necho \"==> Starting Muse Glimmer 1.5 (EXL3 4.0 bpw + DFlash-2, ctx=${CTX}) on http://${HOST}:${PORT}\"\ncd \"$ROOT/tabbyAPI\"\nexec \"$ROOT/.venv/bin/python\" start.py --config \"$TMP_CFG\"\n"
+  },
+  "port": 8000,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "cards": 1,
+  "setup": "Linux x86_64 with an NVIDIA L4 24 GB, CUDA 12.8+ driver (570+), Python 3.12, git, python3.12-venv, python3.12-dev, and a C compiler. Clone danbunnell/muse-glimmer-1.5-rtx3090@62be61716ac4ad64ae97684b76f40f94fac809fe into the working directory and run SKIP_DOWNLOAD=1 ./scripts/setup.sh (installs pinned torch 2.10.0+cu128, exllamav3 1.7.4 wheel, TabbyAPI@993867f07e31, and creates the .venv). Download the pinned aktor-lab 4.0 bpw target and aktor-lab 4.0 bpw mixed DFlash-2 draft weights to models/, then run bash launch-muse-exl3.sh. Vision runs on demand with zero idle VRAM."
+}
