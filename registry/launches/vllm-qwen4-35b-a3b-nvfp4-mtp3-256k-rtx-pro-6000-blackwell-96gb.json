@@ -1,0 +1,63 @@
+{
+  "id": "vllm-qwen4-35b-a3b-nvfp4-mtp3-256k-rtx-pro-6000-blackwell-96gb",
+  "engine": "vllm",
+  "about": "Qwen4-35B-A3B NVFP4 (NVIDIA ModelOpt) on one RTX PRO 6000 Blackwell (96 GB, sm_120) with vLLM 0.36.0rc1 nightly (CUDA 13.2). Uses NVFP4 KV cache, FP8 indexer KV, and MTP-3 speculative decoding with FP8-quantized draft LM head (351.4 tok/s c1, 822.6 tok/s c4, 34.5K-36.2K tok/s prefill, 2.40M KV tokens / 9.16x @ 256K in 51.0 GiB VRAM). The 20.5 GB Engram n-gram table is offloaded automatically to pinned host RAM.",
+  "image": "vllm/vllm-openai:nightly-9192bb291ca9f67c264152a46458a9dbf97daf48@sha256:d10d253b820ba8ff78da6e3f5a0f79c21f32ca4b68dc6b21b81aa56504e1cd3c",
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": [
+    "vllm"
+  ],
+  "args": [
+    "serve",
+    "nvidia/Qwen4-35B-A3B-NVFP4",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--trust-remote-code",
+    "--enable-prefix-caching",
+    "--max-model-len",
+    "262144",
+    "--gpu-memory-utilization",
+    "0.56",
+    "--kv-cache-dtype",
+    "nvfp4",
+    "--attention-config.indexer_kv_dtype",
+    "fp8",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":3,\"index_share_for_mtp_iteration\":true,\"draft_lm_head_quantization\":\"fp8\"}",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "qwen4",
+    "--reasoning-parser",
+    "qwen4"
+  ],
+  "env": {
+    "HF_HOME": "/root/.cache/huggingface"
+  },
+  "shm": null,
+  "weights": [
+    {
+      "repo": "nvidia/Qwen4-35B-A3B-NVFP4",
+      "revision": "00b1f612ea8c24739c2fc38d010d92ce54349e22",
+      "at": "/root/.cache/huggingface",
+      "layout": "hub"
+    }
+  ],
+  "config": null,
+  "ctx": 262144,
+  "seqs": 4,
+  "vision": true,
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 24,
+    "disk_gb": 44
+  },
+  "flags": [
+    "--ipc host",
+    "--gpus all"
+  ],
+  "setup": "Mounts host ~/.cache/huggingface -> /root/.cache/huggingface (plus optional ~/.cache/vllm and ~/.triton caches for faster warm restarts). NVIDIA driver 595.99.02+ / CUDA 13.2 required for the nightly image. The 20.5 GB Engram n-gram table is offloaded to pinned host RAM automatically by vLLM. Benchmarked at --gpu-memory-utilization 0.56 (51.03 GiB peak VRAM, 2.40M KV tokens / 9.16x @ 256K); can be raised on a dedicated 96 GB card.",
+  "source": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4"
+}
