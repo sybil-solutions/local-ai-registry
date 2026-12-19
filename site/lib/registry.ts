@@ -1,7 +1,7 @@
 // Everything the site shows comes from ../dist/catalog.json, built by lab/catalog.py.
 import catalog from "../../dist/catalog.json";
 import hardwareFile from "../../dist/hardware.json";
-import { steps as sdkSteps } from "../../sdk/js/index.js";
+import { steps as sdkSteps, type Sweep } from "../../sdk/js/index.js";
 
 export type Proof = {
   at: string; on: string; gpu?: string | null; gates: string; tps: number | null; prefill?: number | null;
@@ -14,7 +14,7 @@ export type Launch = {
   prepare?: { at: string; args: string[] }; kind?: string; machines?: number; build?: { repo: string; commit: string }; setup?: string; source?: string; install?: string;
   needs?: { host_ram_gb?: number; disk_gb?: number; fast_storage?: string; cpus?: number };
 };
-export type Recipe = { key: string; slug: string; model: string; weights: string; engine: string; profile: string; card: string; proof: Proof[]; launch: Launch };
+export type Recipe = { key: string; slug: string; model: string; weights: string; engine: string; profile: string; card: string; proof: Proof[]; launch: Launch; sweep?: Sweep };
 export type Model = { family: string; name: string; released: string; reasoning: boolean; vision: boolean; about?: string; good_for?: string; logo?: string; hf?: string };
 /** One way to run a card: one card, several in one machine, or several machines. Picks and more are recipe keys. */
 export type Setup = { cards: number; machines: number; label: string; vram_gb: number; picks: string[]; more: string[] };
@@ -69,7 +69,7 @@ export function setupOf(r: Recipe) {
 /** The setups beyond one card, as "4×" or "2 machines". */
 export const setupTag = (s: Setup) => (s.machines > 1 ? `${s.machines} machines` : `${s.cards}×`);
 export const model = (r: Recipe): Model => models[r.model] ?? { family: "", name: r.model, released: "", reasoning: false, vision: false };
-export const engineKind = (r: Recipe) => r.slug.slice(r.model.length + 1).replace(/\.\d+k(\.\d+x)?$/, "");
+export const engineKind = (r: Recipe) => r.slug.slice(r.model.length + 1).replace(/\.\d+k(?:\.\d+x)?(?:\.[a-z0-9-]+)?$/, "");
 export const weightsList = (l: Launch) => (Array.isArray(l.weights) ? l.weights : [l.weights]).filter((w) => w && w.repo);
 
 /** What a recipe proved, in plain words. */

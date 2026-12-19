@@ -1,23 +1,35 @@
-// Cloudflare Pages Function: GET /api/v2/pick?gpu=<name the driver reports>&vram=<GB> -> the recommended recipe and the others.
-// Reads the static API assets via env.ASSETS instead of bundling the full catalog.json into the Worker script,
-// keeping the compiled Worker tiny (<10 KB) well under Cloudflare Pages' bundle limits as the registry grows.
-import { detect } from "../../../../sdk/js/index.js";
+// Load only the index and one card from this Pages deployment. Importing the
+// catalog here would bundle the full registry into every Worker invocation.
+import { detect } from "../../../../sdk/js/detect.js";
 
-type Env = { ASSETS: { fetch: (input: Request | string) => Promise<Response> } };
+type Env = { ASSETS: { fetch: (input: Request) => Promise<Response> } };
 
 const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body, null, 2), { status, headers: { "content-type": "application/json", "access-control-allow-origin": "*", "cache-control": "public, max-age=300" } });
+  new Response(JSON.stringify(body, null, 2), { status, headers: {
+    "content-type": "application/json", "access-control-allow-origin": "*",
+    "cache-control": status === 200 ? "public, max-age=0, must-revalidate" : "no-store",
+  } });
 
 export const onRequestGet = async ({ request, env }: { request: Request; env: Env }) => {
   const q = new URL(request.url).searchParams;
-  const idxRes = await env.ASSETS.fetch(new Request(new URL("/api/v2/cards-index.json", request.url)));
-  if (!idxRes.ok) return json({ error: "cards index unavailable" }, 502);
-  const index = await idxRes.json();
-  const id = detect(index, q.get("gpu") ?? "", Number(q.get("vram")) || undefined);
-  if (!id) return json({ error: "no recipe for that GPU", gpu: q.get("gpu") }, 404);
-  const gpuRes = await env.ASSETS.fetch(new Request(new URL(`/api/v2/gpus/${id}.json`, request.url)));
-  if (!gpuRes.ok) return json({ error: "no recipe for that GPU", gpu: q.get("gpu") }, 404);
-  const c: { name: string; vram_gb: number; recipes?: unknown[] } = await gpuRes.json();
-  const [first, ...rest] = c.recipes ?? [];
-  return json({ gpu: { id, name: c.name, vram_gb: c.vram_gb }, recipe: first, alternatives: rest });
+  const gpu = q.get("gpu");
+  const asset = async (path: string) => {
+    const res = await env.ASSETS.fetch(new Request(new URL(`/api/v2/${path}`, request.url)));
+    if (!res.ok) throw new Error("Missing asset");
+    return res.json();
+  };
+  try {
+    const index = await asset("cards-index.json");
+    if (!/^[a-f0-9]{64}$/.test(index.release)) throw new Error("Missing release");
+    const id = detect(index, gpu ?? "", Number(q.get("vram")) || undefined);
+    if (!id) return json({ error: "no recipe for that GPU", gpu }, 404);
+    const card = await asset(`gpus/${id}.json`);
+    if (card.release !== index.release || card.id !== id || !Array.isArray(card.recipes)) {
+      throw new Error("Inconsistent card");
+    }
+    const [recipe = null, ...alternatives] = card.recipes;
+    return json({ release: card.release, gpu: { id, name: card.name, vram_gb: card.vram_gb }, recipe, alternatives });
+  } catch {
+    return json({ error: "registry assets unavailable or inconsistent" }, 502);
+  }
 };

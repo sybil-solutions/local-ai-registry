@@ -1,9 +1,9 @@
-# vLLM, NVFP4 weights, Blackwell cards (native FP4): lab/campaign.py lab/plans/vllm-nvfp4.txt --engine vllm
+# vLLM, NVFP4 weights, Blackwell cards (native FP4): lab/campaign.py lab/plans/vllm-nvfp4.txt --engine vllm --dry-run
 rtx-pro-6000-blackwell-96gb nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80 qwen3.8-27b ctx=262144
-rtx-pro-4500-blackwell-32gb nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80 qwen3.8-27b ctx=65536 mem=0.92
-rtx-5090-32gb nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5 qwen3.6-35b-a3b ctx=65536 mem=0.92
-rtx-pro-4500-blackwell-32gb nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5 qwen3.6-35b-a3b ctx=65536 mem=0.92
+# Below the KV floor | rtx-pro-4500-blackwell-32gb nvidia/Qwen3.8-27B-NVFP4@482ca0f3832238542f8f5295dde86b5f22711d80 qwen3.8-27b ctx=65536 mem=0.92
+# Below the KV floor | rtx-5090-32gb nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5 qwen3.6-35b-a3b ctx=65536 mem=0.92
+# Below the KV floor | rtx-pro-4500-blackwell-32gb nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5 qwen3.6-35b-a3b ctx=65536 mem=0.92
 rtx-pro-6000-blackwell-96gb nvidia/Qwen3.6-35B-A3B-NVFP4@1355db6a052410cfd62085d94b58866fd0f2c3c5 qwen3.6-35b-a3b ctx=262144
-rtx-5060-ti-16gb AxionML/Qwen3.5-9B-NVFP4@97aef92393f126bf649f310cd40861be8dad3279 qwen3.5-9b ctx=65536 mem=0.92
-rtx-5070-ti-16gb AxionML/Qwen3.5-9B-NVFP4@97aef92393f126bf649f310cd40861be8dad3279 qwen3.5-9b ctx=65536 mem=0.92
-rtx-5080-16gb AxionML/Qwen3.5-9B-NVFP4@97aef92393f126bf649f310cd40861be8dad3279 qwen3.5-9b ctx=65536 mem=0.92
+# Below the KV floor | rtx-5060-ti-16gb AxionML/Qwen3.5-9B-NVFP4@97aef92393f126bf649f310cd40861be8dad3279 qwen3.5-9b ctx=65536 mem=0.92
+# Below the KV floor | rtx-5070-ti-16gb AxionML/Qwen3.5-9B-NVFP4@97aef92393f126bf649f310cd40861be8dad3279 qwen3.5-9b ctx=65536 mem=0.92
+# Below the KV floor | rtx-5080-16gb AxionML/Qwen3.5-9B-NVFP4@97aef92393f126bf649f310cd40861be8dad3279 qwen3.5-9b ctx=65536 mem=0.92
