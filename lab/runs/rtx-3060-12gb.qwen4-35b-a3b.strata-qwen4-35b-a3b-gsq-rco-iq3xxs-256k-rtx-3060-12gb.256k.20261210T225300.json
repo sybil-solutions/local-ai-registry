@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF@57c1c9fe6aeb68330d48cbe970f17e514896ba88",
+  "engine": "strata-qwen4-35b-a3b-gsq-rco-iq3xxs-256k-rtx-3060-12gb@5e19f3a80ae1",
+  "set": {},
+  "card": "rtx-3060-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3060 12 GB"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-10",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3060 12 GB",
+  "launch_sha256": "0096cc1a276dddf0db3f72e105e6e6d321cdc4b009a8f033f1db84903611806f",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 133.4,
+  "prefill": 2211,
+  "served": "qwen4-35b-a3b-gsq-rco-iq3_xxs"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional subtractive primaries. For light/additive mixing the primaries are red, green, blue; for printing they're cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_14eb7f096e3b4b068ca42e86",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `e17e40f3`\n\nThe code returned by the tool is `e17e40f3`.",
+   "code": "e17e40f3",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 73
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 96.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 17.5,
+   "tokens_in_window": 2331,
+   "tokens_total": 2331,
+   "seconds_total": 17.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2211,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "39e4e602ecd21fbcc3ec50c2339318da2b407ad5893867dd266363c1ca9295e7"
+}
