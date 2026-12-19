@@ -1,0 +1,38 @@
+{
+  "id": "strata-inkling-2-mini-sq-10-k8v4-128k-rtx-3060-12gb",
+  "kind": "host",
+  "engine": "strata-inkling",
+  "about": "Inkling 2 Mini in Strata's native SQ-10 pack (10.47 GB, 24-layer looped MoE, 128 experts with top-8 routing) plus its vision shard (636 MB), served by Strata's Inkling engine 0.1.73 (CUDA 13, release v0.2.25) and Strata Control 0.1.74.4 (release v0.2.27) on one RTX 3060 12 GB (Ampere, sm_86). All 3,072 routed experts load in VRAM with an elastic K8V4 KV pool (131,072-token window in one slot; KV stays on the GPU and at most 2.06 GiB of the coldest experts swap to host RAM as context grows), CPU vision reader (zero VRAM overhead), exact decode (drafting off, no tail skip), and natural uncapped reasoning completions.",
+  "backend": "nvidia",
+  "cards": 1,
+  "install": "https://github.com/Niko1221/Strata/releases/download/v0.2.25/strata-inkling-0.1.73-linux-x86_64-cuda-cuda13.tar.gz#sha256=80ada2c5b61606b2e2d655181b4eabada15b63e38989e840ecd59ba26a1107f4",
+  "source": "https://github.com/Niko1221/Strata/releases/tag/v0.2.25",
+  "env": {},
+  "port": 18735,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": true,
+  "weights": [
+    {
+      "repo": "strata-engine/Inkling-2-Mini-Strata",
+      "revision": "04996a1e2c45009b6a04f2af126cb6bdb2ba3587",
+      "at": "weights",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-SQ-10.strata",
+        "Inkling-2-Mini-Vision.strata",
+        "tokenizer.json",
+        "chat_template.jinja"
+      ]
+    }
+  ],
+  "command": [
+    "bash",
+    "launch-inkling-sq10.sh"
+  ],
+  "config": {
+    "at": "launch-inkling-sq10.sh",
+    "text": "#!/usr/bin/env bash\nset -euo pipefail\nengine=\"$PWD/strata-inkling\"\ncontrol=\"$PWD/control\"\nweights=\"$PWD/weights\"\npack=\"$weights/Inkling-2-Mini-SQ-10.strata\"\nvision=\"$weights/Inkling-2-Mini-Vision.strata\"\ntest -x \"$engine\"\nprintf '%s  %s\\n' \\\n    ac4d452ad03e4930abd9d46f9c5eec22b2f75a1da45a1e49bd24ccd58b065934 \"$pack\" \\\n    6589eff47f9c20bc3a032faa3d449f10bf4f04a84cc6b2ee8a44d51d2b6fc677 \"$vision\" \\\n    7f332727f9a3f093dd452a39cc978e6757627e5dad1b0673aa4e75174f236dd6 \"$weights/tokenizer.json\" \\\n    53a9035f3255945704b5857657cfb00c1165090c0641c4f782a0cbf268cc16dc \"$weights/chat_template.jinja\" | sha256sum -c\nif [[ ! -x \"$control/bin/strata\" ]]; then\n    archive=strata-control-0.1.74.4-linux-x86_64.tar.gz\n    curl -fsSL \"https://github.com/Niko1221/Strata/releases/download/v0.2.27/$archive\" -o \"$archive\"\n    printf '%s  %s\\n' 688077849b461c09fa8b0518ea5f19de28457af5a11cb88fc64f418411988cb7 \"$archive\" | sha256sum -c\n    mkdir -p \"$control\"\n    tar -xzf \"$archive\" -C \"$control\"\nfi\nexport LD_LIBRARY_PATH=\"$PWD${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}\"\n\"$control/python/bin/python3\" \"$control/tools/inkling_tokenizer.py\" --hf-json \"$weights/tokenizer.json\" \\\n    --template \"$weights/chat_template.jinja\" --out \"$PWD/tokenizer\"\n\"$control/python/bin/python3\" - \"$engine\" \"$pack\" \"$vision\" \"$control\" <<'PY'\nimport json\nimport sys\nfrom pathlib import Path\nengine, pack, vision, control = sys.argv[1:]\nroot = Path.cwd()\nprofile = {\n    \"exe\": engine,\n    \"args\": [\"--native\", pack, \"--vision\", vision, \"--max-context\", \"131072\", \"--kv\", \"k8v4\"],\n    \"cwd\": control,\n    \"tokenizer\": str(root / \"tokenizer\"),\n    \"model_name\": \"inkling-2-mini-sq-10\",\n    \"arch\": \"inkling2_loop\",\n    \"log\": str(root / \"strata-inkling.log\"),\n    \"lib_dirs\": [str(root)],\n    \"port\": 18735,\n    \"drafting\": \"off\",\n    \"parallel\": 1,\n    \"backend\": \"cuda\",\n    \"gpu\": 0,\n    \"host\": \"127.0.0.1\",\n    \"gpus_asked\": True,\n    \"open_browser\": False,\n}\nprofile[\"args_written\"] = profile[\"args\"].copy()\n(root / \"inkling-profile.json\").write_text(json.dumps(profile, indent=2) + \"\\n\", encoding=\"utf-8\")\nPY\nexec \"$control/bin/strata\" serve --offline --profile \"$PWD/inkling-profile.json\" --host 127.0.0.1 --port 18735\n"
+  },
+  "setup": "One RTX 3060 12 GB (Ampere, sm_86) on Linux with a CUDA 13-capable NVIDIA driver and ~12 GB free disk for the SQ-10 pack, vision shard, and Strata bundles. All 3,072 experts load in VRAM with an elastic K8V4 KV pool up to 131,072 tokens (at most 2.06 GiB of the coldest experts move to host RAM as context grows); vision runs on the CPU with no VRAM overhead. Run launch-inkling-sq10.sh from the folder where strata-inkling-0.1.73-linux-x86_64-cuda-cuda13.tar.gz was unpacked; it fetches and SHA-256-verifies Strata Control 0.1.74.4, checks every weight and tokenizer hash, builds the tokenizer directory, and serves on 127.0.0.1:18735."
+}
