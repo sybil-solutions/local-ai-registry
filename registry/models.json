@@ -22,6 +22,7 @@
     "flint"
   ],
   "max_age_days": 240,
+  "age_as_of": "2026-12-18",
   "models": {
     "l0xre-v2-27b-low": {
       "family": "qwen",
@@ -1008,6 +1009,26 @@
       "good_for": "Uncensored chat on 8 GB cards",
       "logo": "qwen",
       "hf": "sudoingx/Offrail-27B-Uncensored"
+    },
+    "nemochonk-nano": {
+      "family": "mistral",
+      "name": "NemoChonk-Nano-95B-A7B",
+      "released": "2026-12-18",
+      "reasoning": true,
+      "vision": true,
+      "about": "Mistral's 95B-A7B hybrid GDP/DSA MoE preview with 1M context, built-in MTP speculative decoding, reasoning, tool calling, and native vision.",
+      "good_for": "1M-context reasoning, coding, and multimodal vision",
+      "hf": "mistralai/NemoChonk-Nano-95B-A7B-Preview"
+    },
+    "nemochonk-flash": {
+      "family": "mistral",
+      "name": "NemoChonk-Flash-422B-A24B",
+      "released": "2026-12-18",
+      "reasoning": true,
+      "vision": true,
+      "about": "Mistral 5 Flash (422B total / 24B active hybrid: 40 rank-3 Householder GDP linear-attention layers, 12 DSA sparse-MQA layers, 36 MXFP4 routed latent MoE layers, 4 dense BF16 FFNs) with 1M context, built-in MTP speculative decoding, reasoning, tool calling, and Pixtral vision.",
+      "good_for": "1M-context reasoning, coding, tool use, and multimodal vision",
+      "hf": "mistralai/NemoChonk-Flash-422B-A24B-Preview"
     }
   },
   "builds": {
@@ -1625,6 +1646,14 @@
     "turboderp/Qwen4-35B-A3B-exl3@4e07bf6fa3dcf1a1d9cd6d7c0a05e37854e2e493": {
       "format": "EXL3 · 3.65bpw H5 V6, 8-bit n-gram table and 3-bit MTP",
       "size_gb": 38.8
+    },
+    "mistralai/NemoChonk-Nano-95B-A7B-Preview@734979ee6f2e51b194a223139ce58b00f7a6dde2": {
+      "format": "safetensors · MXFP8 / MXFP4 experts (built-in MTP)",
+      "size_gb": 63.33
+    },
+    "mistralai/NemoChonk-Flash-422B-A24B-Preview@418b84aa0a1f4c912fe220f544f515a44b259389": {
+      "format": "safetensors · BF16 trunk / MXFP4 routed experts (built-in MTP)",
+      "size_gb": 240.53
     }
   }
 }

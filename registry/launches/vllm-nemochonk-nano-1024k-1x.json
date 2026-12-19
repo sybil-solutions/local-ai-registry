@@ -1,0 +1,99 @@
+{
+  "id": "vllm-nemochonk-nano-1024k-1x",
+  "engine": "vllm",
+  "about": "Mistral NemoChonk Nano 95B A7B Preview on one NVIDIA RTX PRO 6000 Blackwell 96 GB. The native MXFP8/MXFP4 checkpoint runs on the pinned SM120 vLLM image with MTP depth 2 and a 1,048,576-token context.",
+  "image": "ghcr.io/sybil-solutions/vllm-nemochonk-sm12x@sha256:791b432143fa60a6ce6deb92677fa6b2bc3b91a5d2b02446b0c83def66b2fb60",
+  "backend": "nvidia",
+  "port": 8001,
+  "entrypoint": null,
+  "args": [
+    "/models/nemochonk-nano",
+    "--served-model-name",
+    "nemochonk-nano",
+    "--tokenizer-mode",
+    "mistral",
+    "--config-format",
+    "mistral",
+    "--load-format",
+    "mistral",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"draft_lm_head_quantization\":\"nvfp4\",\"use_local_argmax_reduction\":true}",
+    "--reasoning-parser",
+    "mistral",
+    "--tool-call-parser",
+    "mistral",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "1048576",
+    "--gpu-memory-utilization",
+    "0.89",
+    "--max-num-seqs",
+    "8",
+    "--tensor-parallel-size",
+    "1",
+    "--enable-prefix-caching",
+    "--safetensors-load-strategy",
+    "eager",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8001"
+  ],
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "VLLM_MISTRAL_ROUTED_MOE_OVERLAP": "1",
+    "VLLM_MISTRAL_GDP_ONLINE_MXFP8": "0"
+  },
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "at": "/models/nemochonk-nano",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 8,
+  "vision": true,
+  "cards": 1,
+  "resources": {
+    "memlockUnlimited": true
+  },
+  "setup": "Select one 96 GB NVIDIA RTX PRO 6000 Blackwell GPU. vLLM uses 89% of GPU memory. The eight sequences share a KV cache, so the 1,048,576-token limit applies to a single sequence with enough cache available. Mistral reasoning supports low, high and max effort.",
+  "plugin": {
+    "name": "NemoChonk-Nano-95B-A7B",
+    "family": "mistral",
+    "format": "MXFP8 / MXFP4 · MTP2 · Vision",
+    "engine": "vllm",
+    "servedName": "nemochonk-nano",
+    "sizeGb": 63.33,
+    "minDriver": "580.0",
+    "asset": null,
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": true,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 1048576,
+      "kvTokens": 3325972
+    },
+    "weights": [
+      {
+        "sizeGb": 63.33,
+        "layout": "dir",
+        "mountPath": "/models",
+        "dir": "nemochonk-nano",
+        "files": ""
+      }
+    ]
+  },
+  "ids": {
+    "rtx-pro-6000-blackwell-96gb": "nemochonk-nano-1024k-rtxpro6000-vllm-tp1"
+  }
+}

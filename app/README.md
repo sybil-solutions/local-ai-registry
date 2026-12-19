@@ -2,7 +2,7 @@
 
 Run a model validated for your GPU, or one across several cards of a kind, and open a coding agent on it — on any Linux desktop. This is the distro-neutral core of [Local AI for Omarchy](https://github.com/0xSero/omarchy-local-ai): the same backend, recipes and view model, without Omarchy's shell or helper commands.
 
-- **Validated models.** `core/recipes.json` holds every recipe in [local-ai-registry](https://github.com/sybil-solutions/local-ai-registry) for 36 cards (NVIDIA RTX 30/40/50, RTX Ada and Pro, Intel Arc Pro B70, AMD ROCm), the recommended one first. Each was accepted on its exact card, or cards: download, load, a correctness check and speed at several context lengths.
+- **Registry recipes.** The client reads the v2 plugin export in recommendation order. It skips publisher reports and recipes with host requirements, scratch storage or file selections this client cannot enforce. A multi-card launch appears only when enough cards are free.
 - **Checked weights.** Downloaded as you from a pinned revision; every file's size and sha256 is checked against the Hub.
 - **Containers.** The engine runs on a private network with `no-new-privileges`; a keyed gateway on `127.0.0.1` speaks the OpenAI, Anthropic and Responses APIs and logs one line per answer.
 - **Agents.** pi, Claude Code, Codex, OpenCode, omp, Crush, Grok, Copilot and Hermes open in your terminal, in the folder you pick, pointed at the gateway. Nothing in their own config is touched.
@@ -71,7 +71,7 @@ It shows `AI`, `AI 1` when a model is ready, `AI …` while one starts and `AI !
 |---|---|
 | `core/local-ai` | The backend: GPUs, downloads, containers, agents, usage, the snapshot |
 | `core/Model.js` | The view model every panel draws: plain functions, snapshot and UI state in, rows and actions out |
-| `core/recipes.json` | The vendored recipes, one card kind per line (`make sync` copies them from `../plugin/v2/recipes.json`) |
+| `core/recipes.json` | Link to the current `../plugin/v2/recipes.json`. Installation copies the file. Reinstall after updating the checkout. |
 | `core/org.local-ai.policy.in` | The polkit actions for the password prompts (installed with the command's path) |
 | `test/` | `core-test.sh` runs the backend end to end with shims for Docker, Podman, the GPU tools and pkexec; `model-test.sh` checks the view model; `make test` runs both |
 
