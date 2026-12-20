@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "muse-glimmer-1.5-30b",
+  "weights": "seudonym/Muse-Glimmer-1.5-30B-QAD-INT4-MLX-4bit@d9104ae7bbff869ab182e12ae97e244d275c18b5",
+  "engine": "omlx-muse-glimmer-1.5-30b-qad-int4-087-256k@805369c95848",
+  "set": {},
+  "card": "apple-m5-max-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory"
+ },
+ "passed": false,
+ "proof": {
+  "at": "2026-12-20",
+  "on": "owner",
+  "gpu": "Apple M5 Max (40-core GPU), 128 GB unified memory",
+  "launch_sha256": "661f92d2a167b456a9ff6773fcd947b072a61d54de0d420658fa327c71ae1d5d",
+  "gates": "load chat reasoning context speed",
+  "tps": 38.1,
+  "prefill": 591,
+  "served": "Muse-Glimmer-1.5-30B-QAD-INT4-MLX-4bit"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": false,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 239,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_884e10b1",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "ght now it's **17°C and overcast**.\n\nI won't repeat the `code` field from the weather tool output — that looks like an internal identifier for the result, not part of the weather information you need.",
+   "code": "66d9a03e",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 1489
+  },
+  "context": {
+   "prompt_tokens": 175579,
+   "seconds": 297.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 26.3,
+   "tokens_in_window": 1002,
+   "tokens_total": 1002,
+   "seconds_total": 26.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 591,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "095e0bc207e69da17f60bd3c58f91649ad194da825ed4be13ff6a5d4316d6fee"
+}
