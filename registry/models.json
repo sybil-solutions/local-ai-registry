@@ -1040,6 +1040,16 @@
       "about": "Baidu's 280B total / 14B active hybrid MoE preview (512 routed experts top-10, 37 HCA + 6 MLA-DSA layers, 4-stream mHC, multimax LM head, built-in 3-layer DSpark k=7 speculative decoding) with up to 1M context, reasoning, and tool calling.",
       "good_for": "Fast long-context reasoning, coding, and agentic tool use on multi-GPU or multi-Spark setups",
       "hf": "baidu/ERNIE-5.5-Flash-Preview"
+    },
+    "kimi-k3.1-pro": {
+      "family": "kimi",
+      "name": "Kimi-K3.1-Pro",
+      "released": "2026-11-02",
+      "reasoning": true,
+      "vision": true,
+      "about": "Moonshot AI's frontier 93-layer hybrid MoE (69 KDA linear-attention layers, 24 DSA sparse-MLA layers, 896 native MXFP4 SiTU routed experts per layer, 16 active) with 1M context, reasoning, tool calling, and native vision.",
+      "good_for": "1M-context agentic coding, deep reasoning, tool use, and multimodal vision on 8x B300",
+      "hf": "moonshotai/Kimi-K3.1-Pro"
     }
   },
   "builds": {
