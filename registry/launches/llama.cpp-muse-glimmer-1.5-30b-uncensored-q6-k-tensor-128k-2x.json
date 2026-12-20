@@ -1,0 +1,57 @@
+{
+  "id": "llama.cpp-muse-glimmer-1.5-30b-uncensored-q6-k-tensor-128k-2x",
+  "engine": "llama.cpp",
+  "about": "AtomicChat's uncensored Muse Glimmer 1.5 30B, their baked Q6_K GGUF (22.87 GB), whole on two 12 GB cards at 131,072 tokens: tensor split 1,1 and q4_0 KV. Tensor split decoded at 26.8 tok/s where layer split gave 14.6 tok/s on the same cards. The KV cache is small on this architecture: going from 8K to 128K context added about 350 MiB per card. The model has no MTP head, so no draft is set. Its template defaults to reasoning effort xhigh; this launch sets medium. No vision: the 3.85 GB projector does not fit on the cards beside this file. Measured on 2x RTX 3060 12GB (PCIe 3.0 x16 each).",
+  "image": "ghcr.io/ggml-org/llama.cpp:server-cuda12-b13499@sha256:be3d4d956db624268f4d5cbe265b699a2b24c0c23e3fb24e578dcae5b06c89d5",
+  "backend": "nvidia",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "--model",
+    "/models/Muse-Glimmer-1.5-30B-Uncensored-Q6_K.gguf",
+    "--n-gpu-layers",
+    "999",
+    "--split-mode",
+    "tensor",
+    "--tensor-split",
+    "1,1",
+    "--cache-type-k",
+    "q4_0",
+    "--cache-type-v",
+    "q4_0",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "131072",
+    "--flash-attn",
+    "on",
+    "--parallel",
+    "1",
+    "--jinja",
+    "--no-mmproj",
+    "--metrics",
+    "--chat-template-kwargs",
+    "{\"reasoning_effort\":\"medium\"}"
+  ],
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "GGML_CUDA_ALLREDUCE": "internal"
+  },
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "revision": "8ef2a4b676103e8541a885c86f28203a9b0e49d4",
+      "at": "/models",
+      "layout": "dir",
+      "files": "Muse-Glimmer-1.5-30B-Uncensored-Q6_K.gguf"
+    }
+  ],
+  "config": null,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "cards": 2
+}
