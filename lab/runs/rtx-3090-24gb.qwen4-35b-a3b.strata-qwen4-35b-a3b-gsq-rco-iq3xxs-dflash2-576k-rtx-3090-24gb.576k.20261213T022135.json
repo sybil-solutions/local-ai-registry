@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "alesha-pro/Qwen4-35B-A3B-GSQ-RCO-Uncensored-GGUF@59f77ab10d7e4ff89294806b0c9d2ca3ab705487",
+  "engine": "strata-qwen4-35b-a3b-gsq-rco-iq3xxs-dflash2-576k-rtx-3090-24gb@429572ddf103",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-13",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "launch_sha256": "931a0bb6b88cc235e12b5ed418e6b24119a0570d76b5f721331820006fe03dcd",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 229.4,
+  "prefill": 3461,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional primary colors in painting/color mixing. If you mean light rather than pigment, the primaries are red, green, blue; for printing they're cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 119,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_d334d1e4bebb42d6b532f304",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `30f1cd14`\n\nLooks like a cool, cloudy day in Paris!",
+   "code": "30f1cd14",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 154
+  },
+  "context": {
+   "prompt_tokens": 492792,
+   "seconds": 142.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 5.8,
+   "tokens_in_window": 1335,
+   "tokens_total": 1335,
+   "seconds_total": 5.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3461,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "ce1dbc4290fa360c0d7362001109f541b6e88646e05c8a26325cfe0bb1de7a09"
+}
