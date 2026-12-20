@@ -1,0 +1,82 @@
+{
+ "recipe": {
+  "model": "nemochonk-nano",
+  "weights": "mistralai/NemoChonk-Nano-95B-A7B-Preview@734979ee6f2e51b194a223139ce58b00f7a6dde2",
+  "engine": "vllm-nemochonk-nano-1024k-1x@b235e2493c6b",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-20",
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition",
+  "launch_sha256": "f5ca795b52a1181e799ee8f1599675c41ef23ed11b384dfbb3c65c49277dc1a6",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 265.4,
+  "prefill": 6308,
+  "served": "nemochonk-nano"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"draft_lm_head_quantization\":\"nvfp4\",\"use_local_argmax_reduction\":true,\"draft_vocab_file\":\"/opt/vllm-moet/draft_vocabs/general_ascii_top131072.json\"}",
+   "VLLM_MOET_SPARSE_MQA_DRAFT_META=1"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 186,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "L3ropfl9S",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "It’s overcast in Paris at 17°C. The code is `66455a94`.",
+   "code": "66455a94",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 684
+  },
+  "context": {
+   "prompt_tokens": 704649,
+   "seconds": 111.7,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 24.0,
+   "tokens_in_window": 6358,
+   "tokens_total": 6358,
+   "seconds_total": 24.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 6308,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

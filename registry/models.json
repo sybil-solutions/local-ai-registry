@@ -1029,6 +1029,19 @@
       "about": "Mistral 5 Flash (422B total / 24B active hybrid: 40 rank-3 Householder GDP linear-attention layers, 12 DSA sparse-MQA layers, 36 MXFP4 routed latent MoE layers, 4 dense BF16 FFNs) with 1M context, built-in MTP speculative decoding, reasoning, tool calling, and Pixtral vision.",
       "good_for": "1M-context reasoning, coding, tool use, and multimodal vision",
       "hf": "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    },
+    "nemochonk-nano-obliterated": {
+      "family": "mistral",
+      "name": "NemoChonk-Nano-95B-A7B Obliterated",
+      "released": "2026-12-18",
+      "reasoning": true,
+      "vision": true,
+      "about": "0xSero's refusal-direction ablated release of Mistral NemoChonk-Nano-95B-A7B-Preview (band-targeted oblique Mahalanobis + 1x32 MXFP8 polish + Lexotomy, leaving all 14,336 MXFP4 routed experts, vision encoder, and MTP weights bit-exact to stock).",
+      "good_for": "Uncensored 1M-context reasoning, coding, and multimodal vision",
+      "hf": "0xSero/NemoChonk-Nano-95B-A7B-Preview-Obliterated",
+      "aa": {
+        "of": "nemochonk-nano"
+      }
     }
   },
   "builds": {
@@ -1650,6 +1663,10 @@
     "mistralai/NemoChonk-Flash-422B-A24B-Preview@418b84aa0a1f4c912fe220f544f515a44b259389": {
       "format": "safetensors · BF16 trunk / MXFP4 routed experts (built-in MTP)",
       "size_gb": 240.53
+    },
+    "0xSero/NemoChonk-Nano-95B-A7B-Preview-Obliterated@d443018bbd67a3338ff7bbd3db38725a5ca9f3c7": {
+      "format": "safetensors · MXFP8 / MXFP4 experts (built-in MTP, obliterated)",
+      "size_gb": 63.33
     }
   }
 }
