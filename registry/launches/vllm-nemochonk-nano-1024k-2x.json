@@ -1,8 +1,10 @@
 {
   "id": "vllm-nemochonk-nano-1024k-2x",
   "engine": "vllm",
-  "about": "Mistral NemoChonk-Nano-95B-A7B-Preview (MistralLarge5ForConditionalGeneration, official unmodified MXFP8/MXFP4 checkpoint, 63.33 GB, full 1,048,576-token context, native vision, built-in MTP k=2 with NVFP4 draft LM head and local argmax reduction, reasoning low/high/max, tool calling) on 2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2). Runs on ghcr.io/sybil-solutions/vllm-nemochonk-sm12x (vLLM nightly 5443de9e + mistral/Mistral5-NemoChonk-Preview@16916ca + SM120 PRs #7/#18/#19/#21/#23/#24/#25/#26 + SM120-tuned PR #15 fused Householder Triton GDP decode + measured SM120 TP2 skinny GEMM plans + RoutedMoEOverlap for HummingIndexedExperts via _DEDICATED_MOE_WORKSPACE). 100% lossless default (VLLM_MISTRAL_GDP_ONLINE_MXFP8=0; set =1 for optional labelled lossy +3% online MXFP8 GDP toggle). KV pool: 48.24 GiB/GPU (96.48 GiB total, 12,387 blocks/rank) = 8,624,642 KV tokens (8.23x full 1M contexts, up to 16 concurrent sequences) + 8,192-token vision encoder cache.",
-  "image": "ghcr.io/sybil-solutions/vllm-nemochonk-sm12x@sha256:791b432143fa60a6ce6deb92677fa6b2bc3b91a5d2b02446b0c83def66b2fb60",
+  "about": "NemoChonk-Nano-95B-A7B (mistralai/NemoChonk-Nano-95B-A7B-Preview, 63.33 GB native MXFP8/MXFP4 checkpoint, full 1,048,576-token context, Pixtral vision, built-in MTP k=2 with balanced-TP 131K NVFP4 pruned draft LM head and local argmax reduction, Mistral reasoning low/high/max, tool calling) on 2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2). Runs on ghcr.io/sybil-solutions/vllm-nemochonk-sm12x (SM120 Super v20: AOT sm_120a W4A8 MoE + GDP + 36 MiB TP2 P2P AllGather + sm120_fast_ops PDL kernels, B12x cold-L2 188-SM plans with TMA-B weight prefetch and EVICT_FIRST, ZPlaneM16K32 HMMA, and overlapped MoE side-stream). 100% lossless default (VLLM_MISTRAL_GDP_ONLINE_MXFP8=0; set =1 for explicitly labelled opt-in lossy online MXFP8 GDP).",
+  "image": "ghcr.io/sybil-solutions/vllm-nemochonk-sm12x@sha256:b235e2493c6b1240ad8080c41da2a42baef07349d8124886c3425cec69a586aa",
+  "provenance": "https://github.com/sybil-solutions/local-ai-images/actions/runs/50625519045",
+  "source": "https://github.com/sybil-solutions/local-ai-images/tree/4d42a7e/vllm-nemochonk-sm12x",
   "backend": "nvidia",
   "port": 8001,
   "entrypoint": null,
@@ -17,7 +19,7 @@
     "--load-format",
     "mistral",
     "--speculative-config",
-    "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"draft_lm_head_quantization\":\"nvfp4\",\"use_local_argmax_reduction\":true}",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"draft_lm_head_quantization\":\"nvfp4\",\"use_local_argmax_reduction\":true,\"draft_vocab_file\":\"/opt/vllm-moet/draft_vocabs/general_ascii_top131072.json\"}",
     "--reasoning-parser",
     "mistral",
     "--tool-call-parser",
@@ -26,9 +28,13 @@
     "--max-model-len",
     "1048576",
     "--gpu-memory-utilization",
-    "0.92",
+    "0.90",
     "--max-num-seqs",
     "16",
+    "--max-num-batched-tokens",
+    "8192",
+    "--max-cudagraph-capture-size",
+    "64",
     "--tensor-parallel-size",
     "2",
     "--enable-prefix-caching",
@@ -41,10 +47,31 @@
   ],
   "env": {
     "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
-    "VLLM_MISTRAL_FUSED_AR_WIDE_RESIDUAL": "0",
-    "VLLM_MISTRAL_ROUTED_MOE_OVERLAP": "1",
-    "VLLM_MISTRAL_ROUTED_MOE_OVERLAP_SIDE_AR_MAX": "64",
-    "VLLM_MISTRAL_GDP_ONLINE_MXFP8": "0"
+    "CUDA_DEVICE_MAX_CONNECTIONS": "32",
+    "NCCL_P2P_DISABLE": "0",
+    "NCCL_P2P_LEVEL": "SYS",
+    "VLLM_MISTRAL_GDP_ONLINE_MXFP8": "0",
+    "VLLM_MOET_VMM_COMPRESS": "1",
+    "VLLM_MOET_GDP_SM120": "1",
+    "VLLM_MOET_GATE_SM120": "1",
+    "VLLM_MOET_SPARSE_MQA_DRAFT_META": "1",
+    "VLLM_MOET_P2P_AR": "1",
+    "VLLM_MOET_P2P_AR_WIDE": "1",
+    "VLLM_MOET_P2P_AR_ONESHOT_MAX_ROWS": "64",
+    "VLLM_MOET_P2P_AR_MAX_ROWS": "64",
+    "VLLM_MOET_P2P_AR_PDL": "1",
+    "VLLM_MOET_P2P_XOR": "1",
+    "VLLM_MOET_P2P_AR_TWOSHOT_W2": "1",
+    "VLLM_MOET_P2P_PUSH_CTAS": "16",
+    "VLLM_MOET_ROUTED_MOE_OVERLAP": "1",
+    "VLLM_MOET_ROUTED_MOE_OVERLAP_SIDE_AR_MAX": "64",
+    "VLLM_MOET_NEMOCHONK_MOE_DECODE_MAX_M": "12",
+    "VLLM_MOET_NEMOCHONK_MOE_PF_DEPTH": "0",
+    "VLLM_MOET_NEMOCHONK_MOE_USE_EF": "0",
+    "VLLM_MOET_ZPLANE_LMHEAD": "1",
+    "VLLM_MOET_ZPLANE_M16K32": "1",
+    "VLLM_MOET_ZPLANE_MAX_M": "16",
+    "VLLM_MOET_ZPLANE_LMHEAD_MAX_M": "16"
   },
   "shm": "32g",
   "weights": [
@@ -63,11 +90,11 @@
   "resources": {
     "memlockUnlimited": true
   },
-  "setup": "2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2, CUDA 13.2+, NVIDIA driver >= 580, tested on 1x Workstation + 1x Max-Q at 300W stock cap over PCIe 4.0 x16 P2P). Use --ipc=host and --shm-size=32g --ulimit memlock=-1 for direct CUDA P2P CustomAllreduce. MEMORY BUDGET (measured ready state): 31.38 GiB/GPU weights, 0.54 GiB/GPU CUDA graphs, 48.24 GiB/GPU KV cache (12,387 blocks/rank, 5 hybrid groups x 704-token pages = 8,624,642 KV tokens = 8.23x full 1,048,576-token contexts) + 8,192-token vision encoder cache (0.05 GiB). THROUGHPUT (100% lossless default, greedy): C1 median 296.1 tok/s (peak 338.4; 88.4% of ~335 tok/s practical BW+AR ceiling), C16 aggregate 1,720.8 tok/s (113-140 tok/s/stream), short TTFT 59.1 ms, 4K prefill 9,162-9,991 tok/s, 32K prefill 13,808-13,992 tok/s; 459K needle 3/3 (334.0 tok/s decode, TTFT 59.5s); 1,037K/1,048K needle 3/3 (294.7 tok/s decode, TTFT 216.6s); official 6-gate lab run 327.7 tok/s (7,942 tok in 24.2s) and 704,649-token context gate at 6,241 tok/s; vision PASS (0.97s on 1144x1046 map); reasoning low/high/max, tool calling, strict JSON, prefix caching all PASS. Note: MistralLarge5 accepts reasoning_effort in ['low', 'high', 'max'] only.",
+  "setup": "Select two 96 GB NVIDIA RTX PRO 6000 Blackwell GPUs (SM120, TP=2, CUDA 13.2+, NVIDIA driver >= 580, PCIe P2P enabled). Use --ipc=host --shm-size=32g --ulimit memlock=-1 for direct CUDA P2P collectives. vLLM uses 90% of GPU memory (headroom for workstation display compositors), supporting up to 16 concurrent sequences and full 1,048,576-token context with prefix caching and vision. Mistral reasoning accepts reasoning_effort in ['low', 'high', 'max'].",
   "plugin": {
     "name": "NemoChonk-Nano-95B-A7B",
     "family": "mistral",
-    "format": "MXFP8 / MXFP4 \u00b7 MTP2 \u00b7 Vision",
+    "format": "MXFP8 / MXFP4 · MTP2 · Vision",
     "engine": "vllm",
     "servedName": "nemochonk-nano",
     "sizeGb": 63.33,
@@ -83,7 +110,7 @@
     },
     "serving": {
       "ctxTokens": 1048576,
-      "kvTokens": 8624642
+      "kvTokens": 8419243
     },
     "weights": [
       {

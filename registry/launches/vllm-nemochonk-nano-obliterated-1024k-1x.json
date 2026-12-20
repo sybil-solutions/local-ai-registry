@@ -1,0 +1,120 @@
+{
+  "id": "vllm-nemochonk-nano-obliterated-1024k-1x",
+  "engine": "vllm",
+  "about": "NemoChonk-Nano-95B-A7B Obliterated (0xSero/NemoChonk-Nano-95B-A7B-Preview-Obliterated, 63.33 GB native MXFP8/MXFP4 checkpoint, full 1,048,576-token context, Pixtral vision, built-in MTP k=2 with 131K NVFP4 pruned draft LM head and local argmax reduction, Mistral reasoning low/high/max, tool calling) on one NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=1). Runs on ghcr.io/sybil-solutions/vllm-nemochonk-sm12x (SM120 Super v20: Humming MXFP4 MoE with overlapped side epilogue, AOT sm_120a GDP + sm120_fast_ops PDL kernels, B12x cold-L2 188-SM plans with TMA-B weight prefetch and EVICT_FIRST, ZPlaneM16K32 HMMA). 100% lossless default (VLLM_MISTRAL_GDP_ONLINE_MXFP8=0; set =1 for explicitly labelled opt-in lossy online MXFP8 GDP).",
+  "image": "ghcr.io/sybil-solutions/vllm-nemochonk-sm12x@sha256:b235e2493c6b1240ad8080c41da2a42baef07349d8124886c3425cec69a586aa",
+  "provenance": "https://github.com/sybil-solutions/local-ai-images/actions/runs/50625519045",
+  "source": "https://github.com/sybil-solutions/local-ai-images/tree/4d42a7e/vllm-nemochonk-sm12x",
+  "backend": "nvidia",
+  "port": 8001,
+  "entrypoint": null,
+  "args": [
+    "/models/nemochonk-nano-obliterated",
+    "--served-model-name",
+    "nemochonk-nano-obliterated",
+    "--tokenizer-mode",
+    "mistral",
+    "--config-format",
+    "mistral",
+    "--load-format",
+    "mistral",
+    "--speculative-config",
+    "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"draft_lm_head_quantization\":\"nvfp4\",\"use_local_argmax_reduction\":true,\"draft_vocab_file\":\"/opt/vllm-moet/draft_vocabs/general_ascii_top131072.json\"}",
+    "--reasoning-parser",
+    "mistral",
+    "--tool-call-parser",
+    "mistral",
+    "--enable-auto-tool-choice",
+    "--max-model-len",
+    "1048576",
+    "--gpu-memory-utilization",
+    "0.89",
+    "--max-num-seqs",
+    "16",
+    "--max-num-batched-tokens",
+    "8192",
+    "--max-cudagraph-capture-size",
+    "64",
+    "--tensor-parallel-size",
+    "1",
+    "--kernel-config.moe_backend",
+    "humming",
+    "--enable-prefix-caching",
+    "--safetensors-load-strategy",
+    "eager",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8001"
+  ],
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "CUDA_DEVICE_MAX_CONNECTIONS": "32",
+    "VLLM_MISTRAL_GDP_ONLINE_MXFP8": "0",
+    "VLLM_MOET_VMM_COMPRESS": "1",
+    "VLLM_MOET_GDP_SM120": "1",
+    "VLLM_MOET_GATE_SM120": "1",
+    "VLLM_MOET_SPARSE_MQA_DRAFT_META": "1",
+    "VLLM_MOET_NEMOCHONK_MOE_BACKEND": "humming",
+    "VLLM_MISTRAL_ROUTED_MOE_OVERLAP": "1",
+    "VLLM_MOET_ROUTED_MOE_OVERLAP": "1",
+    "VLLM_MOET_ROUTED_MOE_OVERLAP_SIDE_AR_MAX": "16",
+    "VLLM_MISTRAL_ROUTED_MOE_OVERLAP_SIDE_AR_MAX": "16",
+    "VLLM_MOET_ZPLANE_LMHEAD": "1",
+    "VLLM_MOET_ZPLANE_M16K32": "1",
+    "VLLM_MOET_ZPLANE_MAX_M": "16",
+    "VLLM_MOET_ZPLANE_LMHEAD_MAX_M": "16"
+  },
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "0xSero/NemoChonk-Nano-95B-A7B-Preview-Obliterated",
+      "revision": "d443018bbd67a3338ff7bbd3db38725a5ca9f3c7",
+      "at": "/models/nemochonk-nano-obliterated",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 16,
+  "vision": true,
+  "cards": 1,
+  "resources": {
+    "memlockUnlimited": true
+  },
+  "setup": "Select one 96 GB NVIDIA RTX PRO 6000 Blackwell GPU (SM120, TP=1, CUDA 13.2+, NVIDIA driver >= 580). vLLM uses 89% of GPU memory with Humming MXFP4 MoE backend and supports up to 16 concurrent sequences sharing a multi-million-token KV cache (1,048,576-token limit applies per sequence with sufficient cache). Mistral reasoning accepts reasoning_effort in ['low', 'high', 'max'].",
+  "plugin": {
+    "name": "NemoChonk-Nano-95B-A7B Obliterated",
+    "family": "mistral",
+    "format": "MXFP8 / MXFP4 · MTP2 · Vision · Obliterated",
+    "engine": "vllm",
+    "servedName": "nemochonk-nano-obliterated",
+    "sizeGb": 63.33,
+    "minDriver": "580.0",
+    "asset": null,
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": true,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 1048576,
+      "kvTokens": 3083892
+    },
+    "weights": [
+      {
+        "sizeGb": 63.33,
+        "layout": "dir",
+        "mountPath": "/models",
+        "dir": "nemochonk-nano-obliterated",
+        "files": ""
+      }
+    ]
+  },
+  "ids": {
+    "rtx-pro-6000-blackwell-96gb": "nemochonk-nano-obliterated-1024k-rtxpro6000-vllm-tp1"
+  }
+}
