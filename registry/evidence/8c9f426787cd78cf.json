@@ -2,7 +2,7 @@
  "recipe": {
   "model": "nemochonk-flash",
   "weights": "mistralai/NemoChonk-Flash-422B-A24B-Preview@418b84aa0a1f4c912fe220f544f515a44b259389",
-  "engine": "vllm-nemochonk-flash-spark-1024k-4x@2b5751df0f2c",
+  "engine": "vllm-nemochonk-flash-spark-1024k-4x@6d53a6819cac",
   "set": {},
   "card": "dgx-spark-gb10-128gb"
  },
@@ -15,10 +15,10 @@
   "at": "2026-12-20",
   "on": "owner",
   "gpu": "4x DGX Spark (GB10)",
-  "launch_sha256": "aa91aa71fa12d954602459276eab080dae406c2c86634a684966ea549745c230",
+  "launch_sha256": "99fd96bcbaf8988d4096f4f7a4d2966961e5363c689b014f5fad67cd7cd3dafa",
   "gates": "load chat reasoning tools context speed",
-  "tps": 29.3,
-  "prefill": 1063,
+  "tps": 33.0,
+  "prefill": 1057,
   "served": "nemochonk-flash"
  },
  "evidence": {
@@ -46,7 +46,7 @@
   "tools": {
    "call": [
     {
-     "id": "WbJk1Z6IG",
+     "id": "y5daUyy3v",
      "type": "function",
      "function": {
       "name": "get_weather",
@@ -54,27 +54,27 @@
      }
     }
    ],
-   "reply": "Paris is currently **17°C** with **overcast** skies.\n\nCode: `b0664461`",
-   "code": "b0664461",
+   "reply": "Paris is currently **17°C** with **overcast** skies.\n\nCode: `28ce4f3a`",
+   "code": "28ce4f3a",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 374
+   "thinking_chars": 458
   },
   "context": {
    "prompt_tokens": 704649,
-   "seconds": 663.0,
+   "seconds": 666.4,
    "content": "58213"
   },
   "speed": {
    "window_s": 30.0,
-   "tokens_in_window": 880,
-   "tokens_total": 6797,
-   "seconds_total": 193.4,
+   "tokens_in_window": 992,
+   "tokens_total": 6639,
+   "seconds_total": 172.5,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 1063,
+   "value": 1057,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },
