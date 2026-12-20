@@ -1,0 +1,54 @@
+{
+  "id": "strata-qwen3.8-flash-next-q2-0-256k-rtx-3090-24gb",
+  "kind": "host",
+  "engine": "strata-q2",
+  "about": "Qwen3.8-Flash-Next (ISTA-DASLab GSQ-RCO Q2_0, all 512 experts, canonical S2 pack) at a 262,144-token (256K) k8v4 KV window on one RTX 3090 24GB and 32 GB RAM with Strata (alesha-pro/Strata @ 3c7556d8b, Qwen engine 0.1.73, sm_86). Uses --resident-experts with STRATA_RESIDENT_HEADROOM_GIB=1.5 so hot experts stay in VRAM and the remaining experts stay resident in host RAM (~23 GiB MemAvailable drop, fitting in 32 GB RAM instead of 48 GB), while per-layer embeddings (shard 2) stream directly from local NVMe (--ple-io direct). Native MTP speculative decoding (--spec 5 --spec-min-p 0.45, 106K draft head, lookup windows up to 12, CUDA graphs captured), --pcie-frac 0.00 (no PCIe stall waits), 100% exact lossless routing.",
+  "command": [
+    ".venv/bin/python",
+    "-m",
+    "serve.server",
+    "--engine",
+    "strata",
+    "--config",
+    "strata-q2_0-256k.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "30502",
+    "--fit-max-tokens"
+  ],
+  "install": "git clone -b qwen4-opt https://github.com/alesha-pro/Strata strata-qwen4 && git -C strata-qwen4 checkout 3c7556d8b940b6547927767161afed78926ca7e6 && build the Qwen Flash-Next engine for sm_86 (CUDA 13.3.1 build-flashnext/strata sha256 52b47265f465a29b91f262d6781a5e8d7026c6153c8554a40fd69c98ec379c0a); download the pinned Q2_0 GGUF shards from ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF, build the canonical S2 pack with Strata's packing tool and fetch/build the MTP runtime; write strata-q2_0-256k.json and serve via serve.server.",
+  "env": {
+    "STRATA_ENGINE_NICE": "0",
+    "STRATA_RESIDENT_HEADROOM_GIB": "1.5",
+    "STRATA_ROUTE_WIN": "1"
+  },
+  "port": 30502,
+  "config": {
+    "at": "strata-q2_0-256k.json",
+    "text": "{\n  \"exe\": \"@ROOT@/build-flashnext/strata\",\n  \"args\": [\n    \"--pack\", \"@DATA@/packs/q2_0\",\n    \"--native\", \"@DATA@/models/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf\",\n    \"--ple-gguf\", \"@DATA@/models/Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf\",\n    \"--ple-io\", \"direct\",\n    \"--expert-profile\", \"@ROOT@/terminal/data/expert-profile.bin\",\n    \"--expert-cache\", \"auto\",\n    \"--vram-reserve-mib\", \"450\",\n    \"--prefill\", \"auto\",\n    \"--spec\", \"5\",\n    \"--mtp\", \"@DATA@/mtp/rt\",\n    \"--max-context\", \"262144\",\n    \"--kv\", \"k8v4\",\n    \"--resident-experts\",\n    \"--pcie-frac\", \"0.00\",\n    \"--spec-min-p\", \"0.45\",\n    \"--pool-workers\", \"8\"\n  ],\n  \"env\": {\n    \"STRATA_ENGINE_NICE\": \"0\",\n    \"STRATA_RESIDENT_HEADROOM_GIB\": \"1.5\",\n    \"STRATA_ROUTE_WIN\": \"1\"\n  },\n  \"cwd\": \"@ROOT@\",\n  \"tokenizer\": \"@DATA@/packs/q2_0/tokenizer\",\n  \"model_name\": \"qwen3.8-flash-next-q2_0\",\n  \"port\": 30502,\n  \"gpu\": 0,\n  \"gpus_asked\": true,\n  \"host\": \"127.0.0.1\"\n}\n"
+  },
+  "weights": [
+    {
+      "repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "revision": "ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+      "at": "models/Qwen3.8-Flash-Next-GSQ-RCO-GGUF-ed59f920",
+      "layout": "dir",
+      "files": [
+        "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00001-of-00002.gguf",
+        "Q2_0/Qwen3.8-Flash-Next-GSQ-RCO-Q2_0-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/alesha-pro/Strata/tree/3c7556d8b940b6547927767161afed78926ca7e6",
+  "needs": {
+    "host_ram_gb": 25,
+    "disk_gb": 105,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: one 24 GB NVIDIA GPU (sm_86 build, headless so ~23.74 GiB VRAM is available), 32 GB system RAM (measured MemAvailable drop 23.0 GiB with --resident-experts and STRATA_RESIDENT_HEADROOM_GIB=1.5), and ~105 GB on local NVMe SSD (66.4 GB Q2_0 GGUF shards + 38 GB S2 pack + 0.8 GB MTP runtime; shard 2 per-layer embeddings are read directly with --ple-io direct). Measured on an RTX 3090 (stock 420 W VBIOS, PCIe 4.0 x16, headless, Ryzen 9 9950X3D with AVX-512, 32 GB DDR5, NVMe): 23.74 GiB peak VRAM (404 MiB free), CUDA graphs captured for verify windows up to 12, k8v4 KV cache for the full 262,144-token window, --pcie-frac 0.00, 100% lossless exact routing. One request at a time."
+}
