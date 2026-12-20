@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF@ed59f92082b1e93c0e96d60a8b11aab089b52f09",
+  "engine": "strata-qwen3.8-flash-next-q2-0-256k-rtx-3090-24gb@5c98ef593dfc",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-06",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "launch_sha256": "66270abcbe4db6f3a16c31334848083f2a0ef8b3796027d74c9caf018f9faf95",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 180.6,
+  "prefill": 2611,
+  "served": "qwen3.8-flash-next-q2_0"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 375,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_669b9ca6ebed4043a44a84dc",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris right now: **17°C, overcast**.\n\nThe code the tool returned is: `39d3ba32`",
+   "code": "39d3ba32",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 85
+  },
+  "context": {
+   "prompt_tokens": 213612,
+   "seconds": 81.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 5419,
+   "tokens_total": 18392,
+   "seconds_total": 98.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2611,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "26f8fbdcdc3fb0b210f5843eb50f7a3f86be557a57920df50014fdea56a820ef"
+}
