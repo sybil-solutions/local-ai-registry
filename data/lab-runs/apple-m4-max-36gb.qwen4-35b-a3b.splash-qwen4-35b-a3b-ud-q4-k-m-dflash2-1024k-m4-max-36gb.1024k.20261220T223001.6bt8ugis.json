@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "splash-qwen4-35b-a3b-ud-q4-k-m-dflash2-1024k-m4-max-36gb@dfa6517a25d3",
+  "set": {},
+  "card": "apple-m4-max-36gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Apple M4 Max"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-20",
+  "on": "owner",
+  "gpu": "Apple M4 Max",
+  "launch_sha256": "88c5d46456f7a236dbb3bec7f98facd67a7d4aba2d075d737add1c454308e147",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 90.3,
+  "prefill": 801,
+  "served": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--draft-model",
+   "models/incoai-Qwen4-35B-A3B-DFlash2-c5a91526"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional art/pigment primaries. In light, the primaries are red, green, and blue; in printing, cyan, magenta, and yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_cd0eba7493c80ad2d1c7a2ce883fc30f_0",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `1a6b4f13`\n\nIt looks like a cool, cloudy day in Paris!",
+   "code": "1a6b4f13",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 127
+  },
+  "context": {
+   "prompt_tokens": 884701,
+   "seconds": 1104.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 13.6,
+   "tokens_in_window": 1227,
+   "tokens_total": 1227,
+   "seconds_total": 13.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 801,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

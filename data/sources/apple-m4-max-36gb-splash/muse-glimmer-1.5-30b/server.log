@@ -1,0 +1,61 @@
+16:20:43 Loading · unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL
+16:20:45 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 2 tokens
+16:20:53 Weights loaded in 9.76 s.
+16:20:53 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+16:20:53 SSD cache: up to 9.5 GiB of temporary files in /var/folders/34/1rprrkvn4b74_qm387xczwpm0000gn/T/ (a quarter of the 38.0 GiB its volume has beyond the 10.0 GiB it keeps free); KV pages of 1664 KiB and states of 7 MiB, a state's write staging through 7 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+16:20:53 Decode step costs of 1 lane as an earlier start measured them: 2:8:54.0175 8:8:63.010458 16:16:106.192958
+16:20:53 Decode step costs of 2 lanes as an earlier start measured them: 8:8:85.175125 16:8:133.482958 16:16:135.974875 24:16:202.019834 32:16:255.125833
+16:20:53 Decode step costs of 3 lanes as an earlier start measured them: 8:8:80.539583 16:8:124.757208 24:8:166.8655 24:16:163.506083 32:16:208.925583 40:16:261.025208 48:16:320.231875
+16:20:53 Decode step costs of 4 lanes as an earlier start measured them: 8:8:94.429042 16:8:143.849458 24:8:192.373083 32:8:244.48125 32:16:242.808166 40:16:298.025833 48:16:374.055958 56:16:450.086084 64:16:439.487458
+16:20:53 Warming up · 0 of 18 steps
+16:21:03 Warming up · 1 of 18 steps
+16:21:03 Warming up · 2 of 18 steps
+16:21:03 Warming up · 3 of 18 steps
+16:21:03 Warming up · 4 of 18 steps
+16:21:03 Warming up · 5 of 18 steps
+16:21:03 Warming up · 6 of 18 steps
+16:21:03 Warming up · 7 of 18 steps
+16:21:04 Warming up · 8 of 18 steps
+16:21:04 Warming up · 9 of 18 steps
+16:21:04 Warming up · 10 of 18 steps
+16:21:05 Warming up · 11 of 18 steps
+16:21:06 Warming up · 12 of 18 steps
+16:21:06 Warming up · 13 of 18 steps
+16:21:06 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 113.23 114.24 115.83 ms, the table's 106.19 ms
+16:21:07 Warming up · 14 of 18 steps
+16:21:07 Warming up · 15 of 18 steps
+16:21:07 Warming up · 16 of 18 steps
+16:21:08 Warming up · 17 of 18 steps
+16:21:08 Setting up the Neural Engine FFN split (splash serve --disable-ane keeps the FFN on the GPU).
+16:21:09 Neural Engine FFN split at share 0.67 for chunks of 512 rows or more and 0.85 in two steps from 1024 rows, 1.7% from the GPU alone on the Neural Engine's part (set up as calibrated before, its mixer 36.2 ms a full chunk's layer, 39.8 now in 1.7 s).
+16:21:11 Warming up · 18 of 18 steps
+16:21:11 Runtime precision on GPU family 9 with 32 cores: weights original, as their files store them (--weights), KV cache bf16 (--kv-format), cached states none (--cached-states), activations bf16 (--activations); the Neural Engine FFN split multiplies its share in int8.
+16:21:11 Ready · unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL · context 256K · http://127.0.0.1:8080
+16:21:16 Error · invalid_request_error · POST /tokenize
+16:21:16 Started · request 1 · input 160 · cached 0 · reuse ended: nothing matched · effort absent → low
+16:21:17 TTFT of request 1: 753.048 ms: own prefill 752.3, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.747959
+16:21:18 Done · request 1 · input 160 · cached 0 · output 113 · TTFT 0.8s · 80.6 tok/s · 4.9 tok/cycle
+16:21:18 Started · request 2 · input 196 · cached 128 · reuse ended: prompt parts from the cache at 128 · effort absent → low
+16:21:18 TTFT of request 2: 376.668 ms: own prefill 376.524, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.143667
+16:21:19 Done · request 2 · input 196 · cached 128 · output 86 · TTFT 0.4s · 100.5 tok/s · 6.1 tok/cycle
+16:21:19 Started · request 3 · input 678 · cached 0 · reuse ended: KV matched 32 tokens past the last state · effort absent → low
+16:21:21 TTFT of request 3: 2009.55 ms: own prefill 2009.37, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.175292
+16:21:22 Done · request 3 · input 678 · cached 0 · output 97 · tools 1·afb6a1b0 · TTFT 2.0s · 85.4 tok/s · 5.3 tok/cycle
+16:21:22 Started · request 4 · input 797 · cached 672 · reuse ended: prompt parts from the cache at 672 · effort absent → low
+16:21:23 TTFT of request 4: 625.05 ms: own prefill 624.816, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.233584
+16:21:25 Done · request 4 · input 797 · cached 672 · output 151 · tools 1·afb6a1b0 · TTFT 0.6s · 60.2 tok/s · 3.7 tok/cycle
+16:21:26 Started · request 5 · input 175,579 · cached 128 · reuse ended: prompt parts from the cache at 128 · effort absent → low
+16:21:56 Thermal state: nominal → fair
+16:35:32 TTFT of request 5: 846171 ms: own prefill 846155, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 16.4778
+16:35:35 Done · request 5 · input 175,579 · cached 128 · output 86 · TTFT 846.2s · 25.6 tok/s · 3.9 tok/cycle
+16:35:35 Started · request 6 · input 164 · cached 128 · reuse ended: prompt parts from the cache at 128 · effort absent → low
+16:35:36 TTFT of request 6: 480.839 ms: own prefill 480.414, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.424875
+16:36:22 Done · request 6 · input 164 · cached 128 · output 1,046 · TTFT 0.5s · 22.4 tok/s · 2.4 tok/cycle
+16:36:22 Error · not_found · POST /v1/token/encode
+16:36:22 Error · invalid_request_error · POST /tokenize
+16:36:22 Error · not_found · POST /v1/tokenize
+16:36:22 Error · not_found · POST /v1/token/encode
+16:36:22 Error · invalid_request_error · POST /tokenize
+16:36:22 Error · not_found · POST /v1/tokenize
+16:36:22 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+16:36:22 Stopping · releasing engine resources

@@ -1,0 +1,64 @@
+{
+  "id": "splash-qwen4-35b-a3b-ud-q4-k-m-dflash2-1024k-m4-max-36gb",
+  "kind": "host",
+  "engine": "splash",
+  "about": "Qwen4-35B-A3B (GGUF \u00b7 UD-Q4_K_M, vision, nvfp4 KV, DFlash2 draft) on the Splash 1.9.0 engine (Metal, macOS arm64 tarball), 1,048,576 tokens, one sequence. Weights, vision projector and the DFlash2 draft load from --model-dir paths (the Hub is not read at start). --max-memory 33G with --expert-memory 20G is the pool hill-climb measured on this card: the expert budget pins the routed experts resident, the total cap trims over-reserved pools (Splash clamps the 33G cap to this Mac's 27.1 GiB GPU working set, the 36 GB card's Metal recommendation). No sysctl: Splash sets its own GPU memory budget.",
+  "command": [
+    "splash-1.9.0-arm64-macos26/python/bin/python3",
+    "-s",
+    "-u",
+    "splash-1.9.0-arm64-macos26/install/launcher.py",
+    "serve",
+    "--model",
+    "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+    "--model-dir",
+    "models/unsloth-Qwen4-35B-A3B-GGUF-85a51187/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "--mmproj",
+    "models/unsloth-Qwen4-35B-A3B-GGUF-85a51187/mmproj-BF16.gguf",
+    "--draft-model",
+    "models/incoai-Qwen4-35B-A3B-DFlash2-c5a91526",
+    "--kv-format",
+    "nvfp4",
+    "--max-context",
+    "1048576",
+    "--max-memory",
+    "33G",
+    "--expert-memory",
+    "20G",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "https://github.com/incoai/splash/releases/download/1.9.0/splash-1.9.0-arm64-macos26.tar.gz#sha256=96a41123b4618e9023dbea8360a407200884be4b99f16c18652344a395a8bfe3",
+  "env": {},
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "models/unsloth-Qwen4-35B-A3B-GGUF-85a51187",
+      "layout": "dir",
+      "files": [
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+        "mmproj-BF16.gguf"
+      ]
+    },
+    {
+      "repo": "incoai/Qwen4-35B-A3B-DFlash2",
+      "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
+      "at": "models/incoai-Qwen4-35B-A3B-DFlash2-c5a91526",
+      "layout": "dir",
+      "files": [
+        "config.json",
+        "model.safetensors"
+      ]
+    }
+  ],
+  "ctx": 1048576,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "source": "https://github.com/incoai/splash/releases/tag/1.9.0"
+}
