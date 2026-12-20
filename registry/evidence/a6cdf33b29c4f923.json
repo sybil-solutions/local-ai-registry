@@ -1,0 +1,82 @@
+{
+ "recipe": {
+  "model": "nemochonk-flash",
+  "weights": "mistralai/NemoChonk-Flash-422B-A24B-Preview@418b84aa0a1f4c912fe220f544f515a44b259389",
+  "engine": "vllm-nemochonk-flash-spark-1024k-4x@2b5751df0f2c",
+  "set": {},
+  "card": "dgx-spark-gb10-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "4x DGX Spark (GB10)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-20",
+  "on": "owner",
+  "gpu": "4x DGX Spark (GB10)",
+  "launch_sha256": "aa91aa71fa12d954602459276eab080dae406c2c86634a684966ea549745c230",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 29.3,
+  "prefill": 1063,
+  "served": "nemochonk-flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"mtp\",\"num_speculative_tokens\":2,\"use_local_argmax_reduction\":true,\"draft_lm_head_quantization\":\"nvfp4\"}",
+   "VLLM_MOET_SPARSE_MQA_DRAFT_META=1"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 130,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "WbJk1Z6IG",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris is currently **17°C** with **overcast** skies.\n\nCode: `b0664461`",
+   "code": "b0664461",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 374
+  },
+  "context": {
+   "prompt_tokens": 704649,
+   "seconds": 663.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 880,
+   "tokens_total": 6797,
+   "seconds_total": 193.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1063,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
