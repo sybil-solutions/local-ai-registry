@@ -1,0 +1,90 @@
+{
+ "recipe": {
+  "model": "qwen3.8-27b",
+  "weights": "turboderp/Qwen3.8-27B-exl3@4acd9ad5af224ec9e8815a54d71a033f378a7e9d",
+  "engine": "sglang-qwen3.8-27b-exl3-4bpw-mtp-vision-160k@c8922bd7256c",
+  "set": {},
+  "card": "rtx-3090-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-06",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "launch_sha256": "010f4f3970c775a7406fd7d79f7b08e9de23ec77cb43019a25fe782c71000a0a",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 131.4,
+  "prefill": 887,
+  "served": "turboderp-Qwen3.8-27B-exl3-4.00bpw"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-algorithm",
+   "NEXTN",
+   "--speculative-num-steps",
+   "5",
+   "--speculative-eagle-topk",
+   "1",
+   "--speculative-num-draft-tokens",
+   "6",
+   "--speculative-token-map",
+   "/opt/sglang-exl3/tokenmaps/qwen38_hot32k_v2.pt"
+  ],
+  "chat": {
+   "content": "\n\nred, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 315,
+   "content": "\n\n130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_8e5e8647baaf4e10818fe123",
+     "index": 0,
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "\n\nThe weather in Paris right now is **17°C** with **overcast** skies.\n\nThe code the tool gave me is: `07fd71c6`",
+   "code": "07fd71c6",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 208
+  },
+  "context": {
+   "prompt_tokens": 133116,
+   "seconds": 150.1,
+   "content": "\n\n58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 3942,
+   "tokens_total": 9662,
+   "seconds_total": 66.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 887,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
