@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "muse-glimmer-1.5-30b-uncensored",
+  "weights": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF@8ef2a4b676103e8541a885c86f28203a9b0e49d4",
+  "engine": "llama.cpp-muse-glimmer-1.5-30b-uncensored-q6-k-tensor-128k-2x@be3d4d956db6",
+  "set": {},
+  "card": "rtx-3060-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 3060"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-20",
+  "on": "owner",
+  "gpu": "RTX 3060",
+  "launch_sha256": "e5eecca5b4793d26bdf34ec31c622f382db8cb9968804fe5dbb8f87d3cf0476e",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 26.5,
+  "prefill": 634,
+  "served": "/models/Muse-Glimmer-1.5-30B-Uncensored-Q6_K.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 292,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "XJhqGb8RMJfgZ3WOk68U2erQatievWRy"
+    }
+   ],
+   "reply": "Paris: 17°C, overcast\n\nCode: **620ba9a4**",
+   "code": "620ba9a4",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 384
+  },
+  "context": {
+   "prompt_tokens": 87381,
+   "seconds": 137.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 796,
+   "tokens_total": 3646,
+   "seconds_total": 141.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 634,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
