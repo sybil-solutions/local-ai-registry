@@ -1,0 +1,67 @@
+{
+  "id": "omlx-muse-glimmer-1.5-30b-qad-int4-087-256k",
+  "kind": "host",
+  "engine": "omlx",
+  "about": "Muse Glimmer 1.5 30B stock (Meta's QAD INT4 MLX 4-bit repack by seudonym, unaltered refusal behaviour, with the QAT-INT4 DFlash-2 drafter at adaptive verify, block 8, reasoning_effort low, uncompressed KV, vision on, 256K) on oMLX 0.8.7 Metal",
+  "command": [
+    "omlx",
+    "serve",
+    "--model-dir",
+    "models/glimmer15-stock-d9104ae7",
+    "--base-path",
+    "omlx-home",
+    "--no-hf-cache",
+    "--no-cache",
+    "--headless",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18096",
+    "--max-concurrent-requests",
+    "1"
+  ],
+  "install": "Use a Python 3.13 virtual environment on Apple silicon macOS (15 or later)",
+  "pip": [
+    "omlx @ https://github.com/jundot/omlx/releases/download/v0.8.7/omlx-0.8.7-cp313-cp313-macosx_15_0_universal2.whl#sha256=b5d047d62de54743f689d979b5a2a54abad6b8c50ec8fa30e801b8699c62d3e7"
+  ],
+  "env": {
+    "HF_HOME": "omlx-home/hf",
+    "HF_HUB_OFFLINE": "1",
+    "OMLX_MARKITDOWN_ENABLED": "false",
+    "OMLX_MARKITDOWN_EXPOSE_MODEL": "false",
+    "PYTHONNOUSERSITE": "1",
+    "XDG_CACHE_HOME": "omlx-home/cache"
+  },
+  "port": 18096,
+  "weights": [
+    {
+      "repo": "seudonym/Muse-Glimmer-1.5-30B-QAD-INT4-MLX-4bit",
+      "revision": "d9104ae7bbff869ab182e12ae97e244d275c18b5",
+      "at": "models/glimmer15-stock-d9104ae7/Muse-Glimmer-1.5-30B-QAD-INT4-MLX-4bit",
+      "layout": "dir",
+      "files": null
+    },
+    {
+      "repo": "seudonym/Muse-Glimmer-1.5-30B-QAT-INT4-DFlash2-MLX-4bit",
+      "revision": "dc2988fdaf882d71c08d2e9e3ec186c68cf1a207",
+      "at": "models/glimmer15-stock-d9104ae7/Muse-Glimmer-1.5-30B-QAT-INT4-DFlash2-MLX-4bit",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "omlx-home/model_settings.json",
+    "text": "{\n  \"version\": 4,\n  \"models\": {\n    \"Muse-Glimmer-1.5-30B-QAD-INT4-MLX-4bit\": {\n      \"max_context_window\": 262144,\n      \"max_tokens\": 32768,\n      \"temperature\": 1.0,\n      \"top_p\": 0.95,\n      \"top_k\": 64,\n      \"chat_template_kwargs\": {\n        \"reasoning_effort\": \"low\"\n      },\n      \"dflash_enabled\": true,\n      \"dflash_draft_model\": \"models/glimmer15-stock-d9104ae7/Muse-Glimmer-1.5-30B-QAT-INT4-DFlash2-MLX-4bit\",\n      \"dflash_draft_quant_enabled\": false,\n      \"dflash_verify_mode\": \"adaptive\",\n      \"dflash_block_size\": 8,\n      \"is_pinned\": true,\n      \"is_default\": true\n    }\n  }\n}\n"
+  },
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "variant": null,
+  "setup": "Run on an Apple Silicon Mac (128 GB unified memory, macOS 15+) on AC power with default iogpu.wired_limit_mb=0 and weights on the internal SSD.",
+  "needs": {
+    "host_ram_gb": 32,
+    "disk_gb": 24,
+    "fast_storage": "nvme"
+  }
+}

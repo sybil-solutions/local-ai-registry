@@ -490,6 +490,28 @@
         "at": "2026-10-05"
       }
     },
+    "muse-glimmer-1.5-30b": {
+      "family": "muse",
+      "name": "Muse Glimmer 1.5 30B",
+      "released": "2026-12-18",
+      "reasoning": true,
+      "vision": true,
+      "about": "Meta's Muse Glimmer 1.5 30B is a dense causal multimodal model with a 1.8B perception encoder (text, image, video), hybrid local/global attention, 1M+ context, QAD INT4/NVFP4 checkpoints, and a companion DFlash-2 speculative draft.",
+      "good_for": "A fast long-context reasoning, coding, tool-use, and vision model on one 24 GB card",
+      "logo": "hf",
+      "hf": "meta-models/Muse-Glimmer-1.5-30B"
+    },
+    "muse-glimmer-1.5-30b-abliterated": {
+      "family": "muse",
+      "name": "Muse Glimmer 1.5 30B Abliterated",
+      "released": "2026-12-18",
+      "reasoning": true,
+      "vision": true,
+      "about": "Muse Glimmer 1.5 30B abliterated: Meta's QAD INT4 MLX 4-bit repack with the chat and think refusal directions removed by rank-2 directional ablation (mrfakename's Lucid edit, lukejstern's MLX build), paired with the QAT-INT4 DFlash-2 draft.",
+      "good_for": "Uncensored long-context reasoning, coding, tool-use and vision on one 128 GB Mac",
+      "logo": "hf",
+      "hf": "lukejstern/Muse-Glimmer-1.5-30B-abliterated-QAD-INT4-MLX-4bit"
+    },
     "nemotron-labs-3-puzzle-75b-a9b": {
       "family": "nemotron",
       "name": "Nemotron-Labs-3-Puzzle-75B-A9B",
