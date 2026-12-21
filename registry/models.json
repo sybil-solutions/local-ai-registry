@@ -19,7 +19,8 @@
     "lfm",
     "nanbeige",
     "granite",
-    "flint"
+    "flint",
+    "ernie"
   ],
   "max_age_days": 240,
   "age_as_of": "2026-12-18",
@@ -1029,6 +1030,16 @@
       "about": "Mistral 5 Flash (422B total / 24B active hybrid: 40 rank-3 Householder GDP linear-attention layers, 12 DSA sparse-MQA layers, 36 MXFP4 routed latent MoE layers, 4 dense BF16 FFNs) with 1M context, built-in MTP speculative decoding, reasoning, tool calling, and Pixtral vision.",
       "good_for": "1M-context reasoning, coding, tool use, and multimodal vision",
       "hf": "mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    },
+    "ernie-5.5-flash": {
+      "family": "ernie",
+      "name": "ERNIE-5.5-Flash",
+      "released": "2026-11-23",
+      "reasoning": true,
+      "vision": false,
+      "about": "Baidu's 280B total / 14B active hybrid MoE preview (512 routed experts top-10, 37 HCA + 6 MLA-DSA layers, 4-stream mHC, multimax LM head, built-in 3-layer DSpark k=7 speculative decoding) with up to 1M context, reasoning, and tool calling.",
+      "good_for": "Fast long-context reasoning, coding, and agentic tool use on multi-GPU or multi-Spark setups",
+      "hf": "baidu/ERNIE-5.5-Flash-Preview"
     }
   },
   "builds": {
@@ -1650,6 +1661,10 @@
     "mistralai/NemoChonk-Flash-422B-A24B-Preview@418b84aa0a1f4c912fe220f544f515a44b259389": {
       "format": "safetensors · BF16 trunk / MXFP4 routed experts (built-in MTP)",
       "size_gb": 240.53
+    },
+    "0xSero/ERNIE-5.5-Flash-Preview-Obliterated@8adca711a0ccdaeb8efce4f1c60e688153c4f58d": {
+      "format": "FP8 / MXFP4 · DSpark k=7 · Obliterated",
+      "size_gb": 165.94
     }
   }
 }

@@ -1,0 +1,82 @@
+{
+ "recipe": {
+  "model": "ernie-5.5-flash",
+  "weights": "0xSero/ERNIE-5.5-Flash-Preview-Obliterated@8adca711a0ccdaeb8efce4f1c60e688153c4f58d",
+  "engine": "vllm-ernie55-spark-1024k-4x@622b293ad7db",
+  "set": {},
+  "card": "dgx-spark-gb10-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "4x DGX Spark (GB10)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-21",
+  "on": "owner",
+  "gpu": "4x DGX Spark (GB10)",
+  "launch_sha256": "34d7b9b8ba98b024b2768444402ea20c6b414ac2d96b92761dd7033cef9b125e",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 61.9,
+  "prefill": 1325,
+  "served": "ernie55"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"enable_adaptive_verification\":true,\"rejection_sample_method\":\"block\"}",
+   "SPARK_ERNIE_COPY_MAX_DRAFTS=7"
+  ],
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 259,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-a45c69766fb95049",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Right now in Paris it's 17°C with an overcast sky.\n\nThe code from the tool is: **dcec5a36**",
+   "code": "dcec5a36",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 207
+  },
+  "context": {
+   "prompt_tokens": 704659,
+   "seconds": 532.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 13.5,
+   "tokens_in_window": 837,
+   "tokens_total": 837,
+   "seconds_total": 15.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1325,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
