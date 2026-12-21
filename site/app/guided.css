@@ -1,0 +1,558 @@
+#wizard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.04fr 1fr;
+  width: min(86%, 1160px);
+  min-height: calc(100svh - var(--mast));
+  margin: auto;
+  align-items: center;
+  gap: clamp(50px, 7vw, 125px);
+  padding: 48px 0 max(112px, 14svh);
+  isolation: isolate;
+}
+#ripple {
+  position: absolute;
+  pointer-events: none;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  height: min(34svh, 310px);
+  width: 60vw;
+  mask-image: linear-gradient(to right, #000 5%, #000a 42%, transparent 100%);
+  z-index: -1;
+}
+.guideIntro {
+  padding-bottom: 44px;
+}
+.guideIntro h1 {
+  font: 555 clamp(42px, 5.04vw, 71px)/1.07 var(--sans);
+  letter-spacing: -0.061em;
+  margin: 0 0 23px -3px;
+}
+.guideIntro em {
+  font: inherit;
+  color: var(--red);
+}
+.guideIntro p {
+  max-width: 385px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.35vw, 19px);
+  letter-spacing: -0.018em;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.guideIntro .accent {
+  margin-top: 30px;
+  padding: 0 23px;
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.guideIntro small {
+  display: block;
+  color: var(--dim);
+  margin-top: 12px;
+  font-size: 12.5px;
+}
+.guidePicker {
+  min-width: 0;
+}
+.guidePicker h2 {
+  font: 530 clamp(23px, 2.1vw, 30px)/1.2 var(--sans);
+  letter-spacing: -0.038em;
+}
+.guidePicker > p {
+  color: var(--muted);
+  margin: 9px 0 18px;
+  font-size: 15px;
+}
+.manualBrands {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.manualBrands .brandChoice {
+  min-height: clamp(74px, 10svh, 92px);
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.65vw, 24px);
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px 10px 0;
+  isolation: isolate;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+}
+.manualBrands .brandChoice:hover {
+  background: var(--hover);
+}
+.manualBrands .mini {
+  position: static;
+  width: clamp(55px, 4.9vw, 67px);
+  flex: none;
+  transform: none;
+}
+.manualBrands b {
+  display: block;
+  font: 555 clamp(16px, 1.3vw, 19px)/1.2 var(--sans);
+  letter-spacing: -0.025em;
+  margin-bottom: 4px;
+}
+.manualBrands small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: -0.012em;
+}
+.manualBrands .end {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 19px;
+  transition: transform 0.18s;
+}
+.manualBrands .brandChoice:hover .end {
+  transform: translateX(4px);
+  color: var(--red-text);
+}
+.guidePicker .otherway .textlink {
+  margin-top: 16px;
+  color: var(--muted);
+}
+.guidePicker .otherway .textlink:hover {
+  color: var(--ink);
+}
+.guidePicker .backlink {
+  margin-bottom: 20px;
+}
+.guidePicker .stepresults {
+  height: clamp(218px, 40svh, 420px);
+}
+.guidePicker .tinyrow {
+  font-size: 16px;
+  padding: 13px 10px;
+}
+.guidePicker .tinyname small {
+  font-size: 13px;
+}
+@media (min-width: 781px) and (max-width: 1030px) {
+  #wizard {
+    width: 90%;
+    gap: 5vw;
+    grid-template-columns: 1fr 1fr;
+  }
+  .guideIntro h1 {
+    font-size: 5.1vw;
+  }
+  .manualBrands small {
+    font-size: 13px;
+  }
+  .manualBrands .brandChoice {
+    gap: 10px;
+  }
+  .guideIntro p {
+    max-width: 315px;
+  }
+}
+@media (max-width: 780px) {
+  #wizard {
+    grid-template-columns: 1fr;
+    display: block;
+    width: min(88%, 510px);
+    padding: clamp(24px, 5svh, 52px) 0 104px;
+  }
+  .guideIntro {
+    padding: 0 0 40px;
+  }
+  .guideIntro h1 {
+    font-size: clamp(38px, 10.6vw, 57px);
+    margin: 0 0 14px -1px;
+  }
+  .guideIntro p {
+    font-size: 16px;
+    max-width: 355px;
+  }
+  .guideIntro .accent {
+    margin-top: 21px;
+    font-size: 14px;
+    padding: 0 18px;
+    min-height: 44px;
+  }
+  .guideIntro small {
+    font-size: 12px;
+    margin-top: 9px;
+  }
+  .guidePicker h2 {
+    font-size: 21px;
+  }
+  .manualBrands {
+    margin-top: 12px;
+  }
+  .manualBrands .brandChoice {
+    min-height: 69px;
+    padding: 7px 5px 7px 0;
+    gap: 13px;
+  }
+  .manualBrands .mini {
+    width: 52px;
+  }
+  .manualBrands small {
+    font-size: 13px;
+  }
+  #ripple {
+    height: 130px;
+    width: 95vw;
+  }
+  #wizard.choosing .guideIntro {
+    display: none;
+  }
+  #wizard.choosing .guidePicker h2 {
+    font-size: 26px;
+  }
+  .guidePicker .stepresults {
+    height: clamp(260px, 48svh, 460px);
+  }
+  #wizard.choosing .search input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 370px) {
+  .guideIntro p {
+    font-size: 15px;
+  }
+  .manualBrands .brandChoice {
+    gap: 10px;
+  }
+  .manualBrands small {
+    font-size: 12px;
+  }
+}
+@media (max-height: 700px) and (min-width: 781px) {
+  #wizard {
+    padding: 25px 0 80px;
+  }
+  .manualBrands .brandChoice {
+    min-height: 62px;
+    padding: 6px 12px 6px 0;
+  }
+  .manualBrands .mini {
+    width: 52px;
+  }
+  #ripple {
+    height: 24svh;
+  }
+  .guideIntro {
+    padding-bottom: 20px;
+  }
+  .guideIntro h1 {
+    font-size: min(5vw, 60px);
+  }
+}
+
+.guidedResults {
+  max-width: 920px;
+  margin: 0 auto;
+}
+.chosenDevice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 18px;
+  isolation: isolate;
+  background: var(--paper);
+}
+.chosenDevice .mini {
+  position: static;
+  transform: none;
+  width: 86px;
+  flex: none;
+}
+.chosenDevice h1 {
+  font: 550 clamp(27px, 3vw, 42px)/1.13 var(--sans);
+  letter-spacing: -0.047em;
+  margin: 0;
+}
+.chosenDevice p {
+  font-size: 15px;
+  margin-top: 3px;
+}
+.moreSpecs {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.moreSpecs summary {
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+}
+.moreSpecs summary:hover {
+  color: var(--ink);
+}
+.moreSpecs .detailname {
+  display: none;
+}
+.moreSpecs .devicehead {
+  margin: 18px 0 6px;
+}
+.moreSpecs .devicehead:not(:has(figure)) {
+  display: block;
+}
+.guidedResults .modelMain {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 13px;
+  font-size: 15px;
+  padding: 19px 22px;
+}
+.guidedResults .choices > * + *,
+.variant {
+  border-top: 1px solid var(--line);
+}
+.guidedResults .modelMain:hover {
+  background: var(--hover);
+}
+.modelName b {
+  font-size: 17px;
+  font-weight: 555;
+}
+.modelName small {
+  color: var(--muted);
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.modelSpeed {
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.modelMain > svg,
+.modelMain > i {
+  color: var(--dim);
+  font-size: 17px;
+}
+.guidedResults .variant {
+  padding-left: 42px;
+  font-size: 14px;
+  background: var(--paper);
+}
+.modelMain:hover > i,
+.modelMain:hover > svg {
+  color: var(--red-text);
+}
+.guidedResults .sectiontitle {
+  margin-top: 26px;
+}
+.guidedResults .learn {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 0;
+  padding-top: 10px;
+}
+@media (max-width: 610px) {
+  .guidedResults .modelMain {
+    padding: 15px 12px;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .modelName b {
+    font-size: 15px;
+  }
+  .modelName small {
+    font-size: 12px;
+  }
+  .chosenDevice .mini {
+    width: 58px;
+  }
+  .chosenDevice h1 {
+    font-size: 24px;
+  }
+  .chosenDevice p {
+    font-size: 13px;
+  }
+  .guidedResults .modelSpeed .unit {
+    display: block;
+    margin-left: 0;
+  }
+  .guidedResults .variant {
+    padding-left: 22px;
+  }
+}
+
+@media (max-width: 780px) {
+  #wizard:not(.choosing) {
+    padding-top: clamp(20px, 4svh, 32px);
+  }
+  .guideIntro {
+    padding-bottom: 30px;
+  }
+  .manualBrands .brandChoice {
+    min-height: 64px;
+  }
+  .manualBrands .mini {
+    width: 48px;
+  }
+}
+
+/* Device coverage and contribution */
+.tinyrow .supportHint {
+  white-space: nowrap;
+  margin-left: auto;
+  padding: 0 10px 0 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.tinyrow:is(:hover, :focus-visible, .selected) .supportHint {
+  color: var(--red-text);
+}
+.otherway {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  flex-wrap: wrap;
+}
+#unlisted,
+.otherBrand {
+  font-size: 13px;
+  color: var(--muted);
+}
+.otherBrand {
+  padding: 10px;
+}
+.supportLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+.supportLink:not(.accent),
+.contribute a {
+  color: var(--red-text);
+}
+.supportLink:not(.accent):hover,
+.contribute a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.missingCard {
+  padding: 20px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.missingCard b {
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+.missingCard p,
+#screen .missingCard p,
+#empty .missingCard p {
+  font-size: 14px;
+  margin: 4px 0 10px;
+  color: var(--muted);
+  max-width: 42ch;
+}
+.stepresults .missingCard {
+  padding: 22px 4px;
+}
+#empty .missingCard {
+  text-align: center;
+  padding: 0 0 22px;
+}
+#empty .missingCard p {
+  margin: 8px auto 13px;
+}
+#empty .missingCard b {
+  font-size: 23px;
+}
+.supportPanel {
+  padding: 32px 0 18px;
+  max-width: 620px;
+}
+#screen .supportPanel p {
+  color: var(--muted);
+  margin: 10px 0 22px;
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 54ch;
+  text-wrap: pretty;
+}
+#screen .supportPanel .accent {
+  display: inline-flex;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 0 20px;
+  font-size: 15px;
+  min-height: 46px;
+  color: white;
+}
+.supportPanel .accent span {
+  font-size: 16px;
+}
+.contribute {
+  margin-top: 24px;
+}
+.contribute summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  font-size: 14px;
+  font-weight: 500;
+}
+.contribute summary:hover {
+  color: var(--red-text);
+}
+.contribute[open] summary svg {
+  transform: rotate(180deg);
+}
+#screen .contribute p {
+  font-size: 14px;
+  max-width: 65ch;
+  margin: 12px 0;
+}
+.contribute code {
+  font: 13px var(--mono);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.faq .supportLink {
+  margin-top: 10px;
+}
+@media (max-width: 610px) {
+  .supportPanel {
+    padding-top: 24px;
+  }
+  #screen .supportPanel p {
+    font-size: 15px;
+  }
+  .tinyrow .supportHint {
+    font-size: 12px;
+    padding: 0 5px;
+  }
+  .guidePicker .tinyrow {
+    padding-inline: 3px;
+  }
+  #suggest .missingCard {
+    padding: 12px 15px;
+  }
+  #suggest .missingCard p {
+    font-size: 13px;
+    margin: 2px 0 5px;
+  }
+  #suggest .tinyrow {
+    padding-inline: 10px;
+  }
+  #suggest .tinyname {
+    gap: 6px;
+  }
+}

@@ -1,0 +1,82 @@
+{
+ "recipe": {
+  "model": "ernie-5.5-flash",
+  "weights": "0xSero/ERNIE-5.5-Flash-Preview-Obliterated@8adca711a0ccdaeb8efce4f1c60e688153c4f58d",
+  "engine": "vllm-ernie55-sm120-640k-2x@230b4608d638",
+  "set": {},
+  "card": "rtx-pro-6000-blackwell-96gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-21",
+  "on": "owner",
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+  "launch_sha256": "98ec81ff48bfef132b0ae7ec2b207e3225b1bce896dbdaddafc8e9e4d11823eb",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 178.7,
+  "prefill": 6801,
+  "served": "ernie55"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"dspark\",\"num_speculative_tokens\":7,\"enable_adaptive_verification\":true,\"rejection_sample_method\":\"block\"}",
+   "SPARK_ERNIE_COPY_MAX_DRAFTS=7"
+  ],
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 184,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-8765b5b8d59c8ef2",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Right now in Paris it's **17°C** with an **overcast** sky.\n\nThe code from the tool is: `eadef9fa`",
+   "code": "eadef9fa",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 218
+  },
+  "context": {
+   "prompt_tokens": 440046,
+   "seconds": 64.7,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 4.9,
+   "tokens_in_window": 881,
+   "tokens_total": 881,
+   "seconds_total": 5.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 6801,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
