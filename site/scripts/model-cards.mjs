@@ -1,6 +1,6 @@
 // Prefetches each used model's real Hugging Face model card (README) and caches the raw
 // Markdown into lib/model-cards.data.json, so the static build renders real text without
-// depending on the Hub at build time. Run by `npm run build` before `next build`.
+// depending on the Hub at build time. Run explicitly with `npm run refresh:cards`.
 //
 // A model with a canonical `hf` repo uses it directly. The many models whose `hf` is absent
 // resolve their original repository from the catalog name plus the weight upstreams and their

@@ -1,42 +1,144 @@
 #!/usr/bin/env python3
-"""Run many lab.py tries at once: one line per job in a plan file, `<card> <weights> <model> <set>...`.
-Skips a job whose recipe already exists; at most --jobs run together. Logs go to lab/runs/<card>.<model>.log."""
-import argparse, json, shlex, subprocess, sys, time
+"""Run a plan of lab tries. Each line is <card> <weights@revision> <model> [key=value ...]."""
+
+import argparse
+from collections import deque
+from dataclasses import dataclass
+import json
+import math
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+import shlex
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
 import lab
 
-ap = argparse.ArgumentParser()
-ap.add_argument("plan")
-ap.add_argument("--jobs", type=int, default=8)
-ap.add_argument("--engine", default="tabbyapi-exl3")
-ap.add_argument("--max-price", default="2.0")
-ap.add_argument("--min-cuda", default="13.0")
-ap.add_argument("--min-inet", default="300")
-ap.add_argument("--disk", default="90")
-ap.add_argument("--any-host", action="store_true", help="vast: also unverified hosts")
-a = ap.parse_args()
-todo = []
-for line in Path(a.plan).read_text(encoding="utf-8").splitlines():
-    if not line.strip() or line.startswith("#"):
-        continue
-    card, weights, model, *sets = shlex.split(line)
-    r = {"model": model, "weights": weights, "engine": f"{a.engine}@{lab.profile(a.engine)['image'].split('@sha256:')[1][:12]}", "card": card,
-         "set": {k: v for k, v in (s.split("=", 1) for s in sets)}}
-    path = lab.recipe_path(r, lab.render({**r, "set": {k: int(v) if v.isdigit() else v for k, v in r["set"].items()}}))
-    if path.exists() and json.loads(path.read_text(encoding="utf-8"))["engine"].split("@")[0] == a.engine:  # another engine's recipe there is no reason to skip
-        print(f"skip {card} {model}: recipe exists"); continue
-    todo.append((card, model, ["python3", str(lab.ROOT / "lab" / "lab.py"), "try", weights, "--model", model, "--engine", a.engine, "--card", card,
-                               "--max-price", a.max_price, "--min-cuda", a.min_cuda, "--min-inet", a.min_inet, "--disk", a.disk] + (["--any-host"] if a.any_host else []) + [x for s in sets for x in ("--set", s)]))
-running = []
-while todo or running:
-    while todo and len(running) < a.jobs:
-        card, model, argv = todo.pop(0)
-        log = open(lab.RUNS / f"{card}.{model}.log", "w", encoding="utf-8")
-        running.append((card, model, subprocess.Popen(argv, stdout=log, stderr=log)))
-        time.sleep(3)
-    for job in running[:]:
-        if job[2].poll() is not None:
-            running.remove(job)
-            print(f"{'PASS' if job[2].returncode == 0 else 'FAIL'} {job[0]} {job[1]}", flush=True)
-    time.sleep(10)
+
+@dataclass
+class Job:
+    request: str
+    line: int
+    path: Path
+    argv: list
+
+
+def accepted(path, recipe, launch):
+    """Reuse only a passing direct test of the exact request."""
+    if not path.exists():
+        return False
+    current = json.loads(path.read_bytes())
+    proof = (current.get("proof") or [{}])[0]
+    tps = proof.get("tps")
+    return (all(current.get(k) == v for k, v in recipe.items())
+            and proof.get("launch_sha256") == lab.launch_hash(launch)
+            and not any(proof.get(k) for k in ("withdrawn", "failed", "legacy", "reported", "proxy"))
+            and set(lab.GATES) <= set(proof.get("gates", "").split())
+            and type(tps) in (float, int) and math.isfinite(tps) and tps >= lab.MIN_TPS)
+
+
+def jobs(args):
+    targets, todo = {}, []
+    for number, line in enumerate(args.plan.read_text(encoding="utf-8").splitlines(), 1):
+        try:
+            tokens = shlex.split(line, comments=True)
+            if not tokens:
+                continue
+            card, weights, model, *settings = tokens
+            recipe, launch = lab.plan_try(argparse.Namespace(card=card, weights=weights, model=model,
+                                                           set=settings, engine=args.engine))
+            path = lab.recipe_path(recipe, launch)
+            request = lab.launch_hash({"recipe": recipe, "launch": launch, "gates": lab.GATES, "min_tps": lab.MIN_TPS})
+            if path in targets:
+                old, previous = targets[path]
+                if old != request:
+                    raise ValueError(f"line {previous} also writes {path.name} with a different launch")
+                print(f"duplicate of line {previous}: {path.name}")
+                continue
+            targets[path] = request, number
+            if not args.rerun and accepted(path, recipe, launch):
+                print(f"skip {request[:12]} {path.name}: exact passing proof")
+                continue
+            lab.check_rental(launch)
+        except (SystemExit, ValueError, KeyError) as error:
+            raise SystemExit(f"{args.plan}:{number}: {error}") from error
+        argv = [sys.executable, str(lab.ROOT / "lab" / "lab.py"), "try", weights, "--model", model,
+                "--engine", args.engine, "--card", card, "--max-price", str(args.max_price),
+                "--min-cuda", str(args.min_cuda), "--min-inet", str(args.min_inet), "--disk", str(args.disk)]
+        if args.any_host:
+            argv.append("--any-host")
+        for setting in settings:
+            argv.extend(["--set", setting])
+        print(f"plan {request[:12]} {card} {path.name}")
+        todo.append(Job(request, number, path, argv))
+    return todo
+
+
+def run(todo, limit):
+    if not todo:
+        return 0
+    lab.RUNS.mkdir(parents=True, exist_ok=True)
+    attempt = Path(tempfile.mkdtemp(prefix="campaign-", dir=lab.RUNS))
+    print(f"Logs in {attempt}", flush=True)
+    queue, running, failed = deque(todo), {}, 0
+    with (attempt / "jobs.jsonl").open("x", encoding="utf-8") as events:
+        def record(job, state, code=None):
+            events.write(json.dumps({"request": job.request, "line": job.line, "target": job.path.name,
+                                     "state": state, "time": time.time(), "exit_code": code}) + "\n")
+            events.flush()
+            print(f"{state} {job.request[:12]} {job.path.name}", flush=True)
+
+        try:
+            while queue or running:
+                if queue and len(running) < limit:
+                    job = queue.popleft()
+                    label = f"{attempt.name}-{job.request[:12]}"
+                    with (attempt / f"{job.request}.log").open("x", encoding="utf-8") as log:
+                        child = subprocess.Popen([*job.argv, "--label", label], stdout=log, stderr=subprocess.STDOUT)
+                    running[child] = job
+                    record(job, "START")
+                for child in list(running):
+                    code = child.poll()
+                    if code is not None:
+                        record(running.pop(child), "FAIL" if code else "PASS", code)
+                        failed += int(code != 0)
+                if running:
+                    time.sleep(3 if queue and len(running) < limit else 1)
+        finally:
+            # lab.py handles SIGTERM, saves evidence and releases a rented host.
+            for child in running:
+                if child.poll() is None:
+                    child.terminate()
+            for child, job in running.items():
+                record(job, "CANCEL", child.wait())
+    return int(failed > 0)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("--jobs", type=int, default=8)
+    parser.add_argument("--engine", default="tabbyapi-exl3")
+    parser.add_argument("--max-price", type=float, default=2.0)
+    parser.add_argument("--min-cuda", type=float, default=13.0)
+    parser.add_argument("--min-inet", type=int, default=300)
+    parser.add_argument("--disk", type=int, default=90)
+    parser.add_argument("--any-host", action="store_true", help="vast: also unverified hosts")
+    parser.add_argument("--dry-run", action="store_true", help="validate and show the whole plan without renting")
+    parser.add_argument("--rerun", action="store_true", help="also repeat exact passing launches")
+    args = parser.parse_args(argv)
+    if args.jobs < 1 or args.disk < 1 or not math.isfinite(args.max_price) or args.max_price <= 0:
+        parser.error("--jobs, --disk and --max-price must be positive")
+    todo = jobs(args)
+    print(f"{len(todo)} job(s), at most {args.jobs} running at once")
+    return 0 if args.dry_run else run(todo, args.jobs)
+
+
+if __name__ == "__main__":
+    def terminated(*_):
+        raise SystemExit("terminated")
+
+    signal.signal(signal.SIGTERM, terminated)
+    sys.exit(main())

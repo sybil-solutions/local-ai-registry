@@ -48,11 +48,14 @@ class ProxyCardTests(unittest.TestCase):
         self.assertFalse((self.recipes / "nvidia/rtx-3070-ti-8gb").exists())
 
     def test_proxy_copies_a_sibling_with_the_same_memory(self):
-        self.write(recipe("rtx-4060-8gb"))
+        source = recipe("rtx-4060-8gb")
+        source["proof"][0]["sweep"] = "sha256:" + "a" * 64
+        self.write(source)
         lab.cmd_proxy(argparse.Namespace(card="rtx-3070-8gb", sibling="rtx-4060-8gb"))
         copied = json.loads(lab.recipe_path(recipe("rtx-3070-8gb"), lab.render(recipe("rtx-3070-8gb"))).read_text(encoding="utf-8"))
         self.assertEqual(copied["card"], "rtx-3070-8gb")
         self.assertEqual(copied["proof"][0]["proxy"], "rtx-4060-8gb")
+        self.assertNotIn("sweep", copied["proof"][0])
 
     def test_check_refuses_a_proxy_with_another_memory(self):
         self.write(recipe("rtx-3070-ti-8gb", proxy="rtx-4090-24gb"))

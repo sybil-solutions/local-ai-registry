@@ -4,37 +4,152 @@ on:
   push:
     branches: [main]
   pull_request:
+  merge_group:
 
 permissions:
-  contents: read  # CI only reads; nothing on a pull request can write to the repo
+  contents: read
+
+# Cancel the superseded revision of a PR. Every merge still gets its own artifact.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  verify:  # the check branch protection on main requires
+  registry:
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - name: Lab, recipes, hardware, both plugin exports, release hashes and SDK parity
+        run: make check
+
+  provenance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: New image digests have approved build provenance
+      - name: Review changed launches and recommendations
+        run: python3 lab/changes.py --base "$BASE"
+      - name: Verify new image digests against approved builders
         env:
           GH_TOKEN: ${{ github.token }}
-          IMAGE_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: |
-          python3 -m unittest discover -s lab
-          python3 lab/image_trust.py --base "$IMAGE_BASE"
-      - name: Recipes are well-formed, pinned, in the right place and proven
-        run: python3 lab/lab.py check
-      - name: dist/catalog.json is current
-        run: python3 lab/catalog.py --check
-      - name: plugin v2 and v3 recipes are current
-        run: python3 lab/export_plugin.py --check
+        run: python3 lab/image_trust.py --base "$BASE"
+
+  client:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            app
+            dist
+            plugin/v2
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - name: The JavaScript and Python SDKs agree on every card
-        run: sdk/test.sh
-      - name: The site builds
-        run: cd site && npm install --no-audit --no-fund && npm run build
+      - name: Linux client with simulated GPUs and runtimes
+        run: make -C app check
+
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: site
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            dist
+            plugin
+            sdk/js
+            site
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Export the site and exercise the real API handler for every card
+        run: npm run build
+      - name: The build leaves checked-in inputs untouched
+        run: git diff --exit-code
+
+  verify:  # Existing required check on main. Skipped and cancelled dependencies also fail it.
+    if: always()
+    needs: [registry, provenance, client, site]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every job to succeed
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          jq 'map_values(.result)' <<<"$RESULTS"
+          jq -e 'length > 0 and all(.[]; .result == "success")' <<<"$RESULTS"
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            dist
+            docs
+            lab
+            plugin
+            registry
+            sdk/js
+            sdk/python
+            site/functions
+            site/scripts
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Package the exact verified files at this commit
+        run: python3 lab/release.py --archive dist/registry.tar.gz --server-zip dist/local-ai-server.zip
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        if: github.repository == 'sybil-solutions/local-ai-registry'
+        with:
+          subject-path: |
+            dist/registry.tar.gz
+            dist/release.json
+            dist/local-ai-server.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: registry-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            dist/registry.tar.gz
+            dist/release.json
+            dist/local-ai-server.zip
+          if-no-files-found: error
+          compression-level: 0

@@ -19,7 +19,7 @@ BUILDERS.update({f"ghcr.io/sybil-solutions/{name}":
     ("sybil-solutions/local-ai-images", "release-image.yml", "refs/heads/main")
     for name in ("deepseek-v4.1-flash-spark", "dsv41-flash-offload", "exl3-rdna4", "exl3xpu", "gateway",
                  "glm53-b70-expert-server", "glm53-flash-offload", "llamacpp-bonsai", "sglang-exl3", "sglang-exl3-flashnext", "sglang-exl3-flashnext-multiarch",
-                 "sglang-exl3-xpu-flashnext", "tabbyapi-exl3", "vllm-moet-dsv41", "vllm-dsv41-h200", "inkling2-exl3", "sglang-xpu-inkling2", "llamacpp-vulkan-qwen4-b390", "pico-dgx-ds4-spark")})
+                 "sglang-exl3-xpu-flashnext", "tabbyapi-exl3", "vllm-moet-dsv41", "vllm-dsv41-h200", "inkling2-exl3", "sglang-xpu-inkling2", "llamacpp-vulkan-qwen4-b390", "pico-dgx-ds4-spark", "vllm-nemochonk-sm12x", "vllm-moet-nemochonk", "vllm-nemochonk-spark")})
 # The gateway also ships as a multi-arch index. multiarch-index.yml (main only) adds no layers: it checks that both
 # platform images carry a release-image.yml attestation, then points an index at those two digests.
 BUILDERS["ghcr.io/sybil-solutions/gateway"] = (
@@ -36,8 +36,26 @@ OFFICIAL = {
 PATHS = ["registry/engines", "registry/launches", "plugin/v2/recipes.json", "plugin/v3/recipes.json"]
 
 
-def git(*args):
-    return subprocess.check_output(["git", *args], text=True, encoding="utf-8")
+def documents(ref):
+    """Read the exact tracked JSON blobs in two Git calls, regardless of recipe count."""
+    entries = subprocess.check_output(["git", "ls-tree", "-rz", ref, "--", *PATHS], stderr=subprocess.PIPE)
+    blobs = set()
+    for entry in entries.split(b"\0"):
+        if entry.endswith(b".json"):
+            metadata, _ = entry.split(b"\t", 1)
+            blobs.add(metadata.split()[2])
+    if not blobs:
+        return
+    ids = sorted(blobs)
+    batch = subprocess.check_output(["git", "cat-file", "--batch"], input=b"\n".join(ids) + b"\n")
+    offset = 0
+    for oid in ids:
+        end = batch.index(b"\n", offset)
+        name, kind, size = batch[offset:end].split()
+        if name != oid or kind != b"blob":
+            raise ValueError(f"Expected a JSON blob at {oid.decode()}")
+        offset = end + 1 + int(size) + 1
+        yield json.loads(batch[end + 1:offset - 1])
 
 
 def images(ref):
@@ -52,9 +70,8 @@ def images(ref):
         elif isinstance(value, list):
             for child in value:
                 visit(child)
-    for path in git("ls-tree", "-r", "--name-only", ref, "--", *PATHS).splitlines():
-        if path.endswith(".json"):
-            visit(json.loads(git("show", f"{ref}:{path}")))
+    for doc in documents(ref):
+        visit(doc)
     return found
 
 
@@ -79,7 +96,10 @@ def main():
     parser.add_argument("--head", default="HEAD")
     args = parser.parse_args()
     # A missing base must fail closed, not silently grandfather new images.
-    added = images(args.head) - images(args.base)
+    try:
+        added = images(args.head) - images(args.base)
+    except subprocess.CalledProcessError as e:
+        raise SystemExit(f"Cannot compare image pins for {args.base} and {args.head}: {e}") from e
     for image in sorted(added):
         verify(image)
     print(f"Image trust: verified {len(added)} new image(s); unchanged pins are grandfathered")
