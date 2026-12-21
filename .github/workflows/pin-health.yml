@@ -1,0 +1,47 @@
+name: Pin health
+
+# Weekly: does every pinned weights revision and every pinned image digest still resolve? The Hub can rewrite a
+# repository's history, delete it or make it private, and ghcr.io can drop a package; nothing else notices until a
+# user's first `hf download` fails. See lab/pin_health.py.
+#
+# Report only. It reads huggingface.co and ghcr.io anonymously and writes nothing but one issue: the report is
+# appended to the open "Pin health" issue, or a new one is opened when there is none. It never runs in `make check`,
+# which stays offline and deterministic.
+on:
+  schedule:
+    - cron: "41 6 * * 1"  # Monday 06:41 UTC, before the digest
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: {group: pin-health, cancel-in-progress: false}
+
+jobs:
+  pins:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check every pin
+        id: check
+        run: |
+          set -uo pipefail
+          python3 lab/pin_health.py > "$RUNNER_TEMP/report.md" || echo "gone=1" >> "$GITHUB_OUTPUT"
+          cat "$RUNNER_TEMP/report.md"
+      - name: Report a pin that no longer resolves
+        if: steps.check.outputs.gone == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          { echo "Checked $(date -u +%Y-%m-%d), from \`lab/pin_health.py\`."; echo; cat "$RUNNER_TEMP/report.md"; } > "$RUNNER_TEMP/body.md"
+          n=$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search 'in:title "Pin health"' --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" -R "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --title "Pin health: a pinned revision no longer resolves" --body-file "$RUNNER_TEMP/body.md"
+          fi
