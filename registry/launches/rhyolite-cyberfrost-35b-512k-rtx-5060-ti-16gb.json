@@ -1,0 +1,38 @@
+{
+  "id": "rhyolite-cyberfrost-35b-512k-rtx-5060-ti-16gb",
+  "engine": "rhyolite",
+  "about": "Cyber-Frost-35B (Blackfrost-AI's security-tuned Qwen4-35B-A3B derivative: 35B total, 3B active MoE, 1M context, vision, MTP) served from the johnlockejrr Cyber-Frost-35B-MLfix-v3.1 NVFP4 pack by the rhyolite engine at 512k context on one RTX 5060 Ti 16GB. NVFP4 experts, the experts that do not fit in VRAM held in host RAM, int8 KV cache, DFlash-2 speculative decoding and the protected sampler.",
+  "image": "ghcr.io/sybil-solutions/rhyolite@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "backend": "nvidia",
+  "port": 8080,
+  "entrypoint": "/opt/rhyolite/kit/rhyolite-serve.sh",
+  "args": [
+    "--sampler", "protected",
+    "--model", "/models/Cyber-Frost-35B-MLfix-v3.1.basalt",
+    "--alias", "Cyber-Frost-35B",
+    "--host", "0.0.0.0",
+    "--port", "8080",
+    "--max-context", "524288",
+    "--ram-mode", "max",
+    "--vram-reserve-mib", "1250"
+  ],
+  "env": {
+    "PYTHONUNBUFFERED": "1"
+  },
+  "weights": [
+    {
+      "repo": "johnlockejrr/Cyber-Frost-35B-MLfix-v3.1-Basalt",
+      "revision": "193bd6326892c71b5cfdfc5b24d3d169c1e1ccaf",
+      "at": "/models",
+      "layout": "dir",
+      "files": [
+        "Cyber-Frost-35B-MLfix-v3.1.basalt"
+      ]
+    }
+  ],
+  "config": null,
+  "ctx": 524288,
+  "seqs": 1,
+  "vision": true,
+  "cards": 1
+}
