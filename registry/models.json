@@ -491,6 +491,17 @@
         "at": "2026-10-05"
       }
     },
+    "muse-glimmer-1.5-30b": {
+      "family": "muse",
+      "name": "Muse Glimmer 1.5 30B",
+      "released": "2026-12-18",
+      "reasoning": true,
+      "vision": true,
+      "about": "Meta's Muse Glimmer 1.5 30B is a dense causal multimodal model with a 1.8B perception encoder (text, image, video), hybrid local/global attention, 1M+ context, QAD INT4/NVFP4 checkpoints, and a companion DFlash-2 speculative draft.",
+      "good_for": "A fast long-context reasoning, coding, tool-use, and vision model on one 24 GB card",
+      "logo": "hf",
+      "hf": "meta-models/Muse-Glimmer-1.5-30B"
+    },
     "nemotron-labs-3-puzzle-75b-a9b": {
       "family": "nemotron",
       "name": "Nemotron-Labs-3-Puzzle-75B-A9B",
@@ -1669,6 +1680,10 @@
     "nvidia/GLM-5.3-Flash-FP4-Local@76348ddb2be2e35e39ecfc00e75dc07703f4f3d5": {
       "format": "NVFP4 / MXFP8 · QAD FP4-CSF · MTP3 · Vision",
       "size_gb": 177.52
+    },
+    "aktor-lab/Muse-Glimmer-1.5-30B-EXL3-4.0bpw@6c8e10a5c7f57d1195f5384464db80d64c343005": {
+      "format": "EXL3 · 4.0 bpw, calibrated 6.0 bpw EXL3 vision (paired with 4.0 bpw mixed DFlash-2 draft)",
+      "size_gb": 17.86
     }
   }
 }
