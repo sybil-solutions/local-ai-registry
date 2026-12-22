@@ -1,5 +1,6 @@
-// Everything the site shows comes from ../dist/catalog.json, built by lab/catalog.py.
+// Every recipe the site shows comes from ../dist/catalog.json, built by lab/catalog.py.
 import catalog from "../../dist/catalog.json";
+import unlisted from "./unlisted.json";
 import hardwareFile from "../../dist/hardware.json";
 import { steps as sdkSteps, type Sweep } from "../../sdk/js/index.js";
 
@@ -41,7 +42,14 @@ export type Specs = {
   memory: [string, string][]; compute: [string, string][]; tflops: [string, number | null, number | null][]; price: [string, string][];
   listings: { what: string; price: string; at: string; publisher: string; url: string }[]; sources: { publisher: string; url: string; at: string }[];
 };
-const specsById = (hardwareFile as unknown as { hardware: Record<string, Specs> }).hardware;
+// Display-only entries. The verified release always takes precedence.
+const specsById = { ...(hardwareFile as unknown as {hardware:Record<string,Specs>}).hardware };
+for(const x of unlisted){
+ if(raw.cards[x.id]||specsById[x.id])continue;
+ specsById[x.id]={name:x.name,vendor:x.vendor,kind:"gpu",family:"",vram_gb:x.memory,bandwidth_gb_s:x.bandwidth,products:[],
+ memory:[["Memory",x.memory+" GB"],...(x.bandwidth?[["Bandwidth",x.bandwidth+" GB/s"] as [string,string]]:[])],
+ compute:[],tflops:[],price:[],listings:[],sources:x.specSource?[{publisher:x.vendor.toUpperCase(),url:x.specSource,at:""}]:[]};
+}
 export const specs = (id: string): Specs | undefined => specsById[id];
 /** Hardware with a spec sheet but no recipe yet, sorted like the cards. */
 export const bare = Object.entries(specsById).filter(([id]) => !raw.cards[id]).map(([id, h]) => ({ id, ...h }))

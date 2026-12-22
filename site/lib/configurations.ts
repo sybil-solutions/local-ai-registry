@@ -123,3 +123,12 @@ export function hardwareDirectoryRows(extra: { id: string; name: string; vendor:
       decode: speeds.length ? Math.max(...speeds) : null };
   });
 }
+
+// Keep full launch scripts on the recipe page, out of the directory payload.
+export function listingRows(selected: Recipe[]) {
+  return configurationRows(selected).map(row => {
+    const device = card(row.hardwareId)!;
+    return { ...row, vendor: device.vendor, deviceMemory: device.vram_gb,
+      variants: row.variants.map(({ command, ...summary }) => summary) };
+  });
+}

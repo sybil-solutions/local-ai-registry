@@ -15,7 +15,7 @@ export default function PostHog() {
   const path = usePathname();
   useEffect(() => {
     if (!KEY || started) return;
-    posthog.init(KEY, { api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com", person_profiles: "identified_only", capture_pageview: false });
+    posthog.init(KEY, { api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com", person_profiles: "identified_only", capture_pageview: false, autocapture: false, disable_session_recording: true });
     started = true;
   }, []);
   useEffect(() => { if (KEY) posthog.capture("$pageview", { path }); }, [path]);

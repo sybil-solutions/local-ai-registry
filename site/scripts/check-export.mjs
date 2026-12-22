@@ -31,6 +31,25 @@ function request(gpu, vram, override = {}) {
 // Check the initial command on both the hardware and model pages, including
 // rows with multiple variants or different RAM/disk requirements.
 const pages = new Map();
+const links = new Map();
+const library = read("../out/models/index.html").toString();
+const directory = read("../out/hardware/all/index.html").toString();
+for (const [key, { card, model }] of Object.entries(cat.recipes)) {
+  const href = `/gpu/${card}/${key.split("/").pop()}/`;
+  const detail = read(`../out${href}index.html`).toString();
+  assert(detail.includes("LOCAL_AI_RECIPE"), `missing launch script at ${href}`);
+  for (const [path, index] of [[`gpu/${card}`, directory], [`models/${model}`, library]]) {
+    assert(index.includes(`href="/${path}/"`), `unreachable ${path}`);
+    if (!links.has(path)) links.set(path, new Set());
+    links.get(path).add(href);
+  }
+}
+for (const [, id] of directory.matchAll(/data-hardware="([^"]+)"/g)) {
+  if (cat.cards[id]) continue;
+  const page = read(`../out/gpu/${id}/index.html`).toString();
+  assert(page.includes("issues/new?template=card.yml"), `missing support link for ${id}`);
+}
+
 for (const [id, card] of Object.entries(cat.cards)) {
   const { name, vram_gb, match, picks, ...details } = card;
   assert.deepEqual(index.cards[id], { name, vram_gb, match }, id);
@@ -71,6 +90,7 @@ for (const [id, card] of Object.entries(cat.cards)) {
 for (const [path, expected] of pages) {
   const page = read(`../out/${path}/index.html`).toString();
   assert(page.includes(release.id), `${path} missing release ID`);
+  for (const href of links.get(path)) assert(page.includes(`href="${href}"`), `${path} missing ${href}`);
   const rows = [...page.matchAll(/data-recipe="([^"]+)" data-variant-count="(\d+)"/g)];
   assert.equal(rows.length, expected.size, path);
   assert.deepEqual(new Map(rows.map(([, key, count]) => [key, +count])), expected, path);
