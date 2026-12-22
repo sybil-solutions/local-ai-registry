@@ -1,0 +1,112 @@
+{
+  "id": "llama.cpp-lfm2.5-24b-a2b-iq3-xxs-moe-cache-64k-rtx-2070-super-8gb",
+  "engine": "llama.cpp",
+  "about": "LFM2.5-24B-A2B (24B total, 2B active, 40 layers with 64 experts and 4 used) on one 8 GB RTX 2070 SUPER (Turing, sm_75) at 65,536 tokens. Unsloth's UD-IQ3_XXS (8.96 GB) with the experts of the first 30 layers kept in host RAM and a 2,000 MiB GPU MoE cache for them (--n-cpu-moe 30, --moe-cache-mib 2000, --moe-cache-cpu-share 1.0: a miss is computed on the CPU, never uploaded); the last 10 layers' experts stay on the GPU. Upstream llama.cpp build 12211, q8_0 KV, batch 512 / ubatch 512, 12 threads, weights memory-mapped. The card showed 6,604 of 8,192 MiB in use while serving. A KDE desktop held 883 MiB. Five lab runs passed all six gates. Decode read 30 to 37 tok/s over the first 30 s and prefill 400 to 580 tok/s: the 45,462-token prompt filled 85% of the window in 79 to 113 s. The recipe's proof keeps the exact figures of its own run; this 12-core (24-thread) Ryzen 9 3900X shared its CPU with other work at the time. The server held 6.3 GB of host memory after the gates (5.5 GB of the file resident plus 0.7 GB anonymous). MemAvailable on this 32 GB machine fell 1.1 to 1.6 GB because most of the file was already in its page cache.",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:f28803153f5ce48a6c8deaef694f58fca09b5dd79baca75fced670ec23b7bd71",
+  "backend": "nvidia",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "-m",
+    "/models/LFM2.5-24B-A2B-UD-IQ3_XXS.gguf",
+    "--alias",
+    "LFM2.5-24B-A2B",
+    "-ngl",
+    "99",
+    "-ncmoe",
+    "30",
+    "--moe-cache-mib",
+    "2000",
+    "--moe-cache-cpu-share",
+    "1.0",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-fa",
+    "on",
+    "-fit",
+    "off",
+    "-c",
+    "65536",
+    "-np",
+    "1",
+    "--load-mode",
+    "mmap",
+    "--no-warmup",
+    "-ub",
+    "512",
+    "-b",
+    "512",
+    "-t",
+    "12",
+    "-tb",
+    "12",
+    "--temp",
+    "0.1",
+    "--top-k",
+    "50",
+    "--repeat-penalty",
+    "1.05",
+    "--jinja",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--metrics"
+  ],
+  "env": {},
+  "shm": "1g",
+  "weights": [
+    {
+      "repo": "unsloth/LFM2.5-24B-A2B-GGUF",
+      "revision": "aacc77834f6aa568c93b4dbd6d295059736be98c",
+      "at": "/models",
+      "layout": "dir",
+      "files": [
+        "LFM2.5-24B-A2B-UD-IQ3_XXS.gguf"
+      ]
+    }
+  ],
+  "config": null,
+  "ctx": 65536,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 8,
+    "disk_gb": 8.96
+  },
+  "plugin": {
+    "name": "LFM2.5-24B-A2B",
+    "family": "lfm",
+    "format": "GGUF · UD-IQ3_XXS (experts in RAM, MoE cache)",
+    "engine": "llama.cpp",
+    "servedName": "LFM2.5-24B-A2B",
+    "sizeGb": 8.96,
+    "minDriver": "",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": false,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 65536,
+      "kvTokens": 66560
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "LFM2.5-24B-A2B-UD-IQ3_XXS.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 8.96
+      }
+    ],
+    "asset": null
+  },
+  "ids": {}
+}
