@@ -7,11 +7,10 @@
   "port": 8080,
   "entrypoint": "/opt/llama/llama-server",
   "args": [
-    "/opt/llama/llama-server",
     "--model",
-    "/opt/models/Ternary-Bonsai-2-27B/Ternary-Bonsai-2-27B-PTQ1_0.gguf",
+    "/root/.cache/huggingface/hub/models--prism-ml--Ternary-Bonsai-2-27B-gguf/snapshots/6ed5e12bf84b7a63069882c91dd9e9218647d17b/Ternary-Bonsai-2-27B-PTQ1_0.gguf",
     "--mmproj",
-    "/opt/models/Ternary-Bonsai-2-27B/Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf",
+    "/root/.cache/huggingface/hub/models--prism-ml--Ternary-Bonsai-2-27B-gguf/snapshots/6ed5e12bf84b7a63069882c91dd9e9218647d17b/Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf",
     "--alias",
     "Ternary-Bonsai-2-27B-PTQ1_0",
     "--host",
@@ -35,7 +34,11 @@
       "repo": "prism-ml/Ternary-Bonsai-2-27B-gguf",
       "revision": "6ed5e12bf84b7a63069882c91dd9e9218647d17b",
       "at": "/root/.cache/huggingface",
-      "layout": "hub"
+      "layout": "hub",
+      "files": [
+        "Ternary-Bonsai-2-27B-PTQ1_0.gguf",
+        "Ternary-Bonsai-2-27B-mmproj-Q8_0.gguf"
+      ]
     }
   ],
   "config": null,
