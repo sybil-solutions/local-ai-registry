@@ -1021,6 +1021,17 @@
       "good_for": "1M-context reasoning, coding, and multimodal vision",
       "hf": "mistralai/NemoChonk-Nano-95B-A7B-Preview"
     },
+    "nemochonk-nano-siphon-5090": {
+      "family": "mistral",
+      "name": "NemoChonk-Nano-95B-A7B-Siphon-5090",
+      "released": "2026-12-18",
+      "reasoning": true,
+      "vision": false,
+      "about": "hxyulin's text-only Siphon-5090 V3 quantization of Mistral's NemoChonk-Nano-95B-A7B (95B total / 7B active hybrid GDP/DSA MoE): AbsVQ-4D/8D-256 routed experts, INT8 dense base, built-in MTP, 128K context on one 12 GB RTX 5070 via a 3-tier VRAM / pinned DDR5 / io_uring NVMe expert store.",
+      "good_for": "Long-context reasoning, coding, and tool calling on a 12 GB desktop GPU with 32 GB system RAM",
+      "hf": "hxyulin/NemoChonk-Nano-95B-A7B-Siphon-5090",
+      "logo": "hf"
+    },
     "nemochonk-flash": {
       "family": "mistral",
       "name": "NemoChonk-Flash-422B-A24B",
@@ -1657,6 +1668,10 @@
     "mistralai/NemoChonk-Nano-95B-A7B-Preview@734979ee6f2e51b194a223139ce58b00f7a6dde2": {
       "format": "safetensors · MXFP8 / MXFP4 experts (built-in MTP)",
       "size_gb": 63.33
+    },
+    "hxyulin/NemoChonk-Nano-95B-A7B-Siphon-5090@b5225c1157437243c7ddb0229397bdb64191416f": {
+      "format": "safetensors · AbsVQ-4D/8D-256 + INT8 (Siphon-5090 V3, text-only, built-in MTP)",
+      "size_gb": 33.49
     },
     "mistralai/NemoChonk-Flash-422B-A24B-Preview@418b84aa0a1f4c912fe220f544f515a44b259389": {
       "format": "safetensors · BF16 trunk / MXFP4 routed experts (built-in MTP)",

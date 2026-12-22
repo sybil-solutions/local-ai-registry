@@ -1,0 +1,46 @@
+{
+  "id": "nemochonk-nano-siphon-5090-128k",
+  "kind": "host",
+  "engine": "nemochonk",
+  "about": "NemoChonk-Nano-95B-A7B-Siphon-5090 V3 (text-only AbsVQ-4D/8D-256 routed experts + INT8 dense base + built-in MTP) on one RTX 5070 12GB: custom Rust + sm_120a CUDA engine with 3-tier VRAM / pinned DDR5 / io_uring O_DIRECT NVMe expert store, 3-stage 2D TMA prefill, bounded M=1..8 DecodeGraphs, lossless M<=8 MTP+PLD tree, and OpenAI + Anthropic APIs.",
+  "command": [
+    "target/release/nemochonk",
+    "serve",
+    "--ctx",
+    "131072",
+    "--model-dir",
+    "models/nemochonk-nano-siphon-5090-v3-b5225c11",
+    "--ram-gb",
+    "7.5",
+    "--mtp",
+    "--imma-prefill",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--profile-path",
+    "omarchy-hot_profile.bin"
+  ],
+  "install": "git clone https://github.com/IlyaasK/nemochonk-5070 nemochonk-repo && git -C nemochonk-repo checkout 5bfb9fe313d387cb43afcd04c134679d4c8eea14 && cargo build --release --manifest-path nemochonk-repo/Cargo.toml && mkdir -p target/release && ln -sf ../../nemochonk-repo/target/release/nemochonk target/release/nemochonk",
+  "env": {},
+  "port": 8080,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "weights": [
+    {
+      "repo": "hxyulin/NemoChonk-Nano-95B-A7B-Siphon-5090",
+      "revision": "b5225c1157437243c7ddb0229397bdb64191416f",
+      "at": "models/nemochonk-nano-siphon-5090-v3-b5225c11",
+      "layout": "dir"
+    }
+  ],
+  "source": "https://github.com/IlyaasK/nemochonk-5070/tree/5bfb9fe313d387cb43afcd04c134679d4c8eea14",
+  "setup": "One RTX 5070 12GB (sm_120a, PCIe 5.0 x16), 32GB system RAM, local NVMe SSD. Weights are the text-only Siphon-5090 checkpoint. After downloading weights, build the expert pack on the host: target/release/nemochonk pack models/nemochonk-nano-siphon-5090-8d90b7b0 models/nemochonk-nano-siphon-5090-8d90b7b0/experts.nchk (~26.55 GB, counted in needs.disk_gb). Safety floors: >=1 GiB free VRAM and >=4 GiB MemAvailable at all times.",
+  "needs": {
+    "host_ram_gb": 12.0,
+    "disk_gb": 60.37,
+    "fast_storage": "nvme"
+  }
+}
