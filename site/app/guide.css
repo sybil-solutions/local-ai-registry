@@ -1,0 +1,544 @@
+/* How it works */
+.how {
+  max-width: 1060px;
+  margin: 8px auto 0;
+}
+.tour {
+  display: grid;
+  grid-template-columns: 0.87fr 1.13fr;
+  align-items: center;
+  gap: clamp(38px, 6.6vw, 88px);
+  padding-bottom: clamp(54px, 7vw, 86px);
+}
+.tourIntro h1 {
+  font: 550 clamp(38px, 4vw, 54px)/1.1 var(--sans);
+  letter-spacing: -0.058em;
+  margin: 0 0 36px;
+}
+.tourSteps {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  isolation: isolate;
+  gap: 22px;
+}
+.tourSteps:before {
+  content: "";
+  position: absolute;
+  top: 17px;
+  bottom: 17px;
+  width: 1px;
+  left: 16px;
+  background: var(--line);
+  z-index: -1;
+}
+.tourSteps:has(button:last-of-type[aria-pressed="true"]):before {
+  height: 111px;
+}
+.tourStep {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+  font-size: clamp(18px, 1.7vw, 22px);
+  font-weight: 525;
+  letter-spacing: -0.035em;
+  text-align: left;
+  width: fit-content;
+  color: var(--muted);
+}
+.tourStep[aria-pressed="true"],
+.tourStep:hover {
+  color: var(--ink);
+}
+.stepNumber {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  border: 1px solid var(--edge);
+  background: var(--paper);
+  font: 530 14px/1 var(--sans);
+  letter-spacing: 0;
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.tourStep:hover .stepNumber {
+  border-color: var(--red);
+}
+.tourStep[aria-pressed="true"] .stepNumber {
+  background: #d93329;
+  border-color: #d93329;
+  color: white;
+}
+.shortStep,
+#tourDescription h2 {
+  display: none;
+}
+#tourDescription {
+  margin: -14px 0 5px 50px;
+}
+#screen #tourDescription p {
+  font-size: 16px;
+  max-width: 39ch;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+#tourDescription .textlink {
+  margin-top: 14px;
+  color: var(--red-text);
+}
+#tourDescription .textlink:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#example {
+  min-width: 0;
+  scroll-margin-block: 85px;
+}
+.how .accent {
+  display: inline-flex;
+  font-size: 14px;
+  min-height: 43px;
+  gap: 10px;
+  padding: 0 17px;
+  border-radius: 11px;
+  justify-content: center;
+  white-space: nowrap;
+}
+.how .accent svg {
+  font-size: 17px;
+}
+.guideArt {
+  background: #0b0b0c url(/photos/sybil-card.png) center/contain no-repeat;
+  background-blend-mode: screen;
+  aspect-ratio: 2;
+  width: 110%;
+  margin: 0 -5% 16px;
+  mask-image: linear-gradient(to right, transparent, #000 10%, #000 85%, transparent);
+}
+html:not(.dark) .guideArt {
+  background-color: #08080b;
+  filter: invert(1) hue-rotate(180deg);
+}
+.exampleCover {
+  padding: 10px 0 15px;
+}
+.exampleFoot,
+.exampleBack,
+.sampleChoice,
+.chosenExample,
+.sampleRecipe dl div,
+.registrySource {
+  display: flex;
+  align-items: center;
+}
+.exampleFoot {
+  margin: 0 5%;
+  justify-content: space-between;
+  gap: 16px;
+}
+#example small {
+  font-size: 13px;
+  font-weight: 420;
+  color: var(--muted);
+  display: block;
+}
+.exampleFoot strong {
+  font-size: clamp(18px, 1.6vw, 22px);
+  font-weight: 540;
+  display: block;
+  margin-top: 3px;
+  letter-spacing: -0.035em;
+}
+.sampleList,
+.sampleRecipe {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 24px 30px;
+  background: var(--panel);
+}
+.exampleBack {
+  gap: 7px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.exampleBack svg {
+  font-size: 17px;
+}
+.exampleBack:hover,
+.sampleChoice:hover .end,
+.registrySource:hover {
+  color: var(--red-text);
+}
+#screen #example h2 {
+  font: 545 clamp(21px, 1.95vw, 26px)/1.2 var(--sans);
+  letter-spacing: -0.038em;
+}
+#screen .sampleList h2 {
+  margin: 18px 0;
+}
+.sampleChoice {
+  border-top: 1px solid var(--line);
+  width: 100%;
+  text-align: left;
+  padding: 14px 0;
+  gap: 13px;
+}
+.sampleChoice b {
+  font-size: 16px;
+  font-weight: 545;
+  letter-spacing: -0.024em;
+}
+.sampleChoice .labMark {
+  --size: 37px;
+}
+.sampleChoice .modelSpeed {
+  font-size: 14px;
+}
+.sampleChoice:hover b {
+  color: var(--red-text);
+}
+.sampleList .textlink {
+  color: var(--red-text);
+  margin-top: 7px;
+}
+.chosenExample {
+  gap: 15px;
+  margin-top: 26px;
+}
+.chosenExample small {
+  margin-top: 4px;
+}
+.chosenExample .labMark {
+  --size: 49px;
+}
+.sampleRecipe dl {
+  margin: 22px 0;
+}
+.sampleRecipe dl div {
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.sampleRecipe dt {
+  color: var(--muted);
+}
+.sampleRecipe dd {
+  margin: 0;
+  text-align: right;
+}
+.guideGroup {
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 5%;
+  padding: 44px 0 54px;
+}
+#screen .guideGroup h2 {
+  font: 540 clamp(23px, 2.25vw, 30px)/1.2 var(--sans);
+  letter-spacing: -0.042em;
+}
+.guideGroup .faq {
+  border-color: var(--line);
+  scroll-margin-top: calc(var(--mast) + 18px);
+  min-width: 0;
+}
+.guideGroup .faq:first-child summary {
+  padding-top: 6px;
+}
+.guideGroup .faq:last-child {
+  border: 0;
+}
+.guideGroup .faq summary {
+  font-weight: 510;
+  font-size: 17px;
+  letter-spacing: -0.023em;
+  gap: 14px;
+}
+.guideGroup .faq summary svg {
+  font-size: 18px;
+  color: var(--muted);
+  transition: transform 0.18s ease;
+}
+.guideGroup .faq summary:hover,
+.guideGroup .faq[open] summary svg {
+  color: var(--red-text);
+}
+.guideGroup .faq > div {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.guideGroup .faq p + p {
+  margin-top: 10px;
+}
+.guideGroup .backlink {
+  margin: 18px 0 0;
+  color: var(--red-text);
+}
+@media (min-width: 981px) {
+  .tour {
+    min-height: 475px;
+    align-items: start;
+  }
+  .tourIntro {
+    padding-top: 12px;
+  }
+  #example {
+    align-self: center;
+  }
+}
+@media (min-width: 761px) and (max-width: 980px) {
+  .tour {
+    min-height: 435px;
+  }
+}
+.guideGroup dl {
+  margin: 0;
+}
+.guideGroup dt {
+  font-weight: 525;
+}
+.guideGroup table {
+  margin-top: 14px;
+  width: 100%;
+}
+.guideGroup th,
+.guideGroup td:first-child {
+  color: var(--ink);
+  font-weight: 510;
+}
+.guideGroup td:first-child {
+  min-width: 100px;
+}
+.guideGroup .faq pre {
+  max-width: 100%;
+  overflow: auto;
+}
+.guideGroup .faq code {
+  font: 13px var(--mono);
+  letter-spacing: 0;
+}
+.registrySource {
+  gap: 10px;
+  width: fit-content;
+  margin-left: 37%;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: -33px;
+}
+.registrySource svg {
+  font-size: 18px;
+}
+@media (max-width: 980px) {
+  .tour {
+    gap: 36px;
+    grid-template-columns: 0.94fr 1.06fr;
+  }
+  .sampleList,
+  .sampleRecipe {
+    padding: 19px;
+  }
+  .sampleChoice {
+    gap: 9px;
+  }
+  .sampleChoice b {
+    font-size: 14px;
+  }
+  #example small,
+  .sampleChoice .modelSpeed {
+    font-size: 12px;
+  }
+  .exampleFoot {
+    margin: 0 2%;
+  }
+  .how .accent {
+    padding: 0 13px;
+    font-size: 13px;
+  }
+  #screen #tourDescription p {
+    font-size: 15px;
+  }
+  .stepNumber {
+    width: 31px;
+    height: 31px;
+  }
+  .tourSteps:before {
+    left: 15px;
+  }
+  .tourStep {
+    gap: 13px;
+  }
+  #tourDescription {
+    margin-left: 44px;
+  }
+}
+@media (max-width: 760px) {
+  .how {
+    margin-top: 0;
+    max-width: 540px;
+  }
+  .tour {
+    display: block;
+    padding-bottom: 38px;
+  }
+  .tourIntro h1 {
+    margin-bottom: 25px;
+  }
+  .tourSteps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 8px;
+  }
+  .tourSteps:before {
+    display: none;
+  }
+  .tourStep {
+    font-size: 14px;
+    letter-spacing: -0.015em;
+    gap: 8px;
+    width: 100%;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--line);
+    justify-content: center;
+  }
+  .tourStep[aria-pressed="true"] {
+    border-bottom-color: var(--red);
+  }
+  .shortStep {
+    display: inline;
+  }
+  .stepTitle {
+    display: none;
+  }
+  .stepNumber {
+    width: 23px;
+    height: 23px;
+    font-size: 12px;
+    box-shadow: none;
+  }
+  #tourDescription {
+    margin: 21px 0 0;
+    grid-column: 1/-1;
+    order: 1;
+  }
+  #screen #tourDescription h2 {
+    display: block;
+    font: 540 22px/1.2 var(--sans);
+    letter-spacing: -0.034em;
+    margin-bottom: 8px;
+  }
+  #screen #tourDescription p {
+    max-width: none;
+    font-size: 15px;
+  }
+  #tourDescription .textlink {
+    margin-top: 11px;
+  }
+  #example {
+    margin-top: 24px;
+  }
+  .exampleCover {
+    padding: 0;
+  }
+  .guideArt {
+    margin-bottom: 12px;
+    width: 100%;
+    margin-inline: 0;
+  }
+  .exampleFoot {
+    margin: 0;
+  }
+  .sampleList,
+  .sampleRecipe {
+    border-radius: 15px;
+  }
+  .guideGroup {
+    display: block;
+    padding: 28px 0 24px;
+  }
+  .guideGroup .faq:first-child summary {
+    padding-top: 21px;
+  }
+  .guideGroup .faq summary {
+    font-size: 16px;
+    padding: 16px 0;
+  }
+  .guideGroup .faq > div {
+    font-size: 14px;
+  }
+  .guideGroup .faq td {
+    font-size: 13px;
+  }
+  .registrySource {
+    margin: -6px 0 0;
+  }
+}
+@media (max-width: 470px) {
+  .sampleChoice .modelSpeed .unit {
+    display: block;
+    margin-left: 0;
+  }
+  .sampleChoice .labMark {
+    --size: 32px;
+  }
+  .sampleChoice {
+    gap: 9px;
+  }
+  .sampleList,
+  .sampleRecipe {
+    padding: 16px;
+  }
+  .sampleList .end {
+    font-size: 16px;
+  }
+  .exampleFoot strong {
+    font-size: 17px;
+  }
+  .guideGroup .faq table,
+  .guideGroup .faq tbody,
+  .guideGroup .faq tr,
+  .guideGroup .faq td {
+    display: block;
+    min-width: 0;
+  }
+  .guideGroup .faq thead {
+    display: none;
+  }
+  .guideGroup .faq td:first-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .guideGroup .faq td:last-child {
+    padding-top: 4px;
+  }
+}
+@media (max-width: 365px) {
+  .tourStep {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .exampleFoot {
+    gap: 6px;
+  }
+  .exampleFoot strong {
+    font-size: 15px;
+  }
+  .how .accent {
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .sampleChoice .labMark {
+    --size: 26px;
+  }
+  .sampleChoice {
+    gap: 6px;
+  }
+  .sampleChoice b {
+    font-size: 13px;
+  }
+}
