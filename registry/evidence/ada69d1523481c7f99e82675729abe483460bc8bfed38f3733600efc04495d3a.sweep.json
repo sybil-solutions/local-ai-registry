@@ -1,0 +1,110 @@
+{
+  "schema": "local-ai-registry/stream-sweep/1",
+  "at": "2026-12-19T16:33:15.042173+00:00",
+  "card": "l4-24gb",
+  "cards": 1,
+  "machines": 1,
+  "model": "muse-glimmer-1.5-30b",
+  "served": "muse-glimmer-1.5-30b",
+  "launch_sha256": "2ddba1f01e0681e7555cfb2b481dd1511720ca75a6c278abd9bfc25c7b814fec",
+  "proof_log": "sha256:e3654d2fa995bf97",
+  "seqs": 1,
+  "waves": 3,
+  "limit": 8,
+  "prompt": "Write a short story of about 200 words about a lighthouse keeper. Include a beginning, middle and end.",
+  "counts": "usage.completion_tokens",
+  "timeout_s": 900,
+  "warmup": {
+    "requests": [
+      {
+        "tag": "68f328e66710",
+        "start_ns": 3144155,
+        "first_ns": 771407584,
+        "last_ns": 55096927040,
+        "end_ns": 55097079903,
+        "completion_tokens": 3818,
+        "prompt_tokens": 182,
+        "finish": "stop"
+      }
+    ],
+    "decode_tps": 70.262,
+    "wall_tps": 69.3,
+    "ttft_ms": 768.263
+  },
+  "rows": [
+    {
+      "concurrency": 1,
+      "waves": [
+        {
+          "requests": [
+            {
+              "tag": "3b9d9b07264c",
+              "start_ns": 809636,
+              "first_ns": 839663291,
+              "last_ns": 44053288023,
+              "end_ns": 44053538138,
+              "completion_tokens": 2783,
+              "prompt_tokens": 185,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 64.378,
+          "wall_tps": 63.174,
+          "ttft_ms": 838.854
+        },
+        {
+          "requests": [
+            {
+              "tag": "de35a46098bd",
+              "start_ns": 1109463,
+              "first_ns": 802625773,
+              "last_ns": 33172148006,
+              "end_ns": 33172227828,
+              "completion_tokens": 1979,
+              "prompt_tokens": 182,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 61.107,
+          "wall_tps": 59.66,
+          "ttft_ms": 801.516
+        },
+        {
+          "requests": [
+            {
+              "tag": "71b831605f29",
+              "start_ns": 878958,
+              "first_ns": 711902127,
+              "last_ns": 34773309588,
+              "end_ns": 34825205991,
+              "completion_tokens": 1837,
+              "prompt_tokens": 182,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 53.903,
+          "wall_tps": 52.75,
+          "ttft_ms": 711.023
+        }
+      ],
+      "median": {
+        "decode_tps": 61.107,
+        "wall_tps": 59.66,
+        "ttft_ms": 801.516
+      }
+    },
+    {
+      "concurrency": 2,
+      "skipped": "capacity"
+    },
+    {
+      "concurrency": 4,
+      "skipped": "capacity"
+    },
+    {
+      "concurrency": 8,
+      "skipped": "capacity"
+    }
+  ],
+  "complete": true
+}
