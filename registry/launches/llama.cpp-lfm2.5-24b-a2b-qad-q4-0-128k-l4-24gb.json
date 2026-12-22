@@ -1,0 +1,61 @@
+{
+  "id": "llama.cpp-lfm2.5-24b-a2b-qad-q4-0-128k-l4-24gb",
+  "engine": "llama.cpp",
+  "about": "LFM2.5-24B-A2B (Liquid AI's QAD Q4_0 GGUF, 13.6 GB) at its full 131,072-token context on one 24 GB NVIDIA L4 (Ada, sm_89) as Google Cloud g2 provides it, with the whole model and both KV caches on the GPU. The 24B has about 2B active parameters across 64 experts and only 10 of its 40 layers hold KV, so the full window takes about 3 GB of q8_0 KV and the card keeps roughly 6 GB free. Liquid AI's sampling (temperature 0.1, top-k 50, repeat penalty 1.05). No MoE offload: --fit off, everything on the card. Measured on a g2-standard-8 running Ubuntu 22.04 with driver 580.196.07: 15,084 of 23,034 MiB held at the full window and the model loaded in 6 s; the context gate prefilled 91,882 tokens in 41.6 s (2,209 tok/s) for 101.9 tok/s decode.",
+  "image": "ghcr.io/ggml-org/llama.cpp:server-cuda12@sha256:53bec65a6120e8ab8cb76af725c3b05a7f098b5308c96e5d9f8dad98f1f1f639",
+  "backend": "nvidia",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "--model",
+    "/models/LFM2.5-24B-A2B-QAD-Q4_0.gguf",
+    "--alias",
+    "LFM2.5-24B-A2B",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "131072",
+    "--n-gpu-layers",
+    "999",
+    "--fit",
+    "off",
+    "--flash-attn",
+    "on",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q8_0",
+    "--parallel",
+    "1",
+    "--ubatch-size",
+    "1024",
+    "--jinja",
+    "--metrics",
+    "--temp",
+    "0.1",
+    "--top-k",
+    "50",
+    "--repeat-penalty",
+    "1.05"
+  ],
+  "env": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+  },
+  "shm": "1g",
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+      "revision": "d790f111166905bfb36a81e12a403701ac23a1ca",
+      "at": "/models",
+      "layout": "dir",
+      "files": "LFM2.5-24B-A2B-QAD-Q4_0.gguf"
+    }
+  ],
+  "config": null,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1
+}

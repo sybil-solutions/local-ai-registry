@@ -1,0 +1,17 @@
+{
+  "id": "gtx-1080-8gb",
+  "name": "GeForce GTX 1080",
+  "vendor": "nvidia",
+  "backend": "nvidia",
+  "vram_gb": 8,
+  "bandwidth_gb_s": 320,
+  "match": {
+    "backend": "nvidia",
+    "name": "GeForce GTX 1080",
+    "names": [
+      "gtx1080"
+    ],
+    "vramGb": 8
+  },
+  "notes": "NVIDIA GeForce GTX 1080, 8192 MiB, compute capability 6.1 (Pascal, GP104), 256-bit GDDR5X at 10 Gbps. No tensor cores, so decode is bandwidth-bound at about 320 GB/s and prefill needs CUDA rather than Vulkan. 8 GB forces a 32K window for a 9B model at q8 KV. Name as nvidia-smi reports it: NVIDIA GeForce GTX 1080."
+}
