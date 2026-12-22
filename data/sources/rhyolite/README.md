@@ -34,8 +34,10 @@ runtime.
 
 ## Lab evidence
 
-Six-gate lab run on 2026-12-22 against the container built from this Dockerfile, serving
-the pack mounted at `/models`: load / chat / reasoning / tools / context / speed all pass.
-Decode 199.6 tok/s (first 30 s window, tokenizer-counted), prefill 6,730 tok/s over a
-436,803-token prompt (512K context, 64.9 s). Recipe:
+Six-gate lab run on 2026-12-22 on the owner's RTX 5060 Ti 16 GB, against the engine
+build of this Dockerfile: load / chat / reasoning / tools / context / speed all pass.
+Across runs this build measured 195–205 tok/s decode and 6.3–8.4k tok/s prefill over a
+436,803-token prompt (512K context, 65–69 s); the numbers recorded in the recipe proof
+are the last run's. The first pass ran inside the container built from this Dockerfile
+with the pack mounted at `/models`. Recipe:
 `registry/recipes/nvidia/rtx-5060-ti-16gb/cyber-frost-35b.rhyolite.512k.json`.

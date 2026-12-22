@@ -2,7 +2,7 @@
   "id": "rhyolite-cyberfrost-35b-512k-rtx-5060-ti-16gb",
   "engine": "rhyolite",
   "about": "Cyber-Frost-35B (Blackfrost-AI's security-tuned Qwen4-35B-A3B derivative: 35B total, 3B active MoE, 1M context, vision, MTP) served from the johnlockejrr Cyber-Frost-35B-MLfix-v3.1 NVFP4 pack by the rhyolite engine at 512k context on one RTX 5060 Ti 16GB. NVFP4 experts, the experts that do not fit in VRAM held in host RAM, int8 KV cache, DFlash-2 speculative decoding and the protected sampler.",
-  "image": "ghcr.io/sybil-solutions/rhyolite@sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "image": null,
   "backend": "nvidia",
   "port": 8080,
   "entrypoint": "/opt/rhyolite/kit/rhyolite-serve.sh",
@@ -34,5 +34,18 @@
   "ctx": 524288,
   "seqs": 1,
   "vision": true,
-  "cards": 1
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 16,
+    "disk_gb": 40,
+    "fast_storage": "nvme",
+    "cpus": 8
+  },
+  "build": {
+    "repo": "sybil-solutions/local-ai-registry",
+    "commit": "99a55ebaab902fe939fedff92214fa1e95871a52",
+    "dockerfile": "data/sources/rhyolite/Dockerfile"
+  },
+  "setup": "Build the image from data/sources/rhyolite/Dockerfile (CUDA 13.4.3 devel/runtime base images pinned by digest; engine source github.com/Nilabh-code/rhyolite at commit ee46b69aee5e61c9ad524df8baed8ccd4b69f4ce compiled for sm_120 via kit/build.sh --sampler protected) and run it with the pack mounted at /models using the entrypoint and args of this launch. RTX 5060 Ti 16 GB (driver 620.85, CUDA 13.5, Linux), 10-core CPU, 31 GB RAM, NVMe: measured peak host RAM 15.4 GiB; the weights directory must be on a local NVMe SSD (the routed experts not resident in RAM are read from the pack at runtime). OpenAI-compatible server on :8080, vision on, max context 524288. Six-gate lab passed on 2026-12-22 (measured numbers in the recipe proof).",
+  "source": "https://github.com/sybil-solutions/local-ai-registry/tree/99a55ebaab902fe939fedff92214fa1e95871a52/data/sources/rhyolite"
 }
