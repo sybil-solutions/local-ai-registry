@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "oracomputing/Qwen4-35B-A3B-Ora-GGUF@9ec7eff2ded6ad0ed4b62ed43c0de63f1065e07b",
+  "engine": "llama.cpp-qwen4-35b-a3b-ora-3.5bpw-256k-l4-24gb@d3ca9dadefd5",
+  "set": {},
+  "card": "l4-24gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA L4"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-23",
+  "on": "owner",
+  "gpu": "NVIDIA L4",
+  "launch_sha256": "ad4d8ac354807966e2877be45d0219193fb6dbf9e7d0bbaf345cf862c938c729",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 80.6,
+  "prefill": 1789,
+  "served": "/opt/models/qwen4/Qwen4-35B-A3B-Ora-3.5bpw-00001-of-00002.gguf"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "Red, green, blue\n\n(These are the primary colors of light — the RGB additive model. If you mean pigments/paint, the traditional set is red, yellow, blue, and in printing it's cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "S1ywLukhmrzor4N0zJS36n4AJz3YYgz2"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `ffa28365`\n\nThe code returned by the tool is `ffa28365`, as requested.",
+   "code": "ffa28365",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 249
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 119.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2418,
+   "tokens_total": 4095,
+   "seconds_total": 50.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1789,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
