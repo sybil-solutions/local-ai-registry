@@ -1,0 +1,76 @@
+{
+  "id": "basalt-rtx40-qwen4-35b-a3b-iq3_xxs-dflash2-vision-512k-rtx-4070-ti-12gb",
+  "kind": "host",
+  "engine": "basalt-rtx40",
+  "variant": "dflash2-vision",
+  "about": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS, vision-enabled pack (BF16 PLE table read directly from disk, --ple-io direct), with the Qwen4 BF16 vision projector (vision/mmproj + vision/text_vocab) and RadixArk DFlash2 drafter attached in the .basalt pack (--drafter dflash2 --spec 8), served by Basalt-RTX40 v0.3.16 (FahadAlAlawi fork for RTX 40 / sm_89, commit e338021b81693981e3ee6a885257a21ce5602a49; archive sha256 0f1fe7f1fa37e9664eaf73efacc6cbe995e8a7496af190288b09f6cc0c5f3ac7; binary sha256 c38c5ef680fcba0a67f586ab6da7da84c4e0d3be53820a3783dccf41978a0bab) on one RTX 4070 Ti 12 GB at 524,288-token allocation / 500,000-token filled long-context target, int8 KV cache streamed from pinned host RAM (--kv int8 --kv-resident 20480), one sequence (--max-running 1), vision dynamic in-engine encoder (--vision dynamic --vision-cache-mib 1, --media-cache off), images only (video not claimed), resident expert budget 8 GiB, prefill request 32768, checkpoint pool 256 MiB. Separate 512K-context vision recipe alongside the validated 136K/512K/864K text recipes. Local 512K vision validation (new 15-section pack, 59,554,739,279 B sha256 4959f41c...220a1): deterministic synthetic gates OCR/charts/UI/table/counts/multi-image/refusal/tool+second-turn/thinking passed 25/25 cases in 3/3 fresh-process reps; V-LONG 500K fill with image at start and end passed 6/6 exact combined answers (3 reps each, prompt_n 499,924-499,925, TTFT 157-160 s, prefill 3,153-3,189 tok/s); memory ladder completed all 7 rungs 64-16,384 image tokens (encode 0.57-11.7 s, no retained cache after requests, workdir absent after clean stop; 64-token tiny code had one O/Q OCR miss); text regression on the same launch: screen n=3 valid (fill 499,564; ~3,250 prefill tok/s; decode medians 208.1/192.1/206.3 tok/s), compact 6/6 + hard 4/4, tools 10/10, longout 8,192 canaries pass, canonical six gates 6/6; panel 46/46 requests with controls 5/5, tool trio 3/3, thinking-off clean, 1 code-parse failure on a Markdown blockquote-wrapped alternative snippet while primary code parsed (off control panel 46/46 with 0 code-parse failures). V-LONG 64K control returned both text canaries and fact 2/2 but read image code L0NG vs LONG (O/0). Host margin at 512K: min MemAvailable ~8.01 GiB (7.5-8.0 GiB at-margin band accepted with explicit owner sign-off; 8.0+ on most runs), min canonical free VRAM 923-931 MiB (true CUDA free ~360 MiB lower due to reserved), peak RssAnon ~12.8 GiB; min swap growth 0 KiB in final runs; zero guard aborts/fatal in final runs. Official Sybil lab six gates (load chat reasoning tools context speed) are text-only and do not exercise vision; vision evidence is local. v0.3.16 is a young unsigned single-maintainer fork archive with no independent 12 GB Qwen4 vision receipt; verify pinned hashes and keep v0.3.14 text rollback.",
+  "command": [
+    "bin/basalt",
+    "serve",
+    "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-Vision-e4247414/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2-Vision.basalt",
+    "--python",
+    ".venv/bin/python",
+    "--alias",
+    "qwen4",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--max-running",
+    "1",
+    "--vision",
+    "dynamic",
+    "--vision-cache-mib",
+    "1",
+    "--kv",
+    "int8",
+    "--max-context",
+    "524288",
+    "--kv-resident",
+    "20480",
+    "--ple-io",
+    "direct",
+    "--drafter",
+    "dflash2",
+    "--spec",
+    "8",
+    "--ram-reserve-mib",
+    "8192",
+    "--resident-budget-gib",
+    "8",
+    "--prefill",
+    "32768",
+    "--checkpoint-pool-mib",
+    "256",
+    "--vram-reserve-mib",
+    "544"
+  ],
+  "install": "curl -fL -o /tmp/basalt-rtx40-v0.3.16.tar.gz https://github.com/FahadAlAlawi/Basalt-RTX40/releases/download/Basalt-RTX40-v0.3.16/basalt-rtx40-v0.3.16-linux-x64.tar.gz && curl -fL -o /tmp/uv-0.14.0.tar.gz https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz && curl -fL -o /tmp/llama-b13071.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13071/llama-b13071-bin-ubuntu-cuda-13.5-x64.tar.gz && curl -fL -o /tmp/cudart-b13071.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13071/cudart-llama-b13071-bin-ubuntu-cuda-13.5-x64.tar.gz && printf '%s  %s\\n' 0f1fe7f1fa37e9664eaf73efacc6cbe995e8a7496af190288b09f6cc0c5f3ac7 /tmp/basalt-rtx40-v0.3.16.tar.gz 5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9 /tmp/uv-0.14.0.tar.gz d60bf3226a9973f8bf0828b4b65f605899398bddbeb5d6f3954632e7242f97c7 /tmp/llama-b13071.tar.gz 9e6d8aa7e4aa128dddf77e6f3b7e4a752d40a71986616180fccdbcb93a370bd9 /tmp/cudart-b13071.tar.gz | sha256sum -c - && tar -xzf /tmp/basalt-rtx40-v0.3.16.tar.gz && mkdir -p basalt-rtx40-v0.3.16-linux-x64/llama-b13071-cuda13.5 && tar -xzf /tmp/llama-b13071.tar.gz -C basalt-rtx40-v0.3.16-linux-x64/llama-b13071-cuda13.5 --strip-components=1 && tar -xzf /tmp/cudart-b13071.tar.gz -C basalt-rtx40-v0.3.16-linux-x64/llama-b13071-cuda13.5 --strip-components=1 && tar -xzf /tmp/uv-0.14.0.tar.gz -C /tmp && (cd basalt-rtx40-v0.3.16-linux-x64 && /tmp/uv-x86_64-unknown-linux-gnu/uv sync --locked)",
+  "env": {
+    "LD_LIBRARY_PATH": "llama-b13071-cuda13.5"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-Vision",
+      "revision": "e4247414f19e70967518c26aebdfb34bd950c802",
+      "at": "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-Vision-e4247414",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2-Vision.basalt"
+      ]
+    }
+  ],
+  "ctx": 524288,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 23,
+    "disk_gb": 63,
+    "fast_storage": "nvme"
+  },
+  "setup": "Linux x86-64, NVIDIA driver >= 580.95.05 (measured on 620.85.02), Python >= 3.12 for the engine venv (uv.lock in the Basalt-RTX40 v0.3.16 tarball; uv 0.14.0 pinned in the install shell and syncs the 9 locked packages, no torch needed for serve or convert), 32 GB host RAM, power profile balanced, and an otherwise idle GPU (prestart VRAM in the 450-750 MiB band, port 8080 free; a logged-in desktop session adds VRAM and eats the thin margin; stop background services such as syncthing during validation). Layout-B (tarball-root cwd; the host schema/render has no cwd field, so this cd is an instruction, not a field): run the install shell from the directory that will hold basalt-rtx40-v0.3.16-linux-x64/ - it extracts the Basalt tarball there and extracts the two llama.cpp b13071 tarballs inside it at llama-b13071-cuda13.5/ - then cd basalt-rtx40-v0.3.16-linux-x64/ and download the weights there, so models/ is inside the tarball root. Every relative path in the launch resolves from the tarball root: bin/basalt, .venv/bin/python, models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-Vision-e4247414/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2-Vision.basalt, and LD_LIBRARY_PATH=llama-b13071-cuda13.5. The Basalt launcher runs in its source tree (the tarball root) and makes --model paths absolute, so the parent-directory form cannot start. LD_LIBRARY_PATH points at the extracted llama.cpp b13071 CUDA 13.5 directory inside the tarball root. Pack provenance: self-converted with the v0.3.16 tarball's .venv/bin/python tools/convert/convert.py from ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF@5ad37d0645bfce69cab202c1077fad1243e25bed shard 1 (sha256 6c9edd5e...e5b033) plus its BF16 PLE (sha256 7acac59c...70ad49) plus mmproj-Qwen4-35B-A3B-BF16.gguf (902,822,048 B, sha256 93d26db1...3d69a): --gguf <shard1> --mmproj <mmproj> --compat-bf16 --name qwen4 (plain vision pack 59,124,812,891 B, 14 sections), then RadixArk DFlash2 attached from RadixArk/Qwen4-35B-A3B-Dflash2@162f0a55... (model.safetensors sha256 50dd263e...ad3dc9d): final pack 59,554,739,279 B, sha256 4959f41ccdd45190b69172737e4488ad6a20d303349dd3e23e1505174be220a1, 15 sections, verify 1022/1022 tensors 0 differ; vision/mmproj section byte/hash matches source mmproj. Measured caps on this 32 GB RAM / 12 GB VRAM rig: --vision dynamic stages 864 MiB pinned host RAM (plus ~12 MiB M-RoPE host/VRAM at 512K; transient ~1.73 GiB host staging and ~3.53 GiB VRAM warm-up arena during load), borrows expert-cache slots per image (arena ~0.89-3.53 GiB for 64-16,384 image tokens; v0.3.16 refills from file/RAM), --vision-cache-mib 1 retains at most 1 MiB of unpinned SVE files under TMPDIR (media-cache off; transient tmpfs can reach ~268 MiB for a 16K-token image; workdir removed on clean stop), --kv int8 --kv-resident 20480 pins ~5.16 GiB host KV, --ram-reserve-mib 8192, --resident-budget-gib 8, --prefill 32768 (engine clamps to 16384), --checkpoint-pool-mib 256, --vram-reserve-mib 544. Image-token contract: text_prompt_n + image_tokens + max_tokens <= max-context and prompt_n + 8192 <= alloc; at 500K text fill plus 8Ki output reserve there are 16,096 tokens, so a max 16,384-token image requires reducing text fill or output budget. Memory envelope at 512K: min MemAvailable ~8.01 GiB (7.5-8.0 GiB at-margin accepted with owner sign-off; 8.0 GiB strict floor observed on most runs), min canonical free VRAM 923-931 MiB (true CUDA free ~360 MiB lower due to reserved), peak RssAnon ~12.8 GiB, min swap growth 0 KiB in final runs. needs.host_ram_gb 23 comes from worst measured prestart-to-min MemAvailable fall ~22.0 GiB rounded up with documented safety headroom; needs.disk_gb 63 is the 59.555 GB pack plus engine/UV/llama runtime payload rounded. The pack is verified 59,554,739,279 B sha256 4959f41ccdd45190b69172737e4488ad6a20d303349dd3e23e1505174be220a1 on every serve by the validation harness (no --verify-pack-sha engine flag exists in v0.3.16). Hosted pack: CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-Vision@e4247414f19e70967518c26aebdfb34bd950c802, file Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2-Vision.basalt. Images only; video not claimed/tested. Official Sybil lab six gates are text-only (load chat reasoning tools context speed); local vision gates are separate evidence. v0.3.16 is a young unsigned single-maintainer fork release with no independent 12 GB Qwen4 vision receipt; verify pinned archive/binary hashes and keep v0.3.14 for text rollback.",
+  "source": "https://github.com/FahadAlAlawi/Basalt-RTX40/releases/tag/Basalt-RTX40-v0.3.16"
+}
