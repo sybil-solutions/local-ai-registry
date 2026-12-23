@@ -1,0 +1,50 @@
+{
+  "id": "basalt-inkling-2-mini-nvfp4-mx8-128k-rtx-5060-ti-16gb",
+  "kind": "host",
+  "engine": "basalt",
+  "variant": "nvfp4-mx8",
+  "about": "Inkling-2-Mini (26.4B looped MoE, 5.4B active, NVFP4 layers 0-19 + MXFP8 layers 20-23, built-in Vision encoder and DSpark drafter) from the jesdga Inkling-2-Mini-Basalt NVFP4-MX8 pack (19.6 GB) on one RTX 5060 Ti 16 GB at 128k context, canonical jesdga95/basalt v0.11.0, kv int8, vision dynamic. The experts that do not fit the 16 GB card are planned into page-locked host RAM (measured: 6.4 GiB on the card + 10.6 GiB in RAM).",
+  "command": [
+    "basalt-v0.11.0-linux-x64/bin/basalt",
+    "serve",
+    "--model",
+    "models/Inkling-2-Mini-Basalt-98f097d0/Inkling-2-Mini-NVFP4-MX8.basalt",
+    "--alias",
+    "inkling-2-mini",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--vision",
+    "dynamic",
+    "--max-context",
+    "131072",
+    "--kv",
+    "int8"
+  ],
+  "install": "https://github.com/jesdga95/basalt/releases/tag/v0.11.0",
+  "env": {},
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "jesdga/Inkling-2-Mini-Basalt",
+      "revision": "98f097d09dc22378360ed83602ecf41d7cad417a",
+      "at": "models/Inkling-2-Mini-Basalt-98f097d0",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-NVFP4-MX8.basalt"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 11,
+    "disk_gb": 20
+  },
+  "setup": "Install the canonical jesdga95/basalt v0.11.0 release (linux-x64 tarball from the release page, run uv sync in its directory for the Python server environment). Download jesdga/Inkling-2-Mini-Basalt@98f097d09dc22378360ed83602ecf41d7cad417a (Inkling-2-Mini-NVFP4-MX8.basalt, 19.6 GB, SHA-256 28ec70723feaa037942a02f55b9d5e898276f3e62a3b1fa083745f932a041b99) and run the command above: 128k context with kv int8, vision dynamic. On one 16 GB card basalt plans the experts that do not fit into page-locked host RAM (measured 10.6 GiB RAM + 6.4 GiB VRAM at load).",
+  "source": "https://github.com/jesdga95/basalt/releases/tag/v0.11.0"
+}
