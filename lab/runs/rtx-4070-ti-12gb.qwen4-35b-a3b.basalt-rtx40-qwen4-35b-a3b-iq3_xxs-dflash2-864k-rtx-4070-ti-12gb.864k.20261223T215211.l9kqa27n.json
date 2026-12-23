@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt@d7c10b3dc22aec34b46e076b9643f005ab6d5489",
+  "engine": "basalt-rtx40-qwen4-35b-a3b-iq3_xxs-dflash2-864k-rtx-4070-ti-12gb@c5c8383f089d",
+  "set": {},
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-23",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti",
+  "launch_sha256": "653ab7b3326b31f818b4d36b9115f493082090a3b26be15df11a82be3b374b64",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 162.9,
+  "prefill": 2848,
+  "served": "qwen4"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--drafter",
+   "dflash2"
+  ],
+  "chat": {
+   "content": "Red, Yellow, Blue\n\n(That's the traditional set used in art/painting. If you mean light, the primaries are **Red, Green, Blue**; for printing inks they're **Cyan, Magenta, Yellow**.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_06ee75784be747348e475007",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** 85f56010\n\nSo it's a cool, cloudy day in Paris right now!",
+   "code": "85f56010",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 328
+  },
+  "context": {
+   "prompt_tokens": 744734,
+   "seconds": 261.5,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 8.0,
+   "tokens_in_window": 1307,
+   "tokens_total": 1307,
+   "seconds_total": 8.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2848,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
