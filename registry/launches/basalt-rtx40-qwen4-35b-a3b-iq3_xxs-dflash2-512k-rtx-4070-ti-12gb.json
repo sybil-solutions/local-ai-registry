@@ -1,0 +1,74 @@
+{
+  "id": "basalt-rtx40-qwen4-35b-a3b-iq3_xxs-dflash2-512k-rtx-4070-ti-12gb",
+  "kind": "host",
+  "engine": "basalt-rtx40",
+  "variant": "dflash2",
+  "about": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS, text-only (BF16 PLE table read directly from disk, --ple-io direct), as a .basalt pack with the RadixArk DFlash2 drafter attached in the pack (--drafter dflash2 --spec 8), served by Basalt-RTX40 v0.3.16 (FahadAlAlawi fork for RTX 40 / sm_89, commit e338021b81693981e3ee6a885257a21ce5602a49; archive 101,931,821 B sha256 0f1fe7f1fa37e9664eaf73efacc6cbe995e8a7496af190288b09f6cc0c5f3ac7; binary sha256 c38c5ef680fcba0a67f586ab6da7da84c4e0d3be53820a3783dccf41978a0bab) on one RTX 4070 Ti 12 GB at 524,288-token allocation / 500,000-token filled long-context target, int8 KV cache streamed from pinned host RAM (--kv int8 --kv-resident 20480, ~5.16 GiB pinned at 524,288 cells), one sequence (--max-running 1, --vision off), resident expert budget 8 GiB, prefill request 32768, checkpoint pool 256 MiB. Pack converted with the Basalt-RTX40 v0.3.10 converter; the converter source changed between v0.3.10 (5e6c12b4...) and v0.3.16 (865de5cf...), but the text conversion output/sections are unchanged by v0.3.16 (verified in vision conversion), and the pack was not re-converted with v0.3.16. Separate 512K-context recipe alongside the validated 136K recipe. Prior local 500K validation on the v0.3.14 baseline: fill prompt_n=499,721 screen/deep / 499,033 compact, retrieval 7/7, compact multi-task 6/6, 2-turn tool checks (10-draw closure recorded in local T6 validation evidence), longout 8,192 tokens with canaries, canonical 46-request quality panel clean, canonical six gates 6/6; deep-confirm median 191.8 tok/s decode / 3,202 tok/s prefill / 156.0 s TTFT (3 reps; single screen 196.0 / 3,204 / 156.0). Official Sybil lab six text-only gates (load chat reasoning tools context speed) passed on 2026-12-23 on the owner endpoint on v0.3.16: decode 158.1 tok/s, prefill 3,426 tok/s, context gate 436,803 prompt tokens in 127.5 s, launch sha256 bdb0f5eaae8c15ffb5990bf25ff9ebe1248bcf974a0f11991a3d22973d863d21, log sha256:18096e43d46c92d8. Local 0.5 s telemetry / canonical 5 s guard poller during that official run (283 fast / 29 guard samples): min MemAvailable 11.59 GiB (12,153,264 KiB; context gate 436,803 tokens, below the 500K fill), min free canonical VRAM 921 MiB (CUDA 561 MiB), max swap used 432,772 KiB (first->max growth 0 KiB; max-min range 12 KiB), max PSI 1.48%, max RssAnon sum 10.2 GiB, no guard abort; poststop clean. Host margin at 500K fill stays thin: prior v0.3.14 baseline int8-stream-b8 500K validation saw worst min MemAvailable 7.9798 GiB (T6 tools10, prestart 28.763 GiB -> fall 20.78 GiB; T4 longout 8.08 GiB; recipe-sweep r512k 8.01 GiB), so stop background RAM (syncthing) for validation. Int8 KV chosen over lossy nvfp4 (nvfp4 was faster but failed one canonical short-context tool check and has documented higher KLD). v0.3.16 is a young unsigned single-maintainer fork release with no independent 12 GB Qwen4 text receipt; verify pinned archive/binary hashes and keep v0.3.14 text rollback.",
+  "command": [
+    "bin/basalt",
+    "serve",
+    "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-d7c10b3d/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2.basalt",
+    "--python",
+    ".venv/bin/python",
+    "--alias",
+    "qwen4",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080",
+    "--max-running",
+    "1",
+    "--vision",
+    "off",
+    "--kv",
+    "int8",
+    "--max-context",
+    "524288",
+    "--kv-resident",
+    "20480",
+    "--ple-io",
+    "direct",
+    "--drafter",
+    "dflash2",
+    "--spec",
+    "8",
+    "--ram-reserve-mib",
+    "8192",
+    "--resident-budget-gib",
+    "8",
+    "--prefill",
+    "32768",
+    "--checkpoint-pool-mib",
+    "256",
+    "--vram-reserve-mib",
+    "544"
+  ],
+  "install": "curl -fL -o /tmp/basalt-rtx40-v0.3.16.tar.gz https://github.com/FahadAlAlawi/Basalt-RTX40/releases/download/Basalt-RTX40-v0.3.16/basalt-rtx40-v0.3.16-linux-x64.tar.gz && curl -fL -o /tmp/uv-0.14.0.tar.gz https://github.com/astral-sh/uv/releases/download/0.14.0/uv-x86_64-unknown-linux-gnu.tar.gz && curl -fL -o /tmp/llama-b13071.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13071/llama-b13071-bin-ubuntu-cuda-13.5-x64.tar.gz && curl -fL -o /tmp/cudart-b13071.tar.gz https://github.com/ggml-org/llama.cpp/releases/download/b13071/cudart-llama-b13071-bin-ubuntu-cuda-13.5-x64.tar.gz && printf '%s  %s\\n' 0f1fe7f1fa37e9664eaf73efacc6cbe995e8a7496af190288b09f6cc0c5f3ac7 /tmp/basalt-rtx40-v0.3.16.tar.gz 5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9 /tmp/uv-0.14.0.tar.gz d60bf3226a9973f8bf0828b4b65f605899398bddbeb5d6f3954632e7242f97c7 /tmp/llama-b13071.tar.gz 9e6d8aa7e4aa128dddf77e6f3b7e4a752d40a71986616180fccdbcb93a370bd9 /tmp/cudart-b13071.tar.gz | sha256sum -c - && tar -xzf /tmp/basalt-rtx40-v0.3.16.tar.gz && mkdir -p basalt-rtx40-v0.3.16-linux-x64/llama-b13071-cuda13.5 && tar -xzf /tmp/llama-b13071.tar.gz -C basalt-rtx40-v0.3.16-linux-x64/llama-b13071-cuda13.5 --strip-components=1 && tar -xzf /tmp/cudart-b13071.tar.gz -C basalt-rtx40-v0.3.16-linux-x64/llama-b13071-cuda13.5 --strip-components=1 && tar -xzf /tmp/uv-0.14.0.tar.gz -C /tmp && (cd basalt-rtx40-v0.3.16-linux-x64 && /tmp/uv-x86_64-unknown-linux-gnu/uv sync --locked)",
+  "env": {
+    "LD_LIBRARY_PATH": "llama-b13071-cuda13.5"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt",
+      "revision": "d7c10b3dc22aec34b46e076b9643f005ab6d5489",
+      "at": "models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-d7c10b3d",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2.basalt"
+      ]
+    }
+  ],
+  "ctx": 524288,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 22,
+    "disk_gb": 62,
+    "fast_storage": "nvme"
+  },
+  "setup": "Linux x86-64, NVIDIA driver >= 580.95.05 (measured on 620.85.02), Python >= 3.12 for the engine venv (uv.lock in the Basalt-RTX40 v0.3.16 tarball; uv 0.14.0 is pinned in the install shell and syncs the 9 locked packages, no torch needed for serve or convert), 32 GB host RAM, power profile balanced, and an otherwise idle GPU (prestart VRAM in the 450-750 MiB band, port 8080 free; a logged-in desktop session adds VRAM and eats the thin margin). Layout-B (tarball-root cwd; the host schema/render has no cwd field, so this cd is an instruction, not a field): run the install shell from the directory that will hold basalt-rtx40-v0.3.16-linux-x64/ - it extracts the Basalt tarball there and extracts the two llama.cpp b13071 tarballs inside it at llama-b13071-cuda13.5/ - then cd basalt-rtx40-v0.3.16-linux-x64/ and download the weights there, so models/ is inside the tarball root. Every relative path in the launch then resolves from the tarball root: bin/basalt, .venv/bin/python, models/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-d7c10b3d/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2.basalt, and LD_LIBRARY_PATH=llama-b13071-cuda13.5. The Basalt launcher runs in its source tree (the tarball root) and makes --model paths absolute, so the parent-directory form cannot start. LD_LIBRARY_PATH points at the extracted llama.cpp b13071 CUDA 13.5 directory inside the tarball root (cuBLAS 13 is resolved there). Pack provenance: self-converted with the Basalt-RTX40 v0.3.10 tarball's tools/convert/convert.py (the converter source changed between v0.3.10 and v0.3.16 (5e6c12b4... vs 865de5cf...), but the text conversion output/sections are unchanged by v0.3.16 (verified in vision conversion); the pack was not re-converted with v0.3.16) from ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF@5ad37d0645bfce69cab202c1077fad1243e25bed shard 1 (sha256 6c9edd5ee7913f23bb57160408b0f9c7acf9d92354b84dcaba7bdbc0a0e5b033) plus its BF16 PLE (sha256 7acac59cc1bc60d702b85cb99bee81f9912a011b91e6051f836af5d45f70ad49): --gguf <shard1> --no-vision --compat-bf16 --name qwen4 (plain pack 58208357201 B, sha256 110702bd4e9a67f97f92c9d37940f551da640249739ebe24cb7d5f233fcf62cc, 12 sections, verify 1022/1022), then RadixArk DFlash2 attached in place from RadixArk/Qwen4-35B-A3B-Dflash2@162f0a55c9d0649a91eaf7d4514df15f6c5c95c8 (model.safetensors sha256 50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d): attached pack 58768305671 B, sha256 8fa1b2ef5755e7ad522401831398ec290767a5787f05397a47ab9a17985eecfb, 13 sections, post-attach verify 1022 checked, 0 differ. The measured caps for this 32 GB RAM / 12 GB VRAM rig are --ram-reserve-mib 8192, --vram-reserve-mib 544, --resident-budget-gib 8, --prefill 32768 (the engine clamps the executed prompt chunk to 16384), --checkpoint-pool-mib 256 and --kv-resident 20480. --ple-io direct reads the PLE table from the pack on NVMe while serving, hence fast_storage=nvme. Prior v0.3.14 baseline 500K validation memory envelope: --kv-resident 20480 pins the int8 K/V in host RAM (~5.16 GiB at 524,288 cells; v0.3.16 engine log confirms 5.16 GiB); --resident-budget-gib 8 caps resident experts, --prefill 32768 (engine chunk clamp 16384) trims pinned host memory, --checkpoint-pool-mib 256 trims checkpoint RAM, --ram-reserve-mib 8192 and --vram-reserve-mib 544 are the measured caps for this 32 GB RAM / 12 GB VRAM rig. needs.host_ram_gb 22 comes from the worst measured MemAvailable fall 20.78 GiB in the prior v0.3.14 baseline int8-stream-b8 500K validation (T6 tools10: min 7.9798 GiB after prestart 28.763 GiB; T4 longout 8.08 GiB; recipe-sweep r512k 8.01 GiB), rounded up with documented headroom (ceiling 21 GiB + 1 GiB = 22; guard v2 canonical 5 s thresholds: MemAvailable < 6 GiB any sample or < 8 GiB on 2 consecutive 5 s samples, canonical free VRAM < 500 MiB, RssAnon > 24 GiB, PSI some >= 20 or full >= 5 on 2 consecutive 5 s samples). The pack is verified 58,768,305,671 B sha256 8fa1b2ef5755e7ad522401831398ec290767a5787f05397a47ab9a17985eecfb on every serve. Hosted pack: CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt@d7c10b3dc22aec34b46e076b9643f005ab6d5489, file Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-BF16PLE-DFlash2.basalt. Engine Basalt-RTX40 v0.3.16 (FahadAlAlawi fork, commit e338021b81693981e3ee6a885257a21ce5602a49; archive 101,931,821 B sha256 0f1fe7f1fa37e9664eaf73efacc6cbe995e8a7496af190288b09f6cc0c5f3ac7; binary sha256 c38c5ef680fcba0a67f586ab6da7da84c4e0d3be53820a3783dccf41978a0bab) is a young unsigned single-maintainer fork release with no independent 12 GB Qwen4 text receipt; verify the pinned archive/binary hashes and keep v0.3.14 text rollback. Official v0.3.16 lab revalidation is recorded in the recipe proof.",
+  "source": "https://github.com/FahadAlAlawi/Basalt-RTX40/releases/tag/Basalt-RTX40-v0.3.16"
+}

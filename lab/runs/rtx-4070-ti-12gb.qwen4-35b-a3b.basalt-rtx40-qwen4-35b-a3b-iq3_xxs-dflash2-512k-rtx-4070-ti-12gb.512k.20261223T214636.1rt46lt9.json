@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt@d7c10b3dc22aec34b46e076b9643f005ab6d5489",
+  "engine": "basalt-rtx40-qwen4-35b-a3b-iq3_xxs-dflash2-512k-rtx-4070-ti-12gb@cf4ccc07be64",
+  "set": {},
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-23",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti",
+  "launch_sha256": "bdb0f5eaae8c15ffb5990bf25ff9ebe1248bcf974a0f11991a3d22973d863d21",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 158.1,
+  "prefill": 3426,
+  "served": "qwen4"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--drafter",
+   "dflash2"
+  ],
+  "chat": {
+   "content": "Red, Yellow, Blue\n\n(These are the traditional primary colors in art/painting. For light and screens, the primaries are Red, Green, Blue; for printing, Cyan, Magenta, Yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 122,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_7d49a723c4d348e78fc35cb4",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `ab676ff3`",
+   "code": "ab676ff3",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 198
+  },
+  "context": {
+   "prompt_tokens": 436803,
+   "seconds": 127.5,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 9.2,
+   "tokens_in_window": 1461,
+   "tokens_total": 1461,
+   "seconds_total": 9.4,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3426,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
