@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt@d7c10b3dc22aec34b46e076b9643f005ab6d5489",
+  "engine": "basalt-rtx40-qwen4-35b-a3b-iq3_xxs-dflash2-136k-rtx-4070-ti-12gb@37834338cf85",
+  "set": {},
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-23",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti",
+  "launch_sha256": "f29b4aaa9091c81aba09d5497f2cccbe72240867a7a2a01d4563ece2e6f79fe2",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 166.0,
+  "prefill": 5043,
+  "served": "qwen4"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--drafter",
+   "dflash2"
+  ],
+  "chat": {
+   "content": "Red, Green, Blue\n\nThese are the additive (light) primaries. Depending on the context, you may also see:\n\n- **Red, Yellow, Blue** — traditional RYB primaries used in painting/art\n- **Cyan, Magenta, Yellow** — the subtractive primaries used in printing (with black, as in CMYK)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 109,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_24a72f1701824cc599db911c",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `d0546513`\n\nThe code returned by the tool is `d0546513`.",
+   "code": "d0546513",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 627
+  },
+  "context": {
+   "prompt_tokens": 112970,
+   "seconds": 22.4,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 8.4,
+   "tokens_in_window": 1397,
+   "tokens_total": 1397,
+   "seconds_total": 10.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 5043,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
