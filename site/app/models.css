@@ -1,0 +1,567 @@
+/* Model library */
+.library {
+  margin: 8px auto 0;
+  max-width: 1060px;
+}
+.libraryTop,
+.libraryTop h1,
+.libraryActions,
+.libraryControls,
+#types,
+.modelOrder,
+#labFilter,
+.labGrid button,
+.labTop,
+.modelBanner {
+  display: flex;
+  align-items: center;
+}
+.libraryTop,
+.libraryControls,
+.labTop {
+  justify-content: space-between;
+}
+.libraryTop h1 {
+  margin: 0;
+  font: 550 clamp(38px, 4vw, 54px)/1.1 var(--sans);
+  letter-spacing: -0.058em;
+  gap: 14px;
+}
+.libraryTop h1 span {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  font-weight: 480;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: var(--soft);
+}
+.libraryActions {
+  gap: 10px;
+}
+.lookupModel {
+  position: relative;
+  width: clamp(245px, 27vw, 350px);
+}
+.lookupModel .search,
+#labFilter {
+  height: 44px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  box-shadow: none;
+}
+
+.lookupModel .search:hover,
+#labFilter:hover {
+  border-color: var(--edge);
+  background: var(--hover);
+}
+#clearSearch {
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  font-size: 16px;
+}
+#labFilter {
+  font-size: 14px;
+  font-weight: 510;
+  padding: 0 14px;
+  gap: 9px;
+}
+#labFilter span:not(.labMark) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#labFilter > svg:first-child {
+  font-size: 17px;
+}
+#labFilter > svg:last-child {
+  font-size: 16px;
+  color: var(--muted);
+  margin-left: 4px;
+}
+#labFilter.hasLab {
+  border-color: var(--red);
+}
+.libraryControls {
+  margin-top: 30px;
+  border-bottom: 1px solid var(--edge);
+  gap: 8px;
+}
+#types {
+  gap: 28px;
+}
+#types button,
+.modelOrder {
+  height: 52px;
+  font-weight: 480;
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+  position: relative;
+}
+#types button:hover,
+.modelOrder:hover,
+#types [aria-pressed="true"] {
+  color: var(--ink);
+}
+#types [aria-pressed="true"]:after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--red);
+}
+.modelOrder {
+  gap: 8px;
+  cursor: pointer;
+}
+.modelOrder svg {
+  font-size: 16px;
+}
+.modelOrder select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.modelOrder:focus-within {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+.modelRow {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 46px minmax(0, 1.05fr) minmax(0, 1fr) 97px 22px;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 9px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.15s;
+}
+.modelRow:hover,
+.modelRow:focus-visible {
+  background: var(--hover);
+}
+.modelRow .end {
+  transition: transform 0.15s;
+}
+.modelRow:hover .end,
+.modelRow:focus-visible .end {
+  color: var(--red-text);
+  transform: translateX(3px);
+}
+.modelIdentity b {
+  display: block;
+  font: 555 18px/1.26 var(--sans);
+  letter-spacing: -0.026em;
+}
+.modelIdentity small {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.modelUse,
+.deviceCount {
+  font-size: 14px;
+  color: var(--muted);
+  letter-spacing: -0.01em;
+}
+.deviceCount {
+  justify-self: end;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.noModels {
+  text-align: center;
+  padding: 80px 0;
+}
+.noModels b {
+  font-size: 20px;
+  font-weight: 540;
+}
+.noModels button {
+  display: block;
+  margin: 12px auto;
+  color: var(--red-text);
+  font-size: 14px;
+}
+.labMark {
+  width: var(--size, 44px);
+  height: var(--size, 44px);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 26%;
+  background: var(--soft);
+  overflow: hidden;
+}
+.labMark:before {
+  content: "";
+  width: 100%;
+  height: 100%;
+  background: var(--mark) no-repeat center/72%;
+}
+.dark :is(.mark-lfm, .mark-mimo, .mark-glm, .mark-granite, .mark-nous):before {
+  filter: invert(1);
+}
+.mark-qwen {
+  background: #8062f61c;
+}
+.dark .mark-qwen:before,
+.dark .mark-laguna:before {
+  filter: brightness(1.65) contrast(0.65) hue-rotate(13deg);
+}
+.mark-gemma {
+  background: #4489f819;
+}
+.mark-nemotron {
+  background: #83b50716;
+}
+.mark-mistral {
+  background: #fa681619;
+}
+.mark-deepseek,
+.mark-muse,
+.mark-hunyuan {
+  background: #3984ff18;
+}
+.mark-inkling,
+.mark-prism,
+.mark-atomic {
+  background: white;
+}
+.mark-flint {
+  background: #171717;
+}
+:is(
+  .mark-ornith,
+  .mark-inkling,
+  .mark-nanbeige,
+  .mark-groot,
+  .mark-ukisai,
+  .mark-quaedra,
+  .mark-atomic,
+  .mark-ling,
+  .mark-loyal,
+  .mark-os,
+  .mark-cyankiwi,
+  .mark-flint
+):before {
+  background-size: cover;
+}
+.mark-granite:before {
+  background-size: 84%;
+}
+#labFilter .labMark {
+  --size: 22px;
+}
+#labDialog {
+  inset: 0;
+  margin: auto;
+  padding: 0;
+  width: min(760px, 94vw);
+  height: fit-content;
+  max-height: min(85svh, 780px);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: 0 14px 80px #0005;
+  overscroll-behavior: contain;
+}
+#labDialog::backdrop {
+  background: #050506a6;
+  backdrop-filter: blur(6px);
+}
+.labTop {
+  padding: 22px 24px 14px;
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 1;
+}
+#screen .labTop h2 {
+  font: 550 24px/1.2 var(--sans);
+  letter-spacing: -0.04em;
+}
+.labGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px 9px;
+  padding: 0 16px 21px;
+}
+.labGrid button {
+  border-radius: 10px;
+  padding: 10px;
+  gap: 11px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 510;
+}
+.labGrid button:hover {
+  background: var(--hover);
+}
+.labGrid [aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--red-text);
+}
+.labGrid .labMark {
+  --size: 32px;
+}
+.labGrid button > svg {
+  width: 32px;
+  height: 22px;
+}
+.labGrid small {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 12px;
+}
+.modelBanner {
+  gap: 18px;
+  margin: 6px 0 22px;
+}
+.modelBanner h1 {
+  margin: 0;
+  font: 550 clamp(28px, 3.2vw, 42px)/1.14 var(--sans);
+  letter-spacing: -0.05em;
+}
+.modelBanner .labMark {
+  --size: 66px;
+}
+.modelBanner p {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+.modelPage .moreSpecs p {
+  margin: 14px 0 10px;
+}
+.modelPage .moreSpecs small {
+  color: var(--dim);
+}
+.modelPage .modelMain .mini {
+  position: static;
+  transform: none;
+  width: 54px;
+  flex: none;
+}
+.modelPage .modelMain {
+  isolation: isolate;
+  background: var(--panel);
+}
+.modelPage .variant {
+  padding-left: 88px;
+}
+.recipeTitle {
+  margin: 4px 0 24px;
+}
+.recipeTitle .modelBanner {
+  margin-bottom: 16px;
+}
+.modelMain .labMark,
+.choicename .labMark {
+  --size: 36px;
+}
+.guidedResults .modelMain .modelName {
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .modelRow {
+    grid-template-columns: 42px minmax(0, 1fr) minmax(0, 0.95fr) 80px 18px;
+    gap: 14px;
+    padding: 18px 4px;
+  }
+  .modelIdentity b {
+    font-size: 16px;
+  }
+  .modelRow .labMark {
+    --size: 40px;
+  }
+  .modelUse,
+  .deviceCount {
+    font-size: 13px;
+  }
+  .lookupModel {
+    width: 232px;
+  }
+  #labFilter {
+    max-width: 190px;
+  }
+  #types {
+    gap: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .libraryTop {
+    flex-direction: column;
+    gap: 21px;
+    align-items: stretch;
+  }
+  .libraryActions .lookupModel {
+    flex: 1;
+    min-width: 0;
+  }
+  .libraryControls {
+    margin-top: 12px;
+  }
+  .modelRow {
+    grid-template-columns: 42px minmax(0, 1fr) auto 18px;
+    gap: 13px;
+  }
+  .modelUse {
+    display: none;
+  }
+  .labGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-inline: 10px;
+    gap: 3px;
+  }
+  .labTop {
+    padding: 16px;
+  }
+  .labGrid button {
+    gap: 8px;
+    font-size: 13px;
+    padding: 8px;
+  }
+  #labFilter {
+    max-width: 45%;
+    gap: 7px;
+    padding: 0 11px;
+  }
+  .modelBanner {
+    gap: 13px;
+  }
+  .modelBanner .labMark {
+    --size: 50px;
+  }
+  .modelBanner p {
+    font-size: 13px;
+  }
+  .modelPage .modelMain .mini {
+    width: 39px;
+  }
+  .modelPage .variant {
+    padding-left: 24px;
+  }
+  .modelMain .labMark,
+  .choicename .labMark {
+    --size: 29px;
+  }
+  .library {
+    margin-top: 0;
+  }
+}
+@media (max-width: 550px) {
+  #types {
+    gap: 18px;
+  }
+  #types button,
+  .modelOrder {
+    font-size: 13px;
+    height: 47px;
+  }
+  .modelOrder {
+    width: 38px;
+    justify-content: center;
+    gap: 0;
+  }
+  .modelOrder #sortName,
+  .modelOrder svg:last-of-type {
+    display: none;
+  }
+  .modelOrder svg {
+    font-size: 19px;
+  }
+  .modelIdentity b {
+    font-size: 15px;
+  }
+  .modelIdentity small,
+  .deviceCount {
+    font-size: 12px;
+  }
+  .modelRow {
+    gap: 10px;
+    padding: 17px 0;
+    grid-template-columns: 38px minmax(0, 1fr) auto 16px;
+  }
+  .modelRow .labMark {
+    --size: 36px;
+  }
+  .deviceCount {
+    color: var(--muted);
+  }
+  .lookupModel input {
+    font-size: 16px;
+  }
+  .lookupModel input::placeholder {
+    font-size: 13px;
+  }
+  .lookupModel .search {
+    gap: 7px;
+    padding: 0 9px;
+  }
+  .lookupModel kbd {
+    display: none;
+  }
+  #labFilter {
+    font-size: 13px;
+    gap: 6px;
+  }
+  #labFilter > svg:last-child {
+    margin-left: 0;
+  }
+  .labGrid .labMark {
+    --size: 27px;
+  }
+  .labGrid button > svg {
+    width: 27px;
+  }
+  .labGrid button {
+    font-size: 12px;
+    min-height: 50px;
+  }
+  .labGrid small {
+    display: none;
+  }
+  #screen .modelPage .sectiontitle h2 {
+    font-size: 21px;
+  }
+  .modelPage .sectiontitle {
+    gap: 6px;
+  }
+  .modelPage .sectiontitle span {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+  .modelBanner h1 {
+    font-size: 24px;
+  }
+}
+@media (max-width: 380px) {
+  #types {
+    gap: 12px;
+  }
+  #labFilter svg:first-child {
+    display: none;
+  }
+  .modelRow {
+    gap: 8px;
+  }
+  .modelOrder {
+    width: 27px;
+  }
+  .modelRow .end {
+    font-size: 15px;
+  }
+  .modelMain .labMark {
+    --size: 24px;
+  }
+}
