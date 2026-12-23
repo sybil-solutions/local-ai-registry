@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "CyprienDubois/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-DFlash2-Basalt-Vision@e4247414f19e70967518c26aebdfb34bd950c802",
+  "engine": "basalt-rtx40-qwen4-35b-a3b-iq3_xxs-dflash2-vision-512k-rtx-4070-ti-12gb@551b90442ab5",
+  "set": {},
+  "card": "rtx-4070-ti-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 4070 Ti"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-23",
+  "on": "owner",
+  "gpu": "RTX 4070 Ti",
+  "launch_sha256": "08b40bbe69592b711b8d9fb9edfd5c5c6a2dafed1cb7f49e1e4feec84a2db953",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 171.2,
+  "prefill": 3445,
+  "served": "qwen4"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--drafter",
+   "dflash2"
+  ],
+  "chat": {
+   "content": "**Red, yellow, blue**\n\nThese are the traditional (subtractive) primary colors used in painting and art. Note that other systems use different primaries:\n\n- **Additive (light/screens):** red, green, blue (RGB)\n- **Modern printing (subtractive):** cyan, magenta, yellow (CMY)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 111,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_9e549332ae89433ea0fb6aa3",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `c86dca97`",
+   "code": "c86dca97",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 149
+  },
+  "context": {
+   "prompt_tokens": 436803,
+   "seconds": 126.8,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 8.9,
+   "tokens_in_window": 1532,
+   "tokens_total": 1532,
+   "seconds_total": 9.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3445,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
