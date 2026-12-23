@@ -3,8 +3,19 @@ import localFont from "next/font/local";
 import PostHog from "@/components/PostHog";
 import { stats } from "@/lib/registry";
 import "./globals.css";
+import "./registry.css";
+import "./guided.css";
+import "./models.css";
+import "./guide.css";
+export const viewport = { themeColor: "#eb4034" };
 
-const mono = localFont({ src: [{ path: "../assets/mono-400.ttf", weight: "400" }, { path: "../assets/mono-500.ttf", weight: "500" }], variable: "--font-mono" });
+const mono = localFont({
+  src: [
+    { path: "../assets/mono-400.ttf", weight: "400" },
+    { path: "../assets/mono-500.ttf", weight: "500" },
+  ],
+  variable: "--font-mono",
+});
 // Geist 1.9.0 from vercel/geist-font; license in assets/geist-OFL.txt.
 const sans = localFont({ src: "../assets/geist-sans.woff2", variable: "--font-sans", weight: "100 900" });
 // Newsreader variable (OFL 1.1) — shared editorial serif with sybilsolutions.ai.
@@ -25,15 +36,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-/** The page shell: fonts and analytics. The landing page (/) draws its own header; the registry pages share theirs in (registry)/layout.tsx. */
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${mono.variable} ${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={`dark ${mono.variable} ${sans.variable} ${serif.variable}`}>
       <body>
         {children}
         <PostHog />
         {/* Cloudflare Web Analytics: page views and Core Web Vitals, no cookies */}
-        <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9e30875864824920804a1f95dd926025"}' />
+        <script
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "9e30875864824920804a1f95dd926025"}'
+        />
       </body>
     </html>
   );
