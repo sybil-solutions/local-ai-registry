@@ -1,0 +1,193 @@
+{
+  "id": "vllm-kimi-k31-b300-1024k-8x",
+  "engine": "vllm",
+  "about": "Kimi-K3.1-Pro (official native MXFP4 routed experts + BF16 attention/vision checkpoint, 1,561.36 GB, full 1,048,576-token context, native vision, reasoning, tool calling) on 8x NVIDIA HGX B300 SXM6 (288 GB HBM3e each, sm_103a) via DP2xTP4+DCP4+EP8: FlashInfer SM103 NVLinkOneSided MXFP8xMXFP4 SiTU MegaMoE (20 MiB L2-fit FC1 ring, idle-warp pull, runtime token bound, cached direct combine + PDL), per-layer MXFP8 self_attn.o_proj unlocking SM103 NVLink multimem GEMM-RS (min_m=64) across all 93 layers, static covariance EPLB (zero HBM/runtime overhead), NVFP4 MLA + MXFP4 indexer KV (BF16 DeepSelect logits) + bfloat16 KDA state + FP8 prefill query quantization, 28.01M GPU KV tokens (26+ concurrent full-1M contexts in HBM) + 2.0 TiB lazy DDR5 CPU KV offload, and offline-prepared ModelOpt MXFP8 DSpark k=7 adaptive speculative decoding (23/23 fused draft linears including markov_w2 on FlashInferCutedslMxfp8LinearKernel).",
+  "image": "ghcr.io/sybil-solutions/vllm-kimi-k31-b300@sha256:a0352c8524d22d27fa836b033fa23fd83456bb8c0a7e4752662791788415a170",
+  "provenance": "https://github.com/sybil-solutions/local-ai-images/actions/runs/50666687187",
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": "/opt/kimi-b300/entrypoint.sh",
+  "args": [
+    "/models/Kimi-K3.1-Pro",
+    "--served-model-name",
+    "kimi-k3.1-pro",
+    "--trust-remote-code",
+    "--tensor-parallel-size",
+    "4",
+    "--data-parallel-size",
+    "2",
+    "--decode-context-parallel-size",
+    "4",
+    "--dcp-comm-backend",
+    "a2a",
+    "--enable-expert-parallel",
+    "--moe-backend",
+    "flashinfer_moe_ep_cutedsl",
+    "--load-format",
+    "fastsafetensors",
+    "--enable-flashinfer-autotune",
+    "--kv-cache-dtype",
+    "nvfp4_ds_mla",
+    "--attention-config",
+    "{\"indexer_kv_dtype\":\"mxfp4\",\"indexer_logits_dtype\":\"bfloat16\",\"use_prefill_query_quantization\":true,\"tokenspeed_mla_min_split_kv\":32}",
+    "--enable-prefix-caching",
+    "--prefix-caching-hash-algo",
+    "sha256",
+    "--eplb-config",
+    "{\"initial_placement\":\"covariance\",\"rebalance\":false,\"num_redundant_experts\":0}",
+    "--enable-prefill-hold",
+    "--mamba-ssm-cache-dtype",
+    "bfloat16",
+    "--use-replayssm",
+    "--reasoning-parser",
+    "kimi_k3",
+    "--tool-call-parser",
+    "kimi_k3",
+    "--enable-auto-tool-choice",
+    "--enable-prompt-tokens-details",
+    "--disable-uvicorn-access-log",
+    "--disable-log-requests",
+    "--disable-log-outputs",
+    "--disable-log-deltas",
+    "--no-log-error-stack",
+    "--disable-logging-iteration-details",
+    "--gpu-memory-utilization",
+    "0.995",
+    "--max-model-len",
+    "1048576",
+    "--max-num-seqs",
+    "384",
+    "--max-num-batched-tokens",
+    "8192",
+    "--max-cudagraph-capture-size",
+    "1536",
+    "--async-scheduling-depth",
+    "3",
+    "--quantization-config",
+    "{\"targets\":{\"re:^language_model[.]model[.]layers[.][0-9]+[.]self_attn[.]o_proj$\":\"mxfp8\",\"re:^language_model[.]model[.]layers[.][0-9]+[.](block_sparse_moe[.](shared_experts[.](gate_up_proj|gate_proj|up_proj|down_proj)|routed_expert_(down|up)_proj)|mlp[.](gate_up_proj|gate_proj|up_proj|down_proj)|self_attn[.](in_proj_qkvgfab|fused_qkv_a_g_proj|fused_qkv_a_proj|q_a_proj|kv_a_proj_with_mqa|q_b_proj|q_proj|k_proj|v_proj|g_proj|f_a_proj|b_proj))$\":\"mxfp4\"}}",
+    "--speculative-config",
+    "{\"model\":\"/prepared/dspark-mxfp8\",\"method\":\"dspark\",\"num_speculative_tokens\":7,\"kv_cache_dtype\":\"fp8\",\"draft_sample_method\":\"probabilistic\",\"rejection_sample_method\":\"block\",\"enable_adaptive_verification\":true}",
+    "--kv-transfer-config",
+    "{\"kv_connector\":\"SimpleCPUOffloadConnector\",\"kv_role\":\"kv_both\",\"kv_connector_extra_config\":{\"cpu_bytes_to_use_per_rank\":274877906944,\"lazy_offload\":true}}",
+    "--api-server-count",
+    "2",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000"
+  ],
+  "env": {
+    "VLLM_ENGINE_READY_TIMEOUT_S": "1800",
+    "VLLM_NO_USAGE_STATS": "1",
+    "DO_NOT_TRACK": "1",
+    "VLLM_DO_NOT_TRACK": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VLLM_USE_DEEP_GEMM": "1",
+    "VLLM_ENABLE_GEMM_RS": "1",
+    "VLLM_GEMM_RS_MIN_M": "64",
+    "VLLM_USE_DIRECT_DCP_A2A": "1",
+    "VLLM_USE_DIRECT_DCP_KV_GATHER": "1",
+    "VLLM_USE_DIRECT_DCP_Q_GATHER": "1",
+    "VLLM_SHARED_EXPERTS_STREAM_TOKEN_THRESHOLD": "2048",
+    "VLLM_MULTI_STREAM_GEMM_TOKEN_THRESHOLD": "4096",
+    "VLLM_ADAPTIVE_VERIFICATION_PROFILE_CONTEXT_LEN": "65536",
+    "THP_MEM_ALLOC_ENABLE": "1",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True",
+    "CUDA_DEVICE_MAX_CONNECTIONS": "32",
+    "NCCL_CUMEM_ENABLE": "1",
+    "TORCH_CUDA_ARCH_LIST": "10.3a"
+  },
+  "shm": "64g",
+  "weights": [
+    {
+      "repo": "moonshotai/Kimi-K3.1-Pro",
+      "revision": "c51ef0766d2cef8b78c972f97710245f9866c939",
+      "at": "/models/Kimi-K3.1-Pro",
+      "layout": "dir",
+      "files": null
+    },
+    {
+      "repo": "Inferact/Kimi-K3.1-Pro-DSpark",
+      "revision": "50f5a10c9385fb9a225c534dda8f7a1f5ae87110",
+      "at": "/models/Kimi-K3.1-Pro-DSpark",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 384,
+  "vision": true,
+  "cards": 8,
+  "needs": {
+    "host_ram_gb": 2300,
+    "disk_gb": 1620,
+    "fast_storage": "nvme",
+    "cpus": 64
+  },
+  "setup": "8x NVIDIA HGX B300 SXM6 (288 GB HBM3e each, sm_103a) in a single NVLink5 node with >= 2.3 TB host RAM (2.0 TiB lazy CPU KV offload = 256 GiB per GPU rank; reduce cpu_bytes_to_use_per_rank on hosts with less RAM) and >= 1.62 TB local NVMe for moonshotai/Kimi-K3.1-Pro@c51ef076 (1,561.36 GB) plus Inferact/Kimi-K3.1-Pro-DSpark@50f5a10c (4.96 GB). ONE-TIME CPU PREPARE (typed prepare, no GPU required, ~20 s): runs prepare-dspark-mxfp8 --src /models/Kimi-K3.1-Pro-DSpark --dst /prepared/dspark-mxfp8 --quantize-markov-w2, deterministically quantizing all 37 draft linears (including markov_w2) to native SM103 ModelOpt MXFP8 (2.64 GB) so vLLM fuses all 5 draft layers' context K/V projections into one FlashInferCutedslMxfp8LinearKernel GEMM; verify-dspark-mxfp8 checks SHA-256 manifest integrity. Mount a persistent /root/.cache (and /tmp/deep_gemm_cache) to keep FlashInfer/DeepGEMM/CuTe-DSL JIT caches across restarts (first boot ~15 min with JIT autotuning; warm boot ~9 min). MEMORY BUDGET (1,048,576 context): 197.78 GiB/GPU model load, 53.77 GiB/GPU available KV -> 28,014,194 GPU KV tokens (14,007,097/DP rank = 26.72x full 1M context in HBM3e) plus 2.0 TiB DDR5 RAM lazy offload. MEASURED HIGH-CONCURRENCY ON 8x B300 (natural EOS, zero max_tokens caps): C=32 warm 93.3 tok/s/user (3,017 out/s, 1.26 s TTFT, AL=3.48); C=44 85.7/u (3,787 out/s); C=64 75.3/u (4,903 out/s, AL=3.24); C=128 59.9/u (7,698 out/s); C=256 45.5/u (11,434 out/s); C=512 31.4/u (15,198 out/s); C=768 25.7/u (16,294 out/s, 0 preemptions); 16K coding ladder C=32/44/64/128 = 60.6 / 55.3 / 48.4 / 38.0 tok/s/user; cold 16K prefill C=64 = 58,234 tok/s; 64K C=512 = 30.14M logical TPM (7,450 out/s); 128K C=256 = 39.80M logical TPM; GSM8K-64 64/64 (100.0% in 8.1 s); 950,278-token needle 50.08 s (18,974 tok/s, PASS); 7/7 Chat/Responses/Messages + Vision PASS; multi-rank SHA-256 cache_salt isolation PASS across all 3 protocols (streamed and non-streamed) plus isolated CPU-only SimpleCPUOffloadScheduler eviction/reload isolation PASS.",
+  "source": "https://github.com/sybil-solutions/local-ai-images/tree/042a0f0260cd765a6884085fb156108dfe5790ec/vllm-kimi-k31-b300",
+  "prepare": {
+    "at": "/prepared",
+    "args": [
+      "prepare-dspark-mxfp8",
+      "--src",
+      "/models/Kimi-K3.1-Pro-DSpark",
+      "--dst",
+      "/prepared/dspark-mxfp8",
+      "--quantize-markov-w2"
+    ],
+    "verifyArgs": [
+      "verify-dspark-mxfp8",
+      "--dst",
+      "/prepared/dspark-mxfp8"
+    ],
+    "gpu": false,
+    "sizeGb": 3
+  },
+  "resources": {
+    "memlockUnlimited": true,
+    "ipcLock": true
+  },
+  "plugin": {
+    "name": "Kimi-K3.1-Pro",
+    "family": "kimi",
+    "format": "MXFP4 · native routed experts + MXFP8 o_proj / DSpark",
+    "engine": "vllm",
+    "servedName": "kimi-k3.1-pro",
+    "sizeGb": 1566.32,
+    "minDriver": "580.0",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": true,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 1048576,
+      "kvTokens": 28014194
+    },
+    "weights": [
+      {
+        "files": "",
+        "layout": "dir",
+        "mountPath": "/models/Kimi-K3.1-Pro",
+        "sizeGb": 1561.36
+      },
+      {
+        "files": "",
+        "layout": "dir",
+        "mountPath": "/models/Kimi-K3.1-Pro-DSpark",
+        "sizeGb": 4.96
+      }
+    ],
+    "asset": null
+  },
+  "ids": {
+    "b300-sxm6-288gb": "kimi-k3.1-pro-mxfp4-1024k-8xb300-vllm-dp2tp4"
+  }
+}
