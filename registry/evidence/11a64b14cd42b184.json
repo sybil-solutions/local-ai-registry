@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "qwen3.8-flash-next",
+  "weights": "turboderp/Qwen3.8-Flash-Next-exl3@55a732e0c4c3d4614bc42b68493bb930d9b02c0a",
+  "engine": "b70-exl3-qwen3.8-flash-next-4.05bpw-128k-intel-arc-pro-b70-32gb-usb@94e3de16a20d",
+  "set": {},
+  "card": "intel-arc-pro-b70-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Intel Arc Pro B70 (Chestnut USB4, Mac mini M4)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-24",
+  "on": "owner",
+  "gpu": "Intel Arc Pro B70 (Chestnut USB4, Mac mini M4)",
+  "launch_sha256": "ad65080507db2988448f9efa630dd51edc7b5d58fad1cb8b57e96a470fe395ee",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 15.6,
+  "prefill": 1003,
+  "served": "qwen3.8-flash-next"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--mtp-k",
+   "3"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 221,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_19848323bd",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The current weather in Paris is **17°C** with an **overcast** sky.\n\nThe code the tool gave me is: `085ccfd8`",
+   "code": "085ccfd8",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 173
+  },
+  "context": {
+   "prompt_tokens": 106282,
+   "seconds": 106.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 468,
+   "tokens_total": 950,
+   "seconds_total": 66.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1003,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
