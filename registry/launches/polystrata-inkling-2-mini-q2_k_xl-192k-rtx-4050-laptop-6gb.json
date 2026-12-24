@@ -1,0 +1,48 @@
+{
+  "id": "polystrata-inkling-2-mini-q2_k_xl-192k-rtx-4050-laptop-6gb",
+  "kind": "host",
+  "engine": "polystrata",
+  "about": "Inkling 2 Mini (ISTA-DASLab GSQ-RCO Q2_K_XL) on one 6 GB laptop card with PolyStrata v0.2.20-poly.17 on Windows 11: a VRAM expert cache sized from the free VRAM, the other experts in system RAM, q4_0 KV, a 192K window, no drafting, and image input through the CPU vision encoder.",
+  "command": [
+    "python",
+    "engines/polystrata-v0.2.20-poly.17/terminal/serve/server.py",
+    "--engine",
+    "strata",
+    "--config",
+    "inkling-polystrata-p17.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8098"
+  ],
+  "install": "Windows x64, CUDA 13 runtime on PATH. Unpack strata-poly-windows-x64-09460b8a0ef23008.zip from https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.17 into engines/polystrata-v0.2.20-poly.17 and add terminal/ from the same tag (commit bac6c1c3e26990e20ba6a17304d3ef5e5d4be63e); strata-poly.exe sha256 33c668f80ffebae4aceee73fce7d27c25d4532049f64b59fbba5b57417869e3a. Save the projector as mmproj-BF16.gguf. From the folder that holds engines/ and models/: python engines/polystrata-v0.2.20-poly.17/terminal/tools/strata_tokenizer.py --gguf models/inkling-2-mini/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf --out models/inkling-2-mini (writes tokenizer/), and copy engines/polystrata-v0.2.20-poly.17/terminal/data/expert-profile-inkling-mini.txt to models/inkling-2-mini/expert-profile.txt.",
+  "env": {},
+  "port": 8098,
+  "config": {
+    "at": "inkling-polystrata-p17.json",
+    "text": "{\n  \"exe\": \"engines/polystrata-v0.2.20-poly.17/strata-poly.exe\",\n  \"tokenizer\": \"models/inkling-2-mini/tokenizer\",\n  \"model_name\": \"inkling-2-mini\",\n  \"backend\": \"cuda\",\n  \"drafting\": \"off\",\n  \"reasoning_loop_recovery\": \"recover\",\n  \"reasoning_close_retry\": true,\n  \"sampling\": {\n    \"temperature\": 0.7,\n    \"top_p\": 0.95,\n    \"min_p\": 0.05,\n    \"presence_penalty\": 0.5,\n    \"repetition_penalty\": 1.05,\n    \"penalty_last_n\": 128\n  },\n  \"env\": {\n    \"STRATA_INK_FAST_CTRL\": \"1\",\n    \"STRATA_SWAP_HALF\": \"16\"\n  },\n  \"vision\": {\n    \"exe\": \"engines/polystrata-v0.2.20-poly.17/strata-vision.exe\",\n    \"mmproj\": \"models/inkling-2-mini/mmproj-BF16.gguf\",\n    \"model\": \"models/inkling-2-mini/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf\",\n    \"gpu\": false,\n    \"threads\": 8\n  },\n  \"args\": [\n    \"--model\",\n    \"models/inkling-2-mini/Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf\",\n    \"--max-context\",\n    \"196608\",\n    \"--kv\",\n    \"q4_0\",\n    \"--threads\",\n    \"10\",\n    \"--ram-experts-mib\",\n    \"5000\",\n    \"--prompt-batch\",\n    \"2048\",\n    \"--stage-mib\",\n    \"4\",\n    \"--stage-read-mib\",\n    \"512\",\n    \"--expert-swaps\",\n    \"256\",\n    \"--expert-profile\",\n    \"models/inkling-2-mini/expert-profile.txt\",\n    \"--vram-reserve-mib\",\n    \"256\",\n    \"--attn-requant\",\n    \"q5_0\",\n    \"--loop-bf16\",\n    \"--no-draft\",\n    \"--lookup\",\n    \"0\",\n    \"--vram-pool\",\n    \"--vram-physical\"\n  ]\n}\n"
+  },
+  "weights": [
+    {
+      "repo": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+      "revision": "8b0c21abbd86a247864dfe7053506a0cd05441bb",
+      "at": "models/inkling-2-mini",
+      "layout": "dir",
+      "files": [
+        "Inkling-2-Mini-GSQ-RCO-Q2_K_XL.gguf",
+        "mmproj-Inkling-2-Mini-BF16.gguf"
+      ]
+    }
+  ],
+  "ctx": 196608,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "source": "https://github.com/simplexai-labs/PolyStrata/tree/bac6c1c3e26990e20ba6a17304d3ef5e5d4be63e",
+  "needs": {
+    "host_ram_gb": 12.0,
+    "disk_gb": 11.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "Measured on a laptop with an i5-12450HX, 24 GB RAM and an NVMe SSD, with the display on the integrated GPU (the whole 6 GB card is free; --vram-physical ignores the Windows VRAM budget and is meant for that case). In an earlier 137K-token run available RAM fell 9.8 GB, mostly memory-mapped model file pages; host_ram_gb adds about 2 GB of headroom. The engine keeps updating expert-profile.txt."
+}

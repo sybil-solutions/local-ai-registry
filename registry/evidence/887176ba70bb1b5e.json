@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "inkling-2-mini",
+  "weights": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF@8b0c21abbd86a247864dfe7053506a0cd05441bb",
+  "engine": "polystrata-inkling-2-mini-q2_k_xl-192k-rtx-4050-laptop-6gb@43b94e2d40b5",
+  "set": {},
+  "card": "rtx-4050-laptop-6gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-24",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "launch_sha256": "bf7f478904103dfc853c6e2b794d659acf1c44796f592cc7826f5bbf98e0c40c",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 44.8,
+  "prefill": 659,
+  "served": "inkling-2-mini"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 330,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_8078f6befae744ed9a413586",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Paris right now: 17°C, overcast. Code: `c0de5835`",
+   "code": "c0de5835",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 280
+  },
+  "context": {
+   "prompt_tokens": 138310,
+   "seconds": 210.0,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 25.6,
+   "tokens_in_window": 1144,
+   "tokens_total": 1144,
+   "seconds_total": 27.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 659,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "55398fae0ba047713bd756accc21cd2d7f7e6d3528e4961c818f4c7d8c406e14"
+}
