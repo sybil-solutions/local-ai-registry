@@ -1,0 +1,118 @@
+{
+  "id": "llama.cpp-vulkan-qwen4-35b-a3b-ud-iq3-xxs-mtp-128k-rx-7800-xt-16gb",
+  "engine": "llama.cpp",
+  "about": "Qwen4-35B-A3B (35B MoE, ~3.8B active, thinking, plus a 20.5B per-layer n-gram table) at 131,072 tokens on one 16 GB AMD Radeon RX 7800 XT with llama.cpp Vulkan (official server-vulkan image, b12973) and Unsloth's UD-IQ3_XXS GGUF. Keeps the per-layer n-gram table memory-mapped on CPU (-ot per_layer_token_embd=CPU --load-mode mmap --lazy-mode on) and offloads 16 MoE layers to CPU (--n-cpu-moe 16) so weights and 128K q8_0 KV cache fit in 16 GB VRAM alongside MTP drafting (n_max=2).",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:625192eab33973e92002f7c3ac45b6b0887d250f18cba1541664802330087ad9",
+  "backend": "amd-vulkan",
+  "port": 8080,
+  "entrypoint": "/usr/bin/env",
+  "args": [
+    "/app/llama-server",
+    "-m",
+    "/models/UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+    "--alias",
+    "qwen4-35b-a3b",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "-c",
+    "131072",
+    "-ngl",
+    "999",
+    "--n-cpu-moe",
+    "16",
+    "--fit",
+    "off",
+    "--parallel",
+    "1",
+    "-b",
+    "1024",
+    "-ub",
+    "512",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "--load-mode",
+    "mmap",
+    "--lazy-mode",
+    "on",
+    "--temp",
+    "1.0",
+    "--top-p",
+    "0.95",
+    "--top-k",
+    "20",
+    "--min-p",
+    "0.0",
+    "--jinja",
+    "--no-mmproj",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2"
+  ],
+  "env": {},
+  "shm": "8g",
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "at": "/models",
+      "layout": "dir",
+      "files": [
+        "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf",
+        "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "config": null,
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1,
+  "needs": {
+    "host_ram_gb": 12,
+    "disk_gb": 28.74,
+    "fast_storage": "nvme"
+  },
+  "plugin": {
+    "name": "Qwen4-35B-A3B",
+    "family": "qwen",
+    "format": "GGUF · UD-IQ3_XXS, MTP",
+    "engine": "llama.cpp",
+    "servedName": "qwen4-35b-a3b",
+    "sizeGb": 26.76,
+    "minDriver": "",
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "video": false,
+      "vision": false
+    },
+    "serving": {
+      "ctxTokens": 131072,
+      "kvTokens": 0
+    },
+    "weights": [
+      {
+        "dir": "",
+        "files": "UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00001-of-00002.gguf,UD-IQ3_XXS/Qwen4-35B-A3B-UD-IQ3_XXS-00002-of-00002.gguf",
+        "layout": "dir",
+        "mountPath": "/models",
+        "sizeGb": 26.76
+      }
+    ],
+    "asset": null
+  },
+  "ids": {
+    "rx-7800-xt-16gb": "qwen4-35b-a3b-ud-iq3xxs-mtp-rx7800xt-llamacpp-vulkan"
+  }
+}

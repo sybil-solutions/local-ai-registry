@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "unsloth/Qwen4-35B-A3B-GGUF@85a51187d937d87d799be9a10fa30732ee31432c",
+  "engine": "llama.cpp-vulkan-qwen4-35b-a3b-ud-iq3-xxs-mtp-128k-rx-7800-xt-16gb@625192eab339",
+  "set": {},
+  "card": "rx-7800-xt-16gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7800 XT 16GB (owner: Omarchy 4.6.1, RADV NAVI32)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-20",
+  "on": "owner",
+  "gpu": "AMD Radeon RX 7800 XT 16GB (owner: Omarchy 4.6.1, RADV NAVI32)",
+  "launch_sha256": "71209757c81397841dfea06d316565aef92b27f9b06c2a9ac8f74874aa87bf57",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 35.1,
+  "prefill": 393,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "2"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue\n\n(These are the traditional pigment primaries. Other systems use different sets: light uses red, green, blue; printing uses cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 108,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "632YCq1ZjQsS2h8aYHxIhTLkIa2svmlB"
+    }
+   ],
+   "reply": "Here's the weather in Paris right now:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `ff987a9b`\n\nLet me know if you'd like the weather anywhere else!",
+   "code": "ff987a9b",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 138
+  },
+  "context": {
+   "prompt_tokens": 106264,
+   "seconds": 270.6,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.1,
+   "tokens_in_window": 1054,
+   "tokens_total": 1182,
+   "seconds_total": 35.0,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 393,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
