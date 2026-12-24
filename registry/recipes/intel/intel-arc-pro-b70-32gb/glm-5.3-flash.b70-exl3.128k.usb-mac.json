@@ -1,1 +1,23 @@
-{"model":"glm-5.3-flash","weights":"turboderp/GLM-5.3-Flash-exl3@332ab457b709b7ba30dd9a448be5de03b80a7ac9","engine":"b70-exl3-glm-5.3-flash-3.05bpw-128k-intel-arc-pro-b70-32gb-usb@7002d6ebfb30","set":{},"card":"intel-arc-pro-b70-32gb","proof":[{"at":"2026-12-24","on":"owner","gpu":"Intel Arc Pro B70 (Chestnut USB4, Mac mini M4)","src":"lab/runs/intel-arc-pro-b70-32gb.glm-5.3-flash.b70-exl3-glm-5.3-flash-3.05bpw-128k-intel-arc-pro-b70-32gb-usb.128k.20261224T073947.xxxmklyq.json","gates":"load chat reasoning tools context","failed":"speed","tps":1.5,"prefill":211,"served":"glm-5.3-flash","launch_sha256":"dcc0add64c3a40fdb5a0bcc5d74c7de9beb3642dbf3f4917f4d6e3f98a7dde0f","log":"sha256:3a7dd27fdfdfda4c","reported":true}]}
+{
+  "model": "glm-5.3-flash",
+  "weights": "turboderp/GLM-5.3-Flash-exl3@332ab457b709b7ba30dd9a448be5de03b80a7ac9",
+  "engine": "b70-exl3-glm-5.3-flash-3.05bpw-128k-intel-arc-pro-b70-32gb-usb@4986df623243",
+  "set": {},
+  "card": "intel-arc-pro-b70-32gb",
+  "proof": [
+    {
+      "at": "2026-12-24",
+      "on": "owner",
+      "gpu": "Intel Arc Pro B70 (Chestnut USB4, Mac mini M4)",
+      "src": "lab/runs/intel-arc-pro-b70-32gb.glm-5.3-flash.b70-exl3-glm-5.3-flash-3.05bpw-128k-intel-arc-pro-b70-32gb-usb.128k.20261224T162209.xcfoo81a.json",
+      "gates": "load chat reasoning tools context",
+      "failed": "speed",
+      "tps": 2.1,
+      "prefill": 474,
+      "served": "glm-5.3-flash",
+      "launch_sha256": "af39ddc35a0b1b66d543ca7d9af668ff054c2c2ec969a5205ae0eb08e0762ae1",
+      "log": "sha256:7199d7b4325442e7",
+      "reported": true
+    }
+  ]
+}
