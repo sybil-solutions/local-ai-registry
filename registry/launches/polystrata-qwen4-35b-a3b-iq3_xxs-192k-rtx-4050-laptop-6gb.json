@@ -1,0 +1,49 @@
+{
+  "id": "polystrata-qwen4-35b-a3b-iq3_xxs-192k-rtx-4050-laptop-6gb",
+  "kind": "host",
+  "engine": "polystrata",
+  "about": "Qwen4-35B-A3B (ISTA-DASLab GSQ-RCO IQ3_XXS) on one 6 GB laptop card with PolyStrata v0.2.20-poly.17 on Windows 11: a VRAM expert cache sized from the free VRAM, the other experts in system RAM, the Q8_0 n-gram table read from the SSD, embedded MTP drafting, nvfp4 KV, a 192K window, and image input through the CPU vision encoder.",
+  "command": [
+    "python",
+    "engines/polystrata-v0.2.20-poly.17/terminal/serve/server.py",
+    "--engine",
+    "strata",
+    "--config",
+    "qwen4-polystrata-p17.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8098"
+  ],
+  "install": "Windows x64, CUDA 13 runtime on PATH. Unpack strata-poly-windows-x64-09460b8a0ef23008.zip from https://github.com/simplexai-labs/PolyStrata/releases/tag/v0.2.20-poly.17 into engines/polystrata-v0.2.20-poly.17 and add terminal/ from the same tag (commit bac6c1c3e26990e20ba6a17304d3ef5e5d4be63e); strata-poly.exe sha256 33c668f80ffebae4aceee73fce7d27c25d4532049f64b59fbba5b57417869e3a. Save ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf next to the model as Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf and the projector as mmproj-BF16.gguf. From the folder that holds engines/ and models/: python engines/polystrata-v0.2.20-poly.17/terminal/tools/strata_tokenizer.py --gguf models/qwen4-35b-a3b/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf --out models/qwen4-35b-a3b (writes tokenizer/), and copy engines/polystrata-v0.2.20-poly.17/terminal/data/expert-profile-qwen4.txt to models/qwen4-35b-a3b/expert-profile.txt.",
+  "env": {},
+  "port": 8098,
+  "config": {
+    "at": "qwen4-polystrata-p17.json",
+    "text": "{\n  \"exe\": \"engines/polystrata-v0.2.20-poly.17/strata-poly.exe\",\n  \"tokenizer\": \"models/qwen4-35b-a3b/tokenizer\",\n  \"model_name\": \"qwen4-35b-a3b\",\n  \"arch\": \"qwen4exp\",\n  \"backend\": \"cuda\",\n  \"args\": [\n    \"--model\",\n    \"models/qwen4-35b-a3b/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf\",\n    \"--max-context\",\n    \"196608\",\n    \"--kv\",\n    \"nvfp4\",\n    \"--threads\",\n    \"10\",\n    \"--prompt-batch\",\n    \"2048\",\n    \"--vram-pool\",\n    \"--vram-physical\",\n    \"--vram-reserve-mib\",\n    \"256\",\n    \"--expert-profile\",\n    \"models/qwen4-35b-a3b/expert-profile.txt\",\n    \"--ram-experts-mib\",\n    \"5000\"\n  ],\n  \"vision\": {\n    \"exe\": \"engines/polystrata-v0.2.20-poly.17/strata-vision.exe\",\n    \"mmproj\": \"models/qwen4-35b-a3b/mmproj-BF16.gguf\",\n    \"model\": \"models/qwen4-35b-a3b/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf\",\n    \"gpu\": false,\n    \"threads\": 8\n  }\n}\n"
+  },
+  "weights": [
+    {
+      "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "revision": "5b8788d17dd22efd7ba0b78c05ac2d02ce35a121",
+      "at": "models/qwen4-35b-a3b",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf",
+        "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+        "mmproj-Qwen4-35B-A3B-BF16.gguf"
+      ]
+    }
+  ],
+  "ctx": 196608,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "source": "https://github.com/simplexai-labs/PolyStrata/tree/bac6c1c3e26990e20ba6a17304d3ef5e5d4be63e",
+  "needs": {
+    "host_ram_gb": 16.0,
+    "disk_gb": 39.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "Measured on a laptop with an i5-12450HX, 24 GB RAM and an NVMe SSD, with the display on the integrated GPU (the whole 6 GB card is free). --ram-experts-mib 5000 keeps the engine from pinning every expert outside VRAM: in an earlier full run with it (on poly.16), available RAM fell 14.2 GB, mostly memory-mapped model file pages (the engine's private memory peaked under 4 GB); host_ram_gb adds about 2 GB of headroom. The engine keeps updating expert-profile.txt; the measured run used a copy already updated by earlier runs on the same machine."
+}
