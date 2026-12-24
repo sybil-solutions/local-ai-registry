@@ -1,0 +1,86 @@
+{
+ "recipe": {
+  "model": "qwen3.8-27b-pi",
+  "weights": "mrq/Qwen3.8-27B-pi-exl3-3.00bpw@3412e8c5a6cafdc75924fd52e339dee72de88285",
+  "engine": "tabbyapi-exl3@0f83e6198dc3",
+  "set": {
+   "ctx": 262144,
+   "seqs": 4,
+   "draft": "mtp",
+   "vision": true,
+   "think": "always",
+   "pool": 262144
+  },
+  "card": "rtx-5090-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-24",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "launch_sha256": "9ef380133b6171e7f0105f1594480837638447bbae199c33d2aaf1fb996468f8",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 181.3,
+  "prefill": 1503,
+  "served": "Qwen3.8-27B-pi-exl3-3.00bpw-3412e8c5"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "\n\nred, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 189,
+   "content": "\n\n130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_0a17422408d24d228ce32dda",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     },
+     "type": "function",
+     "index": 0
+    }
+   ],
+   "reply": "\n\nThe weather in Paris right now is **17°C** and **overcast**.\n\nThe code the tool returned is: `c4fc715e`",
+   "code": "c4fc715e",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 181
+  },
+  "context": {
+   "prompt_tokens": 213561,
+   "seconds": 142.1,
+   "content": "\n\n58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 5443,
+   "tokens_total": 7008,
+   "seconds_total": 37.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1503,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "6ad6aeaa799484c91b4c0289ccead65d2dd4c8a4c77a318a8b875d28244873fc"
+}
