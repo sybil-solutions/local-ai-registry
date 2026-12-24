@@ -1,7 +1,7 @@
 {
   "model": "glm-5.3-flash",
   "weights": "turboderp/GLM-5.3-Flash-exl3@332ab457b709b7ba30dd9a448be5de03b80a7ac9",
-  "engine": "b70-exl3-glm-5.3-flash-3.05bpw-128k-intel-arc-pro-b70-32gb-usb@4986df623243",
+  "engine": "b70-exl3-glm-5.3-flash-3.05bpw-128k-intel-arc-pro-b70-32gb-usb@718c57bf5abc",
   "set": {},
   "card": "intel-arc-pro-b70-32gb",
   "proof": [
@@ -9,14 +9,14 @@
       "at": "2026-12-24",
       "on": "owner",
       "gpu": "Intel Arc Pro B70 (Chestnut USB4, Mac mini M4)",
-      "src": "lab/runs/intel-arc-pro-b70-32gb.glm-5.3-flash.b70-exl3-glm-5.3-flash-3.05bpw-128k-intel-arc-pro-b70-32gb-usb.128k.20261224T162209.xcfoo81a.json",
+      "src": "lab/runs/intel-arc-pro-b70-32gb.glm-5.3-flash.b70-exl3-glm-5.3-flash-3.05bpw-128k-intel-arc-pro-b70-32gb-usb.128k.20261224T191307.n1ssv9te.json",
       "gates": "load chat reasoning tools context",
       "failed": "speed",
-      "tps": 2.1,
-      "prefill": 474,
+      "tps": 1.7,
+      "prefill": 692,
       "served": "glm-5.3-flash",
-      "launch_sha256": "af39ddc35a0b1b66d543ca7d9af668ff054c2c2ec969a5205ae0eb08e0762ae1",
-      "log": "sha256:7199d7b4325442e7",
+      "launch_sha256": "5ed51f43b7a1d46d930be03fec572766aec4d1bb9a0f8c87f68b442d3f68a3a7",
+      "log": "sha256:610f7dbe5f18d3ee",
       "reported": true
     }
   ]
