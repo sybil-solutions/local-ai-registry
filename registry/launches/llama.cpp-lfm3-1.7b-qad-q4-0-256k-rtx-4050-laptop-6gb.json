@@ -1,0 +1,60 @@
+{
+  "id": "llama.cpp-lfm3-1.7b-qad-q4-0-256k-rtx-4050-laptop-6gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "LFM3-1.7B (LiquidAI QAD-Q4_0 GGUF) fully on one 6 GB laptop card with the official llama.cpp b13689 Windows build: the full 256K window with q8_0 KV, no drafting.",
+  "command": [
+    "engines/llama-b13689/llama-server.exe",
+    "-m",
+    "models/lfm3-1.7b/LFM3-1.7B-QAD-Q4_0.gguf",
+    "--alias",
+    "LFM3-1.7B",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8098",
+    "-ngl",
+    "99",
+    "-c",
+    "262144",
+    "-np",
+    "1",
+    "-b",
+    "2048",
+    "-ub",
+    "1024",
+    "-fa",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-t",
+    "8",
+    "--jinja"
+  ],
+  "install": "Windows x64. Unpack llama-b13689-bin-win-cuda-13.5-x64.zip (sha256 1d14fe71d320c65f087c172f346000b0af7f900ca834d7ffbdfdbfbcbf537889) and cudart-llama-bin-win-cuda-13.5-x64.zip (sha256 c2bf4cc202bfbaaa7a0b75f5082457c3811326947bb216059b72839d844e9cba) from https://github.com/ggml-org/llama.cpp/releases/tag/b13689 into engines/llama-b13689.",
+  "env": {},
+  "port": 8098,
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM3-1.7B-GGUF",
+      "revision": "cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+      "at": "models/lfm3-1.7b",
+      "layout": "dir",
+      "files": [
+        "LFM3-1.7B-QAD-Q4_0.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/ggml-org/llama.cpp/tree/3eb48dc7ea7bfedc76724ce88c37ac02825f268d",
+  "needs": {
+    "host_ram_gb": 5.5,
+    "disk_gb": 2.5
+  },
+  "setup": "Measured on a laptop with an i5-12450HX and 24 GB RAM on Windows 11, with the display on the integrated GPU (the whole 6 GB card is free). In an earlier full run available RAM fell 4.9 GB, of which the server's private memory was 2.5 GB; host_ram_gb is that fall plus headroom."
+}
