@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "lfm3-1.7b",
+  "weights": "LiquidAI/LFM3-1.7B-GGUF@cd0c74c575b5c416f3011b5b4c298077f26ca8c2",
+  "engine": "llama.cpp-lfm3-1.7b-qad-q4-0-256k-rtx-4050-laptop-6gb@6786c2bcf3a2",
+  "set": {},
+  "card": "rtx-4050-laptop-6gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-24",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "launch_sha256": "fc491692c75d603c4a137623fde00b2e4270122434c8cfe49214a6d6df57d438",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 139.0,
+  "prefill": 3174,
+  "served": "LFM3-1.7B"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Green, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1405,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "ccbPXbK19e0g0Ca8QxoaiSCsgGO9b7X0"
+    }
+   ],
+   "reply": "The current weather in **Paris** is **overcast** with a temperature of **17°C**.  \nThe code provided by the tool is: **59646b71**.",
+   "code": "59646b71",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 327
+  },
+  "context": {
+   "prompt_tokens": 184722,
+   "seconds": 58.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 4171,
+   "tokens_total": 8009,
+   "seconds_total": 59.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 3174,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
