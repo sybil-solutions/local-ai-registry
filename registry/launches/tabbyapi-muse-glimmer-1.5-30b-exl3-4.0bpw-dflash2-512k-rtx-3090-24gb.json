@@ -1,0 +1,47 @@
+{
+  "id": "tabbyapi-muse-glimmer-1.5-30b-exl3-4.0bpw-dflash2-512k-rtx-3090-24gb",
+  "kind": "host",
+  "engine": "tabbyapi",
+  "about": "Muse Glimmer 1.5 30B EXL3 4.0 bpw with image-calibrated 6-bit vision (aktor-lab) paired with calibrated 4.0 bpw mixed DFlash-2 speculative draft model (aktor-lab) on ExLlamaV3 1.7.5 + TabbyAPI, 524,288-token Q4 KV cache, chunk_size 4096, and on-demand offloaded vision (0 idle VRAM). Runs 100% inside a single RTX 3090 24 GB (~18.9 GiB peak VRAM).",
+  "command": [
+    "./scripts/serve.sh",
+    "512k"
+  ],
+  "install": "https://github.com/danbunnell/muse-glimmer-1.5-rtx3090/tree/0193bb808b11e2788267323d50bf8db496858037",
+  "pip": [
+    "torch==2.10.0+cu128",
+    "torchvision==0.25.0+cu128",
+    "exllamav3 @ https://github.com/turboderp-org/exllamav3/releases/download/v1.7.5/exllamav3-1.7.5+cu128.torch2.10.0-cp312-cp312-linux_x86_64.whl",
+    "tokenizers==0.23.3",
+    "pillow",
+    "huggingface_hub"
+  ],
+  "weights": [
+    {
+      "repo": "aktor-lab/Muse-Glimmer-1.5-30B-EXL3-4.0bpw",
+      "revision": "6c8e10a5c7f57d1195f5384464db80d64c343005",
+      "at": "models/Muse-Glimmer-1.5-30B-EXL3-4.0bpw",
+      "layout": "dir",
+      "files": null
+    },
+    {
+      "repo": "aktor-lab/Muse-Glimmer-1.5-30B-assistant-EXL3-4.0bpw-mixed",
+      "revision": "8412b274ab5db8d7e8ef2603a87ad240fed26adb",
+      "at": "models/aktor-assistant-4.0bpw-mixed",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "configs/exl3-512k.yaml",
+    "text": "network:\n  host: 127.0.0.1\n  port: 8000\n  disable_auth: true\n\nmodel:\n  model_dir: ./models\n  model_name: Muse-Glimmer-1.5-30B-EXL3-4.0bpw\n  max_seq_len: 524288\n  cache_size: 524288\n  cache_mode: 4,4\n  chunk_size: 4096\n  vision: true\n  vision_offload: true\n\ndraft_model:\n  draft_model_dir: ./models\n  draft_model_name: aktor-assistant-4.0bpw-mixed\n  draft_cache_mode: 4,4\n\nsampling:\n  override_preset: null\n\nlogging:\n  log_prompt: false\n  log_generation_params: false\n  log_requests: false\n"
+  },
+  "port": 8000,
+  "ctx": 524288,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "cards": 1,
+  "setup": "Linux x86_64 with NVIDIA RTX 3090 (24 GB VRAM), CUDA 12.8+ driver (570+), Python 3.12, and git. Clone danbunnell/muse-glimmer-1.5-rtx3090@0193bb808b11e2788267323d50bf8db496858037 and run ./scripts/setup.sh (installs pinned torch 2.10.0+cu128, exllamav3 1.7.5 wheel with upstream PR #803 DFlash-2 logit-scale fix, TabbyAPI@993867f07e31, and downloads the pinned aktor-lab 4.0 bpw target with image-calibrated 6-bit vision and aktor-lab 4.0 bpw mixed DFlash-2 draft weights), then start with ./scripts/serve.sh 512k. Peak VRAM is 18.91 GiB (~4.7 GiB free); vision runs on demand with zero idle VRAM.",
+  "source": "https://github.com/danbunnell/muse-glimmer-1.5-rtx3090/tree/0193bb808b11e2788267323d50bf8db496858037"
+}
