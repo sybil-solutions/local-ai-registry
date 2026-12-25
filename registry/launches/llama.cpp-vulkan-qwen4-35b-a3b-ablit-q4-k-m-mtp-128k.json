@@ -1,0 +1,66 @@
+{
+  "id": "llama.cpp-vulkan-qwen4-35b-a3b-ablit-q4-k-m-mtp-128k",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "about": "Qwen4-35B-A3B abliterated (SC117 UD-Q4_K_M tensor-transplant of Unsloth's UD-Q4_K_M) with the embedded abliterated MTP head as its own draft (2 tokens) on llama.cpp Vulkan (RADV STRIX_HALO, local build 0a06981) on the Strix Halo Radeon 8060S iGPU sharing system memory, all layers on the GPU, 131,072-token context, one sequence",
+  "command": [
+    "/home/patrick/llama.cpp-qwen4/build/bin/llama-server",
+    "-m",
+    "/srv/models/qwen4-ablit/Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf",
+    "-c",
+    "131072",
+    "-np",
+    "1",
+    "-fa",
+    "1",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "-ngl",
+    "99",
+    "-t",
+    "15",
+    "-ub",
+    "1024",
+    "-b",
+    "4096",
+    "--load-mode",
+    "none",
+    "--jinja",
+    "--no-mmproj",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--reasoning-format",
+    "deepseek",
+    "--alias",
+    "qwen4-35b-a3b",
+    "--metrics",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8086"
+  ],
+  "install": "local build: github.com/ggml-org/llama.cpp commit 0a06981 (Vulkan, RADV) at /home/patrick/llama.cpp-qwen4 (evo-x2)",
+  "env": {
+    "LD_LIBRARY_PATH": "/home/patrick/llama.cpp-qwen4/build/bin"
+  },
+  "port": 8086,
+  "weights": [
+    {
+      "repo": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "revision": "4506910f25535c114bb2139213518677e6c1335e",
+      "at": "/srv/models/qwen4-ablit",
+      "layout": "dir",
+      "files": [
+        "Qwen4-35B-A3B-abliterated-UD-Q4_K_M-00001-of-00002.gguf"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "amd-vulkan"
+}
