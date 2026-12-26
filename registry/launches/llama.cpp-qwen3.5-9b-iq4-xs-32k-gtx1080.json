@@ -1,0 +1,52 @@
+{
+  "id": "llama.cpp-qwen3.5-9b-iq4-xs-32k-gtx1080",
+  "engine": "llama.cpp",
+  "about": "GTX 1080 8GB CUDA b12602, IQ4_XS 32K f16 KV; tuned 2026-11-22 (llama-bench pp512 812.6 / tg128 42.2; live 40.4 t/s steady)",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:26f89ebd3bf17a5ecf6caee62bdabfa55abea3058150879f6f07b1fc786baa2d",
+  "backend": "nvidia",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "-m",
+    "/models/Qwen3.5-9B-IQ4_XS.gguf",
+    "--alias",
+    "qwen3.5-9b",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "32768",
+    "--n-gpu-layers",
+    "999",
+    "--flash-attn",
+    "auto",
+    "--cache-type-k",
+    "f16",
+    "--cache-type-v",
+    "f16",
+    "--jinja",
+    "--reasoning-budget",
+    "1024",
+    "--reasoning-format",
+    "deepseek",
+    "--parallel",
+    "1"
+  ],
+  "env": {},
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "unsloth/Qwen3.5-9B-GGUF",
+      "revision": "3885219b6810b007914f3a7950a8d1b469d598a5",
+      "at": "/models",
+      "layout": "dir",
+      "files": "Qwen3.5-9B-IQ4_XS.gguf"
+    }
+  ],
+  "config": null,
+  "ctx": 32768,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1
+}
