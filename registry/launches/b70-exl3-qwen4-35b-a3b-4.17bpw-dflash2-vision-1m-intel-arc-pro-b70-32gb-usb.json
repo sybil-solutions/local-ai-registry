@@ -1,0 +1,78 @@
+{
+  "id": "b70-exl3-qwen4-35b-a3b-4.17bpw-dflash2-vision-1m-intel-arc-pro-b70-32gb-usb",
+  "kind": "host",
+  "engine": "b70-exl3",
+  "variant": "usb-mac",
+  "about": "Qwen4-35B-A3B (EXL3 4.17 bpw, turboderp 4.17bpw_h5_ng8) with a full 1,048,576-token (1M) 8-bit Q8_0 KV cache, RadixArk DFlash2 speculative decoding (K=7 solo + Multi-Slot Batched DFlash2 for C=1..4), Apple M4 MLX Vision + 3D Interleaved MRoPE, and Mac mini M4 Engram on one Intel Arc Pro B70 (32 GB) attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock. Bare-metal C++17 + 122 zero-spill Xe2 ESIMD XMX DPAS & OpenCL kernels (no Linux/Xe driver on macOS): 100% of core 4-bit weights, all 40 dense layers (30 GDN + 10 QSA), LM head (K=5), embed_tokens (K=6), all 10,240 trunk routed experts (zero expert offloading), the 5-layer SWA-2048 DFlash2 drafter (4-slot ring KV + 4-slot GDN/PLE rollback), and the full 1M Q8_0 KV cache + QSA Block-4 sparse indexer k_pool live in B70 VRAM (31.07 / 31.75 GiB); the 19.37 GiB 128-shard K=8 mul1 ngram_embedding table runs on the Mac mini via a 4,096 MiB 4-way set-associative RAM row cache (31.58M rows) + 8-thread F_NOCACHE parallel NVMe pread + double-buffered 4 MiB async GCD prefill (0.00 MiB swap growth); and the 27-layer ViT runs compiled on the Apple M4 Metal GPU via MLX.",
+  "command": [
+    "python3",
+    "serve_qwen4.py",
+    "--model-dir",
+    "data/model",
+    "--b70-dir",
+    ".",
+    "--max-ctx",
+    "1048576",
+    "--ngram-cache-mb",
+    "4096",
+    "--mtp-k",
+    "4",
+    "--default-reasoning-effort",
+    "low",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/qwen4-35b-a3b-b70-usb && git -C qwen4-35b-a3b-b70-usb checkout 3829fde832e68f23a979ebf123aebb4dad502bcf && cd qwen4-35b-a3b-b70-usb && pip install -r requirements.txt && ./scripts/build.sh data/model data/dflash2 (compiles libqwen4.dylib with Xcode Command Line Tools SDK and packs qwen4_manifest.bin from the pinned safetensors and included 122 zero-spill Xe2 ZEBin kernels; requires libusb-1.0.dylib via Homebrew or LIBUSB_PATH).",
+  "env": {},
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "turboderp/Qwen4-35B-A3B-exl3",
+      "revision": "daa9b5fc34816312ed38e4e3602c59fc47a597d7",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00003.safetensors",
+        "model-00002-of-00003.safetensors",
+        "model-00003-of-00003.safetensors",
+        "model.safetensors.index.json",
+        "mtp4.safetensors",
+        "ngram_embedding.safetensors",
+        "config.json",
+        "configuration.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt"
+      ]
+    },
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "at": "data/dflash2",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json"
+      ]
+    }
+  ],
+  "ctx": 1048576,
+  "seqs": 4,
+  "vision": true,
+  "backend": "intel-xpu",
+  "source": "https://github.com/sybil-solutions/qwen4-35b-a3b-b70-usb/tree/3829fde832e68f23a979ebf123aebb4dad502bcf",
+  "needs": {
+    "host_ram_gb": 6.2,
+    "disk_gb": 40.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, 256 GB internal NVMe SSD, macOS 26), a tinygrad Chestnut ASM2464 USB4 dock, and one Intel Arc Pro B70 32 GB in the dock (Gen3 x4 PCIe link). No Linux/Xe or macOS Intel GPU driver is used: b70_native.c talks directly to the B70 over libusb-1.0 (dlopen at runtime). Disk: ~39.0 GiB (~40 GB) for the pinned EXL3 4.17bpw checkpoint + DFlash2 drafter read in place with zero packed copy (fits easily on a 256 GB SSD). RAM: 4.00 GiB 4-way Engram row cache (31.58M rows) + 0.24 GiB DFlash2 rank-256 selector codebooks + ~0.8 GiB Apple M4 MLX 27-layer ViT + ~1.1 GiB working buffers (~6.2 GiB resident, 0.00 MiB swap growth across 271K+ needle sweeps and C=4 batches). Startup takes ~57.6 s (uploading 18.57 GiB of 100% resident weights + all 10,240 trunk experts + DFlash2 layers + pre-recording 40-layer mega-batches; B70 VRAM 31.07 / 31.75 GiB including full 1,048,576-token Q8_0 KV cache + FP16 QSA Block-4 sparse indexer k_pool). All 122 Xe2 ESIMD XMX DPAS & OpenCL kernels compile with grf=128 and zero register spills. Measured on Climb 6A (live single B70 + Mac mini M4, 0.00 MiB swap): C1 decode 136.4-140.7 tok/s Python code (AL 5.22-5.57), 130.2 tok/s Math+Think (AL 4.99), 94.2 tok/s C++17 (AL 3.61), 68.1-73.2 tok/s warm prose (100% Engram RAM hit = 0.11 ms/round); Multi-Slot DFlash2 concurrency C2 114.2-115.4 wall (123.0-124.2 engine) and C4 159.1 wall (176.8 engine); prefill 1,854 tok/s at 8K, 1,909 tok/s at 32K (106.5 tok/s needle decode), 1,783 tok/s at 128K (76.7 tok/s needle decode), and 1,623 tok/s at 256K (65.4 tok/s needle decode), all exact needle PASS; Vision gate 297 ms TTFT / 1,155 ms total (exact MEN WALK ON MOON). Supports up to 4 concurrent sequences (262,144 tokens/slot batched; full 1,048,576 tokens solo). Full reasoning (<think>), Qwen4 XML tool calls, streaming SSE, and Vision supported. host_ram_gb is the engine's resident memory, not a MemAvailable drop."
+}
