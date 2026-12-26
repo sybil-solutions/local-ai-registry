@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "RadixArk/Qwen4-35B-A3B-NVFP4@b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+  "engine": "siphon-qwen4-35b-a3b-512k-rtx-5090-32gb@838be15d490f",
+  "set": {},
+  "card": "rtx-5090-32gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-26",
+  "on": "owner",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "launch_sha256": "d1d1624f29e86f0aec0662bb34ad3327978a146662dd79e80f9f7cdc8f17bd93",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 497.0,
+  "prefill": 23111,
+  "served": "qwen4-35b-a3b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Green, Blue\n\n(If you meant pigment/printing primaries instead: Cyan, Magenta, Yellow — or in the traditional art class model: Red, Yellow, Blue.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 114,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "function": {
+      "arguments": "{\"city\":\"Paris\"}",
+      "name": "get_weather"
+     },
+     "id": "call_6b300753000000",
+     "type": "function"
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17°C\n- **Sky:** Overcast\n- **Code:** `affbba78`\n\nThe tool returned that code as part of its response, so I've repeated it above as requested.",
+   "code": "affbba78",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 215
+  },
+  "context": {
+   "prompt_tokens": 436803,
+   "seconds": 18.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 2.9,
+   "tokens_in_window": 1436,
+   "tokens_total": 1436,
+   "seconds_total": 3.1,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 23111,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

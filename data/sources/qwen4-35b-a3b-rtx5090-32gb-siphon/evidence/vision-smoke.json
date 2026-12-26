@@ -1,0 +1,48 @@
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "logprobs": null,
+      "message": {
+        "content": "Red",
+        "reasoning_content": "The user wants a single-word answer identifying the color of the image. The image is a solid block of red. The instruction is clear: reply with one word. So the answer is \"Red\".",
+        "role": "assistant"
+      },
+      "stop_reason": null
+    }
+  ],
+  "created": 1798309737,
+  "id": "chatcmpl-6b300769000006",
+  "model": "qwen4-35b-a3b",
+  "object": "chat.completion",
+  "timings": {
+    "cache_n": 0,
+    "draft_rounds": 14,
+    "image_cache_n": 0,
+    "image_ms": 7.574,
+    "image_n": 1,
+    "predicted_ms": 60.13,
+    "predicted_n": 42,
+    "predicted_per_second": 698.492,
+    "predicted_per_token_ms": 1.432,
+    "prompt_ms": 22.162,
+    "prompt_n": 100,
+    "prompt_per_second": 4512.195,
+    "prompt_per_token_ms": 0.222,
+    "queue_ms": 0.011,
+    "tokens_per_round": 2.929,
+    "ttft_ms": 29.748
+  },
+  "usage": {
+    "completion_tokens": 42,
+    "completion_tokens_details": {
+      "reasoning_tokens": 40
+    },
+    "prompt_tokens": 100,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 142
+  }
+}
