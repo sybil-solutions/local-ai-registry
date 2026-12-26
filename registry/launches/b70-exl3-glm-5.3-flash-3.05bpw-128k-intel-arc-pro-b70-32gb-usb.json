@@ -3,7 +3,7 @@
   "kind": "host",
   "engine": "b70-exl3",
   "variant": "usb-mac",
-  "about": "GLM-5.3-Flash (EXL3 3.05 bpw) with a 131,072-token window on one Intel Arc Pro B70 (32 GB) attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock. Bare-metal 3-tier engine (no Linux/Xe driver on macOS): all 45 dense layers (34 KDA + 11 DSA/MLA), LM head (K=6), 128K Group-32 Q8_0 MLA KV + DSA KPool (up to 4 concurrent slots), and the 2,647 hottest routed experts (multi-domain prior with top-35% protection & anti-churn Reverse-Priority CLOCK) live in B70 VRAM with 104 zero-spill Xe2 ESIMD XMX DPAS + OpenCL kernels (hardware-concurrent BCS0 blitter H2D/D2H + cross-layer overlapped h2dq4, one-shot in-place EXL3 Hadamard+scale folded Pre-VNNI direct 2D-LSC XMX 32x32 GEMM eliminating e_had/e_red across KDA/DSA/MLP/Shared, fused EsimdMhcBf16PreMixSq, 2-pass online-softmax MLA, EsimdMlaValueQ8Dpas32x32, Whole-T Pre-VNNI Shared Expert, M=1 KDA ESIMD); 880 cold routed experts live in an mlocked Apple M4 unified-RAM SLRU with 2-hit W-TinyLFU ghost admission via chunk-7 scratch slots, joint heavy-RAM + heavy-cold B70 BCS0 staging, and balanced M4 Metal + 6-worker M4 BF16 SME execution; 500 non-duplicated Tier-2.5 macOS UBC experts pre-warm at startup (4,027 total deduplicated VRAM+RAM experts = 33.3% of the model, zero swap growth, split_miss_min=8) while remaining tail experts stream via direct F_NOCACHE pread on prefill from read-only safetensors on internal NVMe with zero duplicate storage.",
+  "about": "GLM-5.3-Flash (EXL3 3.05 bpw) with a 131,072-token window on one Intel Arc Pro B70 (32 GB) attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock. Bare-metal multi-tier engine (no Linux/Xe driver on macOS): all 45 dense layers (34 KDA + 11 DSA/MLA), LM head (K=6), whole-resident 288-expert MTP Layer 45 drafter, 128K Group-32 Q8_0 MLA KV + DSA KPool (up to 4 concurrent slots), and 2,932 hot routed experts (1,680 exact K=3 + 1,252 B70 VNNI Q2 via Tiered Minimax placement, 136 zero-spill Xe2 ESIMD XMX DPAS + OpenCL kernels, L3-coherent dst=2 BCS0 blitter DMA, 100%-inline CS-patched pre-recorded Hybrid Batch B, pre-recorded DSA/KDA/MTP batches, chained 1..3-layer Adaptive Zero-USB KDA spans with Floor-6 DM3) live in B70 VRAM; 1,440 cold routed experts live in an mlocked 8.44 GiB Apple M4 unified-RAM Q2 SLRU (bit-exact with B70 Q2, serial Metal c2+c3 merged decode); 480 non-duplicated Tier-2.5 macOS UBC K=3 experts pre-warm at startup (4,852 deduplicated VRAM+RAM+UBC experts = 40.1% of the model, 0.00 MiB swap growth) while tail experts stream via direct F_NOCACHE pread from read-only safetensors on internal NVMe with exact K=3 prefill.",
   "command": [
     "python3",
     "serve_glm53.py",
@@ -14,11 +14,11 @@
     "--b70-experts",
     "-1",
     "--ram-slots",
-    "880",
+    "1440",
     "--max-ctx",
     "131072",
     "--mtp-k",
-    "0",
+    "2",
     "--reasoning-effort",
     "low",
     "--host",
@@ -26,8 +26,17 @@
     "--port",
     "8080"
   ],
-  "install": "git clone https://github.com/sybil-solutions/glm53-flash-b70-usb-offload && git -C glm53-flash-b70-usb-offload checkout 3a59f58d6b2ff5eda031a300b1512a95ee69b5fb && cd glm53-flash-b70-usb-offload && pip install -r requirements.txt && ./scripts/build.sh data/model (compiles libb70native.dylib, libexl3metal_k3.dylib, libglm53.dylib with Xcode Command Line Tools SDK and packs glm53_manifest.bin from the pinned safetensors, stats_multidomain.json prior, and included 104 zero-spill Xe2 ZEBin kernels; requires libusb-1.0.dylib via Homebrew or LIBUSB_PATH).",
-  "env": {},
+  "install": "git clone https://github.com/sybil-solutions/glm53-flash-b70-usb-offload && git -C glm53-flash-b70-usb-offload checkout dfe5887c34f99d93b137adcb8882caa2d2d2f098 && cd glm53-flash-b70-usb-offload && pip install -r requirements.txt && ./scripts/build.sh data/model (compiles libb70native.dylib, libexl3metal_k3.dylib, libglm53.dylib with Xcode Command Line Tools SDK and packs glm53_manifest.bin from the pinned safetensors, stats_multidomain.json prior, and included 136 zero-spill Xe2 ZEBin kernels; requires libusb-1.0.dylib via Homebrew or LIBUSB_PATH).",
+  "env": {
+    "GLM53_USE_MTP": "1",
+    "GLM53_MTP_Q2": "0",
+    "GLM53_B70_K3_EXPS": "1680",
+    "GLM53_B70_Q2_EXPS": "-1",
+    "GLM53_RAM_Q2": "1",
+    "GLM53_UBC_PREWARM": "480",
+    "GLM53_MINIMAX_ALL": "1",
+    "GLM53_MOE_MB4_P": "4"
+  },
   "port": 8080,
   "weights": [
     {
@@ -68,11 +77,11 @@
   "vision": false,
   "cards": 1,
   "backend": "intel-xpu",
-  "source": "https://github.com/sybil-solutions/glm53-flash-b70-usb-offload/tree/3a59f58d6b2ff5eda031a300b1512a95ee69b5fb",
+  "source": "https://github.com/sybil-solutions/glm53-flash-b70-usb-offload/tree/dfe5887c34f99d93b137adcb8882caa2d2d2f098",
   "needs": {
-    "host_ram_gb": 9.8,
+    "host_ram_gb": 10.2,
     "disk_gb": 126.0,
     "fast_storage": "nvme"
   },
-  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, 256 GB internal NVMe SSD, macOS 26), a tinygrad Chestnut ASM2464 USB4 dock, and one Intel Arc Pro B70 32 GB in the dock (Gen3 x4 PCIe link). No Linux/Xe or macOS Intel GPU driver is used: libb70native.dylib talks directly to the B70 over libusb-1.0. Disk: ~125.3 GB (116.7 GiB) for the pinned safetensors checkpoint read in place with zero packed copy (fits on a 256 GB SSD). RAM: 7.73 GiB mlocked for the 880-expert cold SLRU plus 0.43 GiB all-12,384 expert scales and ~1.6 GiB working/Metal/AMX buffers (~9.8 GiB resident; 500 non-duplicated Tier-2.5 macOS UBC experts pre-warmed in 4.39 GiB clean page cache; 0.00 MiB swap growth across full 93.4K prefill and multi-wave concurrency sweeps). Startup takes ~71.7 s (uploading 23.48 GiB of 2,647 hot experts plus dense layers over 568 MB/s hardware-concurrent BCS0 USB4 + double-buffered NVMe + RAM/UBC pre-warm). Zero routed experts are ever dropped; optional lossless B70-resident MTP speculative decoding (288 MTP experts on B70, 4.9 ms/call) is available via GLM53_USE_MTP=1 --mtp-k 4. QUALITY: ExLlamaV3 reference panel (8 prompts, 2,154 positions) top-1 agreement 0.9856, mean KL(top-20) 0.00379. HARDWARE CEILING: Decode is NVMe-bound (2,647 B70 + 880 RAM SLRU + 500 non-dup UBC = 4,027 deduplicated experts = 33.3% of 12,096 experts cached; 2.23 GB/s measured single 256 GB Mac mini SSD ceiling -> ~2.05 tok/s cold novel C=1, up to ~2.5+ tok/s warmed C=1 and ~3.1-3.6 tok/s C=4, below the 15.0 tok/s acceptance speed gate), while cold 93.4K prefill runs balanced across B70 BCS0+CCS0 + M4 Metal + M4 SME at ~745 tok/s (~125.3 s, 3.53x faster than initial PR #791) with one-shot folded Pre-VNNI direct 2D-LSC XMX GEMM, fused mHC, 2-pass online MLA softmax, Q8 Value 32x32, Whole-T Shared Expert, cross-layer overlapped h2dq4, and idle background tail-B70 restore. Supports up to 4 concurrent requests via continuous batching. Text-only (reasoning + GLM XML tool calls supported). host_ram_gb is the engine's resident memory, not a MemAvailable drop."
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, 256 GB internal NVMe SSD, macOS 26), a tinygrad Chestnut ASM2464 USB4 dock, and one Intel Arc Pro B70 32 GB in the dock (Gen3 x4 PCIe link). No Linux/Xe or macOS Intel GPU driver is used: libb70native.dylib talks directly to the B70 over libusb-1.0. Disk: ~125.3 GB (116.7 GiB) for the pinned safetensors checkpoint read in place with zero packed copy (fits on a 256 GB SSD). RAM: 8.44 GiB mlocked for the 1,440-expert T2 M4 Metal Q2 SLRU plus 0.43 GiB all-12,384 expert scales and ~1.3 GiB working/Metal/AMX buffers (~10.2 GiB resident; 480 non-duplicated Tier-2.5 macOS UBC K=3 experts pre-warmed in clean page cache; 0.00 MiB swap growth across all sweeps). Startup takes ~87 s (uploading 22.10 GiB of 2,932 tiered hot experts — 1,680 exact K=3 + 1,252 B70 VNNI Q2 — plus 288 MTP Layer 45 experts and dense layers over L3-coherent BCS0 USB4). QUALITY: Exact K=3 prefill parity on ExLlamaV3 reference panel (top-1 0.9856, mean KL 0.00379); multi-tier decode (Policy-2 + Adaptive Zero-USB Floor-6 DM3 + MTP K=2 + BCS0 L3-coherent dst=2 dynamic promotion) passes chat, reasoning, tools, code, and natural-EOS prose with zero swap growth. MEASURED THROUGHPUT (Sprint 37C/E): warmed C=1 prose 16.29 tok/s full / 14.41 tok/s 30s window (78.1 GB/s aggregate effective bandwidth across T1 190 GB/s + T2 22-27 GB/s + UBC 10.9 GB/s + SSD 1.94 GB/s), cold technical concurrency C=1 7.47 -> C=2 10.69 -> C=4 15.58 tok/s aggregate; cold 93.4K exact K=3 prefill ~745 tok/s (~125.3 s). Reported entry retains the earlier 2026-12-25 full lab.py 5/6 receipt (context 109K needle 58213 PASS, speed failed at 1.9 tok/s prior to Sprint 17-37E multi-tier decode climb). Supports up to 4 concurrent requests via continuous batching. Text-only (reasoning + GLM XML tool calls supported). host_ram_gb is the engine's resident memory, not a MemAvailable drop."
 }
