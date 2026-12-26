@@ -92,6 +92,37 @@ def safe_split(text: str) -> list[str]:
     return [token for token in tokens if token and token != "&"]
 
 
+def split_observed_chunk(chunk: str) -> list[str]:
+    # Some launchers log joined argv without shell quoting. Preserve the JSON
+    # object verbatim instead of letting shlex strip its keys' double quotes.
+    flag = "--default-chat-template-kwargs"
+    if not re.search(r"(?<!\S)--default-chat-template-kwargs\s+\{", chunk):
+        return safe_split(chunk)
+    lexer = shlex.shlex(chunk, posix=True)
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    tokens = []
+    try:
+        for token in lexer:
+            if token and token != "&":
+                tokens.append(token)
+            if token != flag:
+                continue
+            start = lexer.instream.tell()
+            while start < len(chunk) and chunk[start].isspace():
+                start += 1
+            if not chunk.startswith("{", start):
+                continue
+            _, end = json.JSONDecoder().raw_decode(chunk, start)
+            if end < len(chunk) and not chunk[end].isspace():
+                return []
+            tokens.append(chunk[start:end])
+            lexer.instream.seek(end)
+    except ValueError:
+        return []  # chunk_is_lossy rejects nonempty chunks without tokens.
+    return tokens
+
+
 def split_operators(text: str, operators: tuple[str, ...]) -> list[str]:
     parts: list[str] = []
     buf: list[str] = []
@@ -222,7 +253,7 @@ def parse_observed_command(raw: str | None) -> ParsedCommand:
     lossy = False
     for line in merged:
         for chunk in split_operators(line, ("&&",)):
-            tokens, environment = peel_env(safe_split(chunk))
+            tokens, environment = peel_env(split_observed_chunk(chunk))
             reconstructed = [f"{key}={value}" for key, value in environment.items()] + tokens
             if chunk_is_lossy(chunk, reconstructed if reconstructed else tokens):
                 lossy = True
