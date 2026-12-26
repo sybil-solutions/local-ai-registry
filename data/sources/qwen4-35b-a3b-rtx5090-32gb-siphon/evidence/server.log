@@ -1,0 +1,40 @@
+2026-12-26T18:28:30.044Z siphon serve 0.3.1 (commit unknown) starting with ~/models/qwen4-35b-a3b-nvfp4 on CUDA
+[siphon-jit] overriding module qwen4_hc from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_hc-8bc3bf4f0781cb91.cubin (cubin)
+[siphon-jit] overriding module qwen4_moe from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_moe-2040286138a84f6b.cubin (cubin)
+[siphon-jit] overriding module qwen4_gdn from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_gdn-f00160b0ea2b8558.cubin (cubin)
+[siphon-jit] overriding module qwen4_qsa from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_qsa-8c207e467c0f70e9.cubin (cubin)
+[siphon-jit] overriding module qwen4_mtp from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_mtp-6232779c4e654655.cubin (cubin)
+[siphon-jit] overriding module qwen4_misc from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_misc-acec5253aa739e6b.cubin (cubin)
+[siphon-jit] overriding module qwen4_wave3a from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_wave3a-18ba48aff98191cd.cubin (cubin)
+[siphon-jit] overriding module qwen4_experts from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_experts-853373471c76bf01.cubin (cubin)
+[siphon-jit] overriding module laminar_qwen4 from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/laminar_qwen4-98b1e399fba6399d.cubin (cubin)
+[siphon-jit] overriding module qwen4_vision from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_vision-d95426264be85c7c.cubin (cubin)
+[siphon-jit] overriding module linear from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/linear-cc4ff051f6e64c31.cubin (cubin)
+[siphon-jit] overriding module linear_fp8 from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/linear_fp8-15f4b5682ad33e39.cubin (cubin)
+[siphon-jit] overriding module linear_nvfp4 from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/linear_nvfp4-be5a7ce7ac42e332.cubin (cubin)
+[siphon-jit] overriding module linear_rows from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/linear_rows-edccd7b2e60b43e8.cubin (cubin)
+[siphon-jit] overriding module linear_nvfp4_rows from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/linear_nvfp4_rows-131faff15feb0329.cubin (cubin)
+[siphon-jit] overriding module qwen4_hc from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_hc-8bc3bf4f0781cb91.cubin (cubin)
+[siphon-jit] overriding module qwen4_moe from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_moe-2040286138a84f6b.cubin (cubin)
+[siphon-jit] overriding module qwen4_gdn from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_gdn-f00160b0ea2b8558.cubin (cubin)
+[siphon-jit] overriding module qwen4_qsa from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_qsa-8c207e467c0f70e9.cubin (cubin)
+[siphon-jit] overriding module qwen4_mtp from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_mtp-6232779c4e654655.cubin (cubin)
+[siphon-jit] overriding module qwen4_misc from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_misc-acec5253aa739e6b.cubin (cubin)
+[siphon-jit] overriding module qwen4_wave3a from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_wave3a-18ba48aff98191cd.cubin (cubin)
+[siphon-jit] overriding module qwen4_experts from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/qwen4_experts-853373471c76bf01.cubin (cubin)
+[siphon-jit] overriding module laminar_qwen4 from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/laminar_qwen4-98b1e399fba6399d.cubin (cubin)
+[siphon-jit] overriding module sample from ~/.cache/siphon/laminar/cuda-sm_120a-c1-fm0/obj/sample-871f14efddc03460.cubin (cubin)
+2026-12-26T18:28:34.675Z loaded Qwen4 (40L, 256E) [NVFP4] + MTP + vision (kv=fp8, streams=1, ple=mmap, prefix_cache=1 (8.00 GiB RAM)) in 4.4 s: capacity 524288 tokens, 3.03/31.40 GiB VRAM free
+2026-12-26T18:28:34.960Z serving qwen4-35b-a3b on http://127.0.0.1:8000
+2026-12-26T18:28:35.310Z request id=req-aa25ae113efc5287 route="POST /v1/chat/completions" status=200 ms=220 reply=chatcmpl-6b300753000000 stream=false effort=0.9 finish=stop prompt=30 cached=0 queue_ms=0 prefill_ms=10 output=136 tok_s=645.3 per_round=3.00 engine="prefill=30 (0.010s) decode=136 (0.211s) spec_rounds=45 accepted=93"
+2026-12-26T18:28:35.396Z request id=req-11ef795a7b57f5f3 route="POST /v1/chat/completions" status=200 ms=85 reply=chatcmpl-6b300753000001 stream=false effort=0.9 finish=stop prompt=72 cached=0 queue_ms=0 prefill_ms=18 output=58 tok_s=869.6 per_round=3.80 engine="prefill=72 (0.018s) decode=58 (0.067s) spec_rounds=15 accepted=45"
+2026-12-26T18:28:35.491Z request id=req-5a4d768623b5f042 route="POST /v1/chat/completions" status=200 ms=94 reply=chatcmpl-6b300753000002 stream=false effort=0.9 finish=stop prompt=170 cached=0 queue_ms=0 prefill_ms=29 output=46 tok_s=710.9 per_round=3.21 engine="prefill=170 (0.029s) decode=46 (0.065s) spec_rounds=15 accepted=33"
+2026-12-26T18:28:35.648Z request id=req-71a6bd9b1bbd19af route="POST /v1/chat/completions" status=200 ms=155 reply=chatcmpl-6b300753000003 stream=false effort=0.9 finish=stop prompt=239 cached=165 queue_ms=0 prefill_ms=15 output=108 tok_s=771.7 per_round=3.24 engine="prefill=239 cached=165 (0.015s) decode=108 (0.140s) spec_rounds=33 accepted=76"
+2026-12-26T18:28:54.517Z request id=req-9491478ccc855227 route="POST /v1/chat/completions" status=200 ms=18863 reply=chatcmpl-6b300753000004 stream=false effort=0.9 finish=stop prompt=436803 cached=0 queue_ms=0 prefill_ms=18508 output=25 tok_s=307.9 per_round=2.67 engine="prefill=436803 (18.508s) decode=25 (0.081s) spec_rounds=9 accepted=18"
+2026-12-26T18:28:57.593Z request id=req-b5e310f88daf7831 route="POST /v1/chat/completions" status=200 ms=3075 reply=chatcmpl-6b300766000005 stream=true effort=0.9 finish=stop prompt=37 cached=0 queue_ms=0 prefill_ms=186 output=1438 tok_s=497.7 per_round=1.84 engine="prefill=37 (0.186s) decode=1438 (2.890s) spec_rounds=780 accepted=659"
+2026-12-26T18:28:57.595Z request id=req-e71f6e423c44df20 route="POST /v1/token/encode" status=200 ms=1
+2026-12-26T18:28:57.596Z request id=req-09d48a321874f260 route="POST /v1/token/encode" status=200 ms=0
+2026-12-26T18:28:57.719Z request id=req-6ea17a3067ae0bda route="POST /v1/chat/completions" status=200 ms=91 reply=chatcmpl-6b300769000006 stream=false effort=0.9 finish=stop prompt=100 cached=0 queue_ms=0 images=1 image_ms=8 prefill_ms=22 output=42 tok_s=698.5 per_round=2.93 engine="prefill=100 (0.030s) decode=42 (0.060s) spec_rounds=14 accepted=28"
+2026-12-26T18:28:57.736Z draining: refusing new requests, finishing 0 running and 0 queued within 600 s
+2026-12-26T18:28:57.736Z drain: finished 0 requests in 0.0 s
+[?25h2026-12-26T18:28:57.736Z qwen4 engine stopped

@@ -1,0 +1,57 @@
+{
+  "kind": "host",
+  "command": [
+    "./target/release/siphon",
+    "serve",
+    "models/Qwen4-35B-A3B-NVFP4-b5e5f103",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--name",
+    "qwen4-35b-a3b",
+    "--weights",
+    "nvfp4",
+    "--lm-head",
+    "nvfp4",
+    "--kv",
+    "fp8",
+    "--gdn-state",
+    "fp16",
+    "--indexer",
+    "fp8",
+    "--ple",
+    "mmap",
+    "--vision",
+    "--streams",
+    "1",
+    "--context",
+    "524288"
+  ],
+  "install": "git clone https://github.com/hxyulin/siphon-engine.git && cd siphon-engine && git checkout 561f520c93852fe58848ebc0ed7d6b4dbd47f2dc && pixi run cargo build --release -p siphon-cli (Linux x86_64, NVIDIA Blackwell sm_120a GPU, CUDA 13.5 driver; Laminar kernels at hxyulin/laminar@563a2d781cfb49d70baf3b5bceba5949d3cb2dcb are JIT-compiled and cached under ~/.cache/siphon/laminar on first load; our build: target/release/siphon sha256 c51af9514c3eae987790be8fd192a7b680ef4eceb32bf72fb68bb5906e6dbe69)",
+  "port": 8000,
+  "image": null,
+  "weights": [
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+      "at": "models/Qwen4-35B-A3B-NVFP4-b5e5f103",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": null,
+  "ctx": 524288,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "cards": 1,
+  "env": {},
+  "setup": "NEEDS: one RTX 5090 32 GB (sm_120a, CUDA 13.5+ driver), >=16 GB host RAM (measured 8.3 GB peak MemAvailable drop across all 6 gates with the mmap'd 20.85 GiB n-gram table and 8 GiB host prefix cache), and ~47 GB on a local NVMe SSD for the checkpoint. Zero Python at runtime. All model weights, vision tower, GDN FP16 recurrent states, FP8 QSA KV cache (524,288 positions), and FP8 sparse indexer stay 100% resident in VRAM (~28.5 GiB peak, ~3.0 GiB free). Bundled adaptive MTP + 3-tier prompt lookup runs lossless verification with exact target distribution.",
+  "source": "https://github.com/hxyulin/siphon-engine/tree/561f520c93852fe58848ebc0ed7d6b4dbd47f2dc",
+  "needs": {
+    "host_ram_gb": 9.0,
+    "disk_gb": 46.92,
+    "fast_storage": "nvme"
+  }
+}
