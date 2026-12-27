@@ -1,0 +1,60 @@
+{
+  "id": "omlx-qwen4-35b-a3b-layerfit-3bit-dflash2-tq4-128k",
+  "kind": "host",
+  "engine": "omlx",
+  "backend": "metal",
+  "about": "Qwen4-35B-A3B LayerFit-3bit (NetProjects) with RadixArk DFlash2 drafter and TurboQuant 4-bit KV on oMLX 0.8.9, 131072 window, two request slots, PLE offloaded to SSD. Owner-run on Apple M2 Max 32GB.",
+  "install": "python3 -m pip install 'omlx[grammar] @ https://github.com/jundot/omlx/releases/download/v0.8.9/omlx-0.8.9-cp313-cp313-macosx_15_0_universal2.whl' (oMLX 0.8.9, macOS on Apple silicon, Python 3.13)",
+  "pip": [
+    "omlx[grammar] @ https://github.com/jundot/omlx/releases/download/v0.8.9/omlx-0.8.9-cp313-cp313-macosx_15_0_universal2.whl"
+  ],
+  "env": {
+    "HF_HUB_OFFLINE": "1"
+  },
+  "port": 8000,
+  "weights": [
+    {
+      "repo": "netprojects/Qwen4-35B-A3B-LayerFit-MLX-3bit",
+      "revision": "31e578fbab9672b0a6c54ff6aaca5a64ef32e87d",
+      "at": "models/Qwen4-35B-A3B-LayerFit-MLX-3bit",
+      "layout": "dir",
+      "files": null
+    },
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "at": "models/Qwen4-35B-A3B-Dflash2",
+      "layout": "dir",
+      "files": null
+    }
+  ],
+  "config": {
+    "at": "omlx-home/model_settings.json",
+    "text": "{\n  \"version\": 3,\n  \"models\": {\n    \"Qwen4-35B-A3B-LayerFit-MLX-3bit\": {\n      \"max_context_window\": 131072,\n      \"max_tokens\": 8192,\n      \"temperature\": 1.0,\n      \"top_p\": 0.95,\n      \"top_k\": 20,\n      \"force_sampling\": false,\n      \"qwen4_ple_ssd_offload\": true,\n      \"activation_fp16_enabled\": true,\n      \"turboquant_kv_enabled\": true,\n      \"turboquant_kv_scheme\": \"turboquant\",\n      \"turboquant_kv_bits\": 4.0,\n      \"turboquant_skip_last\": true,\n      \"dflash_enabled\": true,\n      \"dflash_draft_model\": \"models/Qwen4-35B-A3B-Dflash2\",\n      \"mtp_enabled\": false,\n      \"mtp_fixed_depth\": 2,\n      \"is_pinned\": true,\n      \"is_default\": true\n    }\n  }\n}\n"
+  },
+  "command": [
+    "omlx",
+    "serve",
+    "--model-dir",
+    "models",
+    "--base-path",
+    "omlx-home",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--max-concurrent-requests",
+    "2",
+    "--memory-guard",
+    "aggressive"
+  ],
+  "ctx": 131072,
+  "seqs": 2,
+  "vision": false,
+  "needs": {
+    "host_ram_gb": 28.3,
+    "disk_gb": 29.8,
+    "fast_storage": "nvme"
+  },
+  "setup": "Run on an Apple M2 Max (32 GB unified memory, macOS 15+) on AC power with iogpu.wired_limit_mb=26000 (set via launchd plist; does not survive reboot without it) and weights on the internal NVMe SSD. host_ram_gb reflects the engine's reported final_ceiling (28.3 GB); disk_gb is measured (29 GiB LayerFit pack + 0.75 GiB DFlash2 draft). scheduler.max_concurrent_requests=2 and cache ssd_cache_max_size=24GB / hot_cache_max_size=0 live in settings.json (server block); burst_decode_mode=balanced. Live daemon used host 0.0.0.0; this launch binds 127.0.0.1 for the lab. Vision untested (vision:false)."
+}
