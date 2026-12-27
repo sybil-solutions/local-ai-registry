@@ -1,0 +1,52 @@
+{
+  "id": "strata-qwen4-35b-a3b-gsq-rco-iq3_xxs-q4-256k-rtx-3060-ti-8gb",
+  "kind": "host",
+  "engine": "strata",
+  "backend": "nvidia",
+  "about": "Qwen4-35B-A3B GSQ-RCO IQ3_XXS (ISTA-DASLab, 3.25 bpw, in-file MTP draft layer blk.40) served by Strata 0.2.41 (build 0.1.93, CUDA 12.8) on an RTX 3060 Ti 8 GB: 262,144-token window, q4_0 KV, native MTP, --parallel 1. Experts stream from host RAM/SSD (trunk view 15.05 GB + 1.8 GB pack); the PLE shard 2 is Unsloth's Q8_0 table. Measured on InferTemp (i7-6700, 32 GB DDR4, SATA SSD): decode ~115 tok/s flat to 227K, prefill ~2,550 tok/s, needle exact to 227K, 1M window loads.",
+  "install": "Install Strata terminal 0.2.41 (build 0.1.93) from github.com/Niko1221/Strata (CUDA 12.8, sm_86). Download the two weights below at their pinned revisions (Strata pins and SHA-256-checks them; shard 1: 15,537,914,144 bytes, sha256 6c9edd5ee7913f23bb57160408b0f9c7acf9d92354b84dcaba7bdbc0a0e5b033; PLE shard 2: 40,530,169,952 bytes, sha256 30782cc438e6bf541166a1794252426276413fcb038ad1cacfaa5bc2e1e39). Strata prepares the pack (trunk view + iq_pack) at install; run `strata setup` for Qwen4-35B-A3B GSQ-RCO IQ3_XXS. No API key is needed to fetch the weights; the server binds with STRATA_API_KEY from the environment.",
+  "command": [
+    "strata",
+    "serve",
+    "--profile",
+    "/home/infertemp-admin/.local/state/strata/launch/gsq-rco-iq3_xxs-256k.json",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8083"
+  ],
+  "env": {},
+  "port": 8083,
+  "config": {
+    "at": ".local/state/strata/launch/gsq-rco-iq3_xxs-256k.json",
+    "text": "{\"exe\": \"component:strata-q4-lite\", \"args\": [\"--pack\", \"strata-data/packs/qwen4-35b-a3b-gsq-rco-iq3_xxs\", \"--native\", \"strata-data/models/qwen4-35b-a3b/trunk40-GSQ-RCO-IQ3_XXS.gguf\", \"--native-dense-gguf\", \"strata-data/models/qwen4-35b-a3b/trunk40-GSQ-RCO-IQ3_XXS.gguf\", \"--ple-gguf\", \"strata-data/models/qwen4-35b-a3b/Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf\", \"--expert-profile\", \"strata-data/models/qwen4-35b-a3b/expert-profile-40x256.bin\", \"--expert-cache\", \"auto\", \"--prefill\", \"4096\", \"--vram-reserve-mib\", \"512\", \"--kv\", \"q4_0\", \"--spec\", \"2\", \"--max-context\", \"262144\", \"--kv-resident\", \"16384\"], \"model_name\": \"qwen4-35b-a3b-gsq-rco-iq3_xxs\", \"arch\": \"qwen4exp_q4_lite\", \"drafting\": \"mtp\", \"effort\": \"high\", \"thinking\": \"on\", \"qwen4_mtp_mode\": \"on\", \"qwen4_mtp_spec\": 3, \"gpu\": 0}"
+  },
+  "weights": [
+    {
+      "repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "revision": "57c1c9fe6aeb68330d48cbe970f17e514896ba88",
+      "at": "strata-data/models/qwen4-35b-a3b",
+      "layout": "file",
+      "files": [
+        "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf"
+      ]
+    },
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "252c8a4e6592fd0e6e9a603f0230eb55eddcbe5c",
+      "at": "strata-data/models/qwen4-35b-a3b",
+      "layout": "file",
+      "files": [
+        "Qwen4-35B-A3B-UD-Q6_K_XL-00002-of-00002.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "needs": {
+    "host_ram_gb": 32,
+    "disk_gb": 62
+  },
+  "setup": "Run on a PC with one RTX 3060 Ti 8 GB (sm_86), 32 GB RAM, SATA SSD. Strata streams the expert trunk from host RAM/SSD, so host RAM and disk are the binding constraints, not VRAM (7.26 GiB used at 256K). --parallel 1 (single sequence); vision off. The live service binds 0.0.0.0:8082 with STRATA_API_KEY; the gates run used an isolated 127.0.0.1:8083 instance with the same profile. PLE shard 2 (40.5 GB, Unsloth Q8_0) is read from disk per token. Measured 2026-12-24/27 on InferTemp: decode ~115 tok/s flat to 227K, prefill ~2,550 tok/s, needle exact to 227K, 1M window loads."
+}

@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen4-35b-a3b",
+  "weights": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF@57c1c9fe6aeb68330d48cbe970f17e514896ba88",
+  "engine": "strata-qwen4-35b-a3b-gsq-rco-iq3_xxs-q4-256k-rtx-3060-ti-8gb@5bc99d4c5783",
+  "set": {},
+  "card": "rtx-3060-ti-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "RTX 3060 Ti"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-27",
+  "on": "owner",
+  "gpu": "RTX 3060 Ti",
+  "launch_sha256": "66d9b8f9c483b1b09fbb6eb7172234b0a913731428a3168f1983c225664955fe",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 110.1,
+  "prefill": 2267,
+  "served": "qwen4-35b-a3b-gsq-rco-iq3_xxs"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, green, blue\n\n(These are the additive primaries of light. For paint/pigment, the traditional set is red, yellow, blue; in printing it's cyan, magenta, yellow.)",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 187,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_f9829608beb4495f8d94dd2f",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     }
+    }
+   ],
+   "reply": "The weather in Paris is currently 17°C with overcast skies. As requested, here's the code returned by the tool: **a2bb5e6c**",
+   "code": "a2bb5e6c",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 81
+  },
+  "context": {
+   "prompt_tokens": 213582,
+   "seconds": 94.2,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 9.4,
+   "tokens_in_window": 1040,
+   "tokens_total": 1040,
+   "seconds_total": 10.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2267,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": "03b467ec85409d2bf9ca45b350974e1b7c367d774b9d5d87fd524858b861e71a"
+}
