@@ -2,7 +2,7 @@
  "recipe": {
   "model": "hy4.1-flash",
   "weights": "Xylolabs/Hy4.1-flash-NVFP4@8a435686d990ab9df12a12115c6bb199bd1ece74",
-  "engine": "vllm-hy41-flash-sm120-1024k-2x@3c1b0ef7bfd0",
+  "engine": "vllm-hy41-flash-sm120-1024k-2x@a71bef5e33c1",
   "set": {},
   "card": "rtx-pro-6000-blackwell-96gb"
  },
@@ -15,10 +15,10 @@
   "at": "2026-12-28",
   "on": "owner",
   "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
-  "launch_sha256": "10183d44ccf036a668fc13993ec8c63825c71500b802c221643ff21016add7b9",
+  "launch_sha256": "8c731a21b03c9fb4405d89d244c235fad20dbf4f70d150852c0f837d71397ba8",
   "gates": "load chat reasoning tools context speed",
-  "tps": 232.6,
-  "prefill": 3959,
+  "tps": 246.1,
+  "prefill": 4004,
   "served": "hy4.1-flash"
  },
  "evidence": {
@@ -39,13 +39,13 @@
    "finish": "stop"
   },
   "reasoning": {
-   "thinking_chars": 947,
+   "thinking_chars": 865,
    "content": "130"
   },
   "tools": {
    "call": [
     {
-     "id": "chatcmpl-tool-8c4fad64fb089e42",
+     "id": "chatcmpl-tool-aa5de22ccdc2bb1d",
      "type": "function",
      "function": {
       "name": "get_weather",
@@ -53,27 +53,27 @@
      }
     }
    ],
-   "reply": "It's 17°C and overcast in Paris right now.\n\nCode: `6bfd1552`",
-   "code": "6bfd1552",
+   "reply": "The weather in Paris right now is **17°C, overcast**.\n\nCode: `6a9e73aa`",
+   "code": "6a9e73aa",
    "finish": "stop",
    "calls_again": 0,
-   "thinking_chars": 692
+   "thinking_chars": 1191
   },
   "context": {
    "prompt_tokens": 704655,
-   "seconds": 178.0,
+   "seconds": 176.0,
    "content": "58213"
   },
   "speed": {
    "window_s": 30.0,
-   "tokens_in_window": 6982,
-   "tokens_total": 13087,
-   "seconds_total": 47.8,
+   "tokens_in_window": 7382,
+   "tokens_total": 9520,
+   "seconds_total": 36.9,
    "counted": "tokenizer",
    "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
   },
   "prefill": {
-   "value": 3959,
+   "value": 4004,
    "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
   }
  },

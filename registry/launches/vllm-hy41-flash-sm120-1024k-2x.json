@@ -1,9 +1,9 @@
 {
   "id": "vllm-hy41-flash-sm120-1024k-2x",
   "engine": "vllm",
-  "about": "Tencent Hy4.1-Flash (220B total: 155.5B LatentMoE backbone with 512 routed experts top-16 + 1 shared / 11.3B active text params, 4-stream iHC, hybrid 1:3 Sparse MLA + SWA MLA, 63.5B Engram N-gram lookup tables pinned in host RAM with Transparent Huge Pages, 0.43B SigLIP2 ViT, built-in 5-layer DFly2.1 k=7 zero-extra-KV speculative drafter + trained confidence_head adaptive verification; Xylolabs/Hy4.1-flash-NVFP4 GPTQ-fitted NVFP4 MoE + FP8 Engram) at full 1,048,576-token native context and 32 concurrent sequences on 2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2 over PCIe Gen5 P2P). Runs on ghcr.io/sybil-solutions/vllm-hy41-flash-sm120@sha256:3c1b0ef7bfd054ffb0572f49f4b2e23e4ee17aed27bfb6850ef0d260d754b718 (PyTorch 2.14+cu130, FlashInfer 0.7.7, HummingIndexedExperts W4A16 NVFP4 MoE + online HummingFp8LinearKernel W8A16 across 293 unquantized linears keeping BF16 activations/LM head/gates/indexer/vision/DFly untouched, CuTeDSL exact-FP32 LLFp32WGemm router enabled on SM120, and per-boot heterogeneous PCIe IPC all-reduce autotune cache). Holds 3,024,786 GPU fp8_ds_mla KV tokens (2.88x 1M context) while keeping the 64.7 GiB FP8 Engram tables in host RAM.",
-  "image": "ghcr.io/sybil-solutions/vllm-hy41-flash-sm120@sha256:3c1b0ef7bfd054ffb0572f49f4b2e23e4ee17aed27bfb6850ef0d260d754b718",
-  "provenance": "https://github.com/sybil-solutions/local-ai-images/actions/runs/52277571588",
+  "about": "Tencent Hy4.1-Flash (220B total: 155.5B LatentMoE backbone with 512 routed experts top-16 + 1 shared / 11.3B active text params, 4-stream iHC, hybrid 1:3 Sparse MLA + SWA MLA, 63.5B Engram N-gram lookup tables pinned in host RAM with Transparent Huge Pages, 0.43B SigLIP2 ViT, built-in 5-layer DFly2.1 k=7 zero-extra-KV speculative drafter + trained confidence_head adaptive verification; Xylolabs/Hy4.1-flash-NVFP4 GPTQ-fitted NVFP4 MoE + FP8 Engram) at full 1,048,576-token native context and 32 concurrent sequences on 2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2 over PCIe P2P). Runs on ghcr.io/sybil-solutions/vllm-hy41-flash-sm120@sha256:a71bef5e33c10eb5349634163c396de1d14ce0e4384f4b1185b2f2911dc72216 (v2: PyTorch 2.14+cu130, FlashInfer 0.7.7, AOT sm_120a 5-kernel zero-NCCL/zero-PDL PCIe P2P IPC library covering fused AR+RMSNorm / fast AR / fast AllGather / fused add+P2P argmax, SM120 Sparse & SWA MLA valid_counts + IndexPool step cache, DFly2.1 vocab-parallel argmax + b12x MXFP8 draft lm_head + 25 Humming FP8 draft linears, HummingIndexedExperts W4A16 NVFP4 MoE + online HummingFp8LinearKernel W8A16 across unquantized linears including routed_expert_up_proj, and hybrid stacked BF16x2 / CuTeDSL LLFp32W router). Holds 2,999,755 GPU fp8_ds_mla KV tokens (2.86x 1M context) while keeping the 64.7 GiB FP8 Engram tables in host RAM.",
+  "image": "ghcr.io/sybil-solutions/vllm-hy41-flash-sm120@sha256:a71bef5e33c10eb5349634163c396de1d14ce0e4384f4b1185b2f2911dc72216",
+  "provenance": "https://github.com/sybil-solutions/local-ai-images/actions/runs/52315616533",
   "backend": "nvidia",
   "port": 8001,
   "entrypoint": [
@@ -23,7 +23,7 @@
     "--moe-backend",
     "humming",
     "--quantization-config",
-    "{\"linear\":{\"weight\":\"fp8_per_channel_static\",\"activation\":null},\"ignore\":[\"*.mlp.gate\",\"*routed_expert_up_proj*\",\"*kv_b_proj*\",\"*engram*\",\"*indexer*\",\"*vit*\",\"*visual*\",\"*hc_*\",\"*confidence_head*\",\"*logit_correction*\",\"*mtp_fusion*\"]}",
+    "{\"linear\":{\"weight\":\"fp8_per_channel_static\",\"activation\":null},\"ignore\":[\"*.mlp.gate\",\"*kv_b_proj*\",\"*engram*\",\"*indexer*\",\"*vit*\",\"*visual*\",\"*hc_*\",\"*confidence_head*\",\"*logit_correction*\",\"*mtp_fusion*\"]}",
     "--kv-cache-dtype",
     "fp8_ds_mla",
     "--max-model-len",
@@ -35,6 +35,7 @@
     "--max-num-batched-tokens",
     "8192",
     "--async-scheduling",
+    "--disable-flashinfer-autotune",
     "--engram-config",
     "{\"cpu_offload\":true,\"use_thp\":true}",
     "--speculative-config",
@@ -59,7 +60,15 @@
     "SAFETENSORS_FAST_GPU": "1",
     "VLLM_WORKER_MULTIPROC_METHOD": "spawn",
     "VLLM_USE_SPINLOOP_EXT": "1",
-    "VLLM_SPARSE_INDEXER_MAX_LOGITS_MB": "2048"
+    "VLLM_SPARSE_INDEXER_MAX_LOGITS_MB": "2048",
+    "VLLM_HY41_P2P_ENABLE": "1",
+    "VLLM_HY41_P2P_NORM": "1",
+    "VLLM_HY41_P2P_AR": "1",
+    "VLLM_HY41_P2P_AG": "1",
+    "VLLM_HY41_P2P_ARGMAX": "1",
+    "VLLM_HY41_DFLY_VOCAB_PARALLEL_ARGMAX": "1",
+    "VLLM_HY41_DFLY_MXFP8_LM_HEAD": "1",
+    "VLLM_HY41_DFLY_FP8_LAYERS": "1"
   },
   "shm": "32g",
   "weights": [
@@ -83,7 +92,7 @@
     "memlockUnlimited": true,
     "ipcLock": true
   },
-  "setup": "NEEDS: 2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2 over PCIe Gen5 P2P, CUDA 13.0+, NVIDIA driver >= 580), >=96 GB free host RAM (64.7 GiB FP8 Engram N-gram tables pinned in host RAM with Transparent Huge Pages via --engram-config cpu_offload=true, use_thp=true; measured MemAvailable drop 78.50 GiB / 84.29 GB at ready), and 165.0 GB disk for Xylolabs/Hy4.1-flash-NVFP4@8a435686 (164.98 GB / 153.65 GiB). Launch with --ipc=host --shm-size=32g --cap-add=IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864; persist /root/.cache across restarts so Triton/CuTeDSL/FlashInfer caches skip cold compilation. MEMORY BUDGET (measured ready state at --gpu-memory-utilization 0.88): 48.35 GiB/GPU weights, 30.46 GiB/GPU KV pool holding 3,024,786 native GPU fp8_ds_mla KV tokens (2.88x full 1,048,576 context), 87.5 / 86.6 GiB VRAM allocated at ready (leaving ~10.4 GiB/GPU headroom for VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=2048 at 1M context). VERIFICATION: controlled FlashEngram ablation 6/6 first-token flips & output collapses when zeroed (proving RAM-pinned Engram is live, 0.2% GPU time); multi-needle NIAH 3/3 PASS across 32K (6,231 PF / 427.3 DEC), 128K (7,022-7,321 PF / 419.0 DEC), 256K (6,361 PF / 401.2 DEC), 512K (4,110 PF / 375.8 DEC), and 998,924-token (~1M) context (4,696 tok/s PF / 344.9 tok/s DEC); C=1 greedy 294.8 tok/s (309.5 peak, 54.6-59.7ms TTFT, DFly2.1 k=7 mean accept 4.80-4.94), C=4 616.0 sum / 490.7 agg, C=8 758-809 sum / 516-608 agg, C=16 1,155.7 sum / 871.5 agg (+36.7% vs stock); native reasoning, tool calling, and SigLIP2 vision PASS.",
+  "setup": "NEEDS: 2x NVIDIA RTX PRO 6000 Blackwell 96 GB (SM120, TP=2 over PCIe P2P, CUDA 13.0+, NVIDIA driver >= 580), >=96 GB free host RAM (64.7 GiB FP8 Engram N-gram tables pinned in host RAM with Transparent Huge Pages via --engram-config cpu_offload=true, use_thp=true; measured MemAvailable drop 79.86 GiB / 85.75 GB at ready), and 165.0 GB disk for Xylolabs/Hy4.1-flash-NVFP4@8a435686 (164.98 GB / 153.65 GiB). Launch with --ipc=host --shm-size=32g --cap-add=IPC_LOCK --ulimit memlock=-1:-1 --ulimit stack=67108864:67108864; persist /root/.cache across restarts so Triton/CuTeDSL/FlashInfer caches skip cold compilation. MEMORY BUDGET (measured ready state at --gpu-memory-utilization 0.88): 48.61 GiB/GPU weights, 30.11 GiB/GPU KV pool holding 2,999,755 native GPU fp8_ds_mla KV tokens (2.86x full 1,048,576 context), 86.3 / 85.5 GiB VRAM allocated at ready (leaving ~9.5-10.4 GiB/GPU headroom for VLLM_SPARSE_INDEXER_MAX_LOGITS_MB=2048 at 1M context). v2 SM120 OPTIMIZATIONS: AOT sm_120a 5-kernel zero-PDL P2P IPC library (zero NCCL / zero FlashInfer IPC in decode; fused AR+RMSNorm 5.3-6.4us, fast AR, wire-speed AllGather, fused add+P2P argmax 7.4us), SM120 Sparse & SWA MLA valid_counts + IndexPool step cache, DFly2.1 vocab-parallel argmax + b12x MXFP8 draft lm_head + 25 Humming FP8 draft linears, online Humming FP8 routed_expert_up_proj, and hybrid stacked BF16x2 / CuTeDSL LLFp32W router. VERIFICATION: controlled FlashEngram ablation 6/6 first-token flips & output collapses when zeroed (proving RAM-pinned Engram is live, 0.2% GPU time); multi-needle NIAH 15/15 (3/3) PASS across 32K (6,391 PF / 439.0 DEC), 128K (7,226 PF / 433.4 DEC), 256K (6,518 PF / 415.9 DEC), 512K (4,007 PF / 397.9 DEC), and 998,586-token (~1M) context (4,795 tok/s PF / 319.8 tok/s DEC); C=1 14.35 ms/step (299.4 agg / 316.0 stream), C=4 508.1 agg / 615.7 stream, C=8 22.28 ms/step (724.2 agg / 949.8 stream), C=16 1,041.8 agg / 1,454.4 stream (+41.8% agg / +26.2% stream vs v1); native reasoning, tool calling, and SigLIP2 vision PASS.",
   "plugin": {
     "name": "Hy4.1-Flash",
     "family": "hunyuan",
@@ -103,7 +112,7 @@
     },
     "serving": {
       "ctxTokens": 1048576,
-      "kvTokens": 3024786
+      "kvTokens": 2999755
     },
     "weights": [
       {
