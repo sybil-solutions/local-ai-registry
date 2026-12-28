@@ -1,0 +1,41 @@
+{
+  "id": "tabbyapi-exl3-inkling-2-mini-sc3.6bpw-128k-rtx-5080-16gb",
+  "kind": "host",
+  "engine": "tabbyapi",
+  "about": "Inkling-2-Mini EXL3 sc_3.60bpw on TabbyAPI + ExLlamaV3 1.7.1 (cu128/torch2.10), Q4 KV, 131072 ctx, tool_format inkling, vision off; measured on TheBeast RTX 5080 16GB",
+  "command": [
+    "venv/bin/python",
+    "-u",
+    "tabbyAPI/main.py",
+    "--config",
+    "launch/inkling-3.6bpw-131072.yml"
+  ],
+  "install": "https://github.com/theroyallab/tabbyAPI/tree/a6ff172aa060473ccb984ad1f3b6ab9d5bc3dfcb",
+  "pip": [
+    "--extra-index-url=https://download.pytorch.org/whl/cu128",
+    "torch==2.10.0+cu128",
+    "exllamav3 @ https://github.com/turboderp-org/exllamav3/releases/download/v1.7.1/exllamav3-1.7.1%2Bcu128.torch2.10.0-cp312-cp312-linux_x86_64.whl"
+  ],
+  "env": {
+    "PYTHONUNBUFFERED": "1"
+  },
+  "weights": [
+    {
+      "repo": "turboderp/Inkling-2-Mini-exl3",
+      "revision": "91947fcbe5fc5a5486ca85f23979d39808a4d58f",
+      "at": "models/Inkling-2-Mini-EXL3-3.6bpw",
+      "layout": "dir"
+    }
+  ],
+  "config": {
+    "at": "launch/inkling-3.6bpw-131072.yml",
+    "text": "network: {host: 127.0.0.1, port: 5001, disable_auth: true, disable_fetch_requests: true, send_tracebacks: false, api_servers: [OAI], sse_ping_interval: 15}\nlogging: {log_prompt: false, log_generation_params: false, log_requests: false, log_chat_completion_requests: false}\nmodel:\n  model_dir: models\n  model_name: Inkling-2-Mini-EXL3-3.6bpw\n  backend: exllamav3\n  inline_model_loading: false\n  max_seq_len: 131072\n  cache_size: 131072\n  cache_mode: Q4\n  tensor_parallel: false\n  gpu_split_auto: true\n  autosplit_reserve: [768]\n  chunk_size: 2048\n  output_chunking: true\n  max_batch_size: 1\n  vision: false\n  reasoning: true\n  start_in_reasoning: auto\n  tool_format: inkling\n  template_vars_default: {}\ndraft_model: {draft_model_dir: null, draft_model_name: null}\nmemory: {sysmem_recurrent_cache: 4096, sysmem_kv_cache: 0, cuda_malloc_async: true}\n"
+  },
+  "ctx": 131072,
+  "seqs": 1,
+  "port": 5001,
+  "backend": "nvidia",
+  "vision": false,
+  "setup": "Isolated venv at ~/exl3-rtx5080 with Python 3.12, Torch 2.10.0+cu128, ExLlamaV3 1.7.1; TabbyAPI a6ff172. Weights on Elements USB. Vision off to keep VRAM margin on 16GB.",
+  "source": "https://github.com/theroyallab/tabbyAPI/tree/a6ff172aa060473ccb984ad1f3b6ab9d5bc3dfcb"
+}
