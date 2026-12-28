@@ -338,6 +338,17 @@
         "at": "2026-10-05"
       }
     },
+    "hy4.1-flash": {
+      "family": "hunyuan",
+      "name": "Hy4.1-Flash",
+      "released": "2026-12-22",
+      "reasoning": true,
+      "vision": true,
+      "about": "Tencent's Hy4.1-Flash (220B total: 155.5B LatentMoE backbone with 512 routed experts / 16 active + 1 shared / 11.3B active text parameters, 63.5B Engram N-gram lookup tables kept in host RAM, 0.43B SigLIP2 ViT, 0.85B 5-layer DFly2.1 speculative drafter, hybrid 1:3 Sparse MLA + SWA MLA) with 1,048,576-token native context, reasoning, tool calling, and native vision.",
+      "good_for": "Fast 1M-context reasoning, coding, tools, and vision on 2x 96 GB Blackwell GPUs with Engram in host RAM",
+      "logo": "hf",
+      "hf": "tencent/Hy4.1-flash"
+    },
     "hy4-flash": {
       "family": "hunyuan",
       "name": "Hy4-Flash",
