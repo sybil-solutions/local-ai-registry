@@ -1,0 +1,66 @@
+{
+  "id": "b5060-exl3-inkling-2-mini-3.60bpw-mtp-200k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "Thinking Machines' Inkling-2-Mini (EXL3 SC 3.60 bpw, turboderp, 26.4B looped MoE with 48 effective layers) with a 204,800-token (200K) Paged H32-LMCubic Q4/K3V2/Hybrid-Pass KV cache and bundled 3-layer MTP/DFlare + MarkovHead speculative decoding (optimal verify_K=5) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock. Bare-metal tinygrad USB+NV + 9 custom zero-spill Blackwell sm_120 cubins (no NVIDIA macOS kernel driver): 100% of EXL3 looped-MoE target weights (10.90 GiB VRAM), 40-layer SWA-1024 ring cache (0.16 GiB VRAM), bundled 3-layer MTP/DFlare + MarkovHead weights, SWA, and 200K L1 K3V2 KV cache (0.46 GiB VRAM), plus the full 200K 8-slot global Paged H32-LMCubic KV cache (1.85 GiB Q4 = 13.39 / 15.65 GiB total; 1.28 GiB K3V2 = 12.82 GiB; Hybrid-Pass Q4 outer L5/L23 + K3V2 looped L11/L17 = 12.97 GiB) stay 100% resident in GDDR7 (432.7 GB/s measured), while mul1 embeddings are mmap'd in Mac mini RAM. Key V3 kernels: Grouped MoE (inkling_moe_group_slots + exl3_moe_grouped_splitk_kernel, 0 spill, bit-exact 0.0 maxerr, loads each unique expert once across sharing tokens), parallel MessageGate + NaN-guarded parallel Router (64/64 exact), TC-SWA, zero-spill inkling_paged_attn_tc_h32_rel_b8_ind (0.0 maxerr), and <10 us contiguous CausalConv rollback.",
+  "command": [
+    "python3",
+    "serve_5060ti.py",
+    "--model",
+    "inkling-2-mini",
+    "--model-dir",
+    "data/model",
+    "--served-name",
+    "inkling-2-mini",
+    "--kv",
+    "q4",
+    "--max-ctx",
+    "204800",
+    "--verify-k",
+    "5",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/rtx5060ti-exl3-usb && git -C rtx5060ti-exl3-usb checkout 48fa6c521199ad7b426d4df5ca256f993deda4a9 && cd rtx5060ti-exl3-usb && ./scripts/setup.sh (installs tinygrad and applies Chestnut ASM2464 USB4 patches; ships all 9 precompiled zero-spill Blackwell sm_120 cubins in cubins/ and CUDA 13.0 sources in kernels/).",
+  "env": {
+    "DEV": "USB+NV",
+    "PYTHONPATH": "./tinygrad:."
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "turboderp/Inkling-2-Mini-exl3",
+      "revision": "91947fcbe5fc5a5486ca85f23979d39808a4d58f",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "generation_config.json",
+        "hf_quant_config.json",
+        "processor_config.json",
+        "quantization_config.json",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja"
+      ]
+    }
+  ],
+  "ctx": 204800,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/rtx5060ti-exl3-usb/tree/48fa6c521199ad7b426d4df5ca256f993deda4a9",
+  "needs": {
+    "host_ram_gb": 1.8,
+    "disk_gb": 13.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.65 GiB usable VRAM). No NVIDIA macOS kernel driver is used: tinygrad USB+NV drives the GPU directly over libusb-1.0/ASM2464 DMA. Disk: 12.68 GB for the pinned EXL3 SC 3.60bpw checkpoint (includes the bundled 3-layer MTP/DFlare + MarkovHead weights in the same safetensors). RAM: ~1.4 GiB mmap'd mul1 embeddings + ~0.4 GiB runtime (~1.8 GiB resident). VRAM: 10.90 GiB target weights + 0.16 GiB SWA + 0.46 GiB bundled MTP weights/SWA/200K L1 K3V2 KV + 1.85 GiB 200K Q4 KV + ~0.16 GiB runtime = 13.39 / 15.65 GiB (12.82 GiB with --kv k3v2, 12.97 GiB with --kv hybrid). All 9 custom sm_120 cubins compile with 0 bytes register spill; exact CausalConv rollback produces identical token sequences across verify_K in {4,5,6,8} (unit checks: GroupedMoE 0.0000 maxerr, rel_b8_ind 0.0000 maxerr, Router 64/64 exact). Verified live V3 Max measurements on single RTX 5060 Ti 16GB USB4: Short ctx base M=1 60.96 tok/s (+76.3% vs V1); bundled MTP K=5 (draft 6.50 ms, verify5 28.90 ms, commit+kv 1.13 ms) reaches 97.05 tok/s on real 2,696-token NIAH (exact PASS '4.738 C', avg_acc 3.94, prefill 190.7 tok/s), 94.55 tok/s Code (avg_acc 3.52, 2.73x vs V1), 77.33 tok/s Math (avg_acc 2.88), and 69.71 tok/s Prose (avg_acc 2.67). Live 200,000-token ctx (rel_b8_ind + Grouped MoE + 200K MTP L1 KV): Q4 (13.39 GiB) M=1 38.79 tok/s, dr200 10.05 ms, ver5 40.68 ms (sp=18), pf8 189.0 tok/s, Code 67.86 / Math 55.52 / Prose 51.47 tok/s; K3V2 (12.82 GiB) M=1 40.13 tok/s, dr200 10.19 ms, ver5 40.88 ms, pf8 188.2 tok/s, Code 67.42 / Math 55.16 / Prose 51.14 tok/s; Hybrid-Pass Q4/K3V2 (12.97 GiB, cos=0.9927) M=1 39.89 tok/s, dr200 10.11 ms, ver5 49.56 ms, pf8 140.1 tok/s, Code 57.89 / Math 47.36 / Prose 43.91 tok/s. Text-only serving (upstream vision encoder not wired)."
+}
