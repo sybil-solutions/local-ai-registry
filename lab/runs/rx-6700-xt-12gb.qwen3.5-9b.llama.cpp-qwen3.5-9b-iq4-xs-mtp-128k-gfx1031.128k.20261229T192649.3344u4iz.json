@@ -1,0 +1,83 @@
+{
+ "recipe": {
+  "model": "qwen3.5-9b",
+  "weights": "unsloth/Qwen3.5-9B-MTP-GGUF@9716a636ee4bddc3fed678220b7a33dd2a4160ae",
+  "engine": "llama.cpp-qwen3.5-9b-iq4-xs-mtp-128k-gfx1031@7e40bc3d631e",
+  "set": {},
+  "card": "rx-6700-xt-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": null
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-29",
+  "on": "owner",
+  "gpu": null,
+  "launch_sha256": "aa0695b6bcdf84c4452df77173ce38410c83777bb290c07e00f8ab6ea8adabd1",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 56.7,
+  "prefill": 11676,
+  "served": "qwen3.5-9b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--spec-type",
+   "draft-mtp",
+   "--spec-draft-n-max",
+   "5"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1605,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "SwRNyWnyij2zk3TvEHATzn5GZxN075Ft"
+    }
+   ],
+   "reply": "The weather in Paris right now is:\n- Temperature: 17°C\n- Sky condition: Overcast\n- Code: 4f7f5088",
+   "code": "4f7f5088",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 292
+  },
+  "context": {
+   "prompt_tokens": 106252,
+   "seconds": 9.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 29.7,
+   "tokens_in_window": 1682,
+   "tokens_total": 1682,
+   "seconds_total": 30.8,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 11676,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

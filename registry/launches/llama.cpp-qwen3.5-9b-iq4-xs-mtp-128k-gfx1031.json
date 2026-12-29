@@ -1,0 +1,56 @@
+{
+  "id": "llama.cpp-qwen3.5-9b-iq4-xs-mtp-128k-gfx1031",
+  "engine": "llama.cpp",
+  "about": "RX 6700 XT 12GB Vulkan b12602, IQ4_XS-mtp 128K ctx (ctk-q8_0, ctv-q4_0, MTP self-spec 5); live decode 61.5 tok/s at 128K, VRAM 8.73 GiB measured 2026-12-29",
+  "image": "ghcr.io/ggml-org/llama.cpp@sha256:7e40bc3d631ec7f071aa2e320d8b12ea83a9405871df7a3984b3f71f196e59f3",
+  "backend": "amd-vulkan",
+  "port": 8080,
+  "entrypoint": "/app/llama-server",
+  "args": [
+    "-m",
+    "/models/Qwen3.5-9B-IQ4_XS-mtp.gguf",
+    "--alias",
+    "qwen3.5-9b",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8080",
+    "--ctx-size",
+    "131072",
+    "--n-gpu-layers",
+    "999",
+    "--flash-attn",
+    "auto",
+    "--cache-type-k",
+    "q8_0",
+    "--cache-type-v",
+    "q4_0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "5",
+    "--jinja",
+    "--reasoning-format",
+    "deepseek",
+    "--reasoning-budget",
+    "1024",
+    "--parallel",
+    "1"
+  ],
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "unsloth/Qwen3.5-9B-MTP-GGUF",
+      "revision": "9716a636ee4bddc3fed678220b7a33dd2a4160ae",
+      "at": "/models",
+      "layout": "dir",
+      "files": [
+        "Qwen3.5-9B-IQ4_XS.gguf"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "cards": 1
+}
