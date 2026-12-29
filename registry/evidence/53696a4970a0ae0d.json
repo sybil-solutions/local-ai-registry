@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "deepseek-v4.1-flash",
+  "weights": "deepseek-ai/DeepSeek-V4.1-Flash-1214@8108c1f477ea07125394e8be834696f6f9b13cfe",
+  "engine": "vllm-dsv41-h200-deepseek-v4.1-flash-1214-512k-tp4@4ab0fd5a5b0f",
+  "set": {},
+  "card": "h200-nvl-141gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "H200 NVL"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-26",
+  "on": "owner",
+  "gpu": "H200 NVL",
+  "launch_sha256": "41d19a97ce84a151e70adc4e9a1b65bd89289843b02ab75672d44ba328f4e70d",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 215.4,
+  "prefill": 42392,
+  "served": "deepseek-v4.1-flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--speculative-config",
+   "{\"method\":\"dspark\",\"num_speculative_tokens\":5,\"draft_sample_method\":\"probabilistic\",\"rejection_sample_method\":\"block\",\"enable_adaptive_verification\":true}"
+  ],
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 141,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "chatcmpl-tool-a4922f96297fcd37",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "Here's the current weather in Paris:\n\n- **Temperature:** 17 °C\n- **Sky:** Overcast\n- **Code:** `f42dc2c2`",
+   "code": "f42dc2c2",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 160
+  },
+  "context": {
+   "prompt_tokens": 351853,
+   "seconds": 8.3,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 6.2,
+   "tokens_in_window": 1325,
+   "tokens_total": 1325,
+   "seconds_total": 6.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 42392,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
