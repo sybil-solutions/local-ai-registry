@@ -1,0 +1,21 @@
+{
+  "hardware_model": "Mac15,12",
+  "machine": "MacBook Air (13-inch, M3, 2024), fanless",
+  "chip": "Apple M3",
+  "cpu_cores_total": 8,
+  "cpu_cores_performance": 4,
+  "cpu_cores_efficiency": 4,
+  "gpu_cores": 10,
+  "unified_memory_gb": 24,
+  "memory_bandwidth_gb_s_nominal": 100,
+  "os": "macOS 27.2.1",
+  "os_build": "26B131",
+  "arch": "arm64",
+  "power": "AC (Low Power Mode off)",
+  "iogpu_wired_limit_mb": 0,
+  "storage": {
+    "kind": "internal Apple SSD",
+    "path": "<workdir>/models"
+  },
+  "notes": "Stand-in for local-ai-recipe-kit tools/probe.py (Linux-only: /proc/cpuinfo, /proc/meminfo), following data/sources/apple-m1-pro-16gb/host.json. No MLX Metal roofline was measured. Serial number, hardware UUID, hostname, and local username omitted."
+}
