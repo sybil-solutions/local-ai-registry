@@ -1,0 +1,75 @@
+{
+  "id": "b5060-exl3-muse-glimmer-1.5-30b-3.0bpw-dflash2-1m-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "Muse-Glimmer-1.5-30B (EXL3 3.0 bpw, Honkware) with a full 1,048,576-token (1M) Paged H32-LMCubic K3V2 KV cache (or 200K Q4/K3V2) and lossless DFlash-2 speculative decoding (EXL3 2.8 bpw, K=16, 128/128 bit-exact match) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock. Bare-metal tinygrad USB+NV + 9 custom zero-spill Blackwell sm_120 cubins (no NVIDIA macOS kernel driver): 100% of 52-layer EXL3 target weights (9.75 GiB VRAM), 5-layer SWA-2048 DFlash-2 drafter + SWA cache (1.08 GiB VRAM), and the full 1M K3V2 Paged H32-LMCubic KV cache (2.33 GiB VRAM; 13.38 / 15.65 GiB total) stay resident in RTX 5060 Ti GDDR7 (432.7 GB/s measured = 96.6% of 448 GB/s spec), while token embeddings and rank-256 selector codebooks are mmap'd in Mac mini unified RAM. Key V3 kernels: tuned EXL3 SplitK-256 + GEMV-FP32 (N<=1024), zero-spill paged_attn_tc_h32_warp8_ind (8 warps = 8 tokens/block, register-local FlashAttention-2 softmax, concurrent K+V decode, 3.23x faster at 200K), df2_linear_tc_f16 (17.8x speedup), df2_fill_mask_rows_f32 (26 KB anchor H2D), and single-DMA df2_pack_bar1.",
+  "command": [
+    "python3",
+    "serve_5060ti.py",
+    "--model",
+    "muse-glimmer",
+    "--model-dir",
+    "data/model",
+    "--draft-dir",
+    "data/dflash2",
+    "--served-name",
+    "muse-glimmer-1.5-30b",
+    "--kv",
+    "k3v2",
+    "--max-ctx",
+    "1048576",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/rtx5060ti-exl3-usb && git -C rtx5060ti-exl3-usb checkout 48fa6c521199ad7b426d4df5ca256f993deda4a9 && cd rtx5060ti-exl3-usb && ./scripts/setup.sh (installs tinygrad and applies Chestnut ASM2464 USB4 patches; ships all 9 precompiled zero-spill Blackwell sm_120 cubins in cubins/ and CUDA 13.0 sources in kernels/).",
+  "env": {
+    "DEV": "USB+NV",
+    "PYTHONPATH": "./tinygrad:."
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "Honkware/Muse-Glimmer-1.5-30B-exl3-3.0bpw",
+      "revision": "2600ac8401df57be7d25137731a1b27251adedd6",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "generation_config.json",
+        "processor_config.json",
+        "quantization_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja"
+      ]
+    },
+    {
+      "repo": "Honkware/Muse-Glimmer-1.5-30B-assistant-exl3-2.8bpw",
+      "revision": "9215c93162615cad34573c56b4492fe22f1e6542",
+      "at": "data/dflash2",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json",
+        "quantization_config.json"
+      ]
+    }
+  ],
+  "ctx": 1048576,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/rtx5060ti-exl3-usb/tree/48fa6c521199ad7b426d4df5ca256f993deda4a9",
+  "needs": {
+    "host_ram_gb": 3.8,
+    "disk_gb": 16.5,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.65 GiB usable VRAM). No NVIDIA macOS kernel driver is used: tinygrad USB+NV drives the GPU directly over libusb-1.0/ASM2464 DMA. Disk: 14.63 GB target EXL3 3.0bpw + 1.33 GB DFlash-2 2.8bpw drafter (~16.0 GB total, read directly from safetensors with zero duplicate pack). RAM: ~3.2 GiB mmap'd token embeddings + 0.21 GiB DFlash-2 rank-256 selector codebooks + ~0.4 GiB Python runtime (~3.8 GiB resident). VRAM: 9.75 GiB target weights + 1.08 GiB DFlash-2 & SWA + 2.33 GiB 1M K3V2 KV cache + ~0.22 GiB runtime = 13.38 / 15.65 GiB (or 11.75 GiB at 200K Q4, 11.52 GiB at 200K K3V2). All 9 custom sm_120 cubins compile with 0 bytes register spill. Verified live V3 Max measurements on single RTX 5060 Ti 16GB USB4 (128/128 100% bit-exact lossless check vs M=1): Short ctx base M=1 24.62 tok/s; DFlash-2 K=16 (draft 10.95 ms [h2d 1.38ms, gpu 7.93ms, 1x DMA rd 1.37ms, cpu_sel 0.22ms], verify16 47.71 ms, kv_upd 1.89 ms) reaches 69.01 tok/s Math (avg_acc 4.29, 3.29x vs V1), 59.52 tok/s Code 128t / 55.87 tok/s Code 160t (avg_acc 3.66/3.38), and 35.39 tok/s Prose (avg_acc 2.18). Live 200,000-token ctx (paged_attn_tc_h32_warp8_ind): Q4 (11.75 GiB) M=1 22.12 tok/s, verify16 68.65 ms (sp=9), pf16 234.3 tok/s, Math 52.59 / Code 41.49 / Prose 26.71 tok/s; K3V2 (11.52 GiB) M=1 22.24 tok/s, verify16 68.15 ms (sp=27), pf16 236.5 tok/s, Math 52.92 / Code 41.75 / Prose 26.88 tok/s. Live 1,000,000-token (1M) ctx K3V2 (13.38 GiB): M=1 15.75 tok/s, verify16 151.85 ms (sp=27), pf16 105.6 tok/s, Math 26.04 / Code 20.53 / Prose 13.23 tok/s. Text-only serving (upstream vision encoder not wired)."
+}
