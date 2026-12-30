@@ -1,0 +1,137 @@
+{
+  "id": "vllm-deepseek-v4.1-flash-1214-b300-576k-8x",
+  "engine": "vllm",
+  "about": "DeepSeek-V4.1-Flash-1214 (official unmodified FP8/MXFP4 checkpoint, 589,824-token context, 40 layers + DSpark k=5 adaptive probabilistic speculative decoding, 384 MXFP4 routed experts, all-GPU Engram) on 8x NVIDIA B300 SXM6 AC (288 GB HBM3e each, sm_103a, all-to-all NV18 NVSwitch) via DEP8 (DP8 + EP8, TP1) on stock upstream vllm/vllm-openai cu135-nightly (v0.36.0, e48a6315, zero custom image patches). Combines 6 lossless levers: FLASHMLA_MEGA_ATTN_DSV41 (FP8 KV + MXFP4 indexer KV, ws=4) + deep_gemm_mega_moe + deep_select, 16K batched tokens / 8K adaptive long-prefill threshold / CG16K prefill graphs + CG256 decode graphs, Async EPLB (32 redundant target + 16 redundant draft experts, w=400, s=1000), DSpark k=5 probabilistic block rejection with 32K-calibrated adaptive verification, async-scheduling-depth 4 + stream-interval 4 + Rust frontend + prefill-hold (0.5/0.6s), and safe gpu-memory-utilization 0.76 (251.5 GiB peak VRAM across full 60-minute multi-turn load, 0 preemptions).",
+  "image": "vllm/vllm-openai:cu135-nightly-e48a6315fb225a65fdf0c48f84c0754207944c97@sha256:b6340fc2a8e6fd4c7d4ca7d0fbd51ac7e400bafaa489716bcd7663fb2778f1a1",
+  "backend": "nvidia",
+  "port": 8000,
+  "entrypoint": [
+    "vllm",
+    "serve"
+  ],
+  "args": [
+    "/models",
+    "--served-model-name",
+    "deepseek-v4.1-flash-1214",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "8000",
+    "--tensor-parallel-size",
+    "1",
+    "--data-parallel-size",
+    "8",
+    "--enable-expert-parallel",
+    "--all2all-backend",
+    "allgather_reducescatter",
+    "--max-model-len",
+    "589824",
+    "--gpu-memory-utilization",
+    "0.76",
+    "--attention-config",
+    "{\"backend\":\"FLASHMLA_MEGA_ATTN_DSV41\",\"indexer_kv_dtype\":\"mxfp4\",\"indexer_sparse_logits\":true,\"sparse_mla_prefill_workspace_factor\":4}",
+    "--kv-cache-dtype",
+    "fp8",
+    "--enable-prefix-caching",
+    "--enable-prompt-tokens-details",
+    "--engram-config",
+    "{\"cpu_offload\":false}",
+    "--tokenizer-mode",
+    "deepseek_v41",
+    "--reasoning-parser",
+    "deepseek_v41",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser",
+    "deepseek_v41",
+    "--max-num-seqs",
+    "256",
+    "--max-num-batched-tokens",
+    "16384",
+    "--api-server-count",
+    "1",
+    "--speculative-config",
+    "{\"method\":\"dspark\",\"num_speculative_tokens\":5,\"draft_sample_method\":\"probabilistic\",\"enable_adaptive_verification\":true,\"rejection_sample_method\":\"block\"}",
+    "--long-prefill-token-threshold",
+    "8192",
+    "--long-prefill-token-threshold-adaptive",
+    "--compilation-config",
+    "{\"max_prefill_cudagraph_capture_tokens\":16384,\"max_decode_cudagraph_capture_requests\":256}",
+    "--cudagraph-metrics",
+    "--kernel-config",
+    "{\"enable_flashinfer_autotune\":true,\"moe_backend\":\"deep_gemm_mega_moe\",\"sparse_indexer_topk_backend\":\"deep_select\"}",
+    "--enable-eplb",
+    "--eplb-config",
+    "{\"num_redundant_experts\":32,\"draft_num_redundant_experts\":16,\"window_size\":400,\"step_interval\":1000,\"use_async\":true}",
+    "--enable-prefill-hold",
+    "--prefill-hold-ttft-weight",
+    "0.5",
+    "--prefill-hold-max-wait",
+    "0.6",
+    "--stream-interval",
+    "4",
+    "--async-scheduling-depth",
+    "4"
+  ],
+  "env": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "VLLM_USE_RUST_FRONTEND": "1",
+    "VLLM_ENGINE_READY_TIMEOUT_S": "3600",
+    "VLLM_RANDOMIZE_DP_DUMMY_INPUTS": "1",
+    "VLLM_ADAPTIVE_VERIFICATION_PROFILE_CONTEXT_LEN": "32768"
+  },
+  "shm": "512g",
+  "weights": [
+    {
+      "repo": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "revision": "8108c1f477ea07125394e8be834696f6f9b13cfe",
+      "at": "/models",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 589824,
+  "seqs": 256,
+  "vision": false,
+  "cards": 8,
+  "needs": {
+    "host_ram_gb": 512,
+    "disk_gb": 520,
+    "fast_storage": "nvme"
+  },
+  "setup": "8x NVIDIA B300 SXM6 AC (288 GB HBM3e each, sm_103a, all-to-all NV18 NVSwitch, driver >= 580 / CUDA 13.5, 1,100 W default TDP untouched) with >= 512 GB host RAM (512g /dev/shm) and >= 520 GB local NVMe for deepseek-ai/DeepSeek-V4.1-Flash-1214@8108c1f4 (510.3 GB unmodified FP8/MXFP4 safetensors) mounted at /models. Mount persistent JIT caches (/root/.cache/{vllm,triton,flashinfer,torch}) across restarts (warm boot ~6.6 min). Uses DEP8 (DP8+EP8, 256 sequences per DP rank = 2,048 active slots node-wide) with all-GPU Engram and --gpu-memory-utilization 0.76 (leaving ~15-20 GiB headroom per GPU for dynamic PyTorch caching blocks under 2,000-slot sustained multi-turn load; peak measured VRAM 248.1-251.5 GiB). OWNER-REPORTED BENCHMARKS ON 8x B300 (25 controlled runs, 100% lossless stock vLLM 0.36, 0 GPU faults; formal 6-gate lab.py + C1-C8 sweep pending B300 VPN recovery): Full 161,320-call Dec 10 production hour at 1.50x realtime: 229.8M peak 60s burst TPM (87,361 peak out/s), 191.9M peak 10m sustained TPM (75.9K out/s), 184.0M median 10m TPM (71.7K out/s), 72.3K warm out/s (3.08x Nebius per-node), 83.0s warm / 92.9s max 10m p99, 0.65s warm TTFT, 93.98% prefix hit, 161,320/161,320 HTTP 200, 0 preemptions; at 1.35x realtime: 153.4M full-hour wall TPM, 172.3M peak 10m, 205.8M peak 60s, 73.2s p99, 16/16 strict tool schema PASS. Synthetic ceilings: Pure decode C1 476 tok/s, C1024 119.5K tok/s (20.74 ms step), C1536 142.3K, C2048 151.8K tok/s (90.7 tok/s/user, 0 preemptions); 32K-ctx decode (99.8% hit) C256 44.4K, C512 67.3K tok/s; Cold prefill (0% hit) 8K C16 480.0K, 32K C32 638.5K, 64K C16 635.3K, 128K C8 605.3K tok/s (1.73s TTFT); Exact needles: 128K (1.16s TTFT, 483/s) & 256K (2.34s TTFT, 534/s) 2/2 PASS. Live SM103 CUPTI confirms 84.3% prefill / 73.9% decode time in top-4 Blackwell megakernels (DeepGEMM MegaMoE, SM100 Dense GEMM, FlashMLA MegaAttn, mHC).",
+  "plugin": {
+    "name": "DeepSeek-V4.1-Flash",
+    "family": "deepseek",
+    "format": "safetensors · FP8 / MXFP4 experts (1214)",
+    "engine": "vllm",
+    "servedName": "deepseek-v4.1-flash-1214",
+    "sizeGb": 510.311,
+    "minDriver": "580.0",
+    "asset": null,
+    "scratch": null,
+    "capabilities": {
+      "chat": true,
+      "reasoning": true,
+      "tools": true,
+      "vision": false,
+      "video": false
+    },
+    "serving": {
+      "ctxTokens": 589824,
+      "kvTokens": 589824
+    },
+    "weights": [
+      {
+        "sizeGb": 510.311,
+        "layout": "dir",
+        "mountPath": "/models",
+        "dir": "",
+        "files": ""
+      }
+    ]
+  },
+  "ids": {
+    "b300-sxm6-288gb": "deepseek-v4.1-flash-1214-576k-8xb300-vllm-dep8"
+  }
+}
