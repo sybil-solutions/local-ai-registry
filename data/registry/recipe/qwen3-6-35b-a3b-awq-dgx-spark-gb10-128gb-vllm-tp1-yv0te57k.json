@@ -5,47 +5,11 @@
     "tools": null,
     "vision": null
   },
-  "description": "Observed LocalMaxxing leaderboard run. Evidence for compatibility, not an executable launch contract.",
-  "draft_launch": {
-    "accelerator_backend": "nvidia",
-    "arguments": [
-      "serve",
-      "--model",
-      "Qwen/Qwen3.6-35B-A3B",
-      "--tensor-parallel-size",
-      "1",
-      "--host",
-      "0.0.0.0",
-      "--port",
-      "8000",
-      "--max-model-len",
-      "32768"
-    ],
-    "container_port": 8000,
-    "entrypoint": "vllm",
-    "environment": {},
-    "host_port": 8000,
-    "image": "vllm/vllm-openai@sha256:0a51ea5b4ae2dc5d81890e5173f54203d2a3ae0cfffe51b8fd2afd4391bfd967",
-    "ipc": "host",
-    "kind": "docker",
-    "mounts": [
-      {
-        "read_only": false,
-        "source": "~/.cache/huggingface",
-        "target": "/root/.cache/huggingface"
-      }
-    ],
-    "shm_size": "16g",
-    "synthesized": {
-      "generated_at": "2026-08-31T22:12:17Z",
-      "image_provenance": "deepseek-fp8-rtx-pro-6000-blackwell-96gb-vllm-tp1",
-      "template": "vllm-openai-v1"
-    }
-  },
+  "description": "LocalMaxxing observed a local AWQ checkpoint with awq_marlin on DGX Spark. The pinned base repository lacks this artifact; the command is reference only.",
   "engine": {
     "graph_mode": null,
     "name": "vllm",
-    "version": "0.26.0"
+    "version": null
   },
   "facts": {
     "capabilities.chat": {
@@ -104,20 +68,6 @@
       "reason": "capability-not-verified",
       "state": "unknown"
     },
-    "draft_launch.entrypoint": {
-      "provenance": {
-        "captured_at": "2026-09-01T01:41:26Z",
-        "sources": [
-          {
-            "captured_at": "2026-09-01T01:41:26Z",
-            "kind": "container-config",
-            "url": "https://registry-1.docker.io/v2/vllm/vllm-openai/manifests/sha256:0a51ea5b4ae2dc5d81890e5173f54203d2a3ae0cfffe51b8fd2afd4391bfd967"
-          }
-        ]
-      },
-      "reason": "linux-amd64-container-config-entrypoint",
-      "state": "known"
-    },
     "engine.graph_mode": {
       "provenance": {
         "captured_at": "2026-08-30T09:26:09Z",
@@ -134,17 +84,17 @@
     },
     "engine.version": {
       "provenance": {
-        "captured_at": "2026-08-31T23:38:26Z",
+        "captured_at": "2026-08-30T09:26:09Z",
         "sources": [
           {
-            "captured_at": "2026-08-31T23:38:26Z",
-            "kind": "registry-derived",
-            "url": "https://www.localmaxxing.com/en/runs/cmsoxttyo00fjmp01nmrwtmkn"
+            "captured_at": "2026-08-30T09:26:09Z",
+            "kind": "normalized-recipe",
+            "url": "https://www.localmaxxing.com/en/runs/cmofcba0z0006jo04yv0te57k"
           }
         ]
       },
-      "reason": "copied-from-synthesized-image-provenance",
-      "state": "known"
+      "reason": "runtime-detail-not-published",
+      "state": "unknown"
     },
     "serving.kv_cache_tokens": {
       "provenance": {
@@ -245,8 +195,7 @@
           "--generation-config",
           "vllm",
           "--default-chat-template-kwargs",
-          "{enable_thinking:",
-          "false}",
+          "{\"enable_thinking\": false}",
           "--enable-auto-tool-choice",
           "--tool-call-parser",
           "qwen3_xml",

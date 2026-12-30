@@ -77,6 +77,9 @@ def synthesize(recipe, instance):
     ctx = serving.get("max_context_tokens")
 
     if engine == "vllm":
+        size_fact = (instance.get("facts") or {}).get("weights.size_gb") or {}
+        if size_fact.get("reason") == "artifact-not-present-at-pinned-huggingface-revision":
+            return None, "requested artifact absent from pinned repository"
         arguments = ["serve", "--model", repo, "--tensor-parallel-size", str(tp), "--host", "0.0.0.0", "--port", "8000"]
         if isinstance(ctx, int) and ctx > 0:
             arguments += ["--max-model-len", str(ctx)]
