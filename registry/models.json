@@ -1061,6 +1061,17 @@
       "good_for": "A dense 30B reasoning and long-context model fitting 200K-1M KV cache on one 16 GB card at 3.0 bpw EXL3 with DFlash-2 speculative decoding",
       "logo": "hf",
       "hf": "meta-models/Muse-Glimmer-1.5-30B"
+    },
+    "qwen4-35b-a3b-abliterated": {
+      "family": "qwen",
+      "name": "Qwen4-35B-A3B Abliterated",
+      "released": "2026-12-04",
+      "reasoning": true,
+      "vision": true,
+      "about": "SC117's abliterated Qwen4-35B-A3B (rank-2 edit of 78 residual-writing tensors in layers 8-33), served as the UD-IQ3_XXS GGUF with the 20B Engram table in system RAM and the built-in MTP head.",
+      "good_for": "Uncensored agent and coding work on one 24 GB card, with a 256K window and vision",
+      "logo": "qwen",
+      "hf": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF"
     }
   },
   "builds": {
@@ -1694,6 +1705,10 @@
     "Honkware/Muse-Glimmer-1.5-30B-exl3-3.0bpw@2600ac8401df57be7d25137731a1b27251adedd6": {
       "format": "EXL3 · 3.0bpw",
       "size_gb": 14.63
+    },
+    "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF@bcecd41730a26cb047d276ed1597d60eeeff0214": {
+      "format": "GGUF · UD-IQ3_XXS (UD v3.5)",
+      "size_gb": 28.82
     }
   }
 }

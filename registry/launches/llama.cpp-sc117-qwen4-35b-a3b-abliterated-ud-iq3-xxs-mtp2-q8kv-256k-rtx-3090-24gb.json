@@ -1,0 +1,71 @@
+{
+  "id": "llama.cpp-sc117-qwen4-35b-a3b-abliterated-ud-iq3-xxs-mtp2-q8kv-256k-rtx-3090-24gb",
+  "kind": "host",
+  "engine": "llama.cpp",
+  "variant": "mtp2-q8kv",
+  "about": "SC117's abliterated Qwen4-35B-A3B (rank-2 edit of 78 residual-writing tensors in layers 8-33) at 262,144 tokens on one 24 GB RTX 3090, with vision. UD-IQ3_XXS v3.5 GGUF on mainline llama.cpp b13812; the 11.52 GB Engram table stays in system RAM (-ot per_layer_token_embd=CPU), the transformer on GPU, q8_0 KV, MTP drafts up to 2 tokens, BF16 vision projector. Measured on the owner machine: 22,240 MiB VRAM at 250K context and ~132 tok/s decode on a short smoke prompt; 2.3 GiB headroom on a dedicated card.",
+  "command": [
+    "llama-b13812/llama-server",
+    "-m",
+    "models/Qwen4-35B-A3B-abliterated-UD-GGUF-bcecd417/UD-IQ3_XXS/Qwen4-35B-A3B-abliterated-UD-IQ3_XXS-00001-of-00002.gguf",
+    "--mmproj",
+    "models/Qwen4-35B-A3B-abliterated-UD-GGUF-bcecd417/mmproj-BF16.gguf",
+    "--alias",
+    "Qwen4-35B-A3B-abliterated",
+    "-ngl",
+    "99",
+    "--fit",
+    "off",
+    "-ot",
+    "per_layer_token_embd=CPU",
+    "-c",
+    "262144",
+    "-np",
+    "1",
+    "--flash-attn",
+    "on",
+    "-ctk",
+    "q8_0",
+    "-ctv",
+    "q8_0",
+    "--spec-type",
+    "draft-mtp",
+    "--spec-draft-n-max",
+    "2",
+    "--jinja",
+    "--metrics",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "https://github.com/ggml-org/llama.cpp/releases/download/b13812/llama-b13812-bin-ubuntu-cuda-12.8-x64.tar.gz#sha256=b05e7a7439cf19aed5927c81bfbb07ac9607441b9d792362f2f2dc0dadd1b63d",
+  "env": {
+    "LD_LIBRARY_PATH": "llama-b13812:cudart-b13812"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF",
+      "revision": "bcecd41730a26cb047d276ed1597d60eeeff0214",
+      "at": "models/Qwen4-35B-A3B-abliterated-UD-GGUF-bcecd417",
+      "layout": "dir",
+      "files": [
+        "UD-IQ3_XXS/Qwen4-35B-A3B-abliterated-UD-IQ3_XXS-00001-of-00002.gguf",
+        "UD-IQ3_XXS/Qwen4-35B-A3B-abliterated-UD-IQ3_XXS-00002-of-00002.gguf",
+        "mmproj-BF16.gguf"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "nvidia",
+  "needs": {
+    "host_ram_gb": 16,
+    "disk_gb": 28.82,
+    "fast_storage": "nvme"
+  },
+  "setup": "Not Docker; Linux x86-64 with an NVIDIA driver for CUDA 12.8+. Unpack llama-b13812-bin-ubuntu-cuda-12.8-x64.tar.gz into llama-b13812/ and cudart-llama-b13812-bin-ubuntu-cuda-12.8-x64.tar.gz (sha256 eda7d2afcaa7ede61093180b7b1ed803b1f0ef30e16fce3f9ac261720aec55af) into cudart-b13812/ next to models/ on local NVMe storage, and run from that directory. The second shard (11.52 GB) is the Engram table and stays in system RAM via -ot per_layer_token_embd=CPU.",
+  "source": "https://github.com/ggml-org/llama.cpp/releases/tag/b13812"
+}
