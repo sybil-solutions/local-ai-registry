@@ -1,0 +1,82 @@
+{
+  "id": "b5060-exl3-qwen4-35b-a3b-3.17bpw-dflash2-200k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "Qwen4-35B-A3B (EXL3 3.17 bpw, turboderp 3.17bpw_h4_ng8) with a full 204,800-token (200K) Q4 Block-4 Sparse QSA KV cache, lossless RadixArk DFlash-2 speculative decoding (W8A8 INT8, BLK=8, 6/6 prompts 128/128 bit-exact match), and Apple M4 ARM64 NEON Engram + K=6 embeddings on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock. Bare-metal tinygrad USB+NV + 52 zero-stack/zero-spill Blackwell sm_120 kernels (no NVIDIA macOS kernel driver): 100% of all 40 dense layers (30 GDN + 10 QSA), all 10,240 3-bit routed experts (zero expert offloading, 13.18 GiB VRAM), 5-layer SWA-2048 W8A8 DFlash-2 drafter (266.4 MiB VRAM), FP32 GDN recurrent state + 200K Q4 H32-LMCubic Sparse QSA KV & Block-4 indexer k_pool (1.29 GiB VRAM), scratch (139.4 MiB), and a 2-slot 4-token-aligned GPU-to-GPU prefix cache (161.2 MiB) stay resident in RTX 5060 Ti GDDR7 (15.02 / 15.55 GiB total; 432.7 GB/s measured GDDR7 = 96.6% of spec). On the Mac mini M4 host (0 MiB GPU VRAM): K=6 embed_tokens (367.5 MiB mmap), DFlash-2 bilinear selector codebooks (242.5 MiB mmap), and the 19.37 GiB F_NOCACHE=1 Engram table backed by a 2 GiB 4-way set-associative RAM cache with zero-LUT ARM64 NEON K=8 decode. Key kernels: Zero-LUT FP16x2 128-thread parallel-softmax QSA FlashDecoding with 256-slot FP16 recent ring (bit-exact M=1/M=8/M=128), mma.m16n8k16 Shared-K-Pool Block-4 indexer + vectorized uint4 Radix Top-512 (+0.79 ms @ 200K), M_TILE=64 7-bit dense EXL3 prefill, TN=256 deterministic Grouped Split-K MoE, M32xN32/N16 W8A8 INT8 TC GEMMs + D_TILE=32 HC up-mix, and zero-round-trip USB4 pipelining (TGCU_POKE1=15 TGCU_TS_G=64 TGCU_TS_C=64 + h2d_pre/nxt).",
+  "command": [
+    "python3",
+    "serve_5060ti.py",
+    "--model",
+    "qwen4-35b-a3b",
+    "--model-dir",
+    "data/model",
+    "--draft-dir",
+    "data/dflash2",
+    "--served-name",
+    "qwen4-35b-a3b",
+    "--kv",
+    "q4",
+    "--max-ctx",
+    "204800",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/rtx5060ti-exl3-usb && git -C rtx5060ti-exl3-usb checkout ab874af5030230b629b53b4f88a3f026f57e2733 && cd rtx5060ti-exl3-usb && ./scripts/setup.sh && clang++ -O3 -mcpu=apple-m4 -std=c++17 -shared -fPIC -o host/libqwen4_host.dylib host/qwen4_host.cpp (installs tinygrad, applies Chestnut ASM2464 USB4 patches, compiles the Apple M4 ARM64 NEON Engram/embedding/DFlash-2 host library, and ships precompiled zero-stack/zero-spill Blackwell sm_120 cubins in cubins/ alongside CUDA sources in kernels/).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:."
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "turboderp/Qwen4-35B-A3B-exl3",
+      "revision": "ee2ff78cfe159758c40a603f5edb2d072c4288f8",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "ngram_embedding.safetensors",
+        "config.json",
+        "configuration.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt"
+      ]
+    },
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "at": "data/dflash2",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json"
+      ]
+    }
+  ],
+  "ctx": 204800,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/rtx5060ti-exl3-usb/tree/ab874af5030230b629b53b4f88a3f026f57e2733",
+  "needs": {
+    "host_ram_gb": 3.2,
+    "disk_gb": 35.5,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM). No NVIDIA macOS kernel driver is used: tinygrad USB+NV drives the GPU directly over libusb-1.0/ASM2464 DMA. Disk: 34.0 GiB pinned EXL3 3.17bpw checkpoint (including 19.37 GiB ngram_embedding.safetensors read directly via F_NOCACHE=1) + 754 MiB RadixArk DFlash-2 drafter (~35.5 GB total, zero duplicate pack). RAM: 2.00 GiB 4-way Engram row cache + 367.5 MiB mmap'd K=6 embed_tokens + 242.5 MiB mmap'd DFlash-2 bilinear selector codebooks + ~0.5 GiB runtime (~3.2 GiB resident). VRAM: 13.184 GiB 100%-resident base + all 10,240 3-bit experts + 266.4 MiB DFlash-2 W8A8 & SWA-2048 + 1.290 GiB 200K Q4 Sparse QSA KV & FP32 GDN state + 139.4 MiB scratch = 14.870 GiB (15.027 GiB with 161.2 MiB 2-slot GPU-to-GPU prefix cache). Cold load: 65.5 s. All 52 custom sm_120 kernels compile with 0 bytes stack frame and 0 bytes register spill. Verified live Wave 3.2 measurements on single RTX 5060 Ti 16GB USB4 (6/6 prompts 128/128 100% bit-exact lossless match vs M=1): Base M=1 83.9 tok/s (+44.7% vs 58.0 baseline); DFlash-2 BLK=8 (verify8 15.41 ms GPU, commit_draft 2.50 ms GPU, 20.6-21.6 ms/round wall) reaches 255.1 tok/s Fib-Code (AL 5.61), 203.4 tok/s Math-Think (AL 4.62), 189.3 tok/s Fib-Think (AL 4.13), 161.9 tok/s Prose-Think (AL 3.46), 143.4 tok/s Math-GSM (AL 3.10), and 106.5 tok/s Prose-Fast (AL 2.19). Warm prefill: 1,957.0 tok/s (1K), 1,801.5 tok/s (4K), 1,705.3 tok/s (16K), and 1,652.0 tok/s across a full 200,000-token prompt (121.1 s). Live 200,000-token Needle-in-a-Haystack: PASS (retrieved EMERALD-FALCON-9472 verbatim at 50% depth) with 206.9 tok/s sustained decode at pos=200,169 (25.58 ms/round, AL 5.50). Full <think> reasoning separation, Qwen4 XML tool calls, streaming SSE, and bit-exact 4-token-aligned multi-turn prefix caching supported; text-only serving (vision encoder not wired)."
+}
