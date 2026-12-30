@@ -1,0 +1,77 @@
+{
+  "id": "nemochonk-engine-fitq2-1024k-4x",
+  "engine": "nemochonk-engine",
+  "about": "NemoChonk-Flash-422B-A24B-Preview FITQ 2.0 (3.5 bpw, full-vocab 262K assistant KL=0.00148 nats vs BF16, Top-1 98.89%, lossless BF16 Pixtral Vision on rank 1, lossless MTP + PCA-256 draft head) on bare-metal C++17/CUDA 13 MiaAI-Lab/NemoChonk-Engine (0febf4b3 + SM121 single-pass lm_head M=17..32, 3-stage cp.async decode_n128/relu2_a8, MOE_DECODE_MAX_T=32, safe UseNodePriority T<=32, B>=12 C16 allocator), tensor-parallel across four NVIDIA DGX Sparks (GB10, sm_121a) over dual-rail 200G ConnectX-7 RoCEv2 full mesh: 16 concurrent slots, 1,048,576 context, 5.96M pooled FP8 KV+Idx tokens.",
+  "image": null,
+  "backend": "nvidia",
+  "port": 18000,
+  "entrypoint": null,
+  "args": [
+    "/usr/local/bin/nemochonk_engine",
+    "--model-dir",
+    "/model",
+    "--tp",
+    "4",
+    "--rank",
+    "${NODE_RANK}",
+    "--master-addr",
+    "${HEAD_IP}",
+    "--master-port",
+    "29595",
+    "--gdp-quant",
+    "mxfp8",
+    "--trunk-quant",
+    "mxfp8",
+    "--lm-head-quant",
+    "mxfp8",
+    "--max-seq-len",
+    "1048576",
+    "--slots",
+    "16",
+    "--mtp",
+    "3",
+    "--max-batch",
+    "8192",
+    "--pca-sidecar",
+    "/model/nc_pca256.bin"
+  ],
+  "env": {
+    "FITQ": "1",
+    "NC_RDMA_TOPO": "mesh",
+    "NC_FITQ2_TP2_VISION_RANK1": "1",
+    "NC_FITQ2_MOE_DECODE_MAX_T": "32",
+    "NC_FITQ2_GRAPH_PRIO_MAX_T": "32",
+    "NC_FITQ2_OPTC_CAP_MIB": "4096",
+    "NC_SPARK_MEM_RESERVE_GIB": "7"
+  },
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-FITQ2-3.5bpw",
+      "revision": "382e7a98a2a53b4e49c1c2e84782aa638bafaaef",
+      "at": "/model",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 16,
+  "vision": true,
+  "cards": 1,
+  "build": {
+    "repo": "MiaAI-Lab/NemoChonk-Engine",
+    "commit": "0febf4b3bb23185b4c238b392fdfdefadd328742",
+    "dockerfile": "docker/Dockerfile.tp4"
+  },
+  "flags": [
+    "--gpus all",
+    "--network host",
+    "--ipc=host",
+    "--cap-add IPC_LOCK",
+    "--device /dev/infiniband",
+    "--ulimit memlock=-1:-1"
+  ],
+  "machines": 4,
+  "setup": "Four NVIDIA DGX Sparks (GB10, sm_121a, 128 GB unified LPDDR5X each = 512 GB cluster) connected over a switched dual-rail 200G ConnectX-7 RoCEv2 full mesh (20.5-24.9 us AR, 15.0 GB/s RS+AG). On the head node, clone MiaAI-Lab/NemoChonk-Engine at commit 0febf4b3 (plus SM121 Champ 1 patches: single-pass lm_head M=17..32 NM=3,4 cutting 276.8 MB head from 2.36 ms to 1.22 ms; 3-stage cp.async + __syncwarp on decode_n128 and relu2_a8; strided fitq_moe_group_decode_fused_kernel for T<=32; safe UseNodePriority for T=9..32; B>=12 C16 allocator calibration, and /tokenize on http_server.py), build build/nemochonk_engine with make -j8 TARGET=spark, download Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-FITQ2-3.5bpw (rev 382e7a98, ~171 GiB, 36 shards), generate the 67.75 MiB PCA-256 draft head sidecar via scripts/build_pca_head.py --rank 256, configure scripts/local.sh with WORKER1..3 and NFS_DOCKER=1 (read-only ConnectX-7 NFSv4.2 export on :2053), and launch with NC_FITQ2_MOE_DECODE_MAX_T=32 NC_FITQ2_GRAPH_PRIO_MAX_T=32 NC_FITQ2_OPTC_CAP_MIB=4096 ./start-flash-fitq-tp4.sh. Rank 0 hosts the OpenAI HTTP server (served ID nemochonk-flash) and offloads lossless BF16 Pixtral Vision to rank 1, leaving 23,296 paged FP8 KV+Idx pages (5,963,776 pooled tokens) and 196 Option-C K128 0-ULP shadows (2.92 GiB) with ~7.7 GiB free RAM per node. Verified full-vocab 262K assistant KL=0.00148 nats (p50 0.000043, p95 0.00687, Top-1 98.89%, Ref-in-Top5 100%, dPPL +0.008%), Pixtral Vision OCR PASS, tool calling PASS, NIAH 4/4 PASS up to 186,578 tokens (4,060 tok/s prefill), and C1-C16 decode: C1 82.7 (85.0 moe32 / 92.1 pk), C2 124.6 (131.6 act), C4 177.2 (183.8 act), C8 240.1 (252.0 act), C16 318.9 wall (335.7 active) tok/s.",
+  "source": "https://github.com/MiaAI-Lab/NemoChonk-Engine/tree/0febf4b3bb23185b4c238b392fdfdefadd328742"
+}

@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "nemochonk-flash",
+  "weights": "Mia-AiLab/NemoChonk-Flash-422B-A24B-Preview-FITQ2-3.5bpw@382e7a98a2a53b4e49c1c2e84782aa638bafaaef",
+  "engine": "nemochonk-engine-fitq2-1024k-4x@0febf4b3bb23",
+  "set": {},
+  "card": "dgx-spark-gb10-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "4x DGX Spark (GB10)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-30",
+  "on": "owner",
+  "gpu": "4x DGX Spark (GB10)",
+  "launch_sha256": "1255b451eaddd1cdd30de5a32cfaa184276c03a2fbd7c26ac4279ba3be2fa2cb",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 79.8,
+  "prefill": 5484,
+  "served": "nemochonk-flash"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--mtp",
+   "3"
+  ],
+  "chat": {
+   "content": "Red, yellow, blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 133,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_15f5ff1b779649d7b0664271",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "It’s currently **17°C** in Paris with **overcast skies**.\n\nCode: `8b352acb`",
+   "code": "8b352acb",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 435
+  },
+  "context": {
+   "prompt_tokens": 704649,
+   "seconds": 128.5,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 2394,
+   "tokens_total": 7991,
+   "seconds_total": 77.9,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 5484,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
