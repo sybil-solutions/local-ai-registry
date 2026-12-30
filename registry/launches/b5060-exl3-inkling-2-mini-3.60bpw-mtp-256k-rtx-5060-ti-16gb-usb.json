@@ -1,0 +1,69 @@
+{
+  "id": "b5060-exl3-inkling-2-mini-3.60bpw-mtp-256k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "Thinking Machines' Inkling-2-Mini (EXL3 SC 3.60 bpw, turboderp, 26.4B looped MoE with 48 effective layers: 40 SWA-1024 + 8 Global) with a full 262,144-token (256K) Paged H32-LMCubic Q4 KV cache and bundled 3-layer MTP/DFlare + MarkovHead speculative decoding (1-bit POPC/INT4 full-200K draft head + self-calibrating confidence-adaptive verify_K in {2..6}, capped <=5 for pos>=16K) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock. Bare-metal tinygrad USB+NV + custom zero-spill Blackwell sm_120 cubins (no NVIDIA macOS kernel driver): 100% of EXL3 looped-MoE target weights (10.898 GiB VRAM), 42-layer SWA-1024 rings (0.164 GiB), bundled 3-layer MTP/DFlare + MarkovHead (0.311 GiB), 262K Q4 LMCubic target KV (2.250 GiB), 262K K3V2 MTP L1 KV (0.188 GiB), and 1-bit POPC + Group-32 INT4 draft head (0.296 GiB) stay 100% resident in 14.106 / 15.55 GiB GDDR7 (432.7 GB/s measured), while mul1 embeddings decode in Mac mini RAM via Apple M4 ARM64 NEON (host/libinkling2_host.dylib, 0.029 ms). Key Wave 4.1 kernels: TN=384 Dual Gate+Up + Down Grouped MoE (360.5 GB/s), M=64/128 dense EXL3 prefill (1,366 tok/s), quarter-warp softmax + tid^4 paired-V sh_vp 262K FlashDecoding (300 GB/s), fused Q/K/R/V norm+clip, fused 2-sync commit_and_draft, exact official chat_template.jinja reasoning/tools, and 2-slot GPU-to-GPU VRAM prefix cache.",
+  "command": [
+    "python3",
+    "serve_5060ti.py",
+    "--model",
+    "inkling-2-mini",
+    "--model-dir",
+    "data/model",
+    "--served-name",
+    "inkling-2-mini",
+    "--kv",
+    "q4",
+    "--max-ctx",
+    "262144",
+    "--verify-k",
+    "6",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/rtx5060ti-exl3-usb && git -C rtx5060ti-exl3-usb checkout 452e893f89d450c74101843433b7dc146306ec6c && cd rtx5060ti-exl3-usb && ./scripts/setup.sh (installs tinygrad, applies Chestnut ASM2464 USB4 patches, compiles host/libinkling2_host.dylib with Apple Silicon NEON; ships precompiled Blackwell sm_120 cubins in cubins/ and CUDA 13.0 sources in kernels/).",
+  "env": {
+    "DEV": "USB+NV",
+    "PYTHONPATH": "./tinygrad:.",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "turboderp/Inkling-2-Mini-exl3",
+      "revision": "91947fcbe5fc5a5486ca85f23979d39808a4d58f",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "generation_config.json",
+        "hf_quant_config.json",
+        "processor_config.json",
+        "quantization_config.json",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/rtx5060ti-exl3-usb/tree/452e893f89d450c74101843433b7dc146306ec6c",
+  "needs": {
+    "host_ram_gb": 1.8,
+    "disk_gb": 13.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM). No NVIDIA macOS kernel driver is used: tinygrad USB+NV drives the GPU directly over libusb-1.0/ASM2464 DMA. Disk: 12.68 GB for the pinned EXL3 SC 3.60bpw checkpoint (includes the bundled 3-layer MTP/DFlare + MarkovHead in the same safetensors). RAM: ~1.4 GiB mmap'd mul1 embeddings (decoded with Apple M4 ARM64 NEON via host/libinkling2_host.dylib) + ~0.4 GiB runtime (~1.8 GiB resident). VRAM: 10.898 GiB target + 0.311 GiB MTP + 0.164 GiB 42-layer SWA + 2.250 GiB 262K Q4 LMCubic KV + 0.188 GiB 262K MTP L1 K3V2 KV + 0.296 GiB 1-bit POPC/INT4 draft head = 14.106 / 15.55 GiB resident (14.44 GiB with 2-slot 32-token-aligned GPU prefix cache). Verified live Wave 4.1 benchmarks on RTX 5060 Ti 16GB USB4: Base M=1 66.2 tok/s; self-calibrating confidence-adaptive MTP (verify_K in 2..6, 1-bit POPC 0.156 ms screener + 0.035 ms INT4 re-rank, 2-sync commit_and_draft) reaches 149.1 tok/s Tools (acc 4.00), 145.2 tok/s Reasoning (acc 3.80), 120.1 tok/s Code (acc 3.02), 101.3 tok/s Math (acc 2.49), 80.8 tok/s Prose (acc 1.82), and 71.0 tok/s Lighthouse (1024t). Warm M=128 prefill: 1,359 tok/s (1K), 1,366 tok/s (4K), 1,304 tok/s (16K). Live 262,144-token Needle-in-a-Haystack (261,600 prompt tokens, needle 183,138 tokens back at pos=78,462): PASS (38.417 PSU verbatim) with 606.1 tok/s prefill (431.6 s), 80.92 tok/s sustained spec decode (acc 2.93, 30.12 ms verify / 6.03 ms commit+draft), and 41.86 tok/s Base M=1. Exact official chat_template.jinja (<|content_thinking|>, <|content_invoke_tool_json|>, EOS 200006), SSE streaming, and 2-slot prefix cache supported; text-only serving."
+}
