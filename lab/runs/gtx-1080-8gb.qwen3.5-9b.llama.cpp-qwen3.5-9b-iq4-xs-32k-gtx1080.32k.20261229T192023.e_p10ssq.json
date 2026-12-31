@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen3.5-9b",
+  "weights": "unsloth/Qwen3.5-9B-GGUF@3885219b6810b007914f3a7950a8d1b469d598a5",
+  "engine": "llama.cpp-qwen3.5-9b-iq4-xs-32k-gtx1080@26f89ebd3bf1",
+  "set": {},
+  "card": "gtx-1080-8gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": null
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-29",
+  "on": "owner",
+  "gpu": null,
+  "launch_sha256": "2da95a223b5fb9d7ff3e612b4f595d4007c5d6361ef921f71824580c22135483",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 40.0,
+  "prefill": 2127,
+  "served": "qwen3.5-9b"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1429,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "meGs9knhDd3C5dFQ934iCzOnyqRpRE0J"
+    }
+   ],
+   "reply": "The current weather in Paris is overcast with a temperature of 17°C.\n\nHere is the code provided by the tool:\n29be35dd",
+   "code": "29be35dd",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 353
+  },
+  "context": {
+   "prompt_tokens": 25740,
+   "seconds": 12.1,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1202,
+   "tokens_total": 1697,
+   "seconds_total": 43.2,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 2127,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
