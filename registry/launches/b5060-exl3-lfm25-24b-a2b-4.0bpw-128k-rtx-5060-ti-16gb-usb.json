@@ -1,0 +1,78 @@
+{
+  "id": "b5060-exl3-lfm25-24b-a2b-4.0bpw-128k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "LiquidAI/LFM2.5-24B-A2B (0xBakeer/TandemLLM-LFM2.5-24B-A2B-EXL3-4.0, 4.00bpw mul1 + 6-bit 128K LM head + 100% GPU-resident BF16 embeddings; 40L hybrid MoE: 30 ShortConv L_cache=3 + 10 HD=64 GQA-4 Full-Attention + 2 Dense SwiGLU + 38 Sparse 64-Expert Top-4 MoE with sigmoid+expert_bias routing) with full native 131,072-token (128K) Q8_0 Paged KV cache (or optional lossless FP16 128K), Wave 4 fused zero-stack/zero-spill sm_120 kernels (fused 64-CTA Add+RMSNorm+Router+Top4, fused SwiGLU-MoE-Down, fused QKV/W1W3 4-bit GEMV, GQA-4 Register-Q/S/P Tensor-Core FlashAttention prefill), on-GPU Chain-8 autoregressive batching + zero-cost NG4 suffix self-speculation (0 MiB extra VRAM), M=256 chunked prefill, and 2x 16K GPU prefix cache slots on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock (and also runs natively on Linux/Windows-WSL2 PCIe NVIDIA GPUs via direct libcuda.so.1 with zero PyTorch and zero tinygrad). All 40 layers, all 2,432 4-bit experts, and all 128,000 BF16 embeddings (11.769 GiB) + full 128K Q8_0 KV & 30x ShortConv states (1.290 GiB) + M=256 scratch (100.6 MiB) + 2x 16K GPU prefix cache (330.9 MiB) fit in 13.48 / 15.55 GiB GDDR7 (2.07 GiB free headroom).",
+  "command": [
+    "python3",
+    "serve.py",
+    "--backend",
+    "usb",
+    "--model-dir",
+    "data/model",
+    "--model-id",
+    "lfm2.5-24b-a2b",
+    "--kv-dtype",
+    "q8",
+    "--max-ctx",
+    "131072",
+    "--prefill-chunk",
+    "256",
+    "--prefix-slots",
+    "2",
+    "--attn-splits",
+    "16",
+    "--chain-steps",
+    "8",
+    "--spec",
+    "ngram",
+    "--min-ngram",
+    "4",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/lfm25-24b-a2b-exl3 && git -C lfm25-24b-a2b-exl3 checkout 78bd2709a6a8e724964f8d6c545388bf5ac8fc60 && cd lfm25-24b-a2b-exl3 && bash scripts/setup.sh (on Linux/WSL2 PCIe NVIDIA GPUs, run serve.py --backend cuda for direct libcuda.so.1 execution with zero PyTorch and zero tinygrad; pass --kv-dtype fp16 for 100% lossless FP16 128K KV in 14.7 GiB VRAM).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:.:./usb"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "0xBakeer/TandemLLM-LFM2.5-24B-A2B-EXL3-4.0",
+      "revision": "61a577ecb7d97d1790926148336edeac5bb0c741",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja"
+      ]
+    }
+  ],
+  "ctx": 131072,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/lfm25-24b-a2b-exl3/tree/78bd2709a6a8e724964f8d6c545388bf5ac8fc60",
+  "needs": {
+    "host_ram_gb": 1.0,
+    "disk_gb": 12.7,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM) — OR any Linux/Windows-WSL2 PCIe NVIDIA GPU using --backend cuda (direct libcuda.so.1, zero PyTorch, zero tinygrad). Disk: 12.64 GB single-repo EXL3 4.00bpw-H6 checkpoint (no separate drafter weights needed). RAM: <0.5 GiB host runtime (all 128K BF16 embeddings stay 100% on-GPU in 0.49 GiB VRAM). VRAM: 11.769 GiB 100%-resident 40L target (all 2,432 4-bit experts, 30 ShortConv + 10 HD=64 GQA-4 Attn + 2 Dense SwiGLU + 6-bit LM head + BF16 embed_tokens) + 1.290 GiB full 131,072-token (128K) Q8_0 Paged KV & 30x FP32 ShortConv states + 100.6 MiB M=256 scratch + 330.9 MiB 2-slot 16K GPU prefix cache = 13.480 GiB / 15.55 GiB (2.07 GiB free headroom; --kv-dtype fp16 fits 100% lossless FP16 128K KV in 14.7 GiB). Cold load: 57.1 s. All 6 sm_120 cubins compile with 0 bytes stack frame and 0 bytes register spill and pass all 8/8 native Linux libcuda.so.1 numerical smoke tests. Verified live Wave 4 measurements on single RTX 5060 Ti 16GB USB4 (5/5 domains 256/256 bit-exact Chain-8 parity verified): Wave 0 Base M=1 136.0 tok/s -> Wave 4 M=1 163.2 tok/s -> Chain-8 196.5 tok/s 4-dom avg (197.9 peak, 197.5 tok/s 1,024-tok sustained) -> Chain-8 + NG4 200.3 tok/s 4-dom avg (212.7 Prose, 205.2 Fib, 200.1 Mixed, 197.3 Math, 198.1 tok/s 1,024-tok sustained). Cold M=256 unique-filler GQA-4 FlashAttention prefill: 3,057.2 tok/s (4K), 2,977.7 tok/s (16K), 2,739.9 tok/s (32K), 2,368.6 tok/s (64K), and 1,950.6 tok/s on live 120,000-token unique-filler Q8 NIAH PASS (CRIMSON-COMPASS-7419 verbatim from 50% depth; 91.7 tok/s decode at 120K). Full official LFM2.5 chat_template.jinja <think> reasoning separation, Pythonic/JSON <|tool_call_start|>...<|tool_call_end|> tool calling, SSE streaming, and 2-slot GPU prefix caching supported."
+}
