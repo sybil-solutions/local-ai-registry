@@ -1061,6 +1061,17 @@
       "good_for": "A dense 30B reasoning and long-context model fitting 200K-1M KV cache on one 16 GB card at 3.0 bpw EXL3 with DFlash-2 speculative decoding",
       "logo": "hf",
       "hf": "meta-models/Muse-Glimmer-1.5-30B"
+    },
+    "nemotron-cascade-3-30b-a3b": {
+      "family": "nemotron",
+      "name": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "released": "2026-12-18",
+      "reasoning": true,
+      "vision": false,
+      "about": "NVIDIA's hybrid Mamba-2 + ReLU² MoE + NoPE GQA Attention model (31.58B total, ~3.5B active, 52 layers, 1M native context).",
+      "good_for": "Fast reasoning, agentic coding, and 256K–1M context on 16 GB",
+      "logo": "hf",
+      "hf": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
     }
   },
   "builds": {
@@ -1694,6 +1705,10 @@
     "Honkware/Muse-Glimmer-1.5-30B-exl3-3.0bpw@2600ac8401df57be7d25137731a1b27251adedd6": {
       "format": "EXL3 · 3.0bpw",
       "size_gb": 14.63
+    },
+    "Honkware/Nemotron-Labs-Cascade-3-30B-A3B-exl3-SC-3.0bpw-H5@b14ffa843c16c0681eb40739306cb5d0ae624e70": {
+      "format": "EXL3 · SC-3.0bpw H5 (mul1)",
+      "size_gb": 12.99
     }
   }
 }

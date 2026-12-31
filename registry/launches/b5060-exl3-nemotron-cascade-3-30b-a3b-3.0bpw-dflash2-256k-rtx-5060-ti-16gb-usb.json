@@ -1,0 +1,82 @@
+{
+  "id": "b5060-exl3-nemotron-cascade-3-30b-a3b-3.0bpw-dflash2-256k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "NVIDIA Nemotron-Labs-Cascade-3-30B-A3B (EXL3 SC-3.0bpw-H5, Honkware mul1, kl_div=0.0423, ppl=8.616 vs 8.359 FP16) with a full 262,144-token (256K) near-lossless 8-bit Q8 Paged Hadamard-32 NoPE KV cache and lossless Causal DFlash-2 speculative decoding (leventct EXL3 8.0bpw, BLK=8, adaptive cum:0.35 + low-acceptance M=1 fast-lane) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock. Bare-metal tinygrad USB+NV + custom zero-stack/zero-spill Blackwell sm_120 cubins (no NVIDIA macOS kernel driver): 100% of all 52 layers (23 Mamba-2 + 23 128E top-6 ReLU² MoE [5,888 routed experts across 2.0/2.5/3.0/3.5 bpw] + 6 NoPE GQA attention layers + 672 MiB GPU-resident BF16 embeddings = 12.066 GiB VRAM), 5-layer SWA-2048 Causal DFlash-2 EXL3-8.0bpw drafter (453.7 MiB VRAM), full 256K near-lossless Q8 Paged H32 NoPE KV + 23 FP32 Mamba-2 recurrent states (0.844 GiB VRAM; 1M Q4 KV also supported via --kv q4 --max-ctx 1048576), scratch (108.8 MiB), and a 2-slot 32-token-page-aligned GPU-to-GPU prefix cache (115.2 MiB) stay resident in RTX 5060 Ti GDDR7 (13.57 / 15.55 GiB total; 432.7 GB/s measured GDDR7 = 96.6% of spec). On the Mac mini M4 host: only the 128 MiB DFlash-2 rank-256 bilinear candidate selector codebooks live in RAM (0.015 ms ARM64 NEON walk). Key Wave 3 kernels (0 bytes stack, 0 bytes spill): register-streaming & 2-k-row batched cp.async Blackwell FP32 MoE GEMV across all 4 bitwidths (2.0/2.5/3.0/3.5 bpw) with fused ReLU² + pad-zero (52-64 regs; M=1 ks=2 1.72 ms = 297 GB/s) + Hybrid Verify (cnt==1 singletons in FP32 MoE GEMV, cnt>=2 shared experts in Tensor Core Grouped MMA), register-resident Mamba-2 SSM scan (0.25 ms across 23L), fused all-23-layer Mamba-2 commit (0.256 ms = 359 GB/s), 32-CTA parallel split-expert top-6 router (0.21 ms), M_TILE=64 dense EXL3 prefill, and 1-roundtrip fused verify+commit+draft CUDA graphs with zero-h2d BAR1 mapped_mv + d2h_arm USB4 pipelining.",
+  "command": [
+    "python3",
+    "serve_5060ti.py",
+    "--model",
+    "cascade-3",
+    "--model-dir",
+    "data/model",
+    "--draft-dir",
+    "data/dflash2",
+    "--served-name",
+    "nemotron-cascade-3-30b-a3b",
+    "--kv",
+    "q8",
+    "--max-ctx",
+    "262144",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/rtx5060ti-exl3-usb && git -C rtx5060ti-exl3-usb checkout 84d007f5ab870c666ff35ccfbb0cd503113f2e0d && cd rtx5060ti-exl3-usb && ./scripts/setup.sh && clang++ -O3 -mcpu=apple-m4 -std=c++17 -shared -fPIC -o host/libcascade3_host.dylib host/cascade3_host.cpp (installs tinygrad, applies Chestnut ASM2464 USB4 patches, compiles the Apple M4 ARM64 NEON DFlash-2 selector/loader host library, and ships precompiled zero-stack/zero-spill Blackwell sm_120 cubins in cubins/ alongside CUDA sources in kernels/).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:."
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "Honkware/Nemotron-Labs-Cascade-3-30B-A3B-exl3-SC-3.0bpw-H5",
+      "revision": "b14ffa843c16c0681eb40739306cb5d0ae624e70",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "configuration_nemotron_h.py",
+        "modeling_nemotron_h.py",
+        "generation_config.json",
+        "quantization_config.json",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja"
+      ]
+    },
+    {
+      "repo": "leventct/Nemotron-Labs-Cascade-3-30B-A3B-DFlash2-EXL3-8.0bpw",
+      "revision": "1db54525569d42d426526d58fb274b5eda44338e",
+      "at": "data/dflash2",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json",
+        "quantization_config.json"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/rtx5060ti-exl3-usb/tree/84d007f5ab870c666ff35ccfbb0cd503113f2e0d",
+  "needs": {
+    "host_ram_gb": 1.5,
+    "disk_gb": 14.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM). No NVIDIA macOS kernel driver is used: tinygrad USB+NV drives the GPU directly over libusb-1.0/ASM2464 DMA. Disk: 12.99 GB pinned EXL3 SC-3.0bpw-H5 checkpoint + 0.60 GB Causal DFlash-2 EXL3-8.0bpw drafter (~14.0 GB total). RAM: 128 MiB DFlash-2 rank-256 selector codebooks + ~1.3 GiB runtime (~1.5 GiB resident). VRAM: 12.066 GiB 100%-resident base + all 5,888 routed MoE experts + 672 MiB BF16 embeddings + 453.7 MiB Causal DFlash-2 EXL3-8.0bpw & SWA-2048 + 0.844 GiB full 262,144-token (256K) near-lossless 8-bit Q8 Paged H32 NoPE KV & 23x FP32 Mamba-2 recurrent states + 108.8 MiB scratch = 13.459 GiB (13.572 GiB with 115.2 MiB 2-slot GPU-to-GPU prefix cache; 1,048,576-token 1M Q4 KV also fits in 14.46 GiB via --kv q4 --max-ctx 1048576). Cold load: 58.9-60.3 s. All custom sm_120 kernels compile with 0 bytes stack frame and 0 bytes register spill. Verified live Wave 3 measurements on single RTX 5060 Ti 16GB USB4: Base M=1 128.4 tok/s (+64.2% vs 78.2 baseline); 1-roundtrip fused Causal DFlash-2 reaches 251.5-252.0 tok/s Reasoning-Think (AL 4.68, 160/160 bit-exact parity; fix:7 252.1 tok/s, AL 5.48), 209.5 tok/s Math-Think (AL 3.90), 167.9 tok/s Math-Direct (AL 2.96), 148.0-156.5 tok/s Code-Direct (AL 2.51-2.61), 135.5 tok/s Code-Think, and 115.8-122.5 tok/s Prose with adaptive M=1 fast-lane. Warm M=128 prefill: 1,781.6 tok/s (1K), 1,893.7 tok/s (4K), 1,879.0 tok/s (16K), and 1,637.4 tok/s (64K). Live Needle-in-a-Haystack & long-context verification: 213,574-token cold unique-filler thinking-mode retrieval PASS (58213 verbatim in 63 tokens) at 1,035.7 tok/s prefill (Q8 KV); 131,072-token (128K) NIAH PASS (TITANIUM-PHOENIX-8492) at 1,389.4 tok/s prefill and 262,140-token (256K) NIAH PASS (TITANIUM-PHOENIX-8492) at 1,043.6 tok/s prefill. Full official chat_template.jinja <think> reasoning separation, XML <tool_call> 2-turn tool calling, SSE streaming, Prometheus /metrics, and bit-exact 32-token-page-aligned multi-turn prefix caching supported."
+}
