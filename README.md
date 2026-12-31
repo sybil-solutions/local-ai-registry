@@ -1,5 +1,7 @@
 # Local AI registry
 
+[简体中文贡献者指南](docs/zh-CN/contributor-guide.md)
+
 **https://local.sybilsolutions.ai**
 
 Find a model for your hardware and the steps to run it. Lab recipes carry six checks for loading, chat, reasoning, tools, context and decode speed. The catalog also labels legacy runs, sibling-card tests and publisher reports.
