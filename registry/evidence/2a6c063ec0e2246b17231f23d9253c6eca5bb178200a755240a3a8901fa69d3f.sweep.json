@@ -1,0 +1,611 @@
+{
+  "schema": "local-ai-registry/stream-sweep/1",
+  "at": "2026-12-31T18:09:59.392352+00:00",
+  "card": "dgx-spark-gb10-128gb",
+  "cards": 1,
+  "machines": 2,
+  "model": "nemochonk-nano",
+  "served": "NemoChonk-Nano",
+  "launch_sha256": "b09fe2a847f7c9a64ce641dad293d346e09ede5e746145fcc46ae1b3c061e8c7",
+  "proof_log": "sha256:729033ec7d9b89d8",
+  "seqs": 16,
+  "waves": 3,
+  "limit": 8,
+  "prompt": "Write a short story of about 200 words about a lighthouse keeper. Include a beginning, middle and end.",
+  "counts": "usage.completion_tokens",
+  "timeout_s": 900,
+  "warmup": {
+    "requests": [
+      {
+        "tag": "68f328e66710",
+        "start_ns": 5099407,
+        "first_ns": 104178520,
+        "last_ns": 10388636345,
+        "end_ns": 10408711977,
+        "completion_tokens": 1290,
+        "prompt_tokens": 46,
+        "finish": "stop"
+      }
+    ],
+    "decode_tps": 125.335,
+    "wall_tps": 123.995,
+    "ttft_ms": 99.079
+  },
+  "rows": [
+    {
+      "concurrency": 1,
+      "waves": [
+        {
+          "requests": [
+            {
+              "tag": "3b9d9b07264c",
+              "start_ns": 1672902,
+              "first_ns": 105365610,
+              "last_ns": 16526614396,
+              "end_ns": 16539516632,
+              "completion_tokens": 2113,
+              "prompt_tokens": 49,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 128.614,
+          "wall_tps": 127.768,
+          "ttft_ms": 103.693
+        },
+        {
+          "requests": [
+            {
+              "tag": "de35a46098bd",
+              "start_ns": 1289773,
+              "first_ns": 98720916,
+              "last_ns": 9805535322,
+              "end_ns": 9827610880,
+              "completion_tokens": 1244,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 128.054,
+          "wall_tps": 126.599,
+          "ttft_ms": 97.431
+        },
+        {
+          "requests": [
+            {
+              "tag": "71b831605f29",
+              "start_ns": 1347216,
+              "first_ns": 109898807,
+              "last_ns": 28112564894,
+              "end_ns": 28128550204,
+              "completion_tokens": 3086,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 110.168,
+          "wall_tps": 109.716,
+          "ttft_ms": 108.552
+        }
+      ],
+      "median": {
+        "decode_tps": 128.054,
+        "wall_tps": 126.599,
+        "ttft_ms": 103.693
+      }
+    },
+    {
+      "concurrency": 2,
+      "waves": [
+        {
+          "requests": [
+            {
+              "tag": "a4e4f0fd9051",
+              "start_ns": 2255519,
+              "first_ns": 191409304,
+              "last_ns": 12106830592,
+              "end_ns": 12130734675,
+              "completion_tokens": 1286,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            },
+            {
+              "tag": "b30fd28792c7",
+              "start_ns": 3361399,
+              "first_ns": 100968316,
+              "last_ns": 13524164493,
+              "end_ns": 13544253458,
+              "completion_tokens": 1497,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 207.179,
+          "wall_tps": 205.509,
+          "ttft_ms": 143.38
+        },
+        {
+          "requests": [
+            {
+              "tag": "5e3c97970f1c",
+              "start_ns": 2003867,
+              "first_ns": 101769914,
+              "last_ns": 13198805974,
+              "end_ns": 13223075496,
+              "completion_tokens": 1385,
+              "prompt_tokens": 49,
+              "finish": "stop"
+            },
+            {
+              "tag": "fed74c89cc45",
+              "start_ns": 1264816,
+              "first_ns": 185860024,
+              "last_ns": 15387023770,
+              "end_ns": 15407379973,
+              "completion_tokens": 1765,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 205.95,
+          "wall_tps": 204.464,
+          "ttft_ms": 142.181
+        },
+        {
+          "requests": [
+            {
+              "tag": "a2d93420f56a",
+              "start_ns": 2247883,
+              "first_ns": 183465090,
+              "last_ns": 15179044761,
+              "end_ns": 15199167768,
+              "completion_tokens": 1603,
+              "prompt_tokens": 47,
+              "finish": "stop"
+            },
+            {
+              "tag": "43fc4811824a",
+              "start_ns": 1410329,
+              "first_ns": 101272997,
+              "last_ns": 20393634432,
+              "end_ns": 20412138075,
+              "completion_tokens": 2312,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 192.831,
+          "wall_tps": 191.811,
+          "ttft_ms": 140.54
+        }
+      ],
+      "median": {
+        "decode_tps": 205.95,
+        "wall_tps": 204.464,
+        "ttft_ms": 142.181
+      }
+    },
+    {
+      "concurrency": 4,
+      "waves": [
+        {
+          "requests": [
+            {
+              "tag": "5429dda7b54c",
+              "start_ns": 3529371,
+              "first_ns": 203941746,
+              "last_ns": 23436070914,
+              "end_ns": 23455869574,
+              "completion_tokens": 2271,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            },
+            {
+              "tag": "78e1d7bbb0d1",
+              "start_ns": 4430752,
+              "first_ns": 203656340,
+              "last_ns": 17144718264,
+              "end_ns": 17168967388,
+              "completion_tokens": 1480,
+              "prompt_tokens": 49,
+              "finish": "stop"
+            },
+            {
+              "tag": "2ed69a3b664c",
+              "start_ns": 2707449,
+              "first_ns": 203837887,
+              "last_ns": 16095477606,
+              "end_ns": 16120886678,
+              "completion_tokens": 1373,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            },
+            {
+              "tag": "a675bdc1cf24",
+              "start_ns": 1963671,
+              "first_ns": 101288855,
+              "last_ns": 15801120463,
+              "end_ns": 15829413291,
+              "completion_tokens": 1374,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 278.297,
+          "wall_tps": 277.054,
+          "ttft_ms": 199.819
+        },
+        {
+          "requests": [
+            {
+              "tag": "be9a6527fee7",
+              "start_ns": 3543332,
+              "first_ns": 209284535,
+              "last_ns": 19839976159,
+              "end_ns": 19868636231,
+              "completion_tokens": 1826,
+              "prompt_tokens": 47,
+              "finish": "stop"
+            },
+            {
+              "tag": "20a58b2dac4c",
+              "start_ns": 2015323,
+              "first_ns": 209088152,
+              "last_ns": 22157296134,
+              "end_ns": 22181375443,
+              "completion_tokens": 2027,
+              "prompt_tokens": 49,
+              "finish": "stop"
+            },
+            {
+              "tag": "ece53b661461",
+              "start_ns": 1314184,
+              "first_ns": 102563621,
+              "last_ns": 24835902076,
+              "end_ns": 24858232915,
+              "completion_tokens": 2275,
+              "prompt_tokens": 45,
+              "finish": "stop"
+            },
+            {
+              "tag": "e73a7dd51576",
+              "start_ns": 2525353,
+              "first_ns": 209344721,
+              "last_ns": 31846219030,
+              "end_ns": 31847212974,
+              "completion_tokens": 2928,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 285.159,
+          "wall_tps": 284.369,
+          "ttft_ms": 206.28
+        },
+        {
+          "requests": [
+            {
+              "tag": "119e20931c93",
+              "start_ns": 5440715,
+              "first_ns": 114732867,
+              "last_ns": 22986331419,
+              "end_ns": 23012341830,
+              "completion_tokens": 2006,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            },
+            {
+              "tag": "a15dce62ee10",
+              "start_ns": 3241733,
+              "first_ns": 219195883,
+              "last_ns": 28119387811,
+              "end_ns": 28139755376,
+              "completion_tokens": 2577,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            },
+            {
+              "tag": "a55cdd95589b",
+              "start_ns": 2186393,
+              "first_ns": 219009489,
+              "last_ns": 34559631856,
+              "end_ns": 34577937060,
+              "completion_tokens": 3683,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            },
+            {
+              "tag": "be1efc758b6e",
+              "start_ns": 4140686,
+              "first_ns": 219348968,
+              "last_ns": 14527441900,
+              "end_ns": 14527552934,
+              "completion_tokens": 1266,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 276.616,
+          "wall_tps": 275.685,
+          "ttft_ms": 215.581
+        }
+      ],
+      "median": {
+        "decode_tps": 278.297,
+        "wall_tps": 277.054,
+        "ttft_ms": 206.28
+      }
+    },
+    {
+      "concurrency": 8,
+      "waves": [
+        {
+          "requests": [
+            {
+              "tag": "27051a53737f",
+              "start_ns": 4606972,
+              "first_ns": 104716369,
+              "last_ns": 17208754931,
+              "end_ns": 17208884479,
+              "completion_tokens": 1189,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            },
+            {
+              "tag": "ba5de0c9bb4d",
+              "start_ns": 7360544,
+              "first_ns": 234935692,
+              "last_ns": 22459267917,
+              "end_ns": 22487492094,
+              "completion_tokens": 1651,
+              "prompt_tokens": 49,
+              "finish": "stop"
+            },
+            {
+              "tag": "58918d002bb2",
+              "start_ns": 12152027,
+              "first_ns": 233059796,
+              "last_ns": 29971000558,
+              "end_ns": 29990766306,
+              "completion_tokens": 2484,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            },
+            {
+              "tag": "91ba5df103f7",
+              "start_ns": 13423242,
+              "first_ns": 233220254,
+              "last_ns": 18681601339,
+              "end_ns": 18716549538,
+              "completion_tokens": 1297,
+              "prompt_tokens": 47,
+              "finish": "stop"
+            },
+            {
+              "tag": "513e98fa6e70",
+              "start_ns": 10444637,
+              "first_ns": 235082597,
+              "last_ns": 28657518916,
+              "end_ns": 28679736677,
+              "completion_tokens": 2150,
+              "prompt_tokens": 47,
+              "finish": "stop"
+            },
+            {
+              "tag": "1dbfe4d4d5ff",
+              "start_ns": 11517636,
+              "first_ns": 235269464,
+              "last_ns": 19706422405,
+              "end_ns": 19738992814,
+              "completion_tokens": 1339,
+              "prompt_tokens": 49,
+              "finish": "stop"
+            },
+            {
+              "tag": "da328575713e",
+              "start_ns": 8611118,
+              "first_ns": 235015723,
+              "last_ns": 21782753156,
+              "end_ns": 21814872168,
+              "completion_tokens": 1490,
+              "prompt_tokens": 45,
+              "finish": "stop"
+            },
+            {
+              "tag": "da3e022a38e6",
+              "start_ns": 5906782,
+              "first_ns": 235420246,
+              "last_ns": 18345234631,
+              "end_ns": 18345577033,
+              "completion_tokens": 1253,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 430.084,
+          "wall_tps": 428.631,
+          "ttft_ms": 224.195
+        },
+        {
+          "requests": [
+            {
+              "tag": "318b6be6dbb8",
+              "start_ns": 3300417,
+              "first_ns": 135336993,
+              "last_ns": 16984275251,
+              "end_ns": 17022936675,
+              "completion_tokens": 1181,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            },
+            {
+              "tag": "3068c4e00fc3",
+              "start_ns": 4671487,
+              "first_ns": 135452568,
+              "last_ns": 22549807309,
+              "end_ns": 22582175369,
+              "completion_tokens": 1554,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            },
+            {
+              "tag": "aa1a4cf4ca0f",
+              "start_ns": 4049683,
+              "first_ns": 244463046,
+              "last_ns": 32434319755,
+              "end_ns": 32458661463,
+              "completion_tokens": 2419,
+              "prompt_tokens": 49,
+              "finish": "stop"
+            },
+            {
+              "tag": "45a0cdcf7845",
+              "start_ns": 6136893,
+              "first_ns": 135512405,
+              "last_ns": 52291742167,
+              "end_ns": 52308146117,
+              "completion_tokens": 4929,
+              "prompt_tokens": 47,
+              "finish": "stop"
+            },
+            {
+              "tag": "9d3fa98d742f",
+              "start_ns": 6849602,
+              "first_ns": 243946862,
+              "last_ns": 19062495181,
+              "end_ns": 19095060518,
+              "completion_tokens": 1324,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            },
+            {
+              "tag": "6f8e4f104b8e",
+              "start_ns": 7471136,
+              "first_ns": 244208545,
+              "last_ns": 24237872656,
+              "end_ns": 24267545322,
+              "completion_tokens": 1635,
+              "prompt_tokens": 50,
+              "finish": "stop"
+            },
+            {
+              "tag": "185dec159d35",
+              "start_ns": 2318222,
+              "first_ns": 135568707,
+              "last_ns": 29679528267,
+              "end_ns": 29710947473,
+              "completion_tokens": 2143,
+              "prompt_tokens": 45,
+              "finish": "stop"
+            },
+            {
+              "tag": "e9441d75a3f5",
+              "start_ns": 5399710,
+              "first_ns": 244357759,
+              "last_ns": 43042843783,
+              "end_ns": 43042992098,
+              "completion_tokens": 3156,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 351.5,
+          "wall_tps": 350.649,
+          "ttft_ms": 184.994
+        },
+        {
+          "requests": [
+            {
+              "tag": "33b2d6e03251",
+              "start_ns": 6415024,
+              "first_ns": 232743124,
+              "last_ns": 32457414240,
+              "end_ns": 32457493130,
+              "completion_tokens": 2820,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            },
+            {
+              "tag": "01f9c90cc19f",
+              "start_ns": 5719705,
+              "first_ns": 232461582,
+              "last_ns": 26213356070,
+              "end_ns": 26242225550,
+              "completion_tokens": 1933,
+              "prompt_tokens": 48,
+              "finish": "stop"
+            },
+            {
+              "tag": "c33efcf06eaf",
+              "start_ns": 2681235,
+              "first_ns": 103224456,
+              "last_ns": 16238247218,
+              "end_ns": 16271712066,
+              "completion_tokens": 1117,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            },
+            {
+              "tag": "999f83320c3b",
+              "start_ns": 4543585,
+              "first_ns": 232629294,
+              "last_ns": 24609743171,
+              "end_ns": 24638217442,
+              "completion_tokens": 1593,
+              "prompt_tokens": 47,
+              "finish": "stop"
+            },
+            {
+              "tag": "055b658f282d",
+              "start_ns": 3255348,
+              "first_ns": 232351629,
+              "last_ns": 21656637864,
+              "end_ns": 21687428973,
+              "completion_tokens": 1509,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            },
+            {
+              "tag": "ac9ea7225fa6",
+              "start_ns": 3759653,
+              "first_ns": 232574993,
+              "last_ns": 27272321703,
+              "end_ns": 27296515468,
+              "completion_tokens": 1973,
+              "prompt_tokens": 47,
+              "finish": "stop"
+            },
+            {
+              "tag": "b1c5f043adbd",
+              "start_ns": 8580951,
+              "first_ns": 232698790,
+              "last_ns": 18001498714,
+              "end_ns": 18036205827,
+              "completion_tokens": 1258,
+              "prompt_tokens": 47,
+              "finish": "stop"
+            },
+            {
+              "tag": "600a680af55a",
+              "start_ns": 7076660,
+              "first_ns": 232820479,
+              "last_ns": 16750244565,
+              "end_ns": 16783925956,
+              "completion_tokens": 1186,
+              "prompt_tokens": 46,
+              "finish": "stop"
+            }
+          ],
+          "decode_tps": 413.579,
+          "wall_tps": 412.543,
+          "ttft_ms": 226.535
+        }
+      ],
+      "median": {
+        "decode_tps": 413.579,
+        "wall_tps": 412.543,
+        "ttft_ms": 224.195
+      }
+    }
+  ],
+  "complete": true
+}
