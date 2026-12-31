@@ -1,0 +1,513 @@
+{
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 3060 12 GB",
+    "driver": "615.78.08",
+    "cpu": "AMD Ryzen 7 5800",
+    "driver_board_power_limit_w": 170,
+    "host_power_profile": "performance",
+    "storage": "Samsung SSD 970 EVO Plus 2TB NVMe",
+    "tensor_core_unlock": "gpu_unlock 2.0.0 (gpu_unlock.targets=all; 8192x8192 FP16->FP32 GEMM 50.7 TFLOPS vs ~27 TFLOPS stock)"
+  },
+  "launch_sha256": "0096cc1a276dddf0db3f72e105e6e6d321cdc4b009a8f033f1db84903611806f",
+  "effective_engine_environment": {
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "GGML_NO_BACKTRACE": "1",
+    "STRATA_HC_Q8_BF16TC": "1",
+    "STRATA_HC_Q8_FAST": "1",
+    "STRATA_NO_ACQUIRE": "1",
+    "STRATA_PF_FUSE_COMBINE_WRITE": "1",
+    "STRATA_PF_FUSE_INJECT": "1",
+    "STRATA_PF_HC_REGION": "1",
+    "STRATA_PF_SG_DOT": "1",
+    "STRATA_PROMPT_ATTN_IMMA": "1",
+    "STRATA_ROUTE_TAIL_SKIP": "0"
+  },
+  "verified_artifacts": {
+    "control_archive_sha256": "211d41214fe31399e2e84acf320ce56c974bf5eb5c000853a5e55165f6c9bc82",
+    "cuda13_archive_sha256": "d158125045a892f4e403f633b00c272c32ff5de99dbc5c36f4581b9a098c7c41",
+    "engine_sha256": "3add5eaac248f1c29ed9f5f6b68484511015993ec2aa702b3992d31c0bab0ade",
+    "trunk_sha256": "9d64929a3823271cf857eeae5e2e237c706dbbdb3fa5d976af8540be27d0a23b",
+    "pack_dense_sha256": "91a03984bc98782ae1f8c616a865c805259c8e475168672500ab553d703fb561",
+    "draft_experts_sha256": "c123e97c0b9d763cb3954f72882f55e6d3319ca54f586571283e834df0298f4b",
+    "draft_vocab_en_sha256": "369151522226a5edaa5f12cfd1e2ae7db8f4fbdbd222f3dcf327dced9597fb25"
+  },
+  "uncapped_comparison": {
+    "short": {
+      "engine_decode_tps": {
+        "baseline": 91.925,
+        "tuned": 139.8
+      },
+      "engine_prefill_tps": {
+        "baseline": 244.95,
+        "tuned": 268.65
+      },
+      "ttft_ms": {
+        "baseline": 193.83228650258388,
+        "tuned": 177.11013148073107
+      },
+      "input_tokens": 44.0,
+      "samples": {
+        "baseline_each_launch": 6,
+        "tuned": 6
+      }
+    },
+    "4K": {
+      "engine_decode_tps": {
+        "baseline": 89.3,
+        "tuned": 140.7
+      },
+      "engine_prefill_tps": {
+        "baseline": 2037.15,
+        "tuned": 2332.75
+      },
+      "ttft_ms": {
+        "baseline": 2015.8116632374004,
+        "tuned": 1763.308691995917
+      },
+      "input_tokens": 4067.5,
+      "samples": {
+        "baseline_each_launch": 2,
+        "tuned": 2
+      }
+    },
+    "32K": {
+      "engine_decode_tps": {
+        "baseline": 87.35000000000001,
+        "tuned": 134.39999999999998
+      },
+      "engine_prefill_tps": {
+        "baseline": 2126.15,
+        "tuned": 2706.65
+      },
+      "ttft_ms": {
+        "baseline": 15422.528530485579,
+        "tuned": 12121.279079001397
+      },
+      "input_tokens": 32718.5,
+      "samples": {
+        "baseline_each_launch": 2,
+        "tuned": 2
+      }
+    }
+  },
+  "server_runs": {
+    "baseline-a": {
+      "tag": "baseline-a",
+      "before_mib": 28056.91796875,
+      "startup_s": 10.033537078008521,
+      "argv": [
+        "@ROOT@/engine/strata",
+        "--serve",
+        "--pack",
+        "@ROOT@/prepared/pack",
+        "--native",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--native-dense-gguf",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--ple-gguf",
+        "@ROOT@/weights/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+        "--expert-profile",
+        "@ROOT@/prepared/expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--prefill",
+        "4096",
+        "--vram-reserve-mib",
+        "512",
+        "--kv",
+        "q4_0",
+        "--spec",
+        "2",
+        "--max-context",
+        "262144",
+        "--kv-grow",
+        "--kv-resident",
+        "0"
+      ],
+      "comparison": {
+        "short": {
+          "prompt_tokens": 44.0,
+          "completion_tokens": 343.5,
+          "engine_decode_tps": 91.75,
+          "engine_prefill_tps": 244.15,
+          "ttft_ms": 194.46755549870431,
+          "n": 6
+        },
+        "4K": {
+          "prompt_tokens": 4067.5,
+          "completion_tokens": 459.0,
+          "engine_decode_tps": 89.3,
+          "engine_prefill_tps": 2031.0500000000002,
+          "ttft_ms": 2021.8377104902174,
+          "n": 2
+        },
+        "32K": {
+          "prompt_tokens": 32718.5,
+          "completion_tokens": 476.0,
+          "engine_decode_tps": 88.05000000000001,
+          "engine_prefill_tps": 2129.55,
+          "ttft_ms": 15397.064969991334,
+          "n": 2
+        }
+      },
+      "peak_vram_mib": 11334.0,
+      "lowest_mib": 11849.92578125,
+      "board_power_limit_w": [
+        170.0
+      ],
+      "sm_clock_mhz_observed": 1942.0,
+      "memory_clock_mhz_observed": 7301.0,
+      "watchdog_error": null
+    },
+    "tuned-a": {
+      "tag": "tuned-a",
+      "before_mib": 27976.40625,
+      "startup_s": 10.426384115009569,
+      "argv": [
+        "@ROOT@/engine/strata",
+        "--serve",
+        "--pack",
+        "@ROOT@/prepared/pack",
+        "--native",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--native-dense-gguf",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--ple-gguf",
+        "@ROOT@/weights/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+        "--expert-profile",
+        "@ROOT@/prepared/expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--vram-reserve-mib",
+        "512",
+        "--kv",
+        "int8",
+        "--max-context",
+        "262144",
+        "--kv-grow",
+        "--kv-resident",
+        "0",
+        "--prefill",
+        "8192",
+        "--mtp",
+        "@ROOT@/prepared/mtp",
+        "--spec",
+        "3",
+        "--spec-min-p",
+        "0.5",
+        "--short-read",
+        "32",
+        "--mtp-draft-vocab",
+        "@ROOT@/control/data/draft_vocab_en.bin",
+        "--mtp-q4",
+        "all"
+      ],
+      "lab_finishes": [
+        [
+          225,
+          "stop",
+          "False"
+        ],
+        [
+          71,
+          "stop",
+          "False"
+        ],
+        [
+          60,
+          "stop",
+          "False"
+        ],
+        [
+          86,
+          "stop",
+          "False"
+        ],
+        [
+          26,
+          "stop",
+          "False"
+        ],
+        [
+          1532,
+          "stop",
+          "False"
+        ]
+      ],
+      "peak_vram_mib": 11354.0,
+      "lowest_mib": 11220.37890625,
+      "board_power_limit_w": [
+        170.0
+      ],
+      "sm_clock_mhz_observed": 1886.0,
+      "memory_clock_mhz_observed": 7301.0,
+      "watchdog_error": null
+    },
+    "tuned-a-comparison": {
+      "tag": "tuned-a-comparison",
+      "before_mib": 28070.98046875,
+      "startup_s": 10.227236484992318,
+      "argv": [
+        "@ROOT@/engine/strata",
+        "--serve",
+        "--pack",
+        "@ROOT@/prepared/pack",
+        "--native",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--native-dense-gguf",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--ple-gguf",
+        "@ROOT@/weights/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+        "--expert-profile",
+        "@ROOT@/prepared/expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--vram-reserve-mib",
+        "512",
+        "--kv",
+        "int8",
+        "--max-context",
+        "262144",
+        "--kv-grow",
+        "--kv-resident",
+        "0",
+        "--prefill",
+        "8192",
+        "--mtp",
+        "@ROOT@/prepared/mtp",
+        "--spec",
+        "3",
+        "--spec-min-p",
+        "0.5",
+        "--short-read",
+        "32",
+        "--mtp-draft-vocab",
+        "@ROOT@/control/data/draft_vocab_en.bin",
+        "--mtp-q4",
+        "all"
+      ],
+      "comparison": {
+        "short": {
+          "prompt_tokens": 44.0,
+          "completion_tokens": 345.0,
+          "engine_decode_tps": 139.8,
+          "engine_prefill_tps": 268.65,
+          "ttft_ms": 177.11013148073107,
+          "n": 6
+        },
+        "4K": {
+          "prompt_tokens": 4067.5,
+          "completion_tokens": 482.5,
+          "engine_decode_tps": 140.7,
+          "engine_prefill_tps": 2332.75,
+          "ttft_ms": 1763.308691995917,
+          "n": 2
+        },
+        "32K": {
+          "prompt_tokens": 32718.5,
+          "completion_tokens": 510.5,
+          "engine_decode_tps": 134.39999999999998,
+          "engine_prefill_tps": 2706.65,
+          "ttft_ms": 12121.279079001397,
+          "n": 2
+        }
+      },
+      "peak_vram_mib": 11354.0,
+      "lowest_mib": 11832.08203125,
+      "board_power_limit_w": [
+        170.0
+      ],
+      "sm_clock_mhz_observed": 1912.0,
+      "memory_clock_mhz_observed": 7301.0,
+      "watchdog_error": null
+    },
+    "tuned-b": {
+      "tag": "tuned-b",
+      "before_mib": 28105.9921875,
+      "startup_s": 10.22829581098631,
+      "argv": [
+        "@ROOT@/engine/strata",
+        "--serve",
+        "--pack",
+        "@ROOT@/prepared/pack",
+        "--native",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--native-dense-gguf",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--ple-gguf",
+        "@ROOT@/weights/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+        "--expert-profile",
+        "@ROOT@/prepared/expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--vram-reserve-mib",
+        "512",
+        "--kv",
+        "int8",
+        "--max-context",
+        "262144",
+        "--kv-grow",
+        "--kv-resident",
+        "0",
+        "--prefill",
+        "8192",
+        "--mtp",
+        "@ROOT@/prepared/mtp",
+        "--spec",
+        "3",
+        "--spec-min-p",
+        "0.5",
+        "--short-read",
+        "32",
+        "--mtp-draft-vocab",
+        "@ROOT@/control/data/draft_vocab_en.bin",
+        "--mtp-q4",
+        "all"
+      ],
+      "lab_finishes": [
+        [
+          147,
+          "stop",
+          "False"
+        ],
+        [
+          60,
+          "stop",
+          "False"
+        ],
+        [
+          50,
+          "stop",
+          "False"
+        ],
+        [
+          78,
+          "stop",
+          "False"
+        ],
+        [
+          26,
+          "stop",
+          "False"
+        ],
+        [
+          2334,
+          "stop",
+          "False"
+        ]
+      ],
+      "peak_vram_mib": 11354.0,
+      "lowest_mib": 11171.234375,
+      "board_power_limit_w": [
+        170.0
+      ],
+      "sm_clock_mhz_observed": 1882.0,
+      "memory_clock_mhz_observed": 7301.0,
+      "watchdog_error": null
+    },
+    "baseline-b": {
+      "tag": "baseline-b",
+      "before_mib": 28083.45703125,
+      "startup_s": 9.425531207001768,
+      "argv": [
+        "@ROOT@/engine/strata",
+        "--serve",
+        "--pack",
+        "@ROOT@/prepared/pack",
+        "--native",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--native-dense-gguf",
+        "@ROOT@/prepared/trunk40-GSQ-RCO-IQ3_XXS.gguf",
+        "--ple-gguf",
+        "@ROOT@/weights/ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf",
+        "--expert-profile",
+        "@ROOT@/prepared/expert-profile.bin",
+        "--expert-cache",
+        "auto",
+        "--prefill",
+        "4096",
+        "--vram-reserve-mib",
+        "512",
+        "--kv",
+        "q4_0",
+        "--spec",
+        "2",
+        "--max-context",
+        "262144",
+        "--kv-grow",
+        "--kv-resident",
+        "0"
+      ],
+      "comparison": {
+        "short": {
+          "prompt_tokens": 44.0,
+          "completion_tokens": 343.5,
+          "engine_decode_tps": 92.1,
+          "engine_prefill_tps": 245.75,
+          "ttft_ms": 193.19701750646345,
+          "n": 6
+        },
+        "4K": {
+          "prompt_tokens": 4067.5,
+          "completion_tokens": 460.5,
+          "engine_decode_tps": 89.3,
+          "engine_prefill_tps": 2043.25,
+          "ttft_ms": 2009.7856159845833,
+          "n": 2
+        },
+        "32K": {
+          "prompt_tokens": 32718.5,
+          "completion_tokens": 500.5,
+          "engine_decode_tps": 86.65,
+          "engine_prefill_tps": 2122.75,
+          "ttft_ms": 15447.992090979824,
+          "n": 2
+        }
+      },
+      "peak_vram_mib": 11334.0,
+      "lowest_mib": 11898.16796875,
+      "board_power_limit_w": [
+        170.0
+      ],
+      "sm_clock_mhz_observed": 1942.0,
+      "memory_clock_mhz_observed": 7301.0,
+      "watchdog_error": null
+    }
+  },
+  "registry_gates": [
+    {
+      "file": "lab/runs/rtx-3060-12gb.qwen4-35b-a3b.strata-qwen4-35b-a3b-gsq-rco-iq3xxs-256k-rtx-3060-12gb.256k.20261210T224938.json",
+      "proof": {
+        "at": "2026-12-10",
+        "on": "owner",
+        "gpu": "NVIDIA GeForce RTX 3060 12 GB",
+        "launch_sha256": "0096cc1a276dddf0db3f72e105e6e6d321cdc4b009a8f033f1db84903611806f",
+        "gates": "load chat reasoning tools context speed",
+        "tps": 118.5,
+        "prefill": 2213,
+        "served": "qwen4-35b-a3b-gsq-rco-iq3_xxs"
+      },
+      "speed_window_s": 12.9,
+      "context_tokens": 213582,
+      "context_seconds": 96.5
+    },
+    {
+      "file": "lab/runs/rtx-3060-12gb.qwen4-35b-a3b.strata-qwen4-35b-a3b-gsq-rco-iq3xxs-256k-rtx-3060-12gb.256k.20261210T225300.json",
+      "proof": {
+        "at": "2026-12-10",
+        "on": "owner",
+        "gpu": "NVIDIA GeForce RTX 3060 12 GB",
+        "launch_sha256": "0096cc1a276dddf0db3f72e105e6e6d321cdc4b009a8f033f1db84903611806f",
+        "gates": "load chat reasoning tools context speed",
+        "tps": 133.4,
+        "prefill": 2211,
+        "served": "qwen4-35b-a3b-gsq-rco-iq3_xxs"
+      },
+      "speed_window_s": 17.5,
+      "context_tokens": 213582,
+      "context_seconds": 96.6
+    }
+  ],
+  "maximum_measured_host_ram_drop_gb": 17.76
+}
