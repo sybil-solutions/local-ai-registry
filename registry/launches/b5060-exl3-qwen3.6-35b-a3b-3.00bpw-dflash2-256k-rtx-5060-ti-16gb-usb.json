@@ -1,0 +1,87 @@
+{
+  "id": "b5060-exl3-qwen3.6-35b-a3b-3.00bpw-dflash2-256k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "Qwen/Qwen3.6-35B-A3B (yeasah EXL3 3.00bpw-H5, 40L hybrid MoE: 30 Gated DeltaNet + 10 HD=256 Full GQA-8 Attention + 256-expert top-8 MoE + shared expert) with a full 262,144-token (256K) Q4 Paged Hadamard-32 Tensor-Core KV cache and official incoai/Qwen3.6-35B-A3B-DFlash2 speculative decoding (6L, BLK=8, non-causal SWA-2048, on-the-fly coalesced INT4) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock (and also runs natively on Linux/Windows-WSL2 PCIe NVIDIA GPUs via direct libcuda.so.1 with zero PyTorch and zero tinygrad). Bare-metal tinygrad USB+NV + 6 custom zero-stack/zero-spill Blackwell sm_120 cubins (no NVIDIA macOS kernel driver): 100% of all 40 target layers, all 10,240 routed experts (40L x 256E, 3-bit mul1), all 5-bit dense & shared projections + 248K LM head (12.56 GiB VRAM), 6-layer non-causal SWA-2048 DFlash-2 INT4 drafter (245.4 MiB VRAM incl. 48 MiB SWA rings), full 262,144-token Q4 Paged H32 KV + 30 FP32 Gated DeltaNet recurrent states (1.47 GiB VRAM), 65,536-token GPU-resident BF16 embedding cache (256 MiB VRAM), scratch (120 MiB), and 2x 32-token-page-aligned GPU-to-GPU prefix cache slots (2x 110.8 MiB) fit in 14.86 / 15.55 GiB GDDR7 (432.7 GB/s measured = 96.6% of spec). On the Mac mini M4 host: 0.95 GiB BF16 full embeddings + 242.5 MiB DFlash-2 rank-256 bilinear candidate selector codebooks live in RAM (ARM64 NEON / x86-64 AVX2+F16C walk in 0.015 ms). Key Wave 2 zero-spill sm_120 kernels: 50-register coalesced 16-byte cp.async double-buffered 3-bit MoE GEMV (eliminating 3x stride-3 cache-line transaction amplification, 0 SMEM bank conflicts) paired with fused dual gate+up Grouped MoE MMA for cnt>=2 experts, fused multi-matrix pre-Hadamarded EXL3 (GDN qkv+z, Attn q+k+v, shared gate+up), M_TILE=128 double-buffered FragA prefill (2,200 tok/s @ 4K, 2,121 tok/s @ 16K, 1,939 tok/s @ 32K, 983 tok/s @ 200K NIAH PASS), vectorized float4 30L GDN scan + 2-launch all-30L commit (0.45 ms), 2x-rate FP16-acc Tensor-Core KV256 FlashAttention, and 1-roundtrip fused verify+match+commit+draft CUDA graphs for M=2..8 (12.08-16.64 ms/round) with MoE-tuned cumulative-probability dynamic draft horizon (--tau 0.25; 256/256 bit-exact All-MMA parity).",
+  "command": [
+    "python3",
+    "serve.py",
+    "--backend",
+    "usb",
+    "--model-dir",
+    "data/model",
+    "--draft-dir",
+    "data/dflash2",
+    "--served-name",
+    "qwen3.6-35b-a3b",
+    "--kv",
+    "q4",
+    "--max-ctx",
+    "262144",
+    "--tau",
+    "0.25",
+    "--prefix-slots",
+    "2",
+    "--embed-cache",
+    "65536",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/qwen36-35b-a3b-exl3 && git -C qwen36-35b-a3b-exl3 checkout 65562726c59528802793661a8179b8c529e888d9 && cd qwen36-35b-a3b-exl3 && ./scripts/setup.sh --usb (on Linux/WSL2 PCIe NVIDIA GPUs, run ./scripts/setup.sh without --usb and start serve.py --backend cuda for direct libcuda.so.1 execution with zero PyTorch and zero tinygrad).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:.:./usb"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "yeasah/Qwen3.6-35B-A3B-exl3",
+      "revision": "73da68ef827084d72c59936b4c2088c6580f4e2b",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "configuration.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt"
+      ]
+    },
+    {
+      "repo": "incoai/Qwen3.6-35B-A3B-DFlash2",
+      "revision": "16e70c84c925519c27cbb3b5874709d081820ce6",
+      "at": "data/dflash2",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/qwen36-35b-a3b-exl3/tree/65562726c59528802793661a8179b8c529e888d9",
+  "needs": {
+    "host_ram_gb": 2.5,
+    "disk_gb": 17.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM) — OR any Linux/Windows-WSL2 PCIe NVIDIA Blackwell/Ada/Ampere GPU using --backend cuda (direct libcuda.so.1, zero PyTorch, zero tinygrad). Disk: 15.8 GB pinned EXL3 3.00bpw-H5 checkpoint + 1.05 GB official incoai/Qwen3.6-35B-A3B-DFlash2 (~17.0 GB total). RAM: 0.95 GiB BF16 full embeddings + 242.5 MiB DFlash-2 rank-256 selector codebooks + ~1.0 GiB runtime (~2.5 GiB resident). VRAM: 12.56 GiB 100%-resident 40L target (incl. all 10,240 routed experts + 248K LM head) + 0.24 GiB INT4 DFlash-2 & SWA-2048 + 1.47 GiB full 262,144-token (256K) Q4 Paged H32 KV & 30x FP32 GDN states + 0.25 GiB 65,536-token BF16 GPU embedding cache + 0.12 GiB scratch = 14.64 GiB (14.86 GiB with 2x 110.8 MiB 32-token GPU-to-GPU prefix cache slots). Cold load: 59.0 s. All 6 custom sm_120 cubins compile with 0 bytes stack frame and 0 bytes register spill. Verified live Wave 2 measurements on single RTX 5060 Ti 16GB USB4: Base M=1 113.6 tok/s (8.80 ms); 1-roundtrip fused DFlash-2 (12.08-16.64 ms/round across k=1..7, 256/256 bit-exact All-MMA parity) with --tau 0.25 reaches 322.7 tok/s Reasoning Math (358.5 tok/s @ tau=0.35; 313.0-347.0 tok/s live Tailscale HTTP SSE), 266.6-269.1 tok/s Mixed Math+Code, 230.1-260.2 tok/s Python Code (236.8 tok/s 512t live HTTP SSE), 198.9-209.8 tok/s Prose / Lighthouse Keeper (192.9 tok/s 512t live HTTP SSE), and 246.6-251.0 tok/s 4-domain average. Cold M=128 prefill: 2,199.8 tok/s (4K), 2,120.6 tok/s (16K), 1,939.2 tok/s (32K), and 983.0 tok/s on live 200,000-token (200K) NIAH PASS (COBALT-94827-ORION verbatim from 50% depth; 84.6 tok/s decode at 200K depth). Full official chat_template.jinja <think> reasoning separation, XML <tool_call> tool calling, SSE streaming, Prometheus /metrics, and 2-slot 32-token-page-aligned GPU prefix caching supported."
+}
