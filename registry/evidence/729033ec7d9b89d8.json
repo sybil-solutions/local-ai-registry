@@ -1,0 +1,81 @@
+{
+ "recipe": {
+  "model": "nemochonk-nano",
+  "weights": "mistralai/NemoChonk-Nano-95B-A7B-Preview@001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+  "engine": "nemochonk-engine-nano-1024k-2x@6f1710b11663",
+  "set": {},
+  "card": "dgx-spark-gb10-128gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "2x DGX Spark (GB10)"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-31",
+  "on": "owner",
+  "gpu": "2x DGX Spark (GB10)",
+  "launch_sha256": "b09fe2a847f7c9a64ce641dad293d346e09ede5e746145fcc46ae1b3c061e8c7",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 110.1,
+  "prefill": 6848,
+  "served": "NemoChonk-Nano"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": [
+   "--mtp",
+   "3"
+  ],
+  "chat": {
+   "content": "red, blue, yellow",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 182,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "id": "call_4b03ddeb95324a0099415600",
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\": \"Paris\"}"
+     }
+    }
+   ],
+   "reply": "It’s currently **17°C and overcast** in Paris.  \nCode: **655c750d**",
+   "code": "655c750d",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 428
+  },
+  "context": {
+   "prompt_tokens": 704649,
+   "seconds": 102.9,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 3302,
+   "tokens_total": 9200,
+   "seconds_total": 70.5,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 6848,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}

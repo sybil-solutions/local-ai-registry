@@ -1,0 +1,76 @@
+{
+  "id": "nemochonk-engine-nano-1024k-2x",
+  "engine": "nemochonk-engine",
+  "about": "Original lossless mistralai/NemoChonk-Nano-95B-A7B-Preview (MXFP8/MXFP4/BF16 original weights, 0.0000 nats delta KL vs baseline, 7/7 exact greedy parity, lossless BF16 Pixtral Vision on rank 1, lossless MTP=3 + PCA-256 draft head) on bare-metal C++17/CUDA 13 sybil-solutions/NemoChonk-Engine (nano-tp2-climb @ 6f1710b1: 17 strictly-lossless SM121a GB10 TP=2 iterations — 2-way sequence-parallel prefill with proportional stripes, Track A small_max=0 T>=33, bit-exact AF_GDP_WY3(H=12) + 64-reg 4-CTA/SM fused BF16 GDP decode with inline conv_ring, bit-exact AF_DSA_LDSM + AF_SMQA_V3(H=8), O(1) bitmask parallel moe_dedup + 160B-SMEM reg512 sigmoid_bias_topk + persistent-Y adaptive-SK moe_w2, 1-pass FP16-TC PCA-256 shortlist for B_d=9..16, bf16_p12 BN=16 + inter-CTA Split-K smalln GEMV with SM121a PDL, live-sidecar RDMA L2 prefetch, 48-CTA RS+AG and pack/unpack), tensor-parallel across two NVIDIA DGX Sparks (GB10, sm_121a) over dual-rail 200G ConnectX-7 RoCEv2: 16 concurrent slots, 1,048,576 context, 40,960 paged FP8 KV+Idx pages (10.49M pooled tokens).",
+  "image": null,
+  "backend": "nvidia",
+  "port": 18888,
+  "entrypoint": null,
+  "args": [
+    "/opt/nemochonk/bin/nemochonk_engine",
+    "--model-dir",
+    "/model",
+    "--tp",
+    "2",
+    "--rank",
+    "${NODE_RANK}",
+    "--master",
+    "${HEAD_IP}",
+    "--master-port",
+    "29591",
+    "--gdp-quant",
+    "mxfp8",
+    "--trunk-quant",
+    "mxfp8",
+    "--lm-head-quant",
+    "mxfp8",
+    "--max-seq-len",
+    "1048576",
+    "--slots",
+    "16",
+    "--mtp",
+    "3",
+    "--max-batch",
+    "16384",
+    "--pca-sidecar",
+    "/model/nc_pca256.bin"
+  ],
+  "env": {
+    "NANO_TP2": "1",
+    "HTTP_WORKERS": "2",
+    "NC_FITQ2_TP2_VISION_RANK1": "1",
+    "NC_KV_POOL_PAGES": "40960",
+    "NC_PCA_LOCAL_MINP": "1",
+    "NC_SPARK_MEM_RESERVE_GIB": "6"
+  },
+  "shm": "16g",
+  "weights": [
+    {
+      "repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "revision": "001e8a39c5a0559a4da5683056bcc5547f0a2a18",
+      "at": "/model",
+      "layout": "dir"
+    }
+  ],
+  "config": null,
+  "ctx": 1048576,
+  "seqs": 16,
+  "vision": true,
+  "cards": 1,
+  "build": {
+    "repo": "sybil-solutions/NemoChonk-Engine",
+    "commit": "6f1710b116638cadb000a790e7271c05806ff6c4",
+    "dockerfile": "docker/Dockerfile"
+  },
+  "flags": [
+    "--gpus all",
+    "--network host",
+    "--ipc=host",
+    "--cap-add IPC_LOCK",
+    "--device /dev/infiniband",
+    "--ulimit memlock=-1:-1"
+  ],
+  "machines": 2,
+  "setup": "Two NVIDIA DGX Sparks (GB10, sm_121a, 128 GB unified LPDDR5X each = 256 GB cluster) connected over direct dual-rail 200G ConnectX-7 RoCEv2. Clone sybil-solutions/NemoChonk-Engine at commit 6f1710b116638cadb000a790e7271c05806ff6c4 (branch nano-tp2-climb), build build/nemochonk_engine with export PATH=/usr/local/cuda/bin:$PATH && make -j8 TARGET=spark (20/20 host tests PASS, 0 register spills), download original mistralai/NemoChonk-Nano-95B-A7B-Preview (~59 GiB, rev 001e8a39) once on rank 0, generate the PCA-256 draft head sidecar via scripts/build_pca_head.py --rank 256, configure scripts/local.sh with HEAD_HOST, WORKER1, MASTER_ADDR and NFS_DOCKER=1 (read-only ConnectX-7 NFSv4.2 export so rank 1 needs zero local weight copy), and launch with ./start-nano-tp2.sh. Rank 0 hosts the OpenAI HTTP server (HTTP_WORKERS=2, /tokenize enabled) and offloads lossless BF16 Pixtral Vision to rank 1, allocating 40,960 paged FP8 KV+Idx pages (10,485,760 pooled tokens, 1,048,576 max context, 16 concurrent slots). Verified strictly lossless (0.0000 delta KL, 7/7 exact greedy match vs baseline), Pixtral Vision OCR PASS (0.25s), OpenAI tool calling PASS, cold prefill 6,910-7,702 tok/s from 4K to 256K (256K in 36.4s), warmed decode up to 108.2 tok/s C1 / 415.6 C8 / 600.3 active (514.7 agg) C16 Greedy and 555.6 active (490.8 agg) C16 Prose — verified via nsys --cuda-graph-trace=node at 36.75 ms full step (97.4% of physical 2x GB10 234.3 GB/s STREAM + 200G RoCEv2 ceiling, 0.7% idle).",
+  "source": "https://github.com/sybil-solutions/NemoChonk-Engine/tree/6f1710b116638cadb000a790e7271c05806ff6c4"
+}
