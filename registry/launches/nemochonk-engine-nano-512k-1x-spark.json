@@ -1,0 +1,52 @@
+{
+  "id": "nemochonk-engine-nano-512k-1x-spark",
+  "kind": "host",
+  "engine": "nemochonk-engine",
+  "about": "Mistral NemoChonk-Nano-95B-A7B-Preview (original lossless MXFP8/BF16 weights, 0.0000 delta KL, built-in MTP + PCA-256 speculative decoding, reasoning, tool calling, and native Pixtral vision) served on bare-metal C++17/CUDA 13 NemoChonk-Engine (Wave 9 SM121a stack: M_CAP=8 6-CTA/SM MXFP8 TC, bit-exact uint4 WideNorm, bf16_p12 BN16, bitmask MoE dedup, persistent W2 v2, 1-pass FP16-TC PCA-256 shortlist, short-ctx SMQA TC, AF_SMQA_V3 + AF_DSA_KHOIST prefill, Blackwell PDL, and B=1 K=1..5 sequential stopping) on one NVIDIA DGX Spark (GB10, sm_121a, 128 GB unified LPDDR5X) at 512K context with 32 concurrent slots.",
+  "command": [
+    "./scripts/start.sh"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/NemoChonk-Engine && git -C NemoChonk-Engine checkout ee1e901c01f142bee95d36c2de82b78ccc97f092 && cd NemoChonk-Engine && export PATH=/usr/local/cuda/bin:$PATH && make -j8 && python3 -m venv .venv && .venv/bin/pip install -r server/requirements.txt && .venv/bin/python scripts/build_pca_head.py --model-dir models/NemoChonk-Nano-95B-A7B-Preview --rank 256 --out models/NemoChonk-Nano-95B-A7B-Preview/nc_pca256.bin",
+  "env": {
+    "MODEL_DIR": "models/NemoChonk-Nano-95B-A7B-Preview",
+    "MODEL_NAME": "nemochonk-nano",
+    "MAX_SEQ_LEN": "524288",
+    "MAX_SLOTS": "32",
+    "MAX_BATCH": "10240",
+    "MTP_STEPS": "5",
+    "PORT": "8888",
+    "NC_DENSE_PREFILL_MX8": "15",
+    "NC_MOE_PREFILL_QMMA": "1",
+    "NC_NANO_PDL": "1",
+    "NC_MOE_PDL": "0"
+  },
+  "port": 8888,
+  "weights": [
+    {
+      "repo": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "revision": "734979ee6f2e51b194a223139ce58b00f7a6dde2",
+      "at": "models/NemoChonk-Nano-95B-A7B-Preview",
+      "layout": "dir",
+      "files": [
+        "consolidated-00001-of-00004.safetensors",
+        "consolidated-00002-of-00004.safetensors",
+        "consolidated-00003-of-00004.safetensors",
+        "consolidated-00004-of-00004.safetensors",
+        "consolidated.safetensors.index.json",
+        "params.json",
+        "tekken.json"
+      ]
+    }
+  ],
+  "ctx": 524288,
+  "seqs": 32,
+  "vision": true,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/NemoChonk-Engine/tree/ee1e901c01f142bee95d36c2de82b78ccc97f092",
+  "needs": {
+    "host_ram_gb": 76.0,
+    "disk_gb": 60.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: one NVIDIA DGX Spark (GB10, sm_121a, 128 GB unified LPDDR5X, ~234.3 GB/s measured read-only STREAM / 215.3 GB/s R+W copy STREAM) with CUDA 13 and ~60 GB free NVMe space for original mistralai/NemoChonk-Nano-95B-A7B-Preview weights (~59.1 GiB, 4 safetensors shards, rev 734979ee) plus the 66.5 MiB PCA-256 draft head sidecar (nc_pca256.bin). Clone sybil-solutions/NemoChonk-Engine at commit ee1e901c (branch nano-1x-spark, forked from MiaAI-Lab/NemoChonk-Engine@7d656719), build with make -j8 (76/76 CUDA --san suites PASS with 0 bit_diffs + 30/30 host tests PASS), build nc_pca256.bin via scripts/build_pca_head.py --rank 256, and launch with MODEL_NAME=nemochonk-nano MAX_SLOTS=32 MAX_BATCH=10240 MAX_SEQ_LEN=524288 MTP_STEPS=5 ./scripts/start.sh. Serves 32 concurrent slots with 16,384 paged FP8 KV+Idx pages (4,194,304 pooled tokens), lossless Pixtral vision, OpenAI tool calling, and strictly lossless (0.0000 delta KL) Wave 9 kernels achieving 208-221 GB/s decode bandwidth (96.7-102.8% of R+W copy STREAM, 99.7-99.96% GPU busy) and 5,285-5,884 tok/s cold prefill from 4K through 256K context."
+}
