@@ -1,0 +1,90 @@
+{
+  "id": "b5060-exl3-agent-venus-35b-a3b-3.0bpw-dflash2-256k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "inclusionAI/Agent-Venus-35BA3B (Ant Group Venus Team agentic & computer-use fine-tune of Qwen4-35B-A3B; Xylolabs EXL3 3.00bpw-H6, 40L hybrid MoE: 30 Gated DeltaNet + 10 HD=256 Sparse QSA Attention + 256-expert top-8 MoE + shared expert + 4-stream Hyper-Connections + 20B Engram PLE) with a full 262,144-token (256K) Q4 Block-4 Sparse QSA KV cache, confidence-adaptive zero-shot RadixArk Qwen4-35B-A3B DFlash-2 speculative decoding (--tau 0.50, dynamic verify_M in 2..8; optional single-repo built-in mtp.layers.0), M=256 chunked prefill, and Host RAM/NVMe Engram on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock (and also runs natively on Linux/Windows-WSL2 PCIe NVIDIA GPUs via direct libcuda.so.1 with zero PyTorch and zero tinygrad). Bare-metal tinygrad USB+NV + 4 custom zero-stack/zero-spill Blackwell sm_120 cubins: 100% of all 40 target layers, all 10,240 3-bit routed experts (11.396 GiB VRAM), 5-bit dense GDN/QSA/shared projections + 6-bit 248K LM head + W8A8 Hyper-Connections + PLE projections (1.575 GiB VRAM), 5-layer SWA-2048 W8A8 DFlash-2 drafter (266.4 MiB VRAM), full 262,144-token Q4 Sparse QSA KV & Block-4 indexer k_pool + 30x FP32 GDN states (1.632 GiB VRAM), M=256 scratch (217.9 MiB), and 2x 4-token-aligned GPU prefix cache slots (161.2 MiB) stay 100% resident in 15.23 / 15.55 GiB GDDR7 (432.7 GB/s measured = 96.6% of spec). On the host (0 MiB GPU VRAM): unquantized BF16 embed_tokens (970.0 MiB mmap), DFlash-2 bilinear selector codebooks (242.5 MiB mmap), and the 19.37 GiB F_NOCACHE=1 Engram table backed by a 2 GiB 4-way set-associative RAM cache with ARM64 NEON / pthread K=8 decode. Key Wave 2 zero-spill sm_120 kernels: 5-bit M_TILE=64 dense EXL3 prefill, 6-bit TN=256 LM head, 2,048-slot M=256 grouped 3-bit MoE (406 GB/s = 94% GDDR7 peak), 128-thread zero-LUT QSA FlashDecoding (+0.70 ms from 2K to 200K), and confidence-adaptive dynamic verify_M in 2..8 (256/256 bit-exact parity verified for both DFlash-2 and built-in MTP).",
+  "command": [
+    "python3",
+    "serve.py",
+    "--backend",
+    "usb",
+    "--model-dir",
+    "data/model",
+    "--draft-dir",
+    "data/dflash2",
+    "--served-name",
+    "agent-venus-35b-a3b",
+    "--spec",
+    "dflash2",
+    "--tau",
+    "0.50",
+    "--kv",
+    "q4",
+    "--max-ctx",
+    "262144",
+    "--prefill-chunk",
+    "256",
+    "--prefix-slots",
+    "2",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/agent-venus-35b-a3b-exl3 && git -C agent-venus-35b-a3b-exl3 checkout 8c57ff4461981c2172c3ab50661de891b15fcb24 && cd agent-venus-35b-a3b-exl3 && bash scripts/setup.sh (on Linux/WSL2 PCIe NVIDIA GPUs, run serve.py --backend cuda for direct libcuda.so.1 execution with zero PyTorch and zero tinygrad; pass --spec mtp --mtp-k 3 for single-repo built-in MTP without downloading DFlash-2).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:.:./usb"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "Xylolabs/Agent-Venus-35BA3B-EXL3-3.0bpw",
+      "revision": "a3501e6211a72d7c583abc7217cf38a8578c227e",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "ngram_embedding.safetensors",
+        "config.json",
+        "configuration.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt"
+      ]
+    },
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "162f0a55c9d0649a91eaf7d4514df15f6c5c95c8",
+      "at": "data/dflash2",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/agent-venus-35b-a3b-exl3/tree/8c57ff4461981c2172c3ab50661de891b15fcb24",
+  "needs": {
+    "host_ram_gb": 3.8,
+    "disk_gb": 38.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM) — OR any Linux/Windows-WSL2 PCIe NVIDIA GPU using --backend cuda (direct libcuda.so.1, zero PyTorch, zero tinygrad). Disk: 37.22 GB pinned EXL3 3.00bpw-H6 checkpoint (including 20.80 GB ngram_embedding.safetensors read directly via F_NOCACHE=1) + 754 MiB RadixArk Qwen4-35B-A3B DFlash-2 drafter (~38.0 GB total). RAM: 2.00 GiB 4-way Engram row cache + 970.0 MiB mmap'd BF16 embed_tokens + 242.5 MiB mmap'd DFlash-2 selector codebooks + ~0.5 GiB runtime (~3.8 GiB resident). VRAM: 12.972 GiB 100%-resident 40L target (11.396 GiB all 10,240 3-bit routed experts + 1.575 GiB 5-bit dense, 6-bit LM head, W8A8 HC & PLE) + 266.4 MiB DFlash-2 W8A8 & SWA-2048 + 1.632 GiB full 262,144-token (256K) Q4 Sparse QSA KV & 30x FP32 GDN states + 217.9 MiB M=256 scratch = 15.076 GiB (15.23 GiB with 161.2 MiB 2-slot GPU prefix cache; 0.32 GiB free headroom). Cold load: 55.8 s. All 4 custom sm_120 cubins compile with 0 bytes stack frame and 0 bytes register spill and pass all 7 native Linux libcuda.so.1 kernel suites. Verified live Wave 2 measurements on single RTX 5060 Ti 16GB USB4 (256/256 bit-exact greedy parity verified for both DFlash-2 and built-in MTP): Base M=1 85.2 tok/s; built-in fine-tuned MTP k=3 (1-repo standalone) 99.4 tok/s Fib-Code / 81.9 tok/s 4-domain avg; confidence-adaptive DFlash-2 (--tau 0.50, dynamic verify_M in 2..8, 18.3-19.3 ms/round) reaches 161.3-227.9 tok/s Math, 166.5 tok/s Fib-Code, 127.6 tok/s Code, 115.0 tok/s Mixed, 110.6 tok/s Prose, and 128.6 tok/s 4-domain avg. Cold M=256 unique-filler prefill: 1,794.9 tok/s (4K), 1,948.7 tok/s (16K), 1,954.1 tok/s (32K), and 1,799.2 tok/s on live 208,000-token (208K) unique-filler Q4 NIAH PASS (EMERALD-FALCON-9472 verbatim from 50% depth; 90.7 tok/s decode at 208K). Full official Qwen4 chat_template.jinja <think> reasoning separation, XML <tool_call> tool calling, SSE streaming, Prometheus /metrics, and 2-slot 4-token-aligned GPU prefix caching supported; text-only serving (vision encoder not wired)."
+}
