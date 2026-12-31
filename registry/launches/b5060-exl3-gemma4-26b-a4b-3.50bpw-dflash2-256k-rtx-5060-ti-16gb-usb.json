@@ -1,0 +1,89 @@
+{
+  "id": "b5060-exl3-gemma4-26b-a4b-3.50bpw-dflash2-256k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "google/gemma-4-26B-A4B-it (superbolt-labs EXL3 3.50bpw, 30L hybrid MoE: 25 SWA-1024 HD=256 + 5 Full Global Single-Tensor K=V HD=512 attention layers + 128-expert top-8 GeLU MoE + dense shared MLP) with full native 262,144-token (256K) context via Q8_0 Single-Tensor K=V global cache + FP16 2048-ring SWA cache and official oneiron-dev 5-layer 3.0bpw EXL3 DFlash-2 speculative decoding (chained 3-round B=6 graph, tap_mode=2) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock (and also runs natively on Linux/Windows-WSL2 PCIe NVIDIA GPUs via --backend cuda direct libcuda.so.1 with zero PyTorch and zero tinygrad). Bare-metal tinygrad USB+NV + 6 custom zero-stack/zero-spill Blackwell sm_120 cubins: 100% of all 30 target layers, all 3,840 routed 3.5-bit experts, K=6 GPU embeddings, 6-bit LM head (12.515 GiB VRAM), 5L EXL3 DFlash-2 drafter + context rings (0.198 GiB), full 262,144-token Q8_0 Single-Tensor K=V global KV (1.270 GiB) + 25x FP16 SWA rings (0.391 GiB), and scratch (0.107 GiB) fit in 14.480 / 15.55 GiB GDDR7 (1.07 GiB free headroom; 432.7 GB/s measured = 96.6% of spec). Wave 3 zero-spill sm_120 highlights: fused singleton 3.5-bit GeLU-Down MoE GEMV + FP32-accumulated Grouped MMA MoE, on-GPU d_df2_pos advance + chained 3-round DFlash-2 verify+draft CUDA graph (148.5 tok/s 4-domain avg, 179.3 tok/s Math, 168.4 tok/s Code, 195.5 tok/s 1K sustained Math, 187.8 tok/s 1K Code; lossless Chain-8 106.6 tok/s with 1024/1024 exact M=1 parity at 99.5% GDDR7 roofline), and zero-spill mma.m16n8k16.f32 Tensor-Core FlashAttention-2 prefill (1,566.3 tok/s @ 4K, 1,343.5 tok/s @ 16K, 1,100.7 tok/s @ 32K, 200,000-token unique-filler Q8_0 NIAH PASS).",
+  "command": [
+    "python3",
+    "serve.py",
+    "--backend",
+    "usb",
+    "--model-dir",
+    "data/model",
+    "--dflash-dir",
+    "data/dflash2",
+    "--model-id",
+    "gemma-4-26b-a4b",
+    "--max-ctx",
+    "262144",
+    "--spec",
+    "dflash2",
+    "--df2-block",
+    "6",
+    "--tap-mode",
+    "2",
+    "--df2-chain",
+    "3",
+    "--swa-splits",
+    "4",
+    "--full-splits",
+    "8",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/gemma4-26b-a4b-exl3 && git -C gemma4-26b-a4b-exl3 checkout 724ea738f9dfb94c8353a5f6bcf07b148e741366 && cd gemma4-26b-a4b-exl3 && pip install -r requirements.txt (on Linux/WSL2 PCIe NVIDIA GPUs, run serve.py --backend cuda for direct libcuda.so.1 execution with zero PyTorch and zero tinygrad; pass --spec chain for pure-target lossless Chain-8 without DFlash-2).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:.:./usb"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "superbolt-labs/gemma-4-26B-A4B-it-EXL3",
+      "revision": "7c7216f308e085b046f6612514facaace0434349",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja"
+      ]
+    },
+    {
+      "repo": "oneiron-dev/gemma-4-26B-A4B-it-DFlash2-EXL3",
+      "revision": "2acbc4f4cc87ff8fc95a1e9f57fe9f2e32c98bae",
+      "at": "data/dflash2",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json",
+        "quantization_config.json"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/gemma4-26b-a4b-exl3/tree/724ea738f9dfb94c8353a5f6bcf07b148e741366",
+  "needs": {
+    "host_ram_gb": 1.5,
+    "disk_gb": 14.5,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM) — OR any Linux/Windows-WSL2 PCIe NVIDIA GPU using --backend cuda (direct libcuda.so.1, zero PyTorch, zero tinygrad). Disk: 13.96 GB pinned superbolt-labs EXL3 3.50bpw target + 0.16 GB official oneiron-dev 3.0bpw EXL3 DFlash-2 drafter (~14.2 GB total). RAM: ~1.1 GiB host resident. VRAM: 12.515 GiB 100%-resident 30L target (7b attn, 5b shared MLP, 3.5b 128E MoE, K=6 GPU embeddings, 6b LM head) + 0.151 GiB 5L EXL3 DFlash-2 drafter + 0.391 GiB 25x FP16 SWA-1024 rings (2048 spec-safe) + 1.270 GiB 5x full 262,144-token Q8_0 Single-Tensor K=V global cache + 0.047 GiB DFlash-2 KV rings + 0.107 GiB scratch = 14.480 / 15.55 GiB (1.07 GiB free headroom). Cold load: ~70 s. All 6 custom sm_120 cubins compile with 0 bytes stack frame and 0 bytes register spill and pass all 12/12 native Linux libcuda.so.1 kernel tests (RTX PRO 6000 sm_120). Verified live Wave 3 measurements on single RTX 5060 Ti 16GB USB4 with full 262,144-token KV allocated: Base M=1 97.3 tok/s (8.76 ms GPU step = 99.5% of 432.7 GB/s GDDR7 roofline); lossless pure-target Chain-8 106.6 tok/s (1024/1024 bit-exact match vs M=1); Official DFlash-2 (B=6, R=3 chained CUDA graph, tap_mode=2) reaches 148.5 tok/s 4-domain greedy avg (al=2.98, 20.07 ms/round: Math 179.3, Code 168.4, Mixed 125.0, Prose 121.1) and 195.5 tok/s 1K sustained Math (al=4.09, 2.01x over M=1) / 187.8 tok/s 1K sustained Code (al=3.92). Zero-spill Tensor-Core FlashAttention-2 cold prefill (128t graph-captured chunks): 1,566.3 tok/s (4K), 1,343.5 tok/s (16K), 1,100.7 tok/s (32K), 774.8 tok/s (64K), 493.1 tok/s (128K), and 200,000-token unique-filler Q8_0 Single-Tensor K=V NIAH PASS (OBSIDIAN-LANTERN-9427 retrieved verbatim, PF 353.1 tok/s). Supports native Gemma-4 <|channel>thought<channel|> reasoning extraction, <|tool_call>call:fn{...}<tool_call|> tool calling, SSE streaming, and on-GPU Softcap + Top-64/Top-P/Temp sampling."
+}
