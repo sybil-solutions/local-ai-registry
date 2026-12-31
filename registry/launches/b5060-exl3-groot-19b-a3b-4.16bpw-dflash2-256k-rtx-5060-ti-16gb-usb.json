@@ -1,0 +1,87 @@
+{
+  "id": "b5060-exl3-groot-19b-a3b-4.16bpw-dflash2-256k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "GrootTeam/Groot-19B-A3B (JRamirez-UAB EXL3 4.16bpw-H6, 40L hybrid MoE: 30 Gated DeltaNet + 10 HD=256 Full GQA-8 Attention + 128-expert top-8 MoE + shared expert) with a full 262,144-token (256K) near-lossless Q8 Paged Hadamard-32 Tensor-Core KV cache, 100% GPU-resident BF16 embeddings (all 248,320 tokens in 0.95 GiB VRAM), and dual lossless speculative decoding (default: zero-shot incoai/Qwen3.6-35B-A3B-DFlash2 6L non-causal SWA-2048 coalesced INT4; optional single-repo mode: built-in Qwen3.5 mtp.layers.0) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock (and also runs natively on Linux/Windows-WSL2 PCIe NVIDIA GPUs via direct libcuda.so.1 with zero PyTorch and zero tinygrad). Bare-metal tinygrad USB+NV + 6 custom zero-stack/zero-spill Blackwell sm_120 cubins: 100% of all 40 target layers, all 5,120 routed experts (40L x 128E, 4-bit mul1), all 6-bit dense & shared projections + 248K LM head (8.94 GiB VRAM), 6L INT4 DFlash-2 & SWA-2048 rings (245.4 MiB VRAM), full 262,144-token Q8 Paged H32 KV + 30 FP32 Gated DeltaNet states (2.72 GiB VRAM), ALL 248,320 BF16 embeddings (970.0 MiB VRAM, 100% hit rate), scratch (120 MiB), and 2x 32-token-page-aligned GPU prefix cache slots (2x 110.8 MiB) fit in 13.19 / 15.55 GiB GDDR7 (2.36 GiB free headroom; 432.7 GB/s measured = 96.6% of spec). Key Wave 2 zero-spill sm_120 kernels: 128-expert FP32 router + top-8 + shared sigmoid gate, coalesced 16-byte 4-bit MoE GEMV for M=1 & verify singletons paired with TN=256 4-bit Grouped MoE MMA down_proj (134 regs, 0 stack, 0 spill) and dual gate+up Grouped MoE MMA, fused multi-matrix 6-bit pre-Hadamarded EXL3, M=128 double-buffered prefill (2,681 tok/s @ 4K, 2,579 tok/s @ 16K, 2,312 tok/s @ 32K, 996 tok/s @ 208K NIAH PASS), 2x-rate FP16-acc Tensor-Core Q8 KV256 FlashAttention, and 1-roundtrip fused verify+match+commit+draft CUDA graphs (--tau 0.35; 256/256 bit-exact All-MMA parity verified for both DFlash-2 and built-in MTP; 0.000e+00 prefill determinism).",
+  "command": [
+    "python3",
+    "serve.py",
+    "--backend",
+    "usb",
+    "--model-dir",
+    "data/model",
+    "--draft-dir",
+    "data/dflash2",
+    "--served-name",
+    "groot-19b-a3b",
+    "--spec",
+    "dflash2",
+    "--kv",
+    "q8",
+    "--max-ctx",
+    "262144",
+    "--tau",
+    "0.35",
+    "--prefix-slots",
+    "2",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/groot-19b-a3b-exl3 && git -C groot-19b-a3b-exl3 checkout 058c0632b43898a844c7bcb9458f26011fee27c3 && cd groot-19b-a3b-exl3 && bash scripts/setup.sh (on Linux/WSL2 PCIe NVIDIA GPUs, run serve.py --backend cuda for direct libcuda.so.1 execution with zero PyTorch and zero tinygrad; pass --spec mtp --mtp-k 3 for single-repo built-in MTP without downloading DFlash-2).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:.:./usb"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "JRamirez-UAB/Groot-19B-A3B-EXL3-4.00bpw-16-24GB",
+      "revision": "a621576aa6c17ae2d30b137cbb398c7d276f07fa",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "configuration.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt"
+      ]
+    },
+    {
+      "repo": "incoai/Qwen3.6-35B-A3B-DFlash2",
+      "revision": "16e70c84c925519c27cbb3b5874709d081820ce6",
+      "at": "data/dflash2",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/groot-19b-a3b-exl3/tree/058c0632b43898a844c7bcb9458f26011fee27c3",
+  "needs": {
+    "host_ram_gb": 2.5,
+    "disk_gb": 13.0,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM) — OR any Linux/Windows-WSL2 PCIe NVIDIA GPU using --backend cuda (direct libcuda.so.1, zero PyTorch, zero tinygrad). Disk: 11.41 GB pinned EXL3 4.16bpw-H6 checkpoint + 1.05 GB incoai/Qwen3.6-35B-A3B-DFlash2 (~12.6 GB total). RAM: 0.95 GiB BF16 embeddings + 242.5 MiB DFlash-2 selector codebooks + ~1.0 GiB runtime (~2.5 GiB resident). VRAM: 8.94 GiB 100%-resident 40L target (incl. all 5,120 4-bit routed experts + 6-bit dense & 248K LM head) + 0.24 GiB INT4 DFlash-2 & SWA-2048 + 2.72 GiB full 262,144-token (256K) near-lossless Q8 Paged H32 KV & 30x FP32 GDN states + 0.95 GiB ALL 248,320 BF16 GPU embeddings (100% cache hit rate) + 0.12 GiB scratch = 12.97 GiB (13.19 GiB with 2x 110.8 MiB GPU prefix cache slots; 2.36 GiB free headroom). Cold load: ~54 s. All 6 custom sm_120 cubins compile with 0 bytes stack frame and 0 bytes register spill and pass all 8 native Linux libcuda.so.1 kernel suites. Verified live Wave 2 measurements on single RTX 5060 Ti 16GB USB4: Base M=1 102.3 tok/s (9.78 ms); built-in MTP k=3 (zero external draft) 168.4 tok/s Math / 156.0 tok/s 4-domain avg (256/256 bit-exact All-MMA parity); 1-roundtrip fused DFlash-2 (--tau 0.35, 256/256 bit-exact All-MMA parity, 15.3-16.5 ms/round) reaches 259.3 tok/s Reasoning Math (AL 4.34), 227.6-238.7 tok/s Mixed Math+Code, 190.0 tok/s Python Code, 168.1 tok/s Prose, and 211.3 tok/s 4-domain average. Cold M=128 prefill (TN=256 4b MoE down, 0.000e+00 determinism): 2,680.9 tok/s (4K), 2,579.4 tok/s (16K), 2,311.5 tok/s (32K), and 996.0 tok/s on live 208,325-token (208K) unique-filler Q8 NIAH PASS (exact 749182 verbatim from 50% depth; 58.1 tok/s decode, AL 2.67). Full official chat_template.jinja <think> reasoning separation, XML <tool_call> tool calling, SSE streaming, Prometheus /metrics, and 2-slot 32-token-page-aligned GPU prefix caching supported."
+}
