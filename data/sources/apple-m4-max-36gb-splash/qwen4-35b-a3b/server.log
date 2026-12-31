@@ -1,0 +1,273 @@
+15:11:10 Loading · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+15:11:10 --max-memory capped: its 33.0 GiB exceed the most it can set on this Mac, 27.1 GiB, Metal's recommended working set less its margin.
+15:11:10 --expert-memory ignored: its 20480 MiB hold all of the routed experts (19233 MiB), which load with their layers
+15:11:11 Chat template · renders later system messages in place, declares later tools with the top-level tools, generation prompt 4-5 tokens
+15:11:17 Weights loaded in 6.95 s.
+15:11:17 Decode cycles verify the rows of the step their measured costs choose (--verify-rows auto): greedy and seeded outputs can differ from run to run.
+15:11:17 SSD cache: up to 9.8 GiB of temporary files in /var/folders/34/1rprrkvn4b74_qm387xczwpm0000gn/T/ (a quarter of the 39.0 GiB its volume has beyond the 10.0 GiB it keeps free); KV pages of 352 KiB and states of 19 MiB, a state's write staging through 19 MiB of the memory plan, held while the cache takes writes; --max-cache-disk 0 turns it off.
+15:11:17 Table per_layer_token_embd.weight streams from its file: 10986 MiB stay on the SSD; row cache of 2097152 rows in 199 MiB, the most --ple-memory auto takes: the rows of every id a 128K-token prompt stages; 32 readers.
+15:11:17 Long requests keep their KV on the SSD cache: 1048576 tokens of context (bound: asked; window 1048576, resident 307185, spilled 1048576, disk 1048576); hot block cache 590 MiB (floor 371 MiB); history staging in 1 buffers; SSD room for active KV 32.0 GiB.
+15:11:17 Decode step costs of 1 lane as an earlier start measured them: 1:8:14.521208 2:8:15.457417 3:8:17.805667 8:8:19.744833 9:16:21.767333 16:16:24.272375
+15:11:17 Decode step costs of 2 lanes as an earlier start measured them: 3:8:18.906959 8:8:19.836 9:8:22.131541 16:8:26.290958 16:16:25.270125 17:16:29.458167 24:16:33.0635 25:16:36.686 32:16:39.5455
+15:11:17 Decode step costs of 3 lanes as an earlier start measured them: 3:8:21.200917 8:8:22.730208 9:8:24.634292 16:8:27.277375 17:8:32.325792 24:8:34.7695 24:16:34.560167 25:16:40.364583 32:16:43.16475 33:16:55.877708 40:16:57.384875 41:16:64.209917 48:16:66.156792
+15:11:17 Decode step costs of 4 lanes as an earlier start measured them: 4:8:22.155708 8:8:24.361333 9:8:27.174917 16:8:29.35425 17:8:33.712417 24:8:36.773917 25:8:41.266875 32:8:43.491208 32:16:43.942542 33:16:55.942667 40:16:58.380875 41:16:67.220375 48:16:69.619229 49:16:78.498083 56:16:80.857583 57:16:70.626459 64:16:70.986625
+15:11:17 Warming up · 0 of 17 steps
+15:11:18 Warming up · 1 of 17 steps
+15:11:18 Warming up · 2 of 17 steps
+15:11:18 Warming up · 3 of 17 steps
+15:11:18 Warming up · 4 of 17 steps
+15:11:18 Warming up · 5 of 17 steps
+15:11:18 Warming up · 6 of 17 steps
+15:11:18 Warming up · 7 of 17 steps
+15:11:19 Warming up · 8 of 17 steps
+15:11:19 Warming up · 9 of 17 steps
+15:11:19 Warming up · 10 of 17 steps
+15:11:19 Warming up · 11 of 17 steps
+15:11:19 Warming up · 12 of 17 steps
+15:11:19 Warming up · 13 of 17 steps
+15:11:19 Decode step costs as an earlier start measured them, checked: a step of 16 rows over 1 lane takes 27.07 25.22 24.42 ms, the table's 24.27 ms
+15:11:19 Warming up · 14 of 17 steps
+15:11:20 Warming up · 15 of 17 steps
+15:11:20 Warming up · 16 of 17 steps
+15:11:20 Warming up · 17 of 17 steps
+15:11:20 Runtime precision on GPU family 9 with 32 cores: weights original, as their files store them (--weights), KV cache nvfp4 (--kv-format), cached states int8 (--cached-states), activations bf16 (--activations).
+15:11:20 Memory: growth paused; waiting=0; suspended=0
+15:11:20 Ready · unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M · context 1024K · http://127.0.0.1:8080
+15:11:20 Error · invalid_request_error · POST /tokenize
+15:11:20 Started · request 1 · input 30 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+15:11:20 TTFT of request 1: 63.7619 ms: own prefill 62.3404, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 1.42146
+15:11:20 Memory: optional claim of request 1 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:11:22 Done · request 1 · input 30 · cached 0 · output 252 · TTFT 0.1s · 157.2 tok/s · 3.3 tok/cycle
+15:11:22 Memory: in-service claim of request 2 needs 77.0 MiB, a state buffer no cached state holds: met past the host (0.0 MiB now, 0.0 later)
+15:11:22 Started · request 2 · input 72 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+15:11:22 TTFT of request 2: 91.1881 ms: own prefill 91.0642, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.123917
+15:11:22 Memory: optional claim of request 2 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:11:22 Done · request 2 · input 72 · cached 0 · output 59 · TTFT 0.1s · 277.6 tok/s · 6.4 tok/cycle
+15:11:22 Memory: in-service claim of request 3 needs 77.0 MiB, a state buffer no cached state holds: met past the host (0.0 MiB now, 0.0 later)
+15:11:22 Started · request 3 · input 185 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+15:11:22 TTFT of request 3: 183.984 ms: own prefill 183.823, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.161209
+15:11:22 Memory: optional claim of request 3 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:11:22 Done · request 3 · input 185 · cached 0 · output 42 · tools 1·afb6a1b0 · TTFT 0.2s · 180.4 tok/s · 4.1 tok/cycle
+15:11:22 Memory: in-service claim of request 4 needs 74.8 MiB, a state buffer no cached state holds: met past the host (17.5 MiB now, 0.0 later)
+15:11:22 Started · request 4 · input 257 · cached 160 · reuse ended: prompt parts from the cache at 160 · effort absent · thinking on
+15:11:23 TTFT of request 4: 117.121 ms: own prefill 116.987, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.134583
+15:11:23 Memory: optional claim of request 4 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:11:23 Done · request 4 · input 257 · cached 160 · output 91 · tools 1·afb6a1b0 · TTFT 0.1s · 207.2 tok/s · 4.5 tok/cycle
+15:11:24 Memory: in-service claim of request 5 needs 77.0 MiB, a state buffer no cached state holds: met past the host (0.0 MiB now, 0.0 later)
+15:11:24 Started · request 5 · input 884,701 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+15:11:25 Memory: host claim needs 19.8 MiB: met, took cache 0.0 (19.8 MiB now, 0.0 later)
+15:11:36 Memory: in-service claim of request 5 needs 125.0 MiB, 24 pages: met past the host (0.0 MiB now, 0.0 later)
+15:11:39 Memory: host claim needs 90.0 MiB: met, took engine release 90.0 (90.0 MiB now, 0.0 later)
+15:11:39 Memory: in-service claim of request 5 needs 22.5 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:11:40 Warning · Metal created pipeline paged_kv_stage_layer while serving, in 182.391 ms: no warmup of the start created it
+15:11:51 Memory: in-service claim of request 5 needs 125.0 MiB, 88 pages: met past the host (0.0 MiB now, 0.0 later)
+15:11:51 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:11:58 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:12:04 Memory: in-service claim of request 5 needs 125.0 MiB, 88 pages: met, took cache 0.0 engine release 0.0 (0.0 MiB now, 0.0 later)
+15:12:04 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:12:11 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:12:18 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:12:25 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:12:25 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:12:32 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:12:38 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:12:38 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:12:45 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:12:52 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:12:55 Thermal state: nominal → fair
+15:12:59 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:12:59 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:13:13 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:13:13 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:13:20 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:13:34 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:13:34 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:13:34 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:13:42 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:13:49 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:13:49 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:13:57 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:13:57 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:14:06 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:14:06 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:14:15 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:14:15 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:14:24 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:14:32 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:14:32 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:14:42 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:14:42 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:14:52 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:14:52 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:15:01 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:15:02 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:15:11 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:15:21 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:15:21 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:15:30 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:15:30 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:15:39 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:15:39 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:15:49 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:15:49 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:15:59 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:16:09 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:16:09 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:16:19 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:16:19 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:16:28 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:16:28 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:16:38 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:16:38 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:16:47 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:16:57 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:16:57 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:17:06 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:17:06 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:17:16 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:17:16 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:17:26 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:17:26 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:17:36 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:17:46 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:17:46 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:17:56 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:17:56 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:18:05 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:18:05 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:18:15 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:18:15 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:18:26 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:18:37 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:18:37 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:18:47 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:18:47 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:18:58 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:18:58 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:19:09 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:19:09 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:19:19 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:19:30 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:19:30 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:19:40 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:19:40 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:19:51 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:19:51 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:20:02 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:20:02 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:20:13 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:20:24 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:20:24 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:20:35 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:20:35 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:20:45 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:20:45 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:20:56 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:20:56 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:21:08 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:21:19 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:21:19 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:21:30 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:21:30 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:21:41 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:21:41 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:21:52 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:21:52 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:22:03 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:22:14 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:22:14 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:22:25 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:22:25 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:22:36 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:22:36 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:22:47 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:22:47 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:22:59 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:23:10 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:23:10 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:23:22 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:23:22 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:23:33 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:23:33 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:23:45 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:23:45 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:23:57 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:24:09 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:24:09 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:24:21 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:24:21 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:24:32 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:24:32 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:24:44 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:24:44 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:24:56 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:25:08 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:25:08 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:25:20 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:25:20 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:25:32 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:25:32 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:25:44 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:25:44 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:25:56 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:26:09 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:26:09 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:26:22 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:26:22 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:26:34 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:26:34 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:26:47 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:26:47 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:27:00 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:27:12 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:27:12 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:27:25 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:27:25 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:27:38 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:27:38 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:27:50 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:27:50 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:28:03 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:28:16 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:28:16 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:28:28 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:28:28 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:28:41 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:28:41 Memory: optional claim of request 5 needs 125.0 MiB, 128 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:28:53 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:28:53 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:29:06 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:29:19 Memory: in-service claim of request 5 needs 125.0 MiB, 73 pages: met, took engine release 0.0 (0.0 MiB now, 0.0 later)
+15:29:26 Memory: in-service claim of request 5 needs 125.0 MiB, 128 pages: met past the host (0.0 MiB now, 0.0 later)
+15:29:26 Memory: in-service claim of request 5 needs 11.2 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:29:34 Memory: host claim needs 112.5 MiB: met, took engine release 112.5 (112.5 MiB now, 0.0 later)
+15:29:47 TTFT of request 5: 1.10283e+06 ms: own prefill 1.1021e+06, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 727.064
+15:29:47 Memory: host claim needs 495.0 MiB: met, took kv_staging unit 495.0 (495.0 MiB now, 0.0 later)
+15:29:47 Memory: in-service claim of request 5 needs 337.5 MiB: met past the host (0.0 MiB now, 0.0 later)
+15:29:47 Memory: optional claim of request 5 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:29:47 Warning · Metal created pipeline attention_nvfp4_sparse_located_kv2_g8_vt while serving, in 280.586 ms: no warmup of the start created it
+15:29:47 Memory: in-service claim of request 5: granted
+15:29:47 Memory: optional claim of request 5 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:29:47 Done · request 5 · input 884,701 · cached 0 · output 29 · TTFT 1102.8s · 34.4 tok/s · 5.6 tok/cycle
+15:29:47 Started · request 6 · input 37 · cached 0 · reuse ended: nothing matched · effort absent · thinking on
+15:29:47 TTFT of request 6: 65.318 ms: own prefill 65.0198, claim wait 0, decode 0, other prefill 0, unit wait 0, rest 0.298208
+15:29:47 Memory: optional claim of request 6 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:29:48 Memory: host claim needs 875.0 MiB: met, took cache 537.5 hot_kv unit 337.5 (875.0 MiB now, 0.0 later)
+15:29:48 Memory: growth available; resource wait cleared
+15:29:48 Memory: optional claim of request 6: granted
+15:29:54 Memory: growth paused; waiting=0; suspended=0
+15:29:54 Memory: optional claim of request 6 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:29:56 Memory: optional claim of request 6: granted
+15:29:56 Memory: growth available; resource wait cleared
+15:29:59 Memory: growth paused; waiting=0; suspended=0
+15:29:59 Memory: optional claim of request 6 needs 19.8 MiB, 1 state buffers: short (0.0 MiB now, 0.0 later)
+15:30:01 Done · request 6 · input 37 · cached 0 · output 1,230 · TTFT 0.1s · 90.4 tok/s · 2.4 tok/cycle
+15:30:01 Error · not_found · POST /v1/token/encode
+15:30:01 Error · invalid_request_error · POST /tokenize
+15:30:01 Error · not_found · POST /v1/tokenize
+15:30:01 Error · not_found · POST /v1/token/encode
+15:30:01 Error · invalid_request_error · POST /tokenize
+15:30:01 Error · not_found · POST /v1/tokenize
+15:30:01 Memory: growth available; resource wait cleared
+15:30:01 Stopping · running requests get up to 5 s to finish; a second stop signal ends them now
+15:30:01 Stopping · releasing engine resources

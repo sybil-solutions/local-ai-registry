@@ -1,0 +1,63 @@
+{
+  "id": "splash-muse-glimmer-1.5-30b-ud-q4-k-xl-dflash2-256k-m4-max-36gb",
+  "kind": "host",
+  "engine": "splash",
+  "about": "Muse-Glimmer-1.5-30B (GGUF \u00b7 UD-Q4_K_XL, vision, bf16 KV, BF16 DFlash2 draft) on the Splash 1.9.0 engine (Metal, macOS arm64 tarball), 262,144 tokens, one sequence. Weights, Q4_K_M vision projector and the BF16 DFlash2 draft load from --model-dir paths (the Hub is not read at start). No --max-memory: Splash caps itself at this Mac's 27.1 GiB GPU working set (the 36 GB card's Metal recommendation); weights, the draft and the 256K bf16 KV cache fit it (peak engine footprint 22.0 GiB, swapouts flat over the run). 512K is not offered: at 524,288 tokens the bf16 KV cache overflows the working set (measured: 5.0 of 6 GB swap used, 22% memory free, prefill stopped making progress on the 352k-token context prompt). Long first prompts are slow: a 175k-token prefill took 14.1 min (207 tok/s), so 256K is a bulk-reading context, not a chat one. Keep the default Neural Engine FFN split: with --disable-ane the same prompt took 24.1 min (122 tok/s). Vision input is capped at 524,288 pixels (image first-look 8.2 s -> 2.1 s on this card, accuracy unchanged) and unattended thinking defaults to low (about 136 instead of 340 thinking tokens per unrequested turn). No sysctl: Splash sets its own GPU memory budget.",
+  "command": [
+    "splash-1.9.0-arm64-macos26/python/bin/python3",
+    "-s",
+    "-u",
+    "splash-1.9.0-arm64-macos26/install/launcher.py",
+    "serve",
+    "--model",
+    "unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL",
+    "--model-dir",
+    "models/unsloth-Muse-Glimmer-1.5-30B-GGUF-ed6648be/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+    "--mmproj",
+    "models/unsloth-Muse-Glimmer-1.5-30B-GGUF-ed6648be/mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+    "--draft-model",
+    "models/meta-models-Muse-Glimmer-1.5-30B-assistant-f8417c12",
+    "--kv-format",
+    "bf16",
+    "--max-context",
+    "262144",
+    "--max-image-pixels",
+    "524288",
+    "--default-reasoning-effort",
+    "low",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "https://github.com/incoai/splash/releases/download/1.9.0/splash-1.9.0-arm64-macos26.tar.gz#sha256=96a41123b4618e9023dbea8360a407200884be4b99f16c18652344a395a8bfe3",
+  "env": {},
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+      "revision": "ed6648bec6218743a833b54606b4ab8a6fce0d87",
+      "at": "models/unsloth-Muse-Glimmer-1.5-30B-GGUF-ed6648be",
+      "layout": "dir",
+      "files": [
+        "Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf",
+        "mmproj-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
+      ]
+    },
+    {
+      "repo": "meta-models/Muse-Glimmer-1.5-30B-assistant",
+      "revision": "f8417c127ef82fd30337acd210ea2a89c9f9f65c",
+      "at": "models/meta-models-Muse-Glimmer-1.5-30B-assistant-f8417c12",
+      "layout": "dir",
+      "files": [
+        "config.json",
+        "model.safetensors"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": true,
+  "backend": "metal",
+  "source": "https://github.com/incoai/splash/releases/tag/1.9.0"
+}
