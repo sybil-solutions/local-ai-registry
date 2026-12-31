@@ -1,0 +1,98 @@
+{
+  "id": "b5060-exl3-ornith-1.5-35b-a3b-3.00bpw-dflash-256k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "ornith-ai/Ornith-1.5-35B-A3B (yeasah EXL3 3.00bpw-H5, 40L hybrid Qwen3.5 MoE: 30 Gated DeltaNet + 10 HD=256 Full GQA-8 Attention + 256-expert top-8 MoE + shared expert) with a full 262,144-token (256K) Q4 Paged Hadamard-32 Tensor-Core KV cache and Official 6-layer Block-Diffusion DFlash speculative decoding (TeamUNLa EXL3 6bpw, SWA-2048, 100% GPU-resident chained VCD + Online Adaptive gamma (4,3)<->(7,3)<->(11,2) + Chain-8 Fast-Lane) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock (and natively on Linux/Windows-WSL2 PCIe NVIDIA GPUs via direct libcuda.so.1 with zero PyTorch and zero tinygrad). Bare-metal tinygrad USB+NV + 6 custom zero-stack/zero-spill Blackwell sm_120 cubins: 100% of all 40 target layers, all 10,240 routed experts (3-bit mul1), all 5-bit dense/shared projections + 248K LM head (12.56 GiB VRAM), 6L DFlash EXL3-6bpw drafter + SWA-2048 rings (324.6 MiB VRAM; also supports official BF16 on-load W4A16 INT4 in 237.9 MiB / Per-Row INT8 in 416.6 MiB), full 262,144-token Q4 Paged H32 KV + 30 FP32 GDN states (1.47 GiB VRAM), 65,536-token GPU BF16 embedding cache (256 MiB VRAM), scratch (140 MiB), and 2x 32-token GPU-to-GPU prefix cache slots (2x 110.8 MiB) fit in 14.96 / 15.55 GiB GDDR7 (432.7 GB/s measured). Key Wave 2/3 zero-spill sm_120 kernels: fused 3-bit MoE Gate+Up+SwiGLU GEMV & TC Grouped MMA (eliminating 40 SwiGLU launches/step & 100% moe_u traffic; Target M=1 6.73 ms = 148.5 tok/s SOL, Base Chain-8 137.2 tok/s with 256/256 parity), 100% GPU-resident chained VCD with Online Adaptive gamma reaching 323.3-372.4 tok/s Math, 329.0 tok/s Reasoning, 187.3-202.7 tok/s Code, 145.0 tok/s Prose (246.1 tok/s 4-domain 256t AVG / 233.4 tok/s 1K sustained, 256/256 bit-exact Strict All-MMA parity), and M=128 double-buffered prefill (1,954.9 tok/s @ 4K, 1,836.7 @ 16K, 1,689.4 @ 32K, 1,471.6 @ 64K, 1,170.4 @ 128K, 913.2 tok/s @ 200K unique-filler NIAH PASS).",
+  "command": [
+    "python3",
+    "serve.py",
+    "--backend",
+    "usb",
+    "--model-dir",
+    "data/model",
+    "--draft-dir",
+    "data/dflash",
+    "--served-name",
+    "ornith-1.5-35b-a3b",
+    "--kv",
+    "q4",
+    "--max-ctx",
+    "262144",
+    "--df-quant",
+    "exl3",
+    "--df-swa",
+    "2048",
+    "--gamma",
+    "7",
+    "--chain-rounds",
+    "3",
+    "--tap-shift",
+    "-1",
+    "--df-causal",
+    "0",
+    "--prefix-slots",
+    "2",
+    "--embed-cache",
+    "65536",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/ornith15-35b-a3b-exl3 && git -C ornith15-35b-a3b-exl3 checkout a333f8dbbb5348ec46de5c99e79b7171f128570e && cd ornith15-35b-a3b-exl3 && ./scripts/setup.sh --usb (on Linux/WSL2 PCIe NVIDIA GPUs, run ./scripts/setup.sh without --usb and start serve.py --backend cuda for direct libcuda.so.1 execution with zero PyTorch and zero tinygrad).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:.:./usb"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "yeasah/Ornith-1.5-35B-A3B-exl3",
+      "revision": "c3d89c168dde17724c8fbc3375da9ebea7ef3151",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "configuration.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja",
+        "vocab.json",
+        "merges.txt"
+      ]
+    },
+    {
+      "repo": "TeamUNLa/Ornith-1.5-35B-A3B-DFlash-exl3-6bpw",
+      "revision": "1e0f87c87117b4f990ed87a252d6ae32434be997",
+      "at": "data/dflash",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json",
+        "quantization_config.json"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/ornith15-35b-a3b-exl3/tree/a333f8dbbb5348ec46de5c99e79b7171f128570e",
+  "needs": {
+    "host_ram_gb": 2.2,
+    "disk_gb": 16.5,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7, 15.55 GiB usable VRAM) — OR any Linux/Windows-WSL2 PCIe NVIDIA sm_120 GPU using --backend cuda (direct libcuda.so.1, zero PyTorch, zero tinygrad; 5/5 native CUDA smoke PASS). Disk: 15.93 GB pinned EXL3 3.00bpw-H5 target + 0.29 GB TeamUNLa EXL3 6bpw DFlash (~16.5 GB total). RAM: 0.95 GiB BF16 full embeddings + ~1.0 GiB runtime (~2.2 GiB resident). VRAM: 12.56 GiB 100%-resident 40L target (all 10,240 3-bit experts + 5-bit dense/shared/248K LM head) + 0.317 GiB EXL3-6bpw 6L DFlash & SWA-2048 + 1.47 GiB full 262,144-token Q4 Paged H32 KV & 30x FP32 GDN states + 0.25 GiB 65,536-token BF16 GPU embedding cache + 0.14 GiB scratch + 0.22 GiB 2-slot 32-token GPU prefix cache = 14.96 GiB / 15.55 GiB (0.59 GiB free). Cold load: 59.9 s. All 6 sm_120 cubins compile with 0 B stack and 0 B register spill. Verified Wave 3 live numbers on single RTX 5060 Ti 16GB USB4: Base M=1 124.6 tok/s (6.73 ms GPU = 148.5 tok/s SOL), GPU Chain-8 137.2 tok/s (256/256 parity); Online Adaptive gamma (4,3)<->(7,3)<->(11,2) GPU-resident chained VCD (256/256 bit-exact Strict All-MMA parity) reaches 323.3 tok/s Math (372.4 tok/s Wave 2 peak; 308.7 tok/s 1K sustained), 329.0 tok/s Reasoning (285.1 tok/s 1K sustained), 187.3 tok/s Code (202.7 tok/s 1K sustained), 145.0 tok/s Prose (137.1 tok/s 1K sustained), 246.1 tok/s 4-domain 256t AVG / 233.4 tok/s 1K sustained. Cold M=128 prefill: 1,954.9 tok/s (4K), 1,836.7 tok/s (16K), 1,689.4 tok/s (32K), 1,471.6 tok/s (64K), 1,170.4 tok/s (128K), and 913.2 tok/s on live 200,000-token unique-filler Q4 NIAH PASS (FALCON-83941-APEX verbatim from 50.0% depth, 56.5 tok/s decode at 200K). Full chat_template.jinja <think> reasoning separation, XML <tool_call> tool calling, SSE streaming, Prometheus /metrics, and 2-slot GPU prefix caching supported."
+}
