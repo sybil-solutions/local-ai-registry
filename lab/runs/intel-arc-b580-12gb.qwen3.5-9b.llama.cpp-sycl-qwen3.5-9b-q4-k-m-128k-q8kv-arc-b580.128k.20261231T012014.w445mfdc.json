@@ -1,0 +1,78 @@
+{
+ "recipe": {
+  "model": "qwen3.5-9b",
+  "weights": "unsloth/Qwen3.5-9B-GGUF@3885219b6810b007914f3a7950a8d1b469d598a5",
+  "engine": "llama.cpp-sycl-qwen3.5-9b-q4-k-m-128k-q8kv-arc-b580@86b37d266ce8",
+  "set": {},
+  "card": "intel-arc-b580-12gb"
+ },
+ "where": {
+  "on": "owner",
+  "gpu": "Intel Arc B580 12 GB"
+ },
+ "passed": true,
+ "proof": {
+  "at": "2026-12-31",
+  "on": "owner",
+  "gpu": "Intel Arc B580 12 GB",
+  "launch_sha256": "4f10742d280d117bfceed0910334cf130d5b68f94285079f37b36fb4521405e4",
+  "gates": "load chat reasoning tools context speed",
+  "tps": 60.5,
+  "prefill": 1240,
+  "served": "Qwen3.5-9B-GGUF"
+ },
+ "evidence": {
+  "ok": {
+   "load": true,
+   "chat": true,
+   "reasoning": true,
+   "tools": true,
+   "context": true,
+   "speed": true
+  },
+  "spec": null,
+  "chat": {
+   "content": "Red, Yellow, Blue",
+   "finish": "stop"
+  },
+  "reasoning": {
+   "thinking_chars": 1487,
+   "content": "130"
+  },
+  "tools": {
+   "call": [
+    {
+     "type": "function",
+     "function": {
+      "name": "get_weather",
+      "arguments": "{\"city\":\"Paris\"}"
+     },
+     "id": "TMSwgk8dDIhMkhnxa2uAMOco5n8Mjyuf"
+    }
+   ],
+   "reply": "00af2c2d",
+   "code": "00af2c2d",
+   "finish": "stop",
+   "calls_again": 0,
+   "thinking_chars": 83
+  },
+  "context": {
+   "prompt_tokens": 106252,
+   "seconds": 85.7,
+   "content": "58213"
+  },
+  "speed": {
+   "window_s": 30.0,
+   "tokens_in_window": 1815,
+   "tokens_total": 3037,
+   "seconds_total": 53.7,
+   "counted": "tokenizer",
+   "accounting": "client tokens over the first 30 s after the first token; speculative drafts are not counted as accepted"
+  },
+  "prefill": {
+   "value": 1240,
+   "source": "context gate: prompt tokens / the whole request's seconds (queue + prefill + the short answer), cold unique filler"
+  }
+ },
+ "launch_config_sha256": null
+}
