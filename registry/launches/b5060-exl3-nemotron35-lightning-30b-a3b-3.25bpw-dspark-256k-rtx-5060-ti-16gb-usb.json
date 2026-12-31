@@ -1,0 +1,86 @@
+{
+  "id": "b5060-exl3-nemotron35-lightning-30b-a3b-3.25bpw-dspark-256k-rtx-5060-ti-16gb-usb",
+  "kind": "host",
+  "engine": "b5060-exl3",
+  "variant": "usb-mac",
+  "about": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B (JRamirez-UAB EXL3 3.25bpw mul1, 52L hybrid NemotronH: 23 Mamba-2 SSM + 23 128E top-6 ReLU² MoE + 6 NoPE GQA-2 attention layers) with full 262,144-token (256K) Q8_0 Hadamard-32 paged KV cache and official nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark 6-layer speculative drafter (exact full-vocab R=512 NVFP4 Markov fixup head, per-head attention_sink_bias, causal SWA-1024 rings, g=7 R=3 chained CUDA graph + adaptive lossless Chain-8 M=1 fast-lane) on one NVIDIA GeForce RTX 5060 Ti 16GB attached to a 16 GB Mac mini M4 through a tinygrad Chestnut ASM2464 USB4 dock (and also runs natively on Linux/Windows-WSL2 PCIe NVIDIA GPUs via --backend cuda direct libcuda.so.1 with zero PyTorch and zero tinygrad). Bare-metal tinygrad USB+NV + 7 custom zero-stack/zero-spill Blackwell sm_120 cubins: 100% of all 52 target layers, all 5,888 routed 3.0/3.5-bit experts, full 672 MiB GPU BF16 embeddings (shared byte-for-byte with Official NVFP4-DSpark except trained mask row 990, saving 672 MiB VRAM), 6-bit LM head (13.035 GiB), Official 6L NVFP4-DSpark + R=512 Markov Head + SWA-1024 rings (620.6 MiB), full 256K Q8_0 KV + 23 FP32 Mamba-2 recurrent states (0.844 GiB), scratch (112.7 MiB), and 2-slot 32-token-page-aligned GPU-to-GPU prefix cache (107.4 MiB) fit in 14.70 / 15.55 GiB GDDR7 (0.85 GiB free headroom; 432.7 GB/s measured = 96.6% of spec). Wave 2 zero-spill sm_120 highlights: zero-sh_b warp-shuffle NVFP4 Tensor-Core MMA with exact FP32 weight_scale_2 epilogue + N_TILE=16/8 native BF16 MMA (1.77 ms 6L DSpark, 0.57 ms ctx_append), 256-entry half2 byte-LUT R=512 Markov head (0.84 ms for 8 full 131K vocab steps = 84% GDDR7 speed-of-light), fused ReLU²+pad-zero Grouped MoE MMA, and adaptive lossless Chain-8 M=1 fast-lane (157.0 tok/s pure-target, 197.9 tok/s 4-domain 256t avg, 205.2 tok/s 1K sustained avg: 258.7 Math, 216.3 Reasoning, 191.6 Code, 154.1 Prose; cold prefill 1,898 tok/s @ 16K, 1,402 tok/s @ 128K, 200,000-token unique-filler Q8_0 NIAH PASS @ 1,051 tok/s).",
+  "command": [
+    "python3",
+    "serve.py",
+    "--backend",
+    "usb",
+    "--model-dir",
+    "data/model",
+    "--draft-dir",
+    "data/dspark",
+    "--served-name",
+    "nemotron-3.5-lightning-30b-a3b",
+    "--kv",
+    "q8",
+    "--max-ctx",
+    "262144",
+    "--gamma",
+    "7",
+    "--chain-rounds",
+    "3",
+    "--tap-shift",
+    "0",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8080"
+  ],
+  "install": "git clone https://github.com/sybil-solutions/nemotron35-lightning-30b-a3b-exl3 && git -C nemotron35-lightning-30b-a3b-exl3 checkout 9628997ccece7dda216e416be951576efc40b2fd && cd nemotron35-lightning-30b-a3b-exl3 && ./scripts/setup.sh --usb (on Linux/Windows-WSL2 PCIe NVIDIA GPUs, run ./scripts/setup.sh and serve.py --backend cuda for direct libcuda.so.1 execution with zero PyTorch and zero tinygrad).",
+  "env": {
+    "DEV": "USB+NV",
+    "TGCU_CODE_MIB": "24",
+    "TGCU_MAPPED_MIB": "4",
+    "TGCU_POKE1": "15",
+    "TGCU_TS_G": "64",
+    "TGCU_TS_C": "64",
+    "PYTHONPATH": "./tinygrad:.:./usb"
+  },
+  "port": 8080,
+  "weights": [
+    {
+      "repo": "JRamirez-UAB/Nemotron-3.5-Lightning-30B-A3B-EXL3-3.25bpw-24GB",
+      "revision": "0e2a2becfa827e5bbf9cfd1b0c22fec116c4fd6c",
+      "at": "data/model",
+      "layout": "dir",
+      "files": [
+        "model-00001-of-00002.safetensors",
+        "model-00002-of-00002.safetensors",
+        "model.safetensors.index.json",
+        "config.json",
+        "generation_config.json",
+        "quantization_config.json",
+        "special_tokens_map.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "chat_template.jinja"
+      ]
+    },
+    {
+      "repo": "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4-DSpark",
+      "revision": "6d127b50ecd98562cea85d0087680b7d86091fb0",
+      "at": "data/dspark",
+      "layout": "dir",
+      "files": [
+        "model.safetensors",
+        "config.json",
+        "hf_quant_config.json"
+      ]
+    }
+  ],
+  "ctx": 262144,
+  "seqs": 1,
+  "vision": false,
+  "backend": "nvidia",
+  "source": "https://github.com/sybil-solutions/nemotron35-lightning-30b-a3b-exl3/tree/9628997ccece7dda216e416be951576efc40b2fd",
+  "needs": {
+    "host_ram_gb": 1.5,
+    "disk_gb": 16.5,
+    "fast_storage": "nvme"
+  },
+  "setup": "NEEDS: an Apple-silicon Mac (measured: Mac mini M4, 16 GB unified RAM, internal NVMe SSD, macOS), a tinygrad Chestnut ASM2464 USB4 dock, and one NVIDIA GeForce RTX 5060 Ti 16GB (GB206, sm_120, 36 SMs, 432.7 GB/s measured GDDR7 = 96.6% of 448 GB/s spec, 15.55 GiB usable VRAM) — OR any Linux/Windows-WSL2 PCIe NVIDIA GPU using --backend cuda (direct libcuda.so.1, zero PyTorch, zero tinygrad). Disk: 14.72 GB pinned JRamirez-UAB EXL3 3.25bpw target + 1.35 GB official nvidia NVFP4-DSpark drafter (~16.1 GB total). RAM: ~1.1 GiB host resident. VRAM: 13.035 GiB 100%-resident 52L target (23 Mamba-2 + 23 128E top-6 ReLU² MoE [10x 3.5b + 13x 3.0b] + 6 NoPE GQA + 672 MiB shared GPU BF16 embeddings + 6b LM head) + 620.6 MiB Official 6L NVFP4-DSpark + R=512 Markov Head + SWA-1024 rings + 0.844 GiB full 256K Q8_0 Hadamard-32 KV & 23x FP32 Mamba-2 states + 112.7 MiB scratch + 107.4 MiB 2-slot prefix cache = 14.70 / 15.55 GiB (0.85 GiB free headroom). Cold load: ~63 s. All 7 custom sm_120 cubins (268 kernels) compile with 0 bytes stack frame and 0 bytes register spill and pass tests/smoke_cuda.py natively via libcuda.so.1 (RTX PRO 6000 Blackwell sm_120). Verified live Wave 2 measurements on single RTX 5060 Ti 16GB USB4 with full 262,144-token Q8_0 KV allocated: Base M=1 137.2 tok/s (6.00 ms GPU step); pure-target lossless Chain-8 M=1 157.0 tok/s (256/256 bit-exact parity); Wave 2 Official NVFP4-DSpark (g=7, R=3 chained CUDA graph, tap_shift=0, zero-sh_b warp-shuffle NVFP4 MMA with FP32 weight_scale_2 epilogue, 1.77 ms 6L + 0.84 ms 8x R=512 Markov) + Adaptive Lossless Chain-8 Fast-Lane (AL < 3.15) reaches 197.9 tok/s 4-domain 256t avg (Reasoning 248.9, Math 232.8, Code 158.4, Prose 151.5) and 205.2 tok/s 4-domain 1K sustained avg (Math 258.7, Reasoning 216.3, Code 191.6, Prose 154.1). Cold prefill curve (128t graph-captured chunks, M_TILE=64 dense EXL3 + fused ReLU² MoE): 1,865.4 tok/s (4K), 1,897.9 tok/s (16K), 1,826.2 tok/s (32K), 1,669.6 tok/s (64K), 1,401.5 tok/s (128K), and 200,000-token unique-filler Q8_0 NIAH PASS (749281 retrieved verbatim, 190.30s PF @ 1,051.0 tok/s, 100.7 tok/s decode). Supports official Nemotron-3.5-Lightning <think>...</think> reasoning extraction, <tool_call><function=...> XML tool calling, SSE streaming, Prometheus /metrics, and 2-slot GPU-to-GPU VRAM prefix caching."
+}
